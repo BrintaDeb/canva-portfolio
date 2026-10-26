@@ -93,6 +93,24 @@ const spotlightItems = [
       }
     </div>
 
+    <!-- PWA 1-Click Install Button -->
+    <button
+      type="button"
+      class="dock-install-btn js-pwa-install-btn"
+      style="display: none;"
+      title="Install App onto Desktop or Mobile Home Screen for Instant Sub-100ms Offline Access"
+      aria-label="Install Portfolio App for Offline Access"
+    >
+      <span class="install-icon">⚡</span>
+      <span class="install-label js-pwa-text">INSTALL</span>
+    </button>
+
+    <!-- PWA Offline Status Beacon -->
+    <div class="dock-offline-badge js-offline-badge" style="display: none;" title="PWA Offline Storage Active • Sub-100ms Loading">
+      <span class="offline-dot"></span>
+      <span>OFFLINE</span>
+    </div>
+
     <a href="#work" class="dock-jump-btn" title="Jump to 3D Work Experience">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
         <path d="M7 13l5 5 5-5M7 6l5 5 5-5" />
@@ -151,10 +169,11 @@ const spotlightItems = [
       const modalCloseObserver = new MutationObserver(() => {
         const lightbox = document.getElementById('projectLightbox')
         const isLightboxOpen = lightbox?.classList.contains('is-open')
-        const isResumeOpen = document.getElementById('resumeModal')?.classList.contains('is-open')
+        const isResumeOpen = !document.getElementById('resumeModal')?.classList.contains('hidden')
+        const isProposalOpen = !document.getElementById('scopeProposalModal')?.classList.contains('hidden')
 
         if (this.dock) {
-          if (isLightboxOpen || isResumeOpen) {
+          if (isLightboxOpen || isResumeOpen || isProposalOpen) {
             this.dock.classList.add('is-hidden')
           } else {
             this.dock.classList.remove('is-hidden')
@@ -169,6 +188,51 @@ const spotlightItems = [
 
       observeModal('projectLightbox')
       observeModal('resumeModal')
+      observeModal('scopeProposalModal')
+
+      // PWA 1-Click Installation Logic
+      let deferredPrompt: any = null
+      const installBtn = this.dock?.querySelector('.js-pwa-install-btn') as HTMLButtonElement | null
+      const installLabel = this.dock?.querySelector('.js-pwa-text') as HTMLElement | null
+      const offlineBadge = this.dock?.querySelector('.js-offline-badge') as HTMLElement | null
+
+      window.addEventListener('beforeinstallprompt', (e: Event) => {
+        e.preventDefault()
+        deferredPrompt = e
+        if (installBtn) installBtn.style.display = 'inline-flex'
+      })
+
+      installBtn?.addEventListener('click', async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt()
+          const { outcome } = await deferredPrompt.userChoice
+          if (outcome === 'accepted') {
+            if (installLabel) installLabel.textContent = 'INSTALLED ✓'
+            setTimeout(() => {
+              if (installBtn) installBtn.style.display = 'none'
+            }, 3500)
+          }
+          deferredPrompt = null
+        }
+      })
+
+      window.addEventListener('appinstalled', () => {
+        if (installBtn) installBtn.style.display = 'none'
+      })
+
+      // Network Status Monitor
+      const syncNetworkState = () => {
+        if (!offlineBadge) return
+        if (!navigator.onLine) {
+          offlineBadge.style.display = 'inline-flex'
+        } else {
+          offlineBadge.style.display = 'none'
+        }
+      }
+
+      window.addEventListener('online', syncNetworkState)
+      window.addEventListener('offline', syncNetworkState)
+      syncNetworkState()
     }
   }
 
@@ -369,6 +433,63 @@ const spotlightItems = [
       width: 24px;
       height: 24px;
       margin-left: 0.1rem;
+    }
+  }
+
+  .dock-install-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.32rem 0.65rem;
+    background: #4ade80;
+    color: #111111;
+    border: 1px solid #4ade80;
+    border-radius: 999px;
+    font: 700 10px / 1 font-family(fraktion);
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(74, 222, 128, 0.4);
+    margin-left: 0.25rem;
+    flex-shrink: 0;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+    .install-icon {
+      font-size: 11px;
+    }
+
+    &:hover {
+      background: #22c55e;
+      transform: translateY(-1px);
+      box-shadow: 0 0 14px rgba(74, 222, 128, 0.6);
+    }
+
+    @include mq(phone) {
+      padding: 0.3rem 0.45rem;
+      .install-label {
+        font-size: 9px;
+      }
+    }
+  }
+
+  .dock-offline-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.55rem;
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    border-radius: 999px;
+    color: #f59e0b;
+    font: 700 9px / 1 font-family(fraktion);
+    letter-spacing: 0.08em;
+    margin-left: 0.25rem;
+    flex-shrink: 0;
+
+    .offline-dot {
+      width: 5px;
+      height: 5px;
+      background: #f59e0b;
+      border-radius: 50%;
     }
   }
 </style>

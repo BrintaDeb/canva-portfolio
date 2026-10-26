@@ -1,8 +1,20 @@
 {
   "name": "Brinta Deb — Creative Developer & UI/UX Specialist",
   "short_name": "Brinta Deb",
-  "description": "Portfolio of Brinta Deb — Creative Developer, UI/UX Specialist, and Digital Nomad based in Kolkata, India.",
+  "description": "Portfolio of Brinta Deb — Creative Developer, UI/UX Specialist, and Digital Nomad based in Kolkata, India. Featuring 3D Three.js devices, instant scope proposal generator, and verified flagship platforms.",
+  "id": "/",
   "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#160000",
+  "background_color": "#160000",
+  "categories": [
+    "design",
+    "development",
+    "portfolio",
+    "technology"
+  ],
   "icons": [
     {
       "src": "/icons/web-app-manifest-192x192.png",
@@ -17,7 +29,42 @@
       "purpose": "any maskable"
     }
   ],
-  "theme_color": "#160000",
-  "background_color": "#160000",
-  "display": "standalone"
+  "shortcuts": [
+    {
+      "name": "Curriculum Vitae (CV)",
+      "short_name": "CV One-Pager",
+      "description": "Open Brinta Deb's Executive Curriculum Vitae One-Pager",
+      "url": "/#resume",
+      "icons": [
+        {
+          "src": "/icons/web-app-manifest-192x192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "3D Device Stage",
+      "short_name": "3D Mockups",
+      "description": "Inspect 3D MacBook Pro & iPhone models in WebGL",
+      "url": "/#device-stage",
+      "icons": [
+        {
+          "src": "/icons/web-app-manifest-192x192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Scope & Proposal Generator",
+      "short_name": "Scope Estimator",
+      "description": "Calculate deliverables, pricing, and download formal PDF proposal",
+      "url": "/#services",
+      "icons": [
+        {
+          "src": "/icons/web-app-manifest-192x192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
 }

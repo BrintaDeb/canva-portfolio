@@ -817,120 +817,100 @@ const categories = [
           <div class="s__custom-quote-header">
             <span class="s__custom-tag">[ INTERACTIVE PROJECT SCOPE & TIMELINE ESTIMATOR ]</span>
             <h4 class="s__custom-title">Build your tailored scope across Web, UI/UX, 3D Motion & SEO</h4>
-            <p class="s__custom-subtitle">Toggle the deliverables you need below to calculate estimated turnaround and investment tier in real-time.</p>
+            <p class="s__custom-subtitle">Select your project deliverables below to compute live pricing, turnaround timeline, and generate an official 7-day milestone scope proposal.</p>
           </div>
 
           <!-- Interactive Deliverables Matrix -->
           <div class="s__scope-section">
-            <span class="s__scope-section-label">SELECT REQUIRED DELIVERABLES:</span>
+            <span class="s__scope-section-label">SELECT REQUIRED PROJECT DELIVERABLES:</span>
             <div class="s__scope-matrix">
-              <label class="scope-chip js-scope-chip is-selected" data-module="Fullstack Web App (Next.js / Astro)" data-days="5" data-cost="20000">
-                <input type="checkbox" checked class="scope-checkbox" value="Fullstack Web App (Next.js / Astro)" />
+              <label class="scope-chip js-scope-chip is-selected" data-module="5-Page Next.js / Astro Web Application" data-days="5" data-cost="20000" data-specs="Bespoke responsive frontend architecture, SEO metadata, modern typography, mobile polish">
+                <input type="checkbox" checked class="scope-checkbox" value="5-Page Next.js / Astro Web Application" />
                 <span class="chip-check">✓</span>
                 <span class="chip-icon">🌐</span>
-                <span class="chip-label">Fullstack Web App (Next.js / Astro)</span>
-                <span class="chip-badge">+5 Days</span>
+                <span class="chip-label">5-Page Next.js / Astro Web Application</span>
+                <span class="chip-badge">+5 Days • ₹20K</span>
               </label>
 
-              <label class="scope-chip js-scope-chip is-selected" data-module="Bespoke Figma UI/UX & Design System" data-days="3" data-cost="12000">
-                <input type="checkbox" checked class="scope-checkbox" value="Bespoke Figma UI/UX & Design System" />
+              <label class="scope-chip js-scope-chip is-selected" data-module="Bespoke Figma UI/UX & Design Tokens" data-days="3" data-cost="11000" data-specs="High-fidelity wireframes, interactive prototype, curated design tokens & typography scale">
+                <input type="checkbox" checked class="scope-checkbox" value="Bespoke Figma UI/UX & Design Tokens" />
                 <span class="chip-check">✓</span>
                 <span class="chip-icon">🎨</span>
-                <span class="chip-label">Bespoke Figma UI/UX & Design System</span>
-                <span class="chip-badge">+3 Days</span>
+                <span class="chip-label">Bespoke Figma UI/UX & Design Tokens</span>
+                <span class="chip-badge">+3 Days • ₹11K</span>
               </label>
 
-              <label class="scope-chip js-scope-chip" data-module="3D Experience & GSAP Motion Systems" data-days="3" data-cost="15000">
-                <input type="checkbox" class="scope-checkbox" value="3D Experience & GSAP Motion Systems" />
+              <label class="scope-chip js-scope-chip" data-module="Custom GSAP & WebGL Motion Systems" data-days="3" data-cost="14000" data-specs="60fps kinetic typography, scroll triggers, custom cursor physics, and micro-interactions">
+                <input type="checkbox" class="scope-checkbox" value="Custom GSAP & WebGL Motion Systems" />
                 <span class="chip-check">✓</span>
                 <span class="chip-icon">✨</span>
-                <span class="chip-label">3D Experience & GSAP Motion Systems</span>
-                <span class="chip-badge">+3 Days</span>
+                <span class="chip-label">Custom GSAP & WebGL Motion Systems</span>
+                <span class="chip-badge">+3 Days • ₹14K</span>
               </label>
 
-              <label class="scope-chip js-scope-chip" data-module="Gourmet Cart / Dynamic E-Commerce" data-days="4" data-cost="18000">
-                <input type="checkbox" class="scope-checkbox" value="Gourmet Cart / Dynamic E-Commerce" />
-                <span class="chip-check">✓</span>
-                <span class="chip-icon">🛒</span>
-                <span class="chip-label">Gourmet Cart / Dynamic E-Commerce</span>
-                <span class="chip-badge">+4 Days</span>
-              </label>
-
-              <label class="scope-chip js-scope-chip" data-module="Cinematic Promo Reel & Video Editing" data-days="2" data-cost="10000">
-                <input type="checkbox" class="scope-checkbox" value="Cinematic Promo Reel & Video Editing" />
-                <span class="chip-check">✓</span>
-                <span class="chip-icon">🎬</span>
-                <span class="chip-label">Cinematic Promo Reel & Video Editing</span>
-                <span class="chip-badge">+2 Days</span>
-              </label>
-
-              <label class="scope-chip js-scope-chip" data-module="Technical SEO & Core Web Vitals Audit" data-days="2" data-cost="8000">
-                <input type="checkbox" class="scope-checkbox" value="Technical SEO & Core Web Vitals Audit" />
+              <label class="scope-chip js-scope-chip" data-module="Technical SEO & Schema Optimization" data-days="2" data-cost="7000" data-specs="JSON-LD structured schemas, OpenGraph card graphics, sitemap XML, search console audit">
+                <input type="checkbox" class="scope-checkbox" value="Technical SEO & Schema Optimization" />
                 <span class="chip-check">✓</span>
                 <span class="chip-icon">⚡</span>
-                <span class="chip-label">Technical SEO & Core Web Vitals Audit</span>
-                <span class="chip-badge">+2 Days</span>
+                <span class="chip-label">Technical SEO & Schema Optimization</span>
+                <span class="chip-badge">+2 Days • ₹7K</span>
+              </label>
+
+              <label class="scope-chip js-scope-chip" data-module="E-Commerce Engine & Dynamic Cart" data-days="4" data-cost="16000" data-specs="Instant slide-out cart drawer, inventory variants, Stripe/Razorpay gateway checkout">
+                <input type="checkbox" class="scope-checkbox" value="E-Commerce Engine & Dynamic Cart" />
+                <span class="chip-check">✓</span>
+                <span class="chip-icon">🛒</span>
+                <span class="chip-label">E-Commerce Engine & Dynamic Cart</span>
+                <span class="chip-badge">+4 Days • ₹16K</span>
+              </label>
+
+              <label class="scope-chip js-scope-chip" data-module="Headless CMS / Content Studio Setup" data-days="2" data-cost="9000" data-specs="Sanity / Strapi / Decap markdown content models, instant client editing portal">
+                <input type="checkbox" class="scope-checkbox" value="Headless CMS / Content Studio Setup" />
+                <span class="chip-check">✓</span>
+                <span class="chip-icon">📂</span>
+                <span class="chip-label">Headless CMS / Content Studio Setup</span>
+                <span class="chip-badge">+2 Days • ₹9K</span>
+              </label>
+
+              <label class="scope-chip js-scope-chip" data-module="Sub-100ms Performance & Core Web Vitals" data-days="2" data-cost="6000" data-specs="Lighthouse 95+ score optimization, critical CSS inlining, WebP/AVIF asset pipelines">
+                <input type="checkbox" class="scope-checkbox" value="Sub-100ms Performance & Core Web Vitals" />
+                <span class="chip-check">✓</span>
+                <span class="chip-icon">🚀</span>
+                <span class="chip-label">Sub-100ms Performance & Core Web Vitals</span>
+                <span class="chip-badge">+2 Days • ₹6K</span>
+              </label>
+
+              <label class="scope-chip js-scope-chip" data-module="Domain, DNS & Production Cloud Deployment" data-days="1" data-cost="4000" data-specs="Vercel Edge / Cloudflare CDN SSL configuration, custom domain DNS cutover & SSL">
+                <input type="checkbox" class="scope-checkbox" value="Domain, DNS & Production Cloud Deployment" />
+                <span class="chip-check">✓</span>
+                <span class="chip-icon">☁️</span>
+                <span class="chip-label">Domain, DNS & Production Cloud Deployment</span>
+                <span class="chip-badge">+1 Day • ₹4K</span>
               </label>
             </div>
 
-            <!-- Dynamic Live Calculation Bar -->
+            <!-- Dynamic Live Calculation Telemetry Bar -->
             <div class="s__estimator-telemetry">
               <div class="telemetry-card">
-                <span class="telemetry-label">ESTIMATED TIMELINE</span>
+                <span class="telemetry-label">ESTIMATED SPRINT</span>
                 <span id="estimatorDays" class="telemetry-value">7 - 10 Business Days</span>
               </div>
-              <div class="telemetry-card">
-                <span class="telemetry-label">RECOMMENDED BRACKET</span>
-                <span id="estimatorBracket" class="telemetry-value">Professional Tier (~₹32,000)</span>
+              <div class="telemetry-card telemetry-card--highlight">
+                <span class="telemetry-label">TOTAL INVESTMENT</span>
+                <span id="estimatorBracket" class="telemetry-value">₹31,000 (Transparent Flat Fee)</span>
               </div>
               <div class="telemetry-card">
-                <span class="telemetry-label">SELECTED MODULES</span>
-                <span id="estimatorCount" class="telemetry-value">2 Deliverables Selected</span>
+                <span class="telemetry-label">DELIVERABLES</span>
+                <span id="estimatorCount" class="telemetry-value">2 Modules Selected</span>
+              </div>
+              <div class="telemetry-card telemetry-card--roadmap">
+                <span class="telemetry-label">MILESTONE ROADMAP</span>
+                <span id="estimatorRoadmap" class="telemetry-value">7-Day Sprint Plan Ready</span>
               </div>
             </div>
           </div>
 
           <form id="customQuoteForm" class="s__quote-form js-quote-form">
-            <!-- Upfront Fee Requirement Box -->
-            <div class="custom-paygate-box">
-              <div class="paygate-badge-row">
-                <div class="paygate-badge-left">
-                  <span class="paygate-lock-icon">🔒</span>
-                  <span class="paygate-tag">₹100 UPFRONT RESERVATION REQUIRED TO SUBMIT QUOTATION</span>
-                </div>
-                <span class="paygate-refund-pill">50% REFUNDABLE</span>
-              </div>
-              <p class="paygate-quote">
-                &ldquo;Upfront fee is required to value both our time and ensure custom scope calculations are reserved for serious clients. 50% refundable if not proceeding, or 100% credited against your final project invoice.&rdquo;
-              </p>
-              <div class="paygate-qr-preview">
-                <img
-                  src="/images/brinta-navi-upi-qr.jpg"
-                  alt="Navi UPI QR - Brinta Deb"
-                  class="paygate-mini-qr"
-                  width="75"
-                  height="108"
-                  loading="lazy"
-                />
-                <div class="paygate-qr-info">
-                  <span class="paygate-upi-label">SCAN WITH ANY UPI APP OR PAY DIRECT:</span>
-                  <div class="paygate-upi-row">
-                    <span class="paygate-upi-id js-custom-upi-val">brintadeb1453@nyes</span>
-                    <button type="button" class="paygate-copy-btn js-custom-copy-upi" title="Copy UPI ID">
-                      <span class="js-custom-copy-label">COPY</span> ⎘
-                    </button>
-                  </div>
-                  <a
-                    href="upi://pay?pa=brintadeb1453@nyes&pn=BRINTA%20DEB&am=100&cu=INR&tn=Custom%20Scope%20Quotation%20Fee"
-                    class="paygate-app-link"
-                    title="Open in UPI App on Mobile"
-                  >
-                    ⚡ OPEN IN UPI APP (GPAY / PHONEPE / PAYTM / NAVI) ↗
-                  </a>
-                </div>
-              </div>
-            </div>
-
             <div class="form-grid">
               <div class="form-group">
                 <label for="quoteClientName">YOUR NAME / COMPANY *</label>
@@ -945,76 +925,71 @@ const categories = [
               <div class="form-group">
                 <label for="quoteCategory">PRIMARY SERVICE *</label>
                 <select id="quoteCategory">
-                  <option value="Web Development & 3D Web">Web Development &amp; 3D Web</option>
-                  <option value="UI/UX & Brand Identity">UI/UX &amp; Brand Identity</option>
-                  <option value="SEO Management & Growth Retainer">SEO Management &amp; Retainer</option>
-                  <option value="Full Creative Nomad Direction (Hybrid)">Full Creative Direction (Hybrid)</option>
+                  <option value="Fullstack Web App & Motion Systems">Fullstack Web App &amp; Motion Systems</option>
+                  <option value="UI/UX Architecture & Design System">UI/UX Architecture &amp; Design System</option>
+                  <option value="E-Commerce Platform & Cart Engine">E-Commerce Platform &amp; Cart Engine</option>
+                  <option value="SEO Management & Growth Retainer">SEO Management &amp; Growth Retainer</option>
                 </select>
               </div>
 
               <div class="form-group">
-                <label for="quotePhone">YOUR WHATSAPP NUMBER (IF SENDING ON WHATSAPP)</label>
+                <label for="quotePhone">DIRECT CONTACT (WHATSAPP OR EMAIL) *</label>
                 <input
-                  type="tel"
+                  type="text"
                   id="quotePhone"
-                  placeholder="+91 98765 43210"
+                  placeholder="e.g. +91 98765 43210 or contact@studio.com"
                 />
               </div>
 
               <div class="form-group">
-                <label for="quoteBudget">ESTIMATED BUDGET / TIMELINE</label>
+                <label for="quoteBudget">ESTIMATED INVESTMENT &amp; TIMELINE</label>
                 <input
                   type="text"
                   id="quoteBudget"
-                  placeholder="e.g. ₹40,000 / 2-3 Weeks"
+                  placeholder="Computed live from selected deliverables"
+                  readonly
                 />
               </div>
 
               <div class="form-group form-group--full">
-                <label for="quoteRequirements">PROJECT DETAILS &amp; KEY REQUIREMENTS *</label>
+                <label for="quoteRequirements">PROJECT DETAILS &amp; KEY GOALS</label>
                 <textarea
                   id="quoteRequirements"
                   rows="2"
-                  placeholder="Describe pages, features, branding vision, or specific reference websites..."
-                  required
+                  placeholder="Describe your brand goals, target audience, reference platforms..."
                 ></textarea>
               </div>
+            </div>
 
-              <!-- Mandatory UTR Field for in-page custom quote -->
-              <div class="form-group form-group--full form-group--utr">
-                <label for="quoteUtr">
-                  <span>UPI TRANSACTION REFERENCE / 12-DIGIT UTR *</span>
-                  <span class="field-hint">Required to verify ₹100 reservation fee before dispatching</span>
-                </label>
-                <input
-                  type="text"
-                  id="quoteUtr"
-                  class="js-quote-utr"
-                  placeholder="e.g. 423589123456 or Transaction ID from UPI receipt"
-                  required
-                />
-                <div id="quoteUtrError" class="modal-utr-error" style="display: none;">
-                  ⚠️ Upfront ₹100 fee verification required. Please transfer via UPI and enter your 12-digit UTR to send this quotation.
-                </div>
+            <!-- Instant Proposal Generation Action Buttons -->
+            <div class="proposal-actions-container">
+              <button type="button" class="proposal-main-btn js-download-proposal-pdf" title="Generate and Download Official Formal Scope Proposal as PDF">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="12" y1="18" x2="12" y2="12"></line>
+                  <line x1="9" y1="15" x2="12" y2="18"></line>
+                  <line x1="15" y1="15" x2="12" y2="18"></line>
+                </svg>
+                <span>DOWNLOAD FORMAL SCOPE PROPOSAL (PDF)</span>
+                <span class="btn-sub-tag">PRE-FILLED WITH 7-DAY SPRINT ROADMAP</span>
+              </button>
+
+              <div class="proposal-sub-actions">
+                <button type="button" class="proposal-sub-btn js-open-proposal-modal" title="Preview Formal Proposal Document">
+                  <span>🔍 REVIEW PROPOSAL SHEET</span>
+                </button>
+                <button type="button" class="proposal-sub-btn proposal-sub-btn--wa js-custom-send-wa" title="Dispatch Scope directly to Brinta Deb via WhatsApp">
+                  <span>💬 SEND ON WHATSAPP ↗</span>
+                </button>
+                <button type="button" class="proposal-sub-btn proposal-sub-btn--mail js-custom-send-mail" title="Dispatch Scope directly via Email">
+                  <span>✉️ SEND ON EMAIL ↗</span>
+                </button>
               </div>
             </div>
 
-            <!-- Dual Dispatch Action Buttons -->
-            <div class="custom-actions-row">
-              <button type="button" class="custom-action-btn custom-action-btn--wa js-custom-send-wa">
-                <span class="btn-icon">💬</span>
-                <span>SEND QUOTATION ON WHATSAPP</span>
-                <span class="btn-arrow">↗</span>
-              </button>
-              <button type="button" class="custom-action-btn custom-action-btn--mail js-custom-send-mail">
-                <span class="btn-icon">✉️</span>
-                <span>SEND QUOTATION ON EMAIL</span>
-                <span class="btn-arrow">↗</span>
-              </button>
-            </div>
-
-            <div class="custom-fee-guarantee">
-              <span>🔒 Upfront ₹100 reservation fee required • 50% Refundable if not proceeding • 100% credited against project bill.</span>
+            <div class="scope-guarantee-note">
+              <span>✦ Instant Formal Proposal • 30-Day Guaranteed Price Lock • 7 Included Revision Rounds • Zero Hidden Fees</span>
             </div>
           </form>
         </div><!-- .s__cell--custom-quote -->
@@ -1062,45 +1037,6 @@ const categories = [
         </div>
 
         <!-- Upfront Fee Requirement Box -->
-        <div class="modal-paygate-box">
-          <div class="paygate-badge-row">
-            <div class="paygate-badge-left">
-              <span class="paygate-lock-icon">🔒</span>
-              <span class="paygate-tag">₹100 UPFRONT FEE REQUIRED TO SEND QUOTATION</span>
-            </div>
-            <span class="paygate-refund-pill">50% REFUNDABLE</span>
-          </div>
-          <p class="paygate-quote">
-            &ldquo;This nominal upfront reservation ensures quotation reviews and scopes are reserved strictly for serious clients. 50% refundable if not proceeding, or 100% credited against your final project invoice.&rdquo;
-          </p>
-          <div class="paygate-qr-preview">
-            <img
-              src="/images/brinta-navi-upi-qr.jpg"
-              alt="Navi UPI QR - Brinta Deb"
-              class="paygate-mini-qr"
-              width="75"
-              height="108"
-              loading="lazy"
-            />
-            <div class="paygate-qr-info">
-              <span class="paygate-upi-label">SCAN WITH ANY UPI APP OR PAY DIRECT:</span>
-              <div class="paygate-upi-row">
-                <span class="paygate-upi-id js-modal-upi-val">brintadeb1453@nyes</span>
-                <button type="button" class="paygate-copy-btn js-modal-copy-upi" title="Copy UPI ID">
-                  <span class="js-modal-copy-label">COPY</span> ⎘
-                </button>
-              </div>
-              <a
-                href="upi://pay?pa=brintadeb1453@nyes&pn=BRINTA%20DEB&am=100&cu=INR&tn=Quotation%20Submission%20Fee"
-                class="paygate-app-link"
-                title="Open in UPI App on Mobile"
-              >
-                ⚡ OPEN IN UPI APP (GPAY / PHONEPE / PAYTM / NAVI) ↗
-              </a>
-            </div>
-          </div>
-        </div>
-
         <form id="tierQuoteForm" class="modal-form">
           <div class="form-group">
             <label for="modalClientName">YOUR NAME / BRAND *</label>
@@ -1113,11 +1049,11 @@ const categories = [
           </div>
 
           <div class="form-group">
-            <label for="modalPhone">YOUR WHATSAPP NUMBER (IF SENDING ON WHATSAPP)</label>
+            <label for="modalPhone">DIRECT CONTACT (WHATSAPP OR EMAIL) *</label>
             <input
-              type="tel"
+              type="text"
               id="modalPhone"
-              placeholder="+91 98765 43210"
+              placeholder="e.g. +91 98765 43210 or contact@brand.com"
             />
           </div>
 
@@ -1126,53 +1062,48 @@ const categories = [
             <input
               type="text"
               id="modalTimeline"
-              placeholder="e.g. Within 2-3 weeks / ASAP"
+              placeholder="e.g. 7-10 Business Days / ASAP"
             />
           </div>
 
           <div class="form-group">
-            <label for="modalNotes">SPECIFIC REQUIREMENTS OR NOTES</label>
+            <label for="modalNotes">SPECIFIC REQUIREMENTS OR GOALS</label>
             <textarea
               id="modalNotes"
               rows="2"
-              placeholder="Any specific features, design preferences, or reference links..."
+              placeholder="Describe specific features, design preferences, or reference links..."
             ></textarea>
           </div>
 
-          <!-- Mandatory UTR Field -->
-          <div class="form-group form-group--utr">
-            <label for="modalUtr">
-              <span>UPI TRANSACTION REFERENCE / 12-DIGIT UTR *</span>
-              <span class="field-hint">Required to verify ₹100 reservation fee</span>
-            </label>
-            <input
-              type="text"
-              id="modalUtr"
-              class="js-modal-utr"
-              placeholder="e.g. 423589123456 or PhonePe Transaction ID"
-              required
-            />
-            <div id="modalUtrError" class="modal-utr-error" style="display: none;">
-              ⚠️ Upfront ₹100 fee verification required. Please transfer via UPI and enter your 12-digit UTR to send this quotation.
+          <!-- Proposal Generation & Direct Dispatch Action Buttons -->
+          <div class="modal-actions-container">
+            <button type="button" class="proposal-main-btn js-modal-download-pdf" title="Generate and Download Official Formal Scope Proposal as PDF">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="12" y1="18" x2="12" y2="12"></line>
+                <line x1="9" y1="15" x2="12" y2="18"></line>
+                <line x1="15" y1="15" x2="12" y2="18"></line>
+              </svg>
+              <span>DOWNLOAD SCOPE PROPOSAL (PDF)</span>
+            </button>
+
+            <div class="modal-actions-row">
+              <button type="button" class="modal-action-btn modal-action-btn--wa js-send-quote-wa">
+                <span class="btn-icon">💬</span>
+                <span>SEND ON WHATSAPP</span>
+                <span class="btn-arrow">↗</span>
+              </button>
+              <button type="button" class="modal-action-btn modal-action-btn--mail js-send-quote-mail">
+                <span class="btn-icon">✉️</span>
+                <span>SEND ON EMAIL</span>
+                <span class="btn-arrow">↗</span>
+              </button>
             </div>
           </div>
 
-          <!-- Dual Dispatch Action Buttons -->
-          <div class="modal-actions-row">
-            <button type="button" class="modal-action-btn modal-action-btn--wa js-send-quote-wa">
-              <span class="btn-icon">💬</span>
-              <span>SEND ON WHATSAPP</span>
-              <span class="btn-arrow">↗</span>
-            </button>
-            <button type="button" class="modal-action-btn modal-action-btn--mail js-send-quote-mail">
-              <span class="btn-icon">✉️</span>
-              <span>SEND ON EMAIL</span>
-              <span class="btn-arrow">↗</span>
-            </button>
-          </div>
-
           <div class="modal-fee-guarantee">
-            <span>🔒 ₹100 Upfront Fee • 50% Refundable if not proceeding • 100% credited against project bill.</span>
+            <span>✦ Instant Formal Proposal • 30-Day Guaranteed Price Lock • Structured Revisions Included • Zero Hidden Fees</span>
           </div>
         </form>
       </div>
@@ -1496,12 +1427,24 @@ const categories = [
         e.preventDefault()
         this.validateAndSendTierQuote('email')
       })
+      this.quoteModal?.querySelector('.js-modal-download-pdf')?.addEventListener('click', (e) => {
+        e.preventDefault()
+        this.generateTierProposalPdf()
+      })
       this.tierQuoteForm?.addEventListener('submit', (e) => {
         e.preventDefault()
         this.validateAndSendTierQuote('whatsapp')
       })
 
-      // Action Button Listeners for In-Page Custom Scope Form
+      // Action Button Listeners for In-Page Scope Estimator
+      this.el?.querySelector('.js-download-proposal-pdf')?.addEventListener('click', (e) => {
+        e.preventDefault()
+        this.generateCustomProposalPdf(true)
+      })
+      this.el?.querySelector('.js-open-proposal-modal')?.addEventListener('click', (e) => {
+        e.preventDefault()
+        this.generateCustomProposalPdf(false)
+      })
       this.el?.querySelector('.js-custom-send-wa')?.addEventListener('click', (e) => {
         e.preventDefault()
         this.validateAndSendCustomQuote('whatsapp')
@@ -1512,17 +1455,107 @@ const categories = [
       })
       this.customQuoteForm?.addEventListener('submit', (e) => {
         e.preventDefault()
-        this.validateAndSendCustomQuote('whatsapp')
+        this.generateCustomProposalPdf(true)
       })
     }
 
     closeModal() {
       this.quoteModal?.classList.add('hidden')
       document.body.style.overflow = ''
-      const utrErr = document.getElementById('modalUtrError')
-      if (utrErr) utrErr.style.display = 'none'
-      const modalUtr = document.getElementById('modalUtr') as HTMLInputElement | null
-      modalUtr?.classList.remove('has-error')
+    }
+
+    getSelectedScopeData() {
+      const clientInput = document.getElementById('quoteClientName') as HTMLInputElement | null
+      const catSelect = document.getElementById('quoteCategory') as HTMLSelectElement | null
+      const phoneInput = document.getElementById('quotePhone') as HTMLInputElement | null
+      const reqInput = document.getElementById('quoteRequirements') as HTMLTextAreaElement | null
+
+      const scopeChips = Array.from(this.el?.querySelectorAll<HTMLLabelElement>('.js-scope-chip') || [])
+      const deliverables: { name: string; specs: string; days: number; cost: number }[] = []
+      let totalDays = 0
+      let totalCost = 0
+
+      scopeChips.forEach((chip) => {
+        const checkbox = chip.querySelector<HTMLInputElement>('.scope-checkbox')
+        if (checkbox?.checked) {
+          const name = chip.getAttribute('data-module') || checkbox.value
+          const specs = chip.getAttribute('data-specs') || 'Complete responsive engineering and interactive polish'
+          const days = parseInt(chip.getAttribute('data-days') || '2', 10)
+          const cost = parseInt(chip.getAttribute('data-cost') || '10000', 10)
+          deliverables.push({ name, specs, days, cost })
+          totalDays += days
+          totalCost += cost
+        }
+      })
+
+      return {
+        clientName: clientInput?.value.trim() || 'Valued Client / Studio Partner',
+        clientContact: phoneInput?.value.trim() || '',
+        category: catSelect?.value || 'Fullstack Web App & Motion Systems',
+        deliverables,
+        totalDays: totalDays || 7,
+        totalCost: totalCost || 31000,
+        notes: reqInput?.value.trim() || '',
+      }
+    }
+
+    generateCustomProposalPdf(autoDownload = true) {
+      const data = this.getSelectedScopeData()
+      try { audioEngine?.playSuccess?.() } catch (e) {}
+
+      if (autoDownload) {
+        window.dispatchEvent(
+          new CustomEvent('download-scope-proposal-pdf', { detail: data })
+        )
+      } else {
+        window.dispatchEvent(
+          new CustomEvent('open-scope-proposal', { detail: data })
+        )
+      }
+    }
+
+    generateTierProposalPdf() {
+      const clientInput = document.getElementById('modalClientName') as HTMLInputElement | null
+      const phoneInput = document.getElementById('modalPhone') as HTMLInputElement | null
+      const timelineInput = document.getElementById('modalTimeline') as HTMLInputElement | null
+      const notesInput = document.getElementById('modalNotes') as HTMLTextAreaElement | null
+
+      const clientName = clientInput?.value.trim() || 'Valued Client / Partner'
+      const clientContact = phoneInput?.value.trim() || ''
+      const pkg = this.activeTierData.package || 'Web Development Package'
+      const tier = this.activeTierData.tier || 'Professional Tier'
+      const rawPrice = this.activeTierData.price ? parseInt(this.activeTierData.price.replace(/[^0-9]/g, ''), 10) : 35000
+
+      const deliverables = [
+        {
+          name: `${pkg} — ${tier}`,
+          specs: this.activeTierData.revisions || 'Complete architecture, design system, responsive layouts & structured revisions',
+          days: 7,
+          cost: rawPrice || 35000,
+        },
+        {
+          name: '7-Day Milestone Turnaround & Deployment Support',
+          specs: 'Daily sprint tracking, staging review, DNS cutover, and 30-day post-launch warranty',
+          days: 3,
+          cost: 0,
+        },
+      ]
+
+      this.closeModal()
+
+      window.dispatchEvent(
+        new CustomEvent('download-scope-proposal-pdf', {
+          detail: {
+            clientName,
+            clientContact,
+            category: `${pkg} (${tier})`,
+            deliverables,
+            totalDays: 7,
+            totalCost: rawPrice || 35000,
+            notes: notesInput?.value.trim() || timelineInput?.value.trim() || '',
+          },
+        })
+      )
     }
 
     validateAndSendTierQuote(channel: 'whatsapp' | 'email') {
@@ -1530,14 +1563,11 @@ const categories = [
       const phoneInput = document.getElementById('modalPhone') as HTMLInputElement | null
       const timelineInput = document.getElementById('modalTimeline') as HTMLInputElement | null
       const notesInput = document.getElementById('modalNotes') as HTMLTextAreaElement | null
-      const utrInput = document.getElementById('modalUtr') as HTMLInputElement | null
-      const utrErr = document.getElementById('modalUtrError') as HTMLElement | null
 
       const clientName = clientInput?.value.trim() || ''
       const phone = phoneInput?.value.trim() || ''
-      const timeline = timelineInput?.value.trim() || 'Flexible / ASAP'
-      const notes = notesInput?.value.trim() || 'Standard package deliverables.'
-      const utr = utrInput?.value.trim() || ''
+      const timeline = timelineInput?.value.trim() || '7-10 Business Days / ASAP'
+      const notes = notesInput?.value.trim() || 'Standard tier deliverables.'
 
       if (!clientName) {
         clientInput?.focus()
@@ -1546,73 +1576,49 @@ const categories = [
         return
       }
 
-      // STRICT VALIDATION: Upfront ₹100 reservation UTR is required
-      if (!utr || utr.length < 6) {
-        if (utrErr) utrErr.style.display = 'block'
-        utrInput?.focus()
-        utrInput?.classList.add('has-error')
-        try { audioEngine?.playError?.() } catch (e) {}
-        return
-      }
-
-      if (utrErr) utrErr.style.display = 'none'
-      utrInput?.classList.remove('has-error')
-
-      // Save verified UTR in session so user doesn't have to re-enter
-      sessionStorage.setItem('call_payment_utr', utr)
-      const customUtr = document.getElementById('quoteUtr') as HTMLInputElement | null
-      if (customUtr && !customUtr.value) customUtr.value = utr
-
       try { audioEngine?.playSuccess?.() } catch (e) {}
 
-      const pkg = this.activeTierData.package || 'Custom Web & Creative Service'
-      const tier = this.activeTierData.tier || 'Selected Tier'
-      const price = this.activeTierData.price || 'Market Rate'
+      const pkg = this.activeTierData.package || 'Web Development Packages'
+      const tier = this.activeTierData.tier || 'Professional (Tier 2)'
+      const price = this.activeTierData.price || '₹35,000'
 
       if (channel === 'whatsapp') {
         const waLines = [
-          `*QUOTATION REQUEST // BRINTA DEB PORTFOLIO*`,
+          `*OFFICIAL QUOTATION & SCOPE INQUIRY // BRINTA DEB*`,
           `━━━━━━━━━━━━━━━━━━━━━`,
           `📦 *Package:* ${pkg}`,
           `⭐ *Selected Tier:* ${tier}`,
-          `💰 *Estimated Rate:* ${price}`,
-          this.activeTierData.revisions ? `🔄 *Revision Allocation:* ${this.activeTierData.revisions}` : '',
-          `👤 *Client / Brand:* ${clientName}`,
-          phone ? `📱 *Client WhatsApp:* ${phone}` : '',
-          `⏱️ *Target Timeline:* ${timeline}`,
+          `💰 *Estimated Investment:* ${price}`,
+          this.activeTierData.revisions ? `🔄 *Revisions Included:* ${this.activeTierData.revisions}` : '',
+          `👤 *Client / Organization:* ${clientName}`,
+          phone ? `📱 *Direct Contact:* ${phone}` : '',
+          `⏱️ *Target Milestone:* ${timeline}`,
           `📝 *Requirements / Notes:* ${notes}`,
           `━━━━━━━━━━━━━━━━━━━━━`,
-          `🧾 *Paid ₹100 UPI UTR / Ref:* ${utr}`,
-          `_(50% refundable if not proceeding / 100% credited against invoice)_`,
-          `━━━━━━━━━━━━━━━━━━━━━`,
-          `Sent directly from Brinta Deb Portfolio Quotation System`,
+          `Sent directly from Brinta Deb Portfolio Services Desk`,
         ].filter(Boolean)
 
-        // Obfuscated WhatsApp destination to prevent scraping
         const _waTarget = atob('OTE3MDA1NTgxNDUz')
         const targetUrl = `https://wa.me/${_waTarget}?text=${encodeURIComponent(waLines.join('\n'))}`
         window.open(targetUrl, '_blank', 'noopener,noreferrer')
         this.closeModal()
       } else {
         const mailLines = [
-          `QUOTATION REQUEST — BRINTA DEB PORTFOLIO`,
+          `OFFICIAL SCOPE & QUOTATION INQUIRY — BRINTA DEB`,
           `━━━━━━━━━━━━━━━━━━━━━`,
-          `Service Package: ${pkg}`,
+          `Package: ${pkg}`,
           `Selected Tier: ${tier}`,
-          `Estimated Rate: ${price}`,
-          this.activeTierData.revisions ? `Revision Allocation: ${this.activeTierData.revisions}` : '',
-          `Client Name / Brand: ${clientName}`,
-          phone ? `Client WhatsApp: ${phone}` : '',
-          `Target Timeline: ${timeline}`,
+          `Estimated Investment: ${price}`,
+          this.activeTierData.revisions ? `Revisions Included: ${this.activeTierData.revisions}` : '',
+          `Client / Organization: ${clientName}`,
+          phone ? `Direct Contact: ${phone}` : '',
+          `Target Milestone: ${timeline}`,
           `Requirements / Notes: ${notes}`,
           `━━━━━━━━━━━━━━━━━━━━━`,
-          `Verified ₹100 UPI UTR / Transaction Reference: ${utr}`,
-          `(50% refundable if not proceeding / 100% credited against invoice)`,
-          `━━━━━━━━━━━━━━━━━━━━━`,
-          `Sent directly from Brinta Deb Portfolio Quotation System`,
+          `Sent directly from Brinta Deb Portfolio Services Desk`,
         ].filter(Boolean)
 
-        const subject = encodeURIComponent(`Quotation Request [PAID UPI REF: ${utr}]: ${pkg} - ${tier} (${clientName})`)
+        const subject = encodeURIComponent(`Project Quotation: ${pkg} - ${tier} (${clientName})`)
         const body = encodeURIComponent(mailLines.join('\n'))
         window.location.href = `mailto:brintadeb15@gmail.com?subject=${subject}&body=${body}`
         this.closeModal()
@@ -1620,80 +1626,33 @@ const categories = [
     }
 
     validateAndSendCustomQuote(channel: 'whatsapp' | 'email') {
-      const clientInput = document.getElementById('quoteClientName') as HTMLInputElement | null
-      const catSelect = document.getElementById('quoteCategory') as HTMLSelectElement | null
-      const phoneInput = document.getElementById('quotePhone') as HTMLInputElement | null
-      const budgetInput = document.getElementById('quoteBudget') as HTMLInputElement | null
-      const reqInput = document.getElementById('quoteRequirements') as HTMLTextAreaElement | null
-      const utrInput = document.getElementById('quoteUtr') as HTMLInputElement | null
-      const utrErr = document.getElementById('quoteUtrError') as HTMLElement | null
+      const data = this.getSelectedScopeData()
 
-      const clientName = clientInput?.value.trim() || ''
-      const category = catSelect?.value || 'Custom Scope'
-      const phone = phoneInput?.value.trim() || ''
-      const budget = budgetInput?.value.trim() || 'To be discussed'
-      const requirements = reqInput?.value.trim() || ''
-      const utr = utrInput?.value.trim() || ''
-
-      if (!clientName) {
+      if (!data.clientName || data.clientName === 'Valued Client / Studio Partner') {
+        const clientInput = document.getElementById('quoteClientName') as HTMLInputElement | null
         clientInput?.focus()
         clientInput?.classList.add('has-error')
         setTimeout(() => clientInput?.classList.remove('has-error'), 2000)
         return
       }
 
-      if (!requirements) {
-        reqInput?.focus()
-        reqInput?.classList.add('has-error')
-        setTimeout(() => reqInput?.classList.remove('has-error'), 2000)
-        return
-      }
-
-      // STRICT VALIDATION: Upfront ₹100 reservation UTR is required
-      if (!utr || utr.length < 6) {
-        if (utrErr) utrErr.style.display = 'block'
-        utrInput?.focus()
-        utrInput?.classList.add('has-error')
-        try { audioEngine?.playError?.() } catch (e) {}
-        return
-      }
-
-      if (utrErr) utrErr.style.display = 'none'
-      utrInput?.classList.remove('has-error')
-
-      // Save verified UTR in session
-      sessionStorage.setItem('call_payment_utr', utr)
-      const modalUtr = document.getElementById('modalUtr') as HTMLInputElement | null
-      if (modalUtr && !modalUtr.value) modalUtr.value = utr
-
       try { audioEngine?.playSuccess?.() } catch (e) {}
 
-      const selectedChips = Array.from(this.el?.querySelectorAll<HTMLLabelElement>('.js-scope-chip') || [])
-      const selectedModules = selectedChips
-        .filter((chip) => chip.querySelector<HTMLInputElement>('.scope-checkbox')?.checked)
-        .map((chip) => `• ${chip.getAttribute('data-module') || ''} (+${chip.getAttribute('data-days')}d)`)
-
-      const modulesSection = selectedModules.length > 0
-        ? `Selected Scope Deliverables:\n${selectedModules.join('\n')}`
-        : ''
+      const deliverablesText = data.deliverables.map((d) => `• ${d.name} (${d.days}d • ₹${d.cost.toLocaleString('en-IN')})`).join('\n')
 
       if (channel === 'whatsapp') {
-        const waModulesSection = selectedModules.length > 0
-          ? `🧩 *Selected Scope Deliverables:*\n${selectedModules.join('\n')}\n`
-          : ''
-
         const waLines = [
-          `*CUSTOM SCOPE QUOTATION // BRINTA DEB*`,
+          `*CUSTOM SCOPE & MILESTONE QUOTATION // BRINTA DEB*`,
           `━━━━━━━━━━━━━━━━━━━━━`,
-          `👤 *Client / Brand:* ${clientName}`,
-          `🛠️ *Primary Service:* ${category}`,
-          phone ? `📱 *Client WhatsApp:* ${phone}` : '',
-          `💰 *Estimated Budget & Timeline:* ${budget}`,
-          waModulesSection,
-          `📝 *Project Details:* ${requirements}`,
+          `👤 *Client / Organization:* ${data.clientName}`,
+          `🛠️ *Primary Category:* ${data.category}`,
+          data.clientContact ? `📱 *Direct Contact:* ${data.clientContact}` : '',
+          `💰 *Total Investment:* ₹${data.totalCost.toLocaleString('en-IN')}`,
+          `⏱️ *Estimated Turnaround:* ${data.totalDays} Business Days (7-Day Sprint)`,
           `━━━━━━━━━━━━━━━━━━━━━`,
-          `🧾 *Paid ₹100 UPI UTR / Ref:* ${utr}`,
-          `_(50% refundable if not proceeding / 100% credited against invoice)_`,
+          `🧩 *Selected Deliverables:*`,
+          deliverablesText,
+          data.notes ? `\n📝 *Notes:* ${data.notes}` : '',
           `━━━━━━━━━━━━━━━━━━━━━`,
           `Sent directly from Brinta Deb Portfolio Scope Estimator`,
         ].filter(Boolean)
@@ -1703,22 +1662,22 @@ const categories = [
         window.open(targetUrl, '_blank', 'noopener,noreferrer')
       } else {
         const mailLines = [
-          `CUSTOM PROJECT QUOTATION — BRINTA DEB`,
+          `CUSTOM SCOPE & MILESTONE QUOTATION — BRINTA DEB`,
           `━━━━━━━━━━━━━━━━━━━━━`,
-          `Client Name / Brand: ${clientName}`,
-          `Requested Service: ${category}`,
-          phone ? `Client WhatsApp: ${phone}` : '',
-          `Estimated Investment & Timeline: ${budget}`,
-          modulesSection,
-          `Requirements & Scope: ${requirements}`,
+          `Client / Organization: ${data.clientName}`,
+          `Primary Category: ${data.category}`,
+          data.clientContact ? `Direct Contact: ${data.clientContact}` : '',
+          `Total Investment: ₹${data.totalCost.toLocaleString('en-IN')}`,
+          `Estimated Turnaround: ${data.totalDays} Business Days (7-Day Sprint)`,
           `━━━━━━━━━━━━━━━━━━━━━`,
-          `Verified ₹100 UPI UTR / Transaction Reference: ${utr}`,
-          `(50% refundable if not proceeding / 100% credited against invoice)`,
+          `Selected Deliverables:`,
+          deliverablesText,
+          data.notes ? `\nProject Notes: ${data.notes}` : '',
           `━━━━━━━━━━━━━━━━━━━━━`,
           `Sent directly from Brinta Deb Portfolio Scope Estimator`,
         ].filter(Boolean)
 
-        const subject = encodeURIComponent(`Custom Scope Quotation [PAID UPI REF: ${utr}]: ${category} - ${clientName}`)
+        const subject = encodeURIComponent(`Scope Proposal: ${data.category} - ${data.clientName}`)
         const body = encodeURIComponent(mailLines.join('\n'))
         window.location.href = `mailto:brintadeb15@gmail.com?subject=${subject}&body=${body}`
       }
@@ -1729,6 +1688,7 @@ const categories = [
       const daysEl = document.getElementById('estimatorDays')
       const bracketEl = document.getElementById('estimatorBracket')
       const countEl = document.getElementById('estimatorCount')
+      const roadmapEl = document.getElementById('estimatorRoadmap')
       const budgetInput = document.getElementById('quoteBudget') as HTMLInputElement | null
       const reqTextarea = document.getElementById('quoteRequirements') as HTMLTextAreaElement | null
 
@@ -1762,38 +1722,36 @@ const categories = [
 
         const count = selectedModules.length
         let minDays = totalDays
-        let maxDays = Math.ceil(totalDays * 1.3) + 2
+        let maxDays = Math.ceil(totalDays * 1.25) + 1
 
         let timelineText = ''
         let bracketText = ''
+        let roadmapText = '7-Day Sprint Plan Ready'
 
         if (count === 0) {
           timelineText = '3 - 5 Business Days (Fast Sprint)'
-          bracketText = 'Discovery / Advisory Tier (~₹8,000)'
+          bracketText = 'Discovery Tier (~₹8,000)'
+          roadmapText = 'Architecture Sprint'
           minDays = 3
           maxDays = 5
-        } else if (totalCost <= 20000) {
-          timelineText = `${minDays} - ${maxDays} Business Days`
-          bracketText = `Starter Sprint Tier (~₹${totalCost.toLocaleString('en-IN')})`
-        } else if (totalCost <= 35000) {
-          timelineText = `${minDays} - ${maxDays} Business Days`
-          bracketText = `Professional Growth Tier (~₹${totalCost.toLocaleString('en-IN')})`
         } else {
           timelineText = `${minDays} - ${maxDays} Business Days`
-          bracketText = `Fullscale Enterprise Tier (~₹${totalCost.toLocaleString('en-IN')})`
+          bracketText = `₹${totalCost.toLocaleString('en-IN')} (Transparent Flat Fee)`
+          roadmapText = minDays <= 7 ? '7-Day Sprint Plan Ready' : `${Math.ceil(minDays / 7) * 7}-Day Milestone Plan Ready`
         }
 
         if (daysEl) daysEl.textContent = timelineText
         if (bracketEl) bracketEl.textContent = bracketText
-        if (countEl) countEl.textContent = `${count} Deliverable${count === 1 ? '' : 's'} Selected`
+        if (countEl) countEl.textContent = `${count} Module${count === 1 ? '' : 's'} Selected`
+        if (roadmapEl) roadmapEl.textContent = roadmapText
 
         if (budgetInput) {
-          budgetInput.value = `~₹${(totalCost || 8000).toLocaleString('en-IN')} (${minDays}-${maxDays} Days)`
+          budgetInput.value = `₹${(totalCost || 8000).toLocaleString('en-IN')} (${minDays}-${maxDays} Days Turnaround)`
         }
 
         if (reqTextarea && !hasUserEditedRequirements) {
           if (selectedModules.length > 0) {
-            reqTextarea.value = `Selected Scope: ${selectedModules.join('; ')}`
+            reqTextarea.value = `Scope: ${selectedModules.join('; ')}`
           } else {
             reqTextarea.value = ''
           }
@@ -1803,11 +1761,12 @@ const categories = [
       scopeChips.forEach((chip) => {
         const checkbox = chip.querySelector<HTMLInputElement>('.scope-checkbox')
         checkbox?.addEventListener('change', () => {
+          audioEngine?.playTone?.(520, 0.04)
           updateCalculations()
         })
       })
 
-      // Initial run to sync default checked values
+      // Initial run
       updateCalculations()
     }
 
@@ -4093,10 +4052,14 @@ const categories = [
 
         .s__estimator-telemetry {
           display: grid;
-          grid-template-columns: repeat(3, 1fr);
+          grid-template-columns: repeat(4, 1fr);
           gap: 0.75rem;
           padding-top: 0.85rem;
           border-top: 1px solid rgba(22, 0, 0, 0.1);
+
+          @include mq(tablet) {
+            grid-template-columns: repeat(2, 1fr);
+          }
 
           @include mq(phone) {
             grid-template-columns: 1fr;
@@ -4106,10 +4069,31 @@ const categories = [
           .telemetry-card {
             display: flex;
             flex-direction: column;
-            gap: 0.2rem;
-            padding: 0.55rem 0.75rem;
+            gap: 0.25rem;
+            padding: 0.65rem 0.85rem;
             background: rgba(22, 0, 0, 0.05);
+            border: 1px solid rgba(22, 0, 0, 0.08);
             border-radius: 4px;
+
+            &--highlight {
+              background: rgba(255, 242, 237, 0.12);
+              border-color: color(secondary);
+
+              .telemetry-value {
+                color: color(secondary);
+                font-weight: 800;
+              }
+            }
+
+            &--roadmap {
+              background: rgba(74, 222, 128, 0.06);
+              border-color: rgba(74, 222, 128, 0.3);
+
+              .telemetry-value {
+                color: #1b5e20;
+                font-weight: 700;
+              }
+            }
 
             .telemetry-label {
               font: 700 0.5625rem / 1 font-family(fraktion);
@@ -4120,7 +4104,7 @@ const categories = [
             }
 
             .telemetry-value {
-              font: 700 0.8125rem / 1.2 font-family(fraktion);
+              font: 700 0.8125rem / 1.25 font-family(fraktion);
               color: color(secondary);
               letter-spacing: 0.02em;
             }
@@ -4536,50 +4520,139 @@ const categories = [
     }
   }
 
-  /* Dual Action Buttons (WhatsApp & Email) */
-  .modal-actions-row,
-  .custom-actions-row {
+  /* Proposal Action Container & Buttons */
+  .proposal-actions-container,
+  .modal-actions-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+
+  .proposal-main-btn {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    width: 100%;
+    padding: 1.15rem 1.5rem;
+    background: color(secondary);
+    color: color(primary);
+    border: 2px solid color(secondary);
+    font: 800 0.8125rem / 1 font-family(fraktion);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(22, 0, 0, 0.25);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+
+    svg {
+      margin-bottom: 0.1rem;
+    }
+
+    .btn-sub-tag {
+      font: 600 0.5625rem / 1 font-family(fraktion);
+      letter-spacing: 0.14em;
+      opacity: 0.85;
+      color: rgba(255, 242, 237, 0.85);
+    }
+
+    &:hover {
+      background: color(primary);
+      color: color(secondary);
+      border-color: color(secondary);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(22, 0, 0, 0.35);
+
+      .btn-sub-tag {
+        color: color(secondary);
+      }
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+
+  .proposal-sub-actions {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 0.65rem;
+
+    @include mq(tablet) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .proposal-sub-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.75rem 0.85rem;
+    background: transparent;
+    color: color(secondary);
+    border: 1px solid color(secondary);
+    font: 700 0.6875rem / 1 font-family(fraktion);
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: color(secondary);
+      color: color(primary);
+    }
+
+    &--wa {
+      border-color: #25d366;
+      color: #128c7e;
+
+      &:hover {
+        background: #25d366;
+        color: #073822;
+        border-color: #25d366;
+      }
+    }
+
+    &--mail {
+      border-color: color(secondary);
+
+      &:hover {
+        background: color(secondary);
+        color: color(primary);
+      }
+    }
+  }
+
+  .modal-actions-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 0.75rem;
-    margin-top: 1rem;
+    gap: 0.65rem;
 
     @include mq(phone) {
       grid-template-columns: 1fr;
     }
   }
 
-  .modal-action-btn,
-  .custom-action-btn {
+  .modal-action-btn {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    padding: 0.95rem 1rem;
+    gap: 0.45rem;
+    padding: 0.85rem 1rem;
     border: 1px solid color(secondary);
     font: 700 0.6875rem / 1 font-family(fraktion);
-    letter-spacing: 0.14em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     cursor: pointer;
-    transition: all 0.25s ease;
-
-    .btn-icon {
-      font-size: 0.9rem;
-    }
-
-    .btn-arrow {
-      transition: transform 0.25s ease;
-    }
-
-    &:hover .btn-arrow {
-      transform: translate(3px, -3px);
-    }
+    transition: all 0.2s ease;
 
     &--wa {
       background: #25d366;
       border-color: #128c7e;
       color: #073822;
-      font-weight: 800;
 
       &:hover {
         background: #128c7e;
@@ -4598,13 +4671,13 @@ const categories = [
     }
   }
 
-  .modal-fee-guarantee,
-  .custom-fee-guarantee {
-    margin-top: 0.75rem;
+  .scope-guarantee-note,
+  .modal-fee-guarantee {
+    margin-top: 0.85rem;
     text-align: center;
     font: 500 0.625rem / 1.4 font-family(fraktion);
     letter-spacing: 0.04em;
     color: color(secondary);
-    opacity: 0.75;
+    opacity: 0.8;
   }
 </style>

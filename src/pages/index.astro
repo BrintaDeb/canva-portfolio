@@ -12,6 +12,8 @@ import SCTA from '../components/SCTA.astro'
 import ASeparator from '../components/ASeparator.astro'
 import ProjectLightbox from '../components/ProjectLightbox.astro'
 import ResumeModal from '../components/ResumeModal.astro'
+import ScopeProposalModal from '../components/ScopeProposalModal.astro'
+import ThreeDeviceStage from '../components/ThreeDeviceStage.astro'
 import FactsFAQWidget from '../components/FactsFAQWidget.astro'
 import CustomCursor from '../components/CustomCursor.astro'
 import SpotlightNav from '../components/SpotlightNav.astro'
@@ -99,6 +101,15 @@ import '../styles/global.scss'
       type="font/woff2"
       crossorigin="anonymous"
     />
+    <script is:inline>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch((err) => {
+            console.debug('ServiceWorker registration error:', err);
+          });
+        });
+      }
+    </script>
   </head>
 
   <body>
@@ -113,11 +124,13 @@ import '../styles/global.scss'
 
       <SWork />
 
+      <ThreeDeviceStage />
+
       <ASeparator style="secondary" strings={['Four', 'Steps', 'Seven', 'Days']} />
 
       <SSteps />
 
-      <ASeparator style="secondary" strings={['Pay to Call', 'WhatsApp', '₹100 Fee', 'Direct Line']} />
+      <ASeparator style="secondary" strings={['Consultation', 'Direct Line', 'WhatsApp', 'Advisory']} />
 
       <SLab />
 
@@ -134,6 +147,8 @@ import '../styles/global.scss'
       <SpotlightNav />
 
       <ResumeModal />
+
+      <ScopeProposalModal />
 
       <FactsFAQWidget />
     </div><!-- .site-wrapper -->
@@ -505,6 +520,20 @@ import '../styles/global.scss'
       document.addEventListener('DOMContentLoaded', () => site.init(), { once: true })
     } else {
       site.init()
+    }
+
+    // PWA Service Worker Registration
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker
+          .register('/sw.js')
+          .then((reg) => {
+            console.log('PWA ServiceWorker registered with scope:', reg.scope)
+          })
+          .catch((err) => {
+            console.warn('PWA ServiceWorker registration notice:', err)
+          })
+      })
     }
   </script>
 

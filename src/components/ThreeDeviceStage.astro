@@ -1,0 +1,1204 @@
+---
+/**
+ * ThreeDeviceStage.astro
+ * Visual Craft & Immersive Creative Engineering
+ * Interactive 3D Device Mockup Stage (Three.js / WebGL)
+ * Renders realistic 3D MacBook Pro & iPhone models with dynamic mouse parallax,
+ * interactive 360° drag-to-orbit controls, metallic lighting reflections,
+ * and live interactive preview screens of YOU & ME, Saffron & Sage, and CurryCraft.
+ */
+
+const projectList = [
+  {
+    id: 'youandme',
+    num: '01',
+    name: 'YOU & ME',
+    subtitle: 'Cinematic Wedding Photography & Booking Platform',
+    category: 'Fullstack Web App • Next.js & Edge Vercel',
+    preview: '/assets/media/youandme_preview.png',
+    liveUrl: 'https://youandme-smoky.vercel.app/',
+    stack: ['Next.js 15', 'Tailwind CSS', 'Cinematic Motion', 'Vercel Edge', 'Booking Architecture'],
+    metric: '+65% Inquiry Conversion Rate',
+    description: 'Documentary love stories & luxury wedding photography platform with cinematic transitions and direct booking inquiry architecture.',
+  },
+  {
+    id: 'saffronsage',
+    num: '02',
+    name: 'Saffron & Sage',
+    subtitle: 'Royal Indian Fine Dining Web Experience',
+    category: 'Astro Architecture • GSAP Motion & SCSS',
+    preview: '/assets/media/saffron_sage_preview.png',
+    liveUrl: 'https://restaurantweb-ruby.vercel.app/',
+    stack: ['Astro 5', 'GSAP Motion', 'SCSS Tokens', 'Table Reservations', 'Lighthouse 98'],
+    metric: 'Heritage Visual Identity & Zero-Latency Flow',
+    description: 'Bespoke royal heritage gastronomy platform showcasing artisanal recipes, royal dining halls, and seamless online table reservation flow.',
+  },
+  {
+    id: 'currycraft',
+    num: '03',
+    name: 'CurryCraft',
+    subtitle: 'Authentic Indian Gourmet Dining & Kitchen Platform',
+    category: 'Next.js App Router • Dynamic Gourmet Cart',
+    preview: '/assets/media/burger_food_preview.png',
+    liveUrl: 'https://food-website-ashy-nine.vercel.app/',
+    stack: ['React', 'Next.js App Router', 'Tailwind CSS', 'Gourmet Cart', 'Sub-1s Load'],
+    metric: 'Sub-1s Edge TTFB & Instant Cart Drawer',
+    description: 'Ultra-fast culinary ordering platform featuring dynamic drag-and-drop shopping cart drawer, dish customization, and zero-friction checkout.',
+  },
+]
+---
+
+<section id="device-stage" class="three-stage-section" data-intersect>
+  <div class="stage-container">
+    <!-- Header with Architectural Crosshairs -->
+    <div class="stage-header">
+      <div class="stage-header-tag-row">
+        <span class="stage-tag">[ 3D VISUAL CRAFT // THREE.JS WEBGL STAGE ]</span>
+        <span class="stage-status-pulse">
+          <span class="pulse-dot"></span>
+          <span>INTERACTIVE 360° ENGINE ACTIVE</span>
+        </span>
+      </div>
+
+      <div class="stage-title-row">
+        <h2 class="stage-heading">Interactive 3D Device Showcase</h2>
+        <div class="device-toggle-group" role="group" aria-label="Toggle 3D Device Model">
+          <button type="button" class="device-toggle-btn is-active js-toggle-device" data-device="macbook">
+            <span class="btn-icon">💻</span>
+            <span>MACBOOK PRO 16"</span>
+          </button>
+          <button type="button" class="device-toggle-btn js-toggle-device" data-device="iphone">
+            <span class="btn-icon">📱</span>
+            <span>IPHONE 16 PRO</span>
+          </button>
+        </div>
+      </div>
+      <p class="stage-subheading">
+        Drag and rotate the 3D model in 360° space. Mouse movement activates dynamic perspective parallax, lighting reflections, and real-time viewport responsiveness.
+      </p>
+    </div>
+
+    <!-- 3D Canvas Stage & Interactive HUD -->
+    <div class="stage-viewport-wrapper" id="stageViewportWrapper">
+      <!-- Architectural Corner Crosshairs -->
+      <span class="stage-crosshair stage-crosshair--tl" aria-hidden="true">+</span>
+      <span class="stage-crosshair stage-crosshair--tr" aria-hidden="true">+</span>
+      <span class="stage-crosshair stage-crosshair--bl" aria-hidden="true">+</span>
+      <span class="stage-crosshair stage-crosshair--br" aria-hidden="true">+</span>
+
+      <!-- Telemetry Overlay Badges -->
+      <div class="stage-telemetry-badge stage-telemetry-badge--top">
+        <span class="telem-dot"></span>
+        <span class="telem-text js-stage-fps">WEBGL 60FPS • DYNAMIC SHADOWS &amp; PARALLAX</span>
+      </div>
+
+      <div class="stage-telemetry-badge stage-telemetry-badge--bottom">
+        <span class="telem-text">✦ DRAG TO ROTATE • MOUSE TO TILT • CLICK SCREEN TO LAUNCH</span>
+      </div>
+
+      <!-- WebGL Three.js Canvas -->
+      <canvas id="threeDeviceCanvas" class="three-canvas" aria-label="Interactive 3D Device Canvas"></canvas>
+
+      <!-- Fallback image stage if WebGL is unavailable -->
+      <div id="threeFallback" class="three-fallback hidden">
+        <img id="fallbackImg" src="/assets/media/youandme_preview.png" alt="Device Preview" />
+      </div>
+
+      <!-- Quick Orientation Reset Button -->
+      <button type="button" class="stage-reset-btn js-reset-orientation" title="Reset 3D device to front orientation">
+        <span>↺ RESET ANGLE</span>
+      </button>
+    </div>
+
+    <!-- Interactive Flagship Project Selector & Telemetry HUD -->
+    <div class="stage-hud-wrapper">
+      <!-- Project Tabs -->
+      <div class="project-tabs-row" role="tablist">
+        {
+          projectList.map((project, idx) => (
+            <button
+              type="button"
+              class={`project-tab js-project-tab ${idx === 0 ? 'is-active' : ''}`}
+              data-project-id={project.id}
+              data-project-idx={idx}
+              data-preview={project.preview}
+              data-live={project.liveUrl}
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+            >
+              <span class="tab-num">{project.num}</span>
+              <div class="tab-title-col">
+                <span class="tab-name">{project.name}</span>
+                <span class="tab-sub">{project.subtitle}</span>
+              </div>
+            </button>
+          ))
+        }
+      </div>
+
+      <!-- Active Project Info HUD Card -->
+      <div class="active-project-card" id="activeProjectCard">
+        <div class="card-left">
+          <div class="card-meta-line">
+            <span class="card-cat" id="hudProjectCat">Fullstack Web App • Next.js &amp; Edge Vercel</span>
+            <span class="card-metric" id="hudProjectMetric">+65% Inquiry Conversion Rate</span>
+          </div>
+          <h3 class="card-title" id="hudProjectName">YOU &amp; ME</h3>
+          <p class="card-desc" id="hudProjectDesc">
+            Documentary love stories &amp; luxury wedding photography platform with cinematic transitions and direct booking inquiry architecture.
+          </p>
+          <div class="card-stack-row" id="hudProjectStack">
+            <span class="stack-chip">Next.js 15</span>
+            <span class="stack-chip">Tailwind CSS</span>
+            <span class="stack-chip">Cinematic Motion</span>
+            <span class="stack-chip">Vercel Edge</span>
+            <span class="stack-chip">Booking Architecture</span>
+          </div>
+        </div>
+
+        <div class="card-right">
+          <a
+            id="hudLiveBtn"
+            href="https://youandme-smoky.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="stage-launch-btn"
+          >
+            <span>↗ LAUNCH LIVE WEBSITE</span>
+            <span class="launch-sub">VERIFIED PRODUCTION URL</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import * as THREE from 'three'
+  import { gsap } from 'gsap'
+  import { audioEngine } from '../utils/AudioEngine.js'
+
+  interface ProjectItem {
+    id: string
+    name: string
+    subtitle: string
+    category: string
+    preview: string
+    liveUrl: string
+    stack: string[]
+    metric: string
+    description: string
+  }
+
+  const projects: ProjectItem[] = [
+    {
+      id: 'youandme',
+      name: 'YOU & ME',
+      subtitle: 'Cinematic Wedding Photography & Booking Platform',
+      category: 'Fullstack Web App • Next.js & Edge Vercel',
+      preview: '/assets/media/youandme_preview.png',
+      liveUrl: 'https://youandme-smoky.vercel.app/',
+      stack: ['Next.js 15', 'Tailwind CSS', 'Cinematic Motion', 'Vercel Edge', 'Booking Architecture'],
+      metric: '+65% Inquiry Conversion Rate',
+      description: 'Documentary love stories & luxury wedding photography platform with cinematic transitions and direct booking inquiry architecture.',
+    },
+    {
+      id: 'saffronsage',
+      name: 'Saffron & Sage',
+      subtitle: 'Royal Indian Fine Dining Web Experience',
+      category: 'Astro Architecture • GSAP Motion & SCSS',
+      preview: '/assets/media/saffron_sage_preview.png',
+      liveUrl: 'https://restaurantweb-ruby.vercel.app/',
+      stack: ['Astro 5', 'GSAP Motion', 'SCSS Tokens', 'Table Reservations', 'Lighthouse 98'],
+      metric: 'Heritage Visual Identity & Zero-Latency Flow',
+      description: 'Bespoke royal heritage gastronomy platform showcasing artisanal recipes, royal dining halls, and seamless online table reservation flow.',
+    },
+    {
+      id: 'currycraft',
+      name: 'CurryCraft',
+      subtitle: 'Authentic Indian Gourmet Dining & Kitchen Platform',
+      category: 'Next.js App Router • Dynamic Gourmet Cart',
+      preview: '/assets/media/burger_food_preview.png',
+      liveUrl: 'https://food-website-ashy-nine.vercel.app/',
+      stack: ['React', 'Next.js App Router', 'Tailwind CSS', 'Gourmet Cart', 'Sub-1s Load'],
+      metric: 'Sub-1s Edge TTFB & Instant Cart Drawer',
+      description: 'Ultra-fast culinary ordering platform featuring dynamic drag-and-drop shopping cart drawer, dish customization, and zero-friction checkout.',
+    },
+  ]
+
+  class ThreeDeviceStage {
+    container: HTMLElement | null
+    canvas: HTMLCanvasElement | null
+    renderer: THREE.WebGLRenderer | null = null
+    scene: THREE.Scene | null = null
+    camera: THREE.PerspectiveCamera | null = null
+
+    // 3D Objects
+    devicePivot: THREE.Group | null = null
+    macbookGroup: THREE.Group | null = null
+    iphoneGroup: THREE.Group | null = null
+    macbookScreenMesh: THREE.Mesh | null = null
+    iphoneScreenMesh: THREE.Mesh | null = null
+
+    // Textures
+    textureLoader: THREE.TextureLoader = new THREE.TextureLoader()
+    cachedTextures: Map<string, THREE.Texture> = new Map()
+
+    // State
+    currentDevice: 'macbook' | 'iphone' = 'macbook'
+    currentProjectId: string = 'youandme'
+    activeProject: ProjectItem = projects[0]
+    isDragging: boolean = false
+    previousPointerPosition = { x: 0, y: 0 }
+    targetRotation = { x: 0.12, y: -0.22 }
+    currentRotation = { x: 0.12, y: -0.22 }
+    parallax = { x: 0, y: 0 }
+    targetParallax = { x: 0, y: 0 }
+    animFrameId: number | null = null
+    isVisible: boolean = false
+
+    constructor() {
+      this.container = document.getElementById('stageViewportWrapper')
+      this.canvas = document.getElementById('threeDeviceCanvas') as HTMLCanvasElement | null
+      if (!this.canvas || !this.container) return
+
+      try {
+        this.initThree()
+        this.buildDevices()
+        this.preloadTextures()
+        this.bindEvents()
+        this.observeVisibility()
+      } catch (err) {
+        console.warn('WebGL initialization failed, engaging fallback:', err)
+        this.engageFallback()
+      }
+    }
+
+    initThree() {
+      if (!this.canvas || !this.container) return
+
+      const width = this.container.clientWidth || 900
+      const height = this.container.clientHeight || 540
+
+      this.scene = new THREE.Scene()
+
+      this.camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 50)
+      this.camera.position.set(0, 0.25, 7.2)
+
+      this.renderer = new THREE.WebGLRenderer({
+        canvas: this.canvas,
+        antialias: true,
+        alpha: true,
+        powerPreference: 'high-performance',
+      })
+      this.renderer.setSize(width, height)
+      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
+      this.renderer.toneMapping = THREE.ACESFilmicToneMapping
+      this.renderer.toneMappingExposure = 1.1
+
+      // Studio Lighting
+      const ambientLight = new THREE.AmbientLight(0xfff2ed, 1.4)
+      this.scene.add(ambientLight)
+
+      // Key light with subtle warm tint
+      const keyLight = new THREE.DirectionalLight(0xfff4eb, 2.8)
+      keyLight.position.set(4, 5, 5)
+      this.scene.add(keyLight)
+
+      // Dramatic rim backlight (red/vermilion glow reflecting on aluminum bevels)
+      const rimLight = new THREE.DirectionalLight(0xff3b30, 2.2)
+      rimLight.position.set(-5, 3, -4)
+      this.scene.add(rimLight)
+
+      // Soft ground fill light
+      const fillLight = new THREE.DirectionalLight(0xffffff, 0.8)
+      fillLight.position.set(0, -4, 3)
+      this.scene.add(fillLight)
+
+      // Device Pivot Group for Parallax and Orbit
+      this.devicePivot = new THREE.Group()
+      this.scene.add(this.devicePivot)
+    }
+
+    buildDevices() {
+      if (!this.devicePivot) return
+
+      // --- 1. MacBook Pro 16" Construction ---
+      this.macbookGroup = new THREE.Group()
+
+      // Materials
+      const aluminumDark = new THREE.MeshStandardMaterial({
+        color: 0x1b1919,
+        metalness: 0.88,
+        roughness: 0.28,
+      })
+
+      const aluminumDeck = new THREE.MeshStandardMaterial({
+        color: 0x161414,
+        metalness: 0.82,
+        roughness: 0.35,
+      })
+
+      const keyboardMat = new THREE.MeshStandardMaterial({
+        color: 0x090909,
+        metalness: 0.3,
+        roughness: 0.7,
+      })
+
+      const glassBezelMat = new THREE.MeshStandardMaterial({
+        color: 0x070707,
+        roughness: 0.08,
+        metalness: 0.9,
+      })
+
+      // Base unibody
+      const baseGeo = new THREE.BoxGeometry(3.55, 0.09, 2.35)
+      const baseMesh = new THREE.Mesh(baseGeo, aluminumDark)
+      baseMesh.position.set(0, -0.75, 0.3)
+      this.macbookGroup.add(baseMesh)
+
+      // Keyboard deck recess
+      const kbGeo = new THREE.BoxGeometry(3.15, 0.02, 1.25)
+      const kbMesh = new THREE.Mesh(kbGeo, keyboardMat)
+      kbMesh.position.set(0, -0.70, 0.05)
+      this.macbookGroup.add(kbMesh)
+
+      // Trackpad
+      const trackpadGeo = new THREE.BoxGeometry(1.2, 0.015, 0.75)
+      const trackpadMesh = new THREE.Mesh(trackpadGeo, aluminumDeck)
+      trackpadMesh.position.set(0, -0.70, 0.95)
+      this.macbookGroup.add(trackpadMesh)
+
+      // Display Lid (Opened at 108 deg angle)
+      const lidPivot = new THREE.Group()
+      lidPivot.position.set(0, -0.72, -0.85) // Hinge position
+
+      // Display lid shell
+      const lidGeo = new THREE.BoxGeometry(3.55, 2.35, 0.08)
+      const lidMesh = new THREE.Mesh(lidGeo, aluminumDark)
+      lidMesh.position.set(0, 1.15, 0)
+      lidPivot.add(lidMesh)
+
+      // Glass bezel
+      const bezelGeo = new THREE.PlaneGeometry(3.5, 2.3)
+      const bezelMesh = new THREE.Mesh(bezelGeo, glassBezelMat)
+      bezelMesh.position.set(0, 1.15, 0.045)
+      lidPivot.add(bezelMesh)
+
+      // Screen plane with texture
+      const screenGeo = new THREE.PlaneGeometry(3.28, 2.06)
+      const screenMat = new THREE.MeshBasicMaterial({
+        color: 0xffffff,
+      })
+      this.macbookScreenMesh = new THREE.Mesh(screenGeo, screenMat)
+      this.macbookScreenMesh.position.set(0, 1.15, 0.048)
+      lidPivot.add(this.macbookScreenMesh)
+
+      // FaceTime notch pill
+      const notchGeo = new THREE.PlaneGeometry(0.35, 0.08)
+      const notchMat = new THREE.MeshBasicMaterial({ color: 0x000000 })
+      const notchMesh = new THREE.Mesh(notchGeo, notchMat)
+      notchMesh.position.set(0, 2.24, 0.05)
+      lidPivot.add(notchMesh)
+
+      // Open angle
+      lidPivot.rotation.x = -THREE.MathUtils.degToRad(16)
+      this.macbookGroup.add(lidPivot)
+
+      this.devicePivot.add(this.macbookGroup)
+
+      // --- 2. iPhone 16 Pro Construction ---
+      this.iphoneGroup = new THREE.Group()
+      this.iphoneGroup.visible = false
+
+      const titaniumMat = new THREE.MeshStandardMaterial({
+        color: 0x242121,
+        metalness: 0.92,
+        roughness: 0.28,
+      })
+
+      // Phone unibody
+      const phoneGeo = new THREE.BoxGeometry(1.58, 3.22, 0.16)
+      const phoneMesh = new THREE.Mesh(phoneGeo, titaniumMat)
+      this.iphoneGroup.add(phoneMesh)
+
+      // Ceramic shield glass
+      const phoneGlassGeo = new THREE.PlaneGeometry(1.52, 3.16)
+      const phoneGlassMesh = new THREE.Mesh(phoneGlassGeo, glassBezelMat)
+      phoneGlassMesh.position.set(0, 0, 0.085)
+      this.iphoneGroup.add(phoneGlassMesh)
+
+      // iPhone Screen plane with texture
+      const iphoneScreenGeo = new THREE.PlaneGeometry(1.46, 3.08)
+      const iphoneScreenMat = new THREE.MeshBasicMaterial({
+        color: 0xffffff,
+      })
+      this.iphoneScreenMesh = new THREE.Mesh(iphoneScreenGeo, iphoneScreenMat)
+      this.iphoneScreenMesh.position.set(0, 0, 0.09)
+      this.iphoneGroup.add(this.iphoneScreenMesh)
+
+      // Dynamic Island
+      const islandGeo = new THREE.PlaneGeometry(0.38, 0.1)
+      const islandMat = new THREE.MeshBasicMaterial({ color: 0x000000 })
+      const islandMesh = new THREE.Mesh(islandGeo, islandMat)
+      islandMesh.position.set(0, 1.38, 0.095)
+      this.iphoneGroup.add(islandMesh)
+
+      // Rear camera island
+      const cameraBumpGeo = new THREE.BoxGeometry(0.78, 0.78, 0.08)
+      const cameraBumpMesh = new THREE.Mesh(cameraBumpGeo, titaniumMat)
+      cameraBumpMesh.position.set(-0.35, 1.15, -0.11)
+      this.iphoneGroup.add(cameraBumpMesh)
+
+      this.devicePivot.add(this.iphoneGroup)
+    }
+
+    preloadTextures() {
+      projects.forEach((proj) => {
+        this.textureLoader.load(
+          proj.preview,
+          (tex) => {
+            tex.colorSpace = THREE.SRGBColorSpace
+            tex.generateMipmaps = true
+            tex.minFilter = THREE.LinearMipmapLinearFilter
+            this.cachedTextures.set(proj.id, tex)
+            if (proj.id === this.currentProjectId) {
+              this.applyTexture(tex)
+            }
+          },
+          undefined,
+          (err) => console.warn(`Texture load error for ${proj.id}:`, err)
+        )
+      })
+    }
+
+    applyTexture(texture: THREE.Texture) {
+      if (this.macbookScreenMesh) {
+        ;(this.macbookScreenMesh.material as THREE.MeshBasicMaterial).map = texture
+        ;(this.macbookScreenMesh.material as THREE.MeshBasicMaterial).needsUpdate = true
+      }
+      if (this.iphoneScreenMesh) {
+        ;(this.iphoneScreenMesh.material as THREE.MeshBasicMaterial).map = texture
+        ;(this.iphoneScreenMesh.material as THREE.MeshBasicMaterial).needsUpdate = true
+      }
+    }
+
+    switchProject(projectId: string) {
+      const proj = projects.find((p) => p.id === projectId)
+      if (!proj) return
+
+      audioEngine.playSnap()
+      this.currentProjectId = projectId
+      this.activeProject = proj
+
+      // Update UI tabs
+      const tabs = document.querySelectorAll('.js-project-tab')
+      tabs.forEach((tab) => {
+        const isMatch = tab.getAttribute('data-project-id') === projectId
+        tab.classList.toggle('is-active', isMatch)
+        tab.setAttribute('aria-selected', isMatch ? 'true' : 'false')
+      })
+
+      // Update active HUD Card
+      const nameEl = document.getElementById('hudProjectName')
+      const catEl = document.getElementById('hudProjectCat')
+      const metricEl = document.getElementById('hudProjectMetric')
+      const descEl = document.getElementById('hudProjectDesc')
+      const stackEl = document.getElementById('hudProjectStack')
+      const liveBtn = document.getElementById('hudLiveBtn') as HTMLAnchorElement | null
+
+      if (nameEl) nameEl.textContent = proj.name
+      if (catEl) catEl.textContent = proj.category
+      if (metricEl) metricEl.textContent = proj.metric
+      if (descEl) descEl.textContent = proj.description
+      if (liveBtn) liveBtn.href = proj.liveUrl
+
+      if (stackEl) {
+        stackEl.innerHTML = proj.stack.map((s) => `<span class="stack-chip">${s}</span>`).join('')
+      }
+
+      // Texture transition
+      const tex = this.cachedTextures.get(projectId)
+      if (tex) {
+        this.applyTexture(tex)
+      } else {
+        this.textureLoader.load(proj.preview, (loadedTex) => {
+          loadedTex.colorSpace = THREE.SRGBColorSpace
+          this.cachedTextures.set(projectId, loadedTex)
+          this.applyTexture(loadedTex)
+        })
+      }
+
+      // Micro rotation recoil animation
+      if (this.devicePivot) {
+        gsap.killTweensOf(this.devicePivot.scale)
+        gsap.fromTo(
+          this.devicePivot.scale,
+          { x: 0.96, y: 0.96, z: 0.96 },
+          { x: 1, y: 1, z: 1, duration: 0.45, ease: 'back.out(2)' }
+        )
+      }
+    }
+
+    switchDevice(type: 'macbook' | 'iphone') {
+      if (this.currentDevice === type) return
+      this.currentDevice = type
+      audioEngine.playClick()
+
+      // Update buttons
+      document.querySelectorAll('.js-toggle-device').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.getAttribute('data-device') === type)
+      })
+
+      if (!this.macbookGroup || !this.iphoneGroup) return
+
+      if (type === 'macbook') {
+        this.iphoneGroup.visible = false
+        this.macbookGroup.visible = true
+        gsap.fromTo(
+          this.macbookGroup.scale,
+          { x: 0.8, y: 0.8, z: 0.8 },
+          { x: 1, y: 1, z: 1, duration: 0.4, ease: 'back.out(1.8)' }
+        )
+        this.targetRotation = { x: 0.12, y: -0.22 }
+      } else {
+        this.macbookGroup.visible = false
+        this.iphoneGroup.visible = true
+        gsap.fromTo(
+          this.iphoneGroup.scale,
+          { x: 0.8, y: 0.8, z: 0.8 },
+          { x: 1, y: 1, z: 1, duration: 0.4, ease: 'back.out(1.8)' }
+        )
+        this.targetRotation = { x: 0.05, y: 0.15 }
+      }
+    }
+
+    resetOrientation() {
+      audioEngine.playSnap()
+      if (this.currentDevice === 'macbook') {
+        gsap.to(this.targetRotation, { x: 0.12, y: -0.22, duration: 0.6, ease: 'power2.out' })
+      } else {
+        gsap.to(this.targetRotation, { x: 0.05, y: 0.15, duration: 0.6, ease: 'power2.out' })
+      }
+    }
+
+    bindEvents() {
+      if (!this.container || !this.canvas) return
+
+      // Toggle device buttons
+      document.querySelectorAll('.js-toggle-device').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          const type = (e.currentTarget as HTMLElement).getAttribute('data-device') as 'macbook' | 'iphone'
+          this.switchDevice(type)
+        })
+      })
+
+      // Project tabs
+      document.querySelectorAll('.js-project-tab').forEach((tab) => {
+        tab.addEventListener('click', (e) => {
+          const id = (e.currentTarget as HTMLElement).getAttribute('data-project-id')
+          if (id) this.switchProject(id)
+        })
+      })
+
+      // Reset button
+      const resetBtn = this.container.querySelector('.js-reset-orientation')
+      resetBtn?.addEventListener('click', () => this.resetOrientation())
+
+      // Mouse Parallax
+      this.container.addEventListener('mousemove', (e) => {
+        const rect = this.container!.getBoundingClientRect()
+        const mouseX = e.clientX - rect.left
+        const mouseY = e.clientY - rect.top
+
+        this.targetParallax.x = (mouseX / rect.width - 0.5) * 0.35
+        this.targetParallax.y = (mouseY / rect.height - 0.5) * 0.25
+      })
+
+      this.container.addEventListener('mouseleave', () => {
+        this.targetParallax.x = 0
+        this.targetParallax.y = 0
+      })
+
+      // Orbit Drag Listeners (Pointer events)
+      this.canvas.addEventListener('pointerdown', (e) => {
+        this.isDragging = true
+        this.previousPointerPosition = { x: e.clientX, y: e.clientY }
+        this.canvas?.setPointerCapture(e.pointerId)
+      })
+
+      this.canvas.addEventListener('pointermove', (e) => {
+        if (!this.isDragging) return
+        const deltaX = e.clientX - this.previousPointerPosition.x
+        const deltaY = e.clientY - this.previousPointerPosition.y
+
+        this.targetRotation.y += deltaX * 0.009
+        this.targetRotation.x += deltaY * 0.009
+
+        // Clamp vertical tilt
+        this.targetRotation.x = Math.max(-0.6, Math.min(0.6, this.targetRotation.x))
+
+        this.previousPointerPosition = { x: e.clientX, y: e.clientY }
+      })
+
+      const stopDrag = (e: PointerEvent) => {
+        if (this.isDragging) {
+          this.isDragging = false
+          try {
+            this.canvas?.releasePointerCapture(e.pointerId)
+          } catch {}
+        }
+      }
+
+      this.canvas.addEventListener('pointerup', stopDrag)
+      this.canvas.addEventListener('pointercancel', stopDrag)
+
+      // Click on canvas opens live URL if not dragging
+      let downPos = { x: 0, y: 0 }
+      this.canvas.addEventListener('mousedown', (e) => {
+        downPos = { x: e.clientX, y: e.clientY }
+      })
+      this.canvas.addEventListener('click', (e) => {
+        const dist = Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y)
+        if (dist < 5 && this.activeProject?.liveUrl) {
+          audioEngine.playChime()
+          window.open(this.activeProject.liveUrl, '_blank', 'noopener,noreferrer')
+        }
+      })
+
+      // Responsive Resize
+      window.addEventListener('resize', () => {
+        this.onResize()
+      })
+    }
+
+    onResize() {
+      if (!this.container || !this.camera || !this.renderer) return
+      const width = this.container.clientWidth
+      const height = this.container.clientHeight
+
+      this.camera.aspect = width / height
+      this.camera.updateProjectionMatrix()
+      this.renderer.setSize(width, height)
+    }
+
+    observeVisibility() {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            this.isVisible = entry.isIntersecting
+            if (this.isVisible) {
+              this.startLoop()
+            } else {
+              this.stopLoop()
+            }
+          })
+        },
+        { threshold: 0.1 }
+      )
+
+      if (this.container) observer.observe(this.container)
+    }
+
+    startLoop() {
+      if (!this.animFrameId) {
+        this.render()
+      }
+    }
+
+    stopLoop() {
+      if (this.animFrameId) {
+        cancelAnimationFrame(this.animFrameId)
+        this.animFrameId = null
+      }
+    }
+
+    render() {
+      if (!this.isVisible) return
+
+      // Smooth damping interpolation
+      this.currentRotation.x += (this.targetRotation.x - this.currentRotation.x) * 0.08
+      this.currentRotation.y += (this.targetRotation.y - this.currentRotation.y) * 0.08
+
+      this.parallax.x += (this.targetParallax.x - this.parallax.x) * 0.06
+      this.parallax.y += (this.targetParallax.y - this.parallax.y) * 0.06
+
+      if (this.devicePivot) {
+        // Idle gentle float when not dragging
+        const time = Date.now() * 0.0012
+        const idleFloat = Math.sin(time) * 0.03
+
+        this.devicePivot.rotation.x = this.currentRotation.x + this.parallax.y + idleFloat * 0.5
+        this.devicePivot.rotation.y = this.currentRotation.y + this.parallax.x
+        this.devicePivot.position.y = idleFloat
+      }
+
+      if (this.renderer && this.scene && this.camera) {
+        this.renderer.render(this.scene, this.camera)
+      }
+
+      this.animFrameId = requestAnimationFrame(() => this.render())
+    }
+
+    engageFallback() {
+      const fallback = document.getElementById('threeFallback')
+      const canvas = document.getElementById('threeDeviceCanvas')
+      if (fallback) fallback.classList.remove('hidden')
+      if (canvas) canvas.style.display = 'none'
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => new ThreeDeviceStage())
+  } else {
+    new ThreeDeviceStage()
+  }
+</script>
+
+<style lang="scss">
+  .three-stage-section {
+    position: relative;
+    padding: 5rem 2.5rem;
+    background: color(primary);
+    border-top: 1px solid color(secondary);
+    border-bottom: 1px solid color(secondary);
+    color: color(secondary);
+    overflow: hidden;
+
+    @include mq(phone) {
+      padding: 3.5rem 1.25rem;
+    }
+
+    .stage-container {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .stage-header {
+      margin-bottom: 2rem;
+
+      .stage-header-tag-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 0.85rem;
+        flex-wrap: wrap;
+
+        .stage-tag {
+          font: 700 0.6875rem / 1 font-family(fraktion);
+          letter-spacing: 0.16em;
+          text-transform: uppercase;
+          color: color(secondary);
+        }
+
+        .stage-status-pulse {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.45rem;
+          font: 600 0.625rem / 1 font-family(fraktion);
+          letter-spacing: 0.1em;
+          color: #4ade80;
+
+          .pulse-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #4ade80;
+            box-shadow: 0 0 8px #4ade80;
+            animation: pulse-beacon 1.8s infinite ease-in-out;
+          }
+        }
+      }
+
+      .stage-title-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 1.5rem;
+        margin-bottom: 0.75rem;
+        flex-wrap: wrap;
+
+        .stage-heading {
+          font: 700 2.2rem / 1.15 font-family(fraktion);
+          letter-spacing: -0.02em;
+          margin: 0;
+          color: color(secondary);
+
+          @include mq(phone) {
+            font-size: 1.7rem;
+          }
+        }
+
+        .device-toggle-group {
+          display: inline-flex;
+          border: 1px solid color(secondary);
+          background: rgba(255, 242, 237, 0.05);
+
+          .device-toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.5rem 0.95rem;
+            background: transparent;
+            border: none;
+            color: color(secondary);
+            font: 700 0.6875rem / 1 font-family(fraktion);
+            letter-spacing: 0.08em;
+            cursor: pointer;
+            transition: all 0.2s ease;
+
+            &:first-child {
+              border-right: 1px solid color(secondary);
+            }
+
+            &:hover {
+              background: rgba(255, 242, 237, 0.12);
+            }
+
+            &.is-active {
+              background: color(secondary);
+              color: color(primary);
+            }
+          }
+        }
+      }
+
+      .stage-subheading {
+        font: 400 0.875rem / 1.5 font-family(editorial);
+        opacity: 0.85;
+        max-width: 720px;
+        margin: 0;
+      }
+    }
+
+    /* 3D Viewport Box */
+    .stage-viewport-wrapper {
+      position: relative;
+      width: 100%;
+      height: 540px;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 242, 237, 0.08) 0%, rgba(22, 0, 0, 0.95) 75%);
+      border: 1px solid color(secondary);
+      box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.6);
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+
+      &:active {
+        cursor: grabbing;
+      }
+
+      @include mq(phone) {
+        height: 380px;
+      }
+
+      .three-canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      /* Corner Crosshairs */
+      .stage-crosshair {
+        position: absolute;
+        font: 400 1.25rem / 1 font-family(fraktion);
+        color: color(secondary);
+        pointer-events: none;
+        z-index: 5;
+        opacity: 0.7;
+
+        &--tl { top: 0.5rem; left: 0.65rem; }
+        &--tr { top: 0.5rem; right: 0.65rem; }
+        &--bl { bottom: 0.5rem; left: 0.65rem; }
+        &--br { bottom: 0.5rem; right: 0.65rem; }
+      }
+
+      /* Telemetry Overlays */
+      .stage-telemetry-badge {
+        position: absolute;
+        z-index: 4;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.35rem 0.65rem;
+        background: rgba(22, 0, 0, 0.85);
+        border: 1px solid rgba(255, 242, 237, 0.25);
+        font: 600 0.5625rem / 1 font-family(fraktion);
+        letter-spacing: 0.12em;
+        color: color(secondary);
+        pointer-events: none;
+
+        &--top {
+          top: 1rem;
+          left: 1.5rem;
+
+          .telem-dot {
+            width: 6px;
+            height: 6px;
+            background: #4ade80;
+            border-radius: 50%;
+          }
+        }
+
+        &--bottom {
+          bottom: 1rem;
+          left: 1.5rem;
+        }
+
+        @include mq(phone) {
+          font-size: 0.5rem;
+          padding: 0.25rem 0.45rem;
+          left: 0.75rem;
+
+          &--top { top: 0.75rem; }
+          &--bottom { bottom: 0.75rem; }
+        }
+      }
+
+      /* Reset Orientation Button */
+      .stage-reset-btn {
+        position: absolute;
+        bottom: 1rem;
+        right: 1.5rem;
+        z-index: 6;
+        padding: 0.45rem 0.75rem;
+        background: color(primary);
+        border: 1px solid color(secondary);
+        color: color(secondary);
+        font: 700 0.625rem / 1 font-family(fraktion);
+        letter-spacing: 0.1em;
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        &:hover {
+          background: color(secondary);
+          color: color(primary);
+        }
+
+        @include mq(phone) {
+          bottom: 0.75rem;
+          right: 0.75rem;
+        }
+      }
+
+      /* Fallback View */
+      .three-fallback {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+
+        &.hidden {
+          display: none;
+        }
+
+        img {
+          max-width: 90%;
+          max-height: 90%;
+          object-fit: contain;
+          border: 1px solid color(secondary);
+        }
+      }
+    }
+
+    /* HUD Project Selector & Meta */
+    .stage-hud-wrapper {
+      margin-top: 1.5rem;
+
+      .project-tabs-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.75rem;
+        margin-bottom: 1.25rem;
+
+        @include mq(tablet) {
+          grid-template-columns: 1fr;
+        }
+
+        .project-tab {
+          display: flex;
+          align-items: center;
+          gap: 0.85rem;
+          padding: 0.85rem 1.15rem;
+          background: rgba(255, 242, 237, 0.04);
+          border: 1px solid color(secondary);
+          color: color(secondary);
+          cursor: pointer;
+          text-align: left;
+          transition: all 0.25s ease;
+
+          .tab-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            border: 1px solid color(secondary);
+            font: 700 0.6875rem / 1 font-family(fraktion);
+            flex-shrink: 0;
+          }
+
+          .tab-title-col {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+            min-width: 0;
+          }
+
+          .tab-name {
+            font: 700 0.875rem / 1.2 font-family(fraktion);
+            letter-spacing: 0.04em;
+          }
+
+          .tab-sub {
+            font: 400 0.6875rem / 1.3 font-family(fraktion);
+            opacity: 0.75;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+          }
+
+          &:hover {
+            background: rgba(255, 242, 237, 0.12);
+            transform: translateY(-1px);
+          }
+
+          &.is-active {
+            background: color(secondary);
+            color: color(primary);
+
+            .tab-num {
+              border-color: color(primary);
+              background: color(primary);
+              color: color(secondary);
+            }
+
+            .tab-sub {
+              opacity: 0.9;
+            }
+          }
+        }
+      }
+
+      /* Active Project Details Card */
+      .active-project-card {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 2rem;
+        padding: 1.5rem 1.75rem;
+        border: 1px solid color(secondary);
+        background: rgba(255, 242, 237, 0.05);
+
+        @include mq(tablet) {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .card-left {
+          flex: 1;
+
+          .card-meta-line {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+
+            .card-cat {
+              font: 700 0.65rem / 1 font-family(fraktion);
+              letter-spacing: 0.12em;
+              text-transform: uppercase;
+              color: color(secondary);
+              opacity: 0.8;
+            }
+
+            .card-metric {
+              display: inline-block;
+              font: 700 0.625rem / 1 font-family(fraktion);
+              letter-spacing: 0.08em;
+              padding: 0.2rem 0.45rem;
+              background: #4ade80;
+              color: #111111;
+            }
+          }
+
+          .card-title {
+            font: 700 1.5rem / 1.2 font-family(editorial);
+            color: color(secondary);
+            margin: 0 0 0.45rem;
+          }
+
+          .card-desc {
+            font: 400 0.8125rem / 1.45 font-family(fraktion);
+            opacity: 0.85;
+            margin: 0 0 0.85rem;
+            max-width: 680px;
+          }
+
+          .card-stack-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+
+            .stack-chip {
+              font: 600 0.625rem / 1 font-family(fraktion);
+              letter-spacing: 0.08em;
+              padding: 0.25rem 0.55rem;
+              border: 1px solid rgba(255, 242, 237, 0.25);
+              background: rgba(22, 0, 0, 0.35);
+              color: color(secondary);
+            }
+          }
+        }
+
+        .card-right {
+          flex-shrink: 0;
+
+          .stage-launch-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            padding: 1.1rem 1.85rem;
+            background: color(secondary);
+            color: color(primary);
+            border: 2px solid color(secondary);
+            font: 800 0.8125rem / 1 font-family(fraktion);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            text-decoration: none;
+            box-shadow: 0 8px 24px rgba(22, 0, 0, 0.3);
+            transition: all 0.25s ease;
+
+            .launch-sub {
+              font: 600 0.5625rem / 1 font-family(fraktion);
+              letter-spacing: 0.1em;
+              opacity: 0.8;
+            }
+
+            &:hover {
+              background: color(primary);
+              color: color(secondary);
+              transform: translateY(-2px);
+              box-shadow: 0 12px 30px rgba(22, 0, 0, 0.4);
+
+              .launch-sub {
+                color: color(secondary);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  @keyframes pulse-beacon {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.6; }
+  }
+</style>

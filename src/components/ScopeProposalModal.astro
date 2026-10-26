@@ -1,0 +1,1165 @@
+---
+/**
+ * ScopeProposalModal.astro
+ * Instant Formal Client Scope & Proposal Document Modal
+ * Generates an executive, brutalist-editorial formal scope proposal
+ * pre-filled with selected project deliverables, investment summary,
+ * and 7-day milestone sprint timeline.
+ * Supports 1-click high-res Retina PNG export and clean 1-page PDF print.
+ */
+---
+
+<div id="scopeProposalModal" class="proposal-modal hidden" aria-hidden="true" role="dialog" aria-labelledby="proposalModalTitle">
+  <div class="proposal-backdrop js-close-proposal"></div>
+
+  <div class="proposal-card">
+    <!-- Header Control Bar (Sticky) -->
+    <div class="proposal-header-bar">
+      <div class="header-bar-left">
+        <span class="header-badge">[ FORMAL SCOPE PROPOSAL // BRINTA DEB ]</span>
+        <span id="proposalRefBadge" class="header-ref">REF: BD-PROP-2026-8421</span>
+      </div>
+      <div class="header-bar-actions">
+        <button type="button" class="proposal-btn js-proposal-png" title="Download Retina Image (PNG) directly">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span class="btn-text">DOWNLOAD PNG</span>
+        </button>
+        <button type="button" class="proposal-btn js-proposal-print" title="Print or Save Formal Proposal as PDF">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span class="btn-text">PRINT / PDF</span>
+        </button>
+        <button type="button" class="proposal-close-btn js-close-proposal" aria-label="Close proposal modal">✕</button>
+      </div>
+    </div>
+
+    <!-- Printable & Exportable Formal Proposal Sheet -->
+    <div class="proposal-sheet" id="proposalPrintSheet">
+      <!-- Top Branding & Document Meta -->
+      <header class="proposal-top">
+        <div class="proposal-top-left">
+          <div class="proposal-brand">
+            <div class="brand-monogram">BD</div>
+            <div class="brand-info">
+              <h2 id="proposalModalTitle" class="brand-name">BRINTA DEB</h2>
+              <span class="brand-sub">CREATIVE TECHNOLOGIST &bull; FULLSTACK ENGINEER &bull; UI/UX ARCHITECT</span>
+            </div>
+          </div>
+          <div class="brand-contacts">
+            <span class="contact-item">📧 brintadeb15@gmail.com</span>
+            <span class="contact-item">📞 +91 70055 81453</span>
+            <span class="contact-item">💬 WhatsApp: +91 70055 81453</span>
+            <span class="contact-item">🌐 brinta.dev</span>
+            <span class="contact-item">📍 Kolkata, India &bull; Global Remote</span>
+          </div>
+        </div>
+
+        <div class="proposal-top-right">
+          <div class="proposal-meta-box">
+            <div class="meta-row">
+              <span class="meta-k">DOCUMENT:</span>
+              <span class="meta-v">PROJECT SCOPE &amp; QUOTE</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-k">PROPOSAL ID:</span>
+              <span id="proposalRefText" class="meta-v font-bold">BD-PROP-2026-8421</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-k">ISSUE DATE:</span>
+              <span id="proposalDateText" class="meta-v">October 26, 2026</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-k">PRICE LOCK:</span>
+              <span class="meta-v meta-v--lock">30 DAYS GUARANTEED</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-k">STATUS:</span>
+              <span class="meta-v meta-v--status">READY FOR ACCEPTANCE</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Client Details Row -->
+      <section class="proposal-client-row">
+        <div class="client-box">
+          <span class="box-tag">[ PREPARED EXCLUSIVELY FOR ]</span>
+          <div class="client-name" id="proposalClientName">Valued Client / Studio Partner</div>
+          <div class="client-sub" id="proposalClientContact">Contact details on file</div>
+        </div>
+        <div class="client-box client-box--right">
+          <span class="box-tag">[ ENGAGEMENT ARCHITECTURE ]</span>
+          <div class="client-name" id="proposalScopeCategory">Fullstack Web App &amp; Motion System</div>
+          <div class="client-sub">Fixed-Price Milestone Sprint with Structured Revision Tier</div>
+        </div>
+      </section>
+
+      <!-- Deliverables Matrix Table -->
+      <section class="proposal-section">
+        <div class="section-heading">
+          <span class="section-num">01</span>
+          <h3 class="section-title">AGREED SCOPE OF DELIVERABLES &amp; SPECIFICATIONS</h3>
+        </div>
+
+        <div class="deliverables-table-wrapper">
+          <table class="deliverables-table">
+            <thead>
+              <tr>
+                <th class="th-num">#</th>
+                <th class="th-item">DELIVERABLE MODULE</th>
+                <th class="th-spec">SPECIFICATIONS &amp; ARCHITECTURE</th>
+                <th class="th-days">EST. SPRINT</th>
+                <th class="th-cost">INVESTMENT</th>
+              </tr>
+            </thead>
+            <tbody id="proposalTableBody">
+              <!-- Dynamically populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Investment Summary Bar -->
+      <section class="proposal-investment-summary">
+        <div class="summary-left">
+          <div class="included-badge">
+            <span class="badge-icon">✓</span>
+            <span id="proposalRevisionsSummary">7 Structured Revision Rounds Included • Additional rounds at flat ₹400/round</span>
+          </div>
+          <div class="included-details">
+            <span>• 100% Full Source Code Ownership &amp; GitHub Repo Transfer</span>
+            <span>• Sub-100ms Performance &amp; Lighthouse 95+ Commitment</span>
+            <span>• Free 30-Day Post-Launch Maintenance &amp; Bug Warranty</span>
+          </div>
+        </div>
+        <div class="summary-right">
+          <div class="total-row">
+            <span class="total-label">TOTAL FIXED INVESTMENT:</span>
+            <span id="proposalTotalCost" class="total-val">₹35,000</span>
+          </div>
+          <div class="terms-label">50% Kickoff Deposit • 50% On Production Deployment</div>
+        </div>
+      </section>
+
+      <!-- 7-Day Milestone Sprint Roadmap -->
+      <section class="proposal-section">
+        <div class="section-heading">
+          <span class="section-num">02</span>
+          <h3 class="section-title">7-DAY MILESTONE SPRINT ROADMAP (KICKOFF TO PRODUCTION)</h3>
+        </div>
+
+        <div class="timeline-grid" id="proposalTimelineGrid">
+          <div class="timeline-card">
+            <div class="timeline-badge">DAY 01</div>
+            <h4 class="timeline-title">Discovery &amp; System Architecture</h4>
+            <p class="timeline-desc">Scope alignment, moodboard curation, sitemap hierarchy, tech stack scaffolding (Next.js / Astro), and repo initialization.</p>
+          </div>
+          <div class="timeline-card">
+            <div class="timeline-badge">DAY 02</div>
+            <h4 class="timeline-title">Figma UI/UX &amp; Design Tokens</h4>
+            <p class="timeline-desc">High-fidelity responsive layouts, typography scale, custom color palette tokens, and interactive clickable prototype review.</p>
+          </div>
+          <div class="timeline-card">
+            <div class="timeline-badge">DAY 03</div>
+            <h4 class="timeline-title">Core Component Engineering</h4>
+            <p class="timeline-desc">Modular frontend architecture, responsive CSS/SCSS layout grid, navigation, hero, and structured content sections.</p>
+          </div>
+          <div class="timeline-card">
+            <div class="timeline-badge">DAY 04</div>
+            <h4 class="timeline-title">GSAP &amp; WebGL Motion Systems</h4>
+            <p class="timeline-desc">Fluid scroll triggers, interactive hover kinematics, Three.js 3D mockups/shaders, and smooth micro-interactions.</p>
+          </div>
+          <div class="timeline-card">
+            <div class="timeline-badge">DAY 05</div>
+            <h4 class="timeline-title">Dynamic Features &amp; Integrations</h4>
+            <p class="timeline-desc">E-commerce cart, CMS collection endpoints, contact form pipelines, WhatsApp API integration, and analytics.</p>
+          </div>
+          <div class="timeline-card">
+            <div class="timeline-badge">DAY 06</div>
+            <h4 class="timeline-title">SEO Schema, Speed &amp; QA</h4>
+            <p class="timeline-desc">Technical meta tags, OpenGraph previews, sub-100ms Core Web Vitals optimization, cross-browser and mobile device QA.</p>
+          </div>
+          <div class="timeline-card timeline-card--final">
+            <div class="timeline-badge timeline-badge--final">DAY 07</div>
+            <h4 class="timeline-title">Client Sign-Off &amp; Production Handover</h4>
+            <p class="timeline-desc">Final milestone review, custom domain DNS cutover, cloud deployment (Vercel/Render), and complete code transfer.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tech Architecture & Standards -->
+      <section class="proposal-section">
+        <div class="section-heading">
+          <span class="section-num">03</span>
+          <h3 class="section-title">PRODUCTION STACK &amp; ENGINEERING STANDARDS</h3>
+        </div>
+
+        <div class="stack-specs-grid">
+          <div class="spec-cell">
+            <span class="spec-k">CORE FRAMEWORK</span>
+            <span class="spec-v">Next.js 15 / Astro 5 (Static + Serverless Edge)</span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-k">INTERACTION &amp; 3D</span>
+            <span class="spec-v">GSAP 3 Motion, Three.js / WebGL, Lenis Smooth</span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-k">TYPOGRAPHY &amp; STYLES</span>
+            <span class="spec-v">Editorial Fonts (Fraktion, Editorial New), SCSS Tokens</span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-k">HOSTING &amp; CLOUD</span>
+            <span class="spec-v">Vercel Edge Network / Cloudflare Global CDN</span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-k">CODE OWNERSHIP</span>
+            <span class="spec-v">100% Unrestricted Commercial License &amp; IP Rights</span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-k">POST-LAUNCH SUPPORT</span>
+            <span class="spec-v">30 Days Direct Developer Support Included</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Formal Acceptance & Sign-off Block -->
+      <footer class="proposal-footer">
+        <div class="signoff-box">
+          <span class="signoff-tag">PREPARED &amp; COMMITTED BY:</span>
+          <div class="signoff-sig">Brinta Deb</div>
+          <div class="signoff-role">Brinta Deb &bull; Creative Technologist</div>
+          <div class="signoff-date" id="proposalSignDate">Date: October 26, 2026</div>
+        </div>
+
+        <div class="signoff-box signoff-box--client">
+          <span class="signoff-tag">ACCEPTED &amp; APPROVED BY CLIENT:</span>
+          <div class="signoff-line"></div>
+          <div class="signoff-role" id="proposalSignClient">Authorized Client Signature / Confirmation</div>
+          <div class="signoff-date">Date: ________________________</div>
+        </div>
+      </footer>
+
+      <!-- Instant Kickoff Action Pills (Inside Document) -->
+      <div class="proposal-kickoff-banner">
+        <span class="banner-tag">⚡ READY TO INITIATE 7-DAY SPRINT?</span>
+        <div class="banner-actions">
+          <a
+            id="proposalWaLink"
+            href="https://wa.me/917005581453?text=Hi%20Brinta,%20I%20have%20reviewed%20and%20accepted%20the%20formal%20scope%20proposal."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="banner-action-btn banner-action-btn--wa"
+          >
+            <span>💬 CONFIRM SCOPE ON WHATSAPP (+91 70055 81453)</span>
+          </a>
+          <a
+            id="proposalMailLink"
+            href="mailto:brintadeb15@gmail.com?subject=Accepted%20Formal%20Scope%20Proposal"
+            class="banner-action-btn banner-action-btn--mail"
+          >
+            <span>✉️ CONFIRM VIA EMAIL (brintadeb15@gmail.com)</span>
+          </a>
+        </div>
+      </div>
+    </div><!-- .proposal-sheet -->
+  </div><!-- .proposal-card -->
+</div><!-- #scopeProposalModal -->
+
+<script>
+  import html2canvas from 'html2canvas'
+  import { audioEngine } from '../utils/AudioEngine.js'
+
+  export interface DeliverableItem {
+    name: string
+    specs: string
+    days: number
+    cost: number
+  }
+
+  export interface ScopeProposalData {
+    clientName: string
+    clientContact?: string
+    category: string
+    deliverables: DeliverableItem[]
+    totalDays: number
+    totalCost: number
+    notes?: string
+  }
+
+  class ScopeProposalController {
+    modal: HTMLElement | null
+    sheet: HTMLElement | null
+    refBadge: HTMLElement | null
+    refText: HTMLElement | null
+    dateText: HTMLElement | null
+    clientNameEl: HTMLElement | null
+    clientContactEl: HTMLElement | null
+    categoryEl: HTMLElement | null
+    tableBodyEl: HTMLElement | null
+    totalCostEl: HTMLElement | null
+    revisionsSummaryEl: HTMLElement | null
+    waLink: HTMLAnchorElement | null
+    mailLink: HTMLAnchorElement | null
+    currentData: ScopeProposalData | null = null
+
+    constructor() {
+      this.modal = document.getElementById('scopeProposalModal')
+      this.sheet = document.getElementById('proposalPrintSheet')
+      this.refBadge = document.getElementById('proposalRefBadge')
+      this.refText = document.getElementById('proposalRefText')
+      this.dateText = document.getElementById('proposalDateText')
+      this.clientNameEl = document.getElementById('proposalClientName')
+      this.clientContactEl = document.getElementById('proposalClientContact')
+      this.categoryEl = document.getElementById('proposalScopeCategory')
+      this.tableBodyEl = document.getElementById('proposalTableBody')
+      this.totalCostEl = document.getElementById('proposalTotalCost')
+      this.revisionsSummaryEl = document.getElementById('proposalRevisionsSummary')
+      this.waLink = document.getElementById('proposalWaLink') as HTMLAnchorElement | null
+      this.mailLink = document.getElementById('proposalMailLink') as HTMLAnchorElement | null
+
+      this.bindEvents()
+    }
+
+    bindEvents() {
+      // Global event listener to open and populate the proposal
+      window.addEventListener('open-scope-proposal', ((e: CustomEvent<ScopeProposalData>) => {
+        if (e.detail) {
+          this.populate(e.detail)
+          this.open()
+        }
+      }) as EventListener)
+
+      // Direct download event without opening if requested
+      window.addEventListener('download-scope-proposal-pdf', ((e: CustomEvent<ScopeProposalData>) => {
+        if (e.detail) {
+          this.populate(e.detail)
+          this.open()
+          setTimeout(() => {
+            this.exportPng()
+          }, 400)
+        }
+      }) as EventListener)
+
+      // Close triggers
+      this.modal?.querySelectorAll('.js-close-proposal').forEach((btn) => {
+        btn.addEventListener('click', () => this.close())
+      })
+
+      // ESC key
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !this.modal?.classList.contains('hidden')) {
+          this.close()
+        }
+      })
+
+      // Print button
+      const printBtn = this.modal?.querySelector('.js-proposal-print')
+      printBtn?.addEventListener('click', () => {
+        audioEngine.playClick()
+        window.print()
+      })
+
+      // PNG export button
+      const pngBtn = this.modal?.querySelector('.js-proposal-png') as HTMLButtonElement | null
+      pngBtn?.addEventListener('click', () => {
+        this.exportPng()
+      })
+    }
+
+    populate(data: ScopeProposalData) {
+      this.currentData = data
+
+      // Generate proposal ID
+      const randomDigits = Math.floor(1000 + Math.random() * 9000)
+      const proposalId = `BD-PROP-2026-${randomDigits}`
+
+      if (this.refBadge) this.refBadge.textContent = `REF: ${proposalId}`
+      if (this.refText) this.refText.textContent = proposalId
+
+      // Date
+      const today = new Date().toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+      })
+      if (this.dateText) this.dateText.textContent = today
+      const signDate = document.getElementById('proposalSignDate')
+      if (signDate) signDate.textContent = `Date: ${today}`
+
+      // Client info
+      const clientName = data.clientName?.trim() || 'Valued Client / Studio Partner'
+      if (this.clientNameEl) this.clientNameEl.textContent = clientName
+      const clientSign = document.getElementById('proposalSignClient')
+      if (clientSign) clientSign.textContent = `Authorized by: ${clientName}`
+
+      if (this.clientContactEl) {
+        this.clientContactEl.textContent = data.clientContact?.trim()
+          ? `Direct Contact: ${data.clientContact.trim()}`
+          : 'Official Quotation & Milestone Deliverable Agreement'
+      }
+
+      if (this.categoryEl) {
+        this.categoryEl.textContent = data.category || 'Fullstack Web App & Motion Architecture'
+      }
+
+      // Populate deliverables table
+      if (this.tableBodyEl) {
+        this.tableBodyEl.innerHTML = ''
+
+        if (!data.deliverables || data.deliverables.length === 0) {
+          // Fallback starter package
+          data.deliverables = [
+            {
+              name: '5-Page Next.js / Astro Web Application',
+              specs: 'Bespoke responsive frontend architecture, SEO metadata, modern typography, mobile polish',
+              days: 5,
+              cost: 20000,
+            },
+            {
+              name: 'Bespoke Figma UI/UX & Design Tokens',
+              specs: 'High-fidelity wireframes, interactive prototype, curated design tokens & typography scale',
+              days: 3,
+              cost: 12000,
+            },
+          ]
+        }
+
+        data.deliverables.forEach((item, index) => {
+          const row = document.createElement('tr')
+          row.innerHTML = `
+            <td class="td-num">${String(index + 1).padStart(2, '0')}</td>
+            <td class="td-item"><strong>${item.name}</strong></td>
+            <td class="td-spec">${item.specs || 'Full responsive engineering, modern code quality, 60fps animations'}</td>
+            <td class="td-days">${item.days} Day${item.days === 1 ? '' : 's'}</td>
+            <td class="td-cost font-bold">₹${item.cost.toLocaleString('en-IN')}</td>
+          `
+          this.tableBodyEl?.appendChild(row)
+        })
+      }
+
+      // Total cost
+      const totalCost = data.totalCost || data.deliverables.reduce((acc, cur) => acc + cur.cost, 0)
+      if (this.totalCostEl) {
+        this.totalCostEl.textContent = `₹${totalCost.toLocaleString('en-IN')}`
+      }
+
+      // Revisions summary
+      if (this.revisionsSummaryEl) {
+        const revCount = totalCost > 50000 ? '12' : totalCost > 25000 ? '7' : '3'
+        this.revisionsSummaryEl.textContent = `${revCount} Structured Revision Rounds Included • Extra rounds at flat ₹400/round`
+      }
+
+      // WhatsApp link
+      if (this.waLink) {
+        const summaryMsg = encodeURIComponent(
+          `Hi Brinta! I reviewed the formal scope proposal (${proposalId}) for ${clientName}.\n` +
+          `Deliverables: ${data.deliverables.map((d) => d.name).join(', ')}\n` +
+          `Estimated Investment: ₹${totalCost.toLocaleString('en-IN')}\n` +
+          `I would like to initiate the 7-day milestone sprint!`
+        )
+        this.waLink.href = `https://wa.me/917005581453?text=${summaryMsg}`
+      }
+
+      // Email link
+      if (this.mailLink) {
+        const mailSub = encodeURIComponent(`Accepted Scope Proposal [${proposalId}]: ${clientName}`)
+        const mailBody = encodeURIComponent(
+          `Hi Brinta,\n\nI have reviewed and approved the formal scope proposal (${proposalId}) for ${clientName}.\n\n` +
+          `Selected Deliverables:\n` +
+          data.deliverables.map((d) => `• ${d.name} (₹${d.cost.toLocaleString('en-IN')})`).join('\n') +
+          `\n\nTotal Investment: ₹${totalCost.toLocaleString('en-IN')}\n\n` +
+          `Please provide the kickoff onboarding details and deposit link.`
+        )
+        this.mailLink.href = `mailto:brintadeb15@gmail.com?subject=${mailSub}&body=${mailBody}`
+      }
+    }
+
+    async exportPng() {
+      audioEngine.playClick()
+      if (!this.sheet) return
+
+      const pngBtn = this.modal?.querySelector('.js-proposal-png') as HTMLButtonElement | null
+      const btnText = pngBtn?.querySelector('.btn-text')
+      const originalText = btnText ? btnText.textContent : 'DOWNLOAD PNG'
+      if (btnText) btnText.textContent = 'GENERATING...'
+      if (pngBtn) pngBtn.disabled = true
+
+      try {
+        const canvas = await html2canvas(this.sheet, {
+          scale: 2, // 2x sharp retina resolution
+          backgroundColor: '#fff2ed',
+          useCORS: true,
+          logging: false,
+          scrollX: 0,
+          scrollY: 0,
+        })
+
+        const clientClean = (this.currentData?.clientName || 'Client').replace(/[^a-zA-Z0-9]/g, '_')
+        const link = document.createElement('a')
+        link.download = `Scope_Proposal_${clientClean}_BrintaDeb.png`
+        link.href = canvas.toDataURL('image/png')
+        link.click()
+      } catch (err) {
+        console.error('Failed to export proposal PNG:', err)
+      } finally {
+        if (btnText) btnText.textContent = originalText
+        if (pngBtn) pngBtn.disabled = false
+      }
+    }
+
+    open() {
+      audioEngine.playChime()
+      this.modal?.classList.remove('hidden')
+      this.modal?.setAttribute('aria-hidden', 'false')
+      document.body.style.overflow = 'hidden'
+    }
+
+    close() {
+      audioEngine.playClick()
+      this.modal?.classList.add('hidden')
+      this.modal?.setAttribute('aria-hidden', 'true')
+      document.body.style.overflow = ''
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => new ScopeProposalController())
+  } else {
+    new ScopeProposalController()
+  }
+</script>
+
+<style lang="scss">
+  .proposal-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 99998;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    box-sizing: border-box;
+
+    &.hidden {
+      display: none;
+    }
+
+    .proposal-backdrop {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(22, 0, 0, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .proposal-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 960px;
+      max-height: 94vh;
+      overflow-y: auto;
+      background: color(primary);
+      border: 1px solid color(secondary);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .proposal-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1.5rem;
+      border-bottom: 1px solid color(secondary);
+      background: color(primary);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+
+      .header-badge {
+        font: 700 0.6875rem / 1 font-family(fraktion);
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: color(secondary);
+        margin-right: 0.75rem;
+      }
+
+      .header-ref {
+        font: 400 0.6875rem / 1 font-family(fraktion);
+        padding: 0.2rem 0.45rem;
+        border: 1px solid color(secondary);
+        color: color(secondary);
+        background: rgba(255, 242, 237, 0.08);
+      }
+
+      .header-bar-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+      }
+
+      .proposal-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        background: transparent;
+        border: 1px solid color(secondary);
+        color: color(secondary);
+        font: 700 0.6875rem / 1 font-family(fraktion);
+        letter-spacing: 0.08em;
+        padding: 0.4rem 0.65rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        &:hover {
+          background: color(secondary);
+          color: color(primary);
+        }
+      }
+
+      .proposal-close-btn {
+        background: transparent;
+        border: 1px solid color(secondary);
+        color: color(secondary);
+        font: 700 0.8125rem / 1 font-family(fraktion);
+        padding: 0.35rem 0.55rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        &:hover {
+          background: color(secondary);
+          color: color(primary);
+        }
+      }
+    }
+
+    /* Printable Proposal Sheet */
+    .proposal-sheet {
+      padding: 2.25rem 2.5rem 2.75rem;
+      color: color(secondary);
+      background: color(primary);
+
+      @include mq(phone) {
+        padding: 1.25rem 1.25rem 1.75rem;
+      }
+    }
+
+    /* Top Branding */
+    .proposal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 2px solid color(secondary);
+      margin-bottom: 1.5rem;
+
+      @include mq(tablet) {
+        flex-direction: column;
+      }
+
+      &-left {
+        flex: 1;
+      }
+
+      .brand-monogram {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        background: color(secondary);
+        color: color(primary);
+        font: 900 1.1rem / 1 font-family(fraktion);
+        letter-spacing: -0.05em;
+        margin-bottom: 0.75rem;
+      }
+
+      .brand-name {
+        font: 700 1.6rem / 1.1 font-family(fraktion);
+        letter-spacing: 0.04em;
+        margin: 0 0 0.35rem;
+        color: color(secondary);
+      }
+
+      .brand-sub {
+        display: block;
+        font: 400 0.75rem / 1.4 font-family(fraktion);
+        color: color(secondary);
+        opacity: 0.85;
+        letter-spacing: 0.08em;
+        margin-bottom: 0.85rem;
+      }
+
+      .brand-contacts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+
+        .contact-item {
+          font: 400 0.75rem / 1.3 font-family(fraktion);
+          color: color(secondary);
+          opacity: 0.85;
+        }
+      }
+
+      .proposal-meta-box {
+        border: 1px solid color(secondary);
+        padding: 0.85rem 1.15rem;
+        min-width: 260px;
+        background: rgba(255, 242, 237, 0.04);
+
+        .meta-row {
+          display: flex;
+          justify-content: space-between;
+          padding: 0.25rem 0;
+          font: 400 0.75rem / 1.3 font-family(fraktion);
+          border-bottom: 1px dashed rgba(255, 242, 237, 0.15);
+
+          &:last-child {
+            border-bottom: none;
+          }
+
+          .meta-k {
+            opacity: 0.75;
+          }
+
+          .meta-v--lock {
+            color: #4ade80;
+            font-weight: 700;
+          }
+
+          .meta-v--status {
+            font-weight: 700;
+          }
+        }
+      }
+    }
+
+    /* Client Row */
+    .proposal-client-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+
+      @include mq(phone) {
+        grid-template-columns: 1fr;
+      }
+
+      .client-box {
+        border: 1px solid color(secondary);
+        padding: 1rem 1.25rem;
+        background: rgba(255, 242, 237, 0.03);
+
+        .box-tag {
+          display: block;
+          font: 700 0.65rem / 1 font-family(fraktion);
+          letter-spacing: 0.14em;
+          opacity: 0.75;
+          margin-bottom: 0.5rem;
+        }
+
+        .client-name {
+          font: 700 1.15rem / 1.25 font-family(editorial);
+          color: color(secondary);
+          margin-bottom: 0.25rem;
+        }
+
+        .client-sub {
+          font: 400 0.75rem / 1.4 font-family(fraktion);
+          opacity: 0.8;
+        }
+      }
+    }
+
+    /* Sections */
+    .proposal-section {
+      margin-bottom: 2.25rem;
+
+      .section-heading {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        border-bottom: 1px solid color(secondary);
+        padding-bottom: 0.5rem;
+        margin-bottom: 1rem;
+
+        .section-num {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 22px;
+          height: 22px;
+          border: 1px solid color(secondary);
+          font: 700 0.6875rem / 1 font-family(fraktion);
+        }
+
+        .section-title {
+          font: 700 0.8125rem / 1 font-family(fraktion);
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          margin: 0;
+          color: color(secondary);
+        }
+      }
+    }
+
+    /* Deliverables Table */
+    .deliverables-table-wrapper {
+      border: 1px solid color(secondary);
+      overflow-x: auto;
+
+      .deliverables-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-family: font-family(fraktion);
+
+        th, td {
+          padding: 0.75rem 1rem;
+          text-align: left;
+          border-bottom: 1px solid rgba(255, 242, 237, 0.18);
+          font-size: 0.78125rem;
+          line-height: 1.4;
+        }
+
+        thead tr {
+          background: rgba(255, 242, 237, 0.08);
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          border-bottom: 1px solid color(secondary);
+        }
+
+        .th-num, .td-num {
+          width: 36px;
+          text-align: center;
+          opacity: 0.75;
+        }
+
+        .th-days, .td-days {
+          width: 90px;
+          white-space: nowrap;
+        }
+
+        .th-cost, .td-cost {
+          width: 120px;
+          text-align: right;
+          white-space: nowrap;
+        }
+      }
+    }
+
+    /* Investment Summary Bar */
+    .proposal-investment-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      border: 1px solid color(secondary);
+      padding: 1.25rem 1.5rem;
+      background: rgba(255, 242, 237, 0.06);
+      margin-bottom: 2.25rem;
+
+      @include mq(tablet) {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .summary-left {
+        .included-badge {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          font: 700 0.8125rem / 1.3 font-family(fraktion);
+          color: color(secondary);
+          margin-bottom: 0.45rem;
+
+          .badge-icon {
+            color: #4ade80;
+          }
+        }
+
+        .included-details {
+          display: flex;
+          flex-direction: column;
+          gap: 0.2rem;
+          font: 400 0.71875rem / 1.35 font-family(fraktion);
+          opacity: 0.8;
+        }
+      }
+
+      .summary-right {
+        text-align: right;
+
+        @include mq(tablet) {
+          text-align: left;
+          border-top: 1px dashed rgba(255, 242, 237, 0.2);
+          padding-top: 0.75rem;
+        }
+
+        .total-row {
+          display: flex;
+          align-items: baseline;
+          justify-content: flex-end;
+          gap: 0.75rem;
+          margin-bottom: 0.25rem;
+
+          @include mq(tablet) {
+            justify-content: flex-start;
+          }
+
+          .total-label {
+            font: 700 0.75rem / 1 font-family(fraktion);
+            letter-spacing: 0.1em;
+            opacity: 0.85;
+          }
+
+          .total-val {
+            font: 700 1.85rem / 1 font-family(fraktion);
+            color: color(secondary);
+          }
+        }
+
+        .terms-label {
+          font: 400 0.6875rem / 1 font-family(fraktion);
+          opacity: 0.75;
+        }
+      }
+    }
+
+    /* 7-Day Sprint Timeline */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+
+      .timeline-card {
+        border: 1px solid color(secondary);
+        padding: 0.85rem 1rem;
+        background: rgba(255, 242, 237, 0.03);
+
+        &--final {
+          border-color: #4ade80;
+          background: rgba(74, 222, 128, 0.05);
+        }
+
+        .timeline-badge {
+          display: inline-block;
+          font: 700 0.625rem / 1 font-family(fraktion);
+          padding: 0.2rem 0.45rem;
+          background: color(secondary);
+          color: color(primary);
+          margin-bottom: 0.5rem;
+
+          &--final {
+            background: #4ade80;
+            color: #111;
+          }
+        }
+
+        .timeline-title {
+          font: 700 0.8125rem / 1.3 font-family(fraktion);
+          margin: 0 0 0.35rem;
+          color: color(secondary);
+        }
+
+        .timeline-desc {
+          font: 400 0.71875rem / 1.4 font-family(fraktion);
+          opacity: 0.8;
+          margin: 0;
+        }
+      }
+    }
+
+    /* Production Stack Grid */
+    .stack-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.75rem;
+
+      .spec-cell {
+        border: 1px solid color(secondary);
+        padding: 0.75rem 1rem;
+        background: rgba(255, 242, 237, 0.03);
+
+        .spec-k {
+          display: block;
+          font: 700 0.625rem / 1 font-family(fraktion);
+          letter-spacing: 0.12em;
+          opacity: 0.75;
+          margin-bottom: 0.35rem;
+        }
+
+        .spec-v {
+          display: block;
+          font: 500 0.75rem / 1.35 font-family(fraktion);
+          color: color(secondary);
+        }
+      }
+    }
+
+    /* Formal Signoff Footer */
+    .proposal-footer {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      border-top: 2px solid color(secondary);
+      padding-top: 1.5rem;
+      margin-top: 2rem;
+      margin-bottom: 1.5rem;
+
+      @include mq(phone) {
+        grid-template-columns: 1fr;
+      }
+
+      .signoff-box {
+        border: 1px solid color(secondary);
+        padding: 1.15rem 1.25rem;
+        background: rgba(255, 242, 237, 0.04);
+
+        .signoff-tag {
+          display: block;
+          font: 700 0.625rem / 1 font-family(fraktion);
+          letter-spacing: 0.14em;
+          opacity: 0.75;
+          margin-bottom: 0.75rem;
+        }
+
+        .signoff-sig {
+          font: 400 1.85rem / 1 font-family(editorial);
+          font-style: italic;
+          color: color(secondary);
+          margin-bottom: 0.5rem;
+        }
+
+        .signoff-line {
+          height: 1px;
+          background: color(secondary);
+          opacity: 0.6;
+          margin: 1.5rem 0 0.5rem;
+        }
+
+        .signoff-role {
+          font: 700 0.75rem / 1.3 font-family(fraktion);
+          color: color(secondary);
+          margin-bottom: 0.25rem;
+        }
+
+        .signoff-date {
+          font: 400 0.6875rem / 1 font-family(fraktion);
+          opacity: 0.75;
+        }
+      }
+    }
+
+    /* Kickoff Banner */
+    .proposal-kickoff-banner {
+      border: 1px solid color(secondary);
+      background: color(secondary);
+      color: color(primary);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+
+      .banner-tag {
+        font: 700 0.75rem / 1 font-family(fraktion);
+        letter-spacing: 0.14em;
+      }
+
+      .banner-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+
+      .banner-action-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.6rem 1.15rem;
+        background: color(primary);
+        color: color(secondary);
+        border: 1px solid color(secondary);
+        font: 700 0.71875rem / 1 font-family(fraktion);
+        letter-spacing: 0.08em;
+        text-decoration: none;
+        transition: all 0.2s ease;
+
+        &:hover {
+          opacity: 0.85;
+          transform: translateY(-1px);
+        }
+      }
+    }
+  }
+
+  /* Print Stylesheet for Formal Scope Proposal */
+  @media print {
+    body * {
+      visibility: hidden !important;
+    }
+
+    #scopeProposalModal,
+    #scopeProposalModal * {
+      visibility: visible !important;
+    }
+
+    #scopeProposalModal {
+      position: absolute !important;
+      left: 0 !important;
+      top: 0 !important;
+      width: 100% !important;
+      height: auto !important;
+      background: #ffffff !important;
+      padding: 0 !important;
+      display: block !important;
+    }
+
+    #scopeProposalModal .proposal-backdrop,
+    #scopeProposalModal .proposal-header-bar,
+    #scopeProposalModal .proposal-kickoff-banner {
+      display: none !important;
+    }
+
+    #scopeProposalModal .proposal-card {
+      border: none !important;
+      box-shadow: none !important;
+      max-width: 100% !important;
+      max-height: none !important;
+      background: #ffffff !important;
+    }
+
+    #scopeProposalModal .proposal-sheet {
+      background: #ffffff !important;
+      color: #111111 !important;
+      padding: 1.5cm !important;
+    }
+
+    #scopeProposalModal * {
+      color: #111111 !important;
+      border-color: #333333 !important;
+    }
+
+    #scopeProposalModal .brand-monogram {
+      background: #111111 !important;
+      color: #ffffff !important;
+    }
+
+    #scopeProposalModal .deliverables-table thead tr {
+      background: #eeeeee !important;
+    }
+  }
+</style>
