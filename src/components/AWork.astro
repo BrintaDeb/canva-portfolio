@@ -377,8 +377,8 @@ const impactSnippet = impact ? impact.split('•')[0].trim() : ''
       align-items: center;
       gap: 0.35rem;
       padding: 0.2rem 0.5rem;
-      font: 700 9.5px / 1 font-family(fraktion);
-      letter-spacing: 0.08em;
+      font: 600 9.5px / 1 font-family(detail);
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       border-radius: 999px;
       white-space: nowrap;
@@ -426,8 +426,8 @@ const impactSnippet = impact ? impact.split('•')[0].trim() : ''
       align-items: center;
       gap: 0.25rem;
       padding: 0.18rem 0.45rem;
-      font: 600 9px / 1 font-family(fraktion);
-      letter-spacing: 0.06em;
+      font: 600 9px / 1 font-family(detail);
+      letter-spacing: 0.04em;
       color: color(primary);
       opacity: 0.8;
       background: rgba(255, 255, 255, 0.05);
@@ -522,8 +522,8 @@ const impactSnippet = impact ? impact.split('•')[0].trim() : ''
       display: inline-flex;
       align-items: center;
       padding: 0.22rem 0.5rem;
-      font: 700 8px / 1 font-family(fraktion);
-      letter-spacing: 0.1em;
+      font: 600 8.5px / 1 font-family(detail);
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: #fff;
       background: rgba(0, 0, 0, 0.55);
@@ -545,8 +545,8 @@ const impactSnippet = impact ? impact.split('•')[0].trim() : ''
       align-items: center;
       gap: 0.4rem;
       padding: 0.5rem 0.85rem;
-      font: 700 10.5px / 1 font-family(fraktion);
-      letter-spacing: 0.1em;
+      font: 600 10.5px / 1 font-family(detail);
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: color(secondary);
       background: color(primary);
@@ -591,8 +591,8 @@ const impactSnippet = impact ? impact.split('•')[0].trim() : ''
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
-        font: 700 11.5px / 1.2 font-family(fraktion);
-        letter-spacing: 0.05em;
+        font: 700 12px / 1.2 font-family(detail);
+        letter-spacing: 0.03em;
         text-transform: uppercase;
 
         @include mq(phone) {
@@ -602,9 +602,10 @@ const impactSnippet = impact ? impact.split('•')[0].trim() : ''
 
       &__tag {
         flex-shrink: 0;
-        font: 500 10px / 1 font-family(fraktion);
+        font: 600 10px / 1 font-family(detail);
+        letter-spacing: 0.04em;
         color: color(primary);
-        opacity: 0.7;
+        opacity: 0.8;
         white-space: nowrap;
 
         @include mq(phone) {
@@ -628,7 +629,8 @@ const impactSnippet = impact ? impact.split('•')[0].trim() : ''
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
-        font: 600 10px / 1.2 font-family(fraktion);
+        font: 600 10.5px / 1.2 font-family(detail);
+        letter-spacing: 0.01em;
         color: #fef08a;
 
         span {
@@ -648,8 +650,9 @@ const impactSnippet = impact ? impact.split('•')[0].trim() : ''
       }
 
       &__tech {
-        font: 400 10px / 1 font-family(fraktion);
-        opacity: 0.65;
+        font: 500 10px / 1.2 font-family(detail);
+        letter-spacing: 0.02em;
+        opacity: 0.75;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
@@ -661,9 +664,9 @@ const impactSnippet = impact ? impact.split('•')[0].trim() : ''
 
       &__key {
         flex-shrink: 0;
-        font: 600 10px / 1 font-family(fraktion);
-        opacity: 0.5;
-        letter-spacing: 0.05em;
+        font: 600 10px / 1 font-family(detail);
+        opacity: 0.6;
+        letter-spacing: 0.04em;
         white-space: nowrap;
 
         @include mq(phone) {

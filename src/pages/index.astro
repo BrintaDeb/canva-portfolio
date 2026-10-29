@@ -13,7 +13,7 @@ import ASeparator from '../components/ASeparator.astro'
 import ProjectLightbox from '../components/ProjectLightbox.astro'
 import ResumeModal from '../components/ResumeModal.astro'
 import ScopeProposalModal from '../components/ScopeProposalModal.astro'
-import ThreeDeviceStage from '../components/ThreeDeviceStage.astro'
+import TransformationLab from '../components/TransformationLab.astro'
 import FactsFAQWidget from '../components/FactsFAQWidget.astro'
 import CustomCursor from '../components/CustomCursor.astro'
 import SpotlightNav from '../components/SpotlightNav.astro'
@@ -101,6 +101,19 @@ import '../styles/global.scss'
       type="font/woff2"
       crossorigin="anonymous"
     />
+    <link
+      rel="preload"
+      href="/fonts/PlusJakartaSans-Variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&display=swap"
+      rel="stylesheet"
+    />
     <script is:inline>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
@@ -124,7 +137,7 @@ import '../styles/global.scss'
 
       <SWork />
 
-      <ThreeDeviceStage />
+      <TransformationLab />
 
       <ASeparator style="secondary" strings={['Four', 'Steps', 'Seven', 'Days']} />
 

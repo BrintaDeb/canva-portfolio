@@ -444,15 +444,15 @@ body.mode-scroll .slides-container {
 }
 
 #slide-03 .exp-category-title {
-  font-size: clamp(1.2rem, 1.9vw, 1.6rem);
-  margin-bottom: 16px;
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  margin-bottom: 12px;
   color: var(--text-main);
 }
 
 #slide-03 .exp-col {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: clamp(10px, 1.5vh, 15px);
 }
 
 #slide-03 .exp-agency {

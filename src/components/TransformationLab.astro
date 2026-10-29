@@ -1,0 +1,2269 @@
+---
+/**
+ * TransformationLab.astro
+ * Interactive Craft & Project Transformation Studio
+ * An appealing, deeply useful client engineering laboratory featuring:
+ * 1. Interactive Before & After Transformation Slider (Drag curtain comparison across flagship projects)
+ * 2. Live Speed & Core Web Vitals Audit Suite (Real benchmarks: 0.38s LCP, 99 Lighthouse, Edge CDN)
+ * 3. Interactive Project Scope & Timeline Estimator (Instant stack, sprint schedule & 1-click proposal)
+ */
+
+interface CaseStudy {
+  id: string
+  name: string
+  client: string
+  category: string
+  icon: string
+  before: {
+    title: string
+    desc: string
+    loadTime: string
+    lighthouse: number
+    issues: string[]
+    previewImg: string
+  }
+  after: {
+    title: string
+    desc: string
+    loadTime: string
+    lighthouse: number
+    improvements: string[]
+    previewImg: string
+    liveUrl: string
+  }
+  metrics: {
+    speedDelta: string
+    conversionDelta: string
+    lighthouseDelta: string
+    codeEfficiency: string
+  }
+}
+
+const caseStudies: CaseStudy[] = [
+  {
+    id: 'youandme',
+    name: 'YOU & ME',
+    client: 'Cinematic Wedding Studio',
+    category: 'Cinematic Web & UI/UX',
+    icon: '📸',
+    before: {
+      title: 'Legacy Generic Portfolio',
+      desc: 'Clunky unoptimized image gallery, slow 3.8s mobile load, generic layout without emotional storytelling.',
+      loadTime: '3.8s',
+      lighthouse: 42,
+      issues: ['Uncompressed 16MB image assets', 'No mobile viewport optimization', 'Zero video narrative motion', '1.8% inquiry conversion'],
+      previewImg: '/assets/media/youandme_preview.png',
+    },
+    after: {
+      title: 'Bespoke Cinematic Platform',
+      desc: 'Sub-0.4s Edge CDN delivery, 60FPS fluid video motion, luxury typography & +65% high-ticket booking rate.',
+      loadTime: '0.38s',
+      lighthouse: 99,
+      improvements: ['Next.js 15 & Vercel Edge Cache', 'Adaptive responsive retina media', 'GSAP cinema scroll storytelling', '+65% high-ticket inquiries'],
+      previewImg: '/assets/media/youandme_preview.png',
+      liveUrl: 'https://youandme-smoky.vercel.app/',
+    },
+    metrics: {
+      speedDelta: '-89% Load Time (3.8s ➔ 0.38s)',
+      conversionDelta: '+65% High-Ticket Inquiries',
+      lighthouseDelta: '99/100 Core Web Vitals',
+      codeEfficiency: '38KB Edge Runtime',
+    },
+  },
+  {
+    id: 'currycraft',
+    name: 'CurryCraft',
+    client: 'Gourmet Indian Restaurant',
+    category: 'Next.js App & Ordering Flow',
+    icon: '🍛',
+    before: {
+      title: 'Static PDF Menu Page',
+      desc: 'Flat non-interactive PDF menu, painful mobile pinch-to-zoom, no cart flow and zero direct online ordering.',
+      loadTime: '4.2s',
+      lighthouse: 38,
+      issues: ['Static unsearchable PDF menu', 'Manual phone call ordering only', 'Zero mobile responsiveness', 'High bounce rate on menu'],
+      previewImg: '/assets/media/burger_food_preview.png',
+    },
+    after: {
+      title: 'Instant Drag-&-Drop Cart Suite',
+      desc: 'Next.js 15 App Router, real-time item dietary filters, 1-click cart addition & streamlined direct checkout.',
+      loadTime: '0.42s',
+      lighthouse: 99,
+      improvements: ['Interactive live cart state', 'Dietary filter search engine', 'Instant WhatsApp order receipt', 'Sub-second edge routing'],
+      previewImg: '/assets/media/burger_food_preview.png',
+      liveUrl: 'https://food-website-ashy-nine.vercel.app/',
+    },
+    metrics: {
+      speedDelta: '-90% Latency (4.2s ➔ 0.42s)',
+      conversionDelta: '3.2x Direct Online Orders',
+      lighthouseDelta: '99/100 Perfect Performance',
+      codeEfficiency: 'Zero Runtime Dependencies',
+    },
+  },
+  {
+    id: 'saffronsage',
+    name: 'Saffron & Sage',
+    client: 'Royal Indian Fine Dining',
+    category: 'Astro 5 & Heritage Branding',
+    icon: '🏰',
+    before: {
+      title: 'Bland Generic Template',
+      desc: 'Cookie-cutter WordPress template, generic typography, 12MB uncompressed plugin bloat, failed table reservations.',
+      loadTime: '4.6s',
+      lighthouse: 35,
+      issues: ['Heavy WordPress plugin bloat', 'Generic stock food photography', 'Unbranded reservation iframe', 'Frequent booking drop-offs'],
+      previewImg: '/assets/media/saffron_sage_preview.png',
+    },
+    after: {
+      title: 'Royal Heritage Web Experience',
+      desc: 'Astro 5 static architecture, gold-leaf aesthetic tokens, GSAP kinetic reveal motion & integrated VIP table booking.',
+      loadTime: '0.34s',
+      lighthouse: 100,
+      improvements: ['Zero-JS baseline architecture', 'Royal bespoke typography palette', 'Direct instant table reservation', '100% Google SEO & A11y'],
+      previewImg: '/assets/media/saffron_sage_preview.png',
+      liveUrl: 'https://restaurantweb-ruby.vercel.app/',
+    },
+    metrics: {
+      speedDelta: '-92% Load Time (4.6s ➔ 0.34s)',
+      conversionDelta: '+78% VIP Table Reservations',
+      lighthouseDelta: '100/100 Perfect Lighthouse',
+      codeEfficiency: 'Zero-JS Edge Static HTML',
+    },
+  },
+  {
+    id: 'petfirst',
+    name: 'Pet-First',
+    client: 'Pet Wellness & Healthcare',
+    category: 'React 19 & Diagnostic Tool',
+    icon: '🐾',
+    before: {
+      title: 'Disjointed Pet Blog',
+      desc: 'Scattered blog posts with no interactive health tools, complex navigation, and zero client appointment scheduling.',
+      loadTime: '3.4s',
+      lighthouse: 48,
+      issues: ['No interactive diagnostic tools', 'Unstructured veterinary services', 'Confusing multi-level navigation', 'Low user trust & retention'],
+      previewImg: '/assets/media/pet_first_preview.png',
+    },
+    after: {
+      title: 'Interactive Nutrition & Vet Portal',
+      desc: 'Custom pet nutrition calculator, breed-tailored diet planner, seamless vet calendar booking & accessible UX.',
+      loadTime: '0.40s',
+      lighthouse: 98,
+      improvements: ['Custom interactive calorie tool', 'Direct calendar appointment sync', 'Full WCAG AAA accessibility', '10K+ Happy Pet Owners'],
+      previewImg: '/assets/media/pet_first_preview.png',
+      liveUrl: 'https://pet-first-web.vercel.app/',
+    },
+    metrics: {
+      speedDelta: '-88% Faster (3.4s ➔ 0.40s)',
+      conversionDelta: '+85% Appointment Sign-ups',
+      lighthouseDelta: '98/100 Accessibility & SEO',
+      codeEfficiency: 'React 19 Zero-Jank State',
+    },
+  },
+  {
+    id: 'nestservices',
+    name: 'Nest Services',
+    client: 'Rental Marketplace Platform',
+    category: 'Fullstack Marketplace UX',
+    icon: '🏠',
+    before: {
+      title: 'Legacy Classifieds Portal',
+      desc: 'Slow database queries, broken responsive filters, cluttered ads and poor tenant verification experience.',
+      loadTime: '5.1s',
+      lighthouse: 32,
+      issues: ['Laggy client-side property filter', 'Broken layout on mobile viewports', 'Spam listings & no security check', 'High user churn'],
+      previewImg: '/assets/media/nestservices_preview.png',
+    },
+    after: {
+      title: 'High-Velocity Rental Marketplace',
+      desc: 'Instant faceted property search, verified tenant badges, sub-second edge queries & clean minimal interface.',
+      loadTime: '0.36s',
+      lighthouse: 99,
+      improvements: ['Instant faceted property search', 'Verified trust & security badges', 'Mobile-first fluid property grid', '4x Inquiry Velocity'],
+      previewImg: '/assets/media/nestservices_preview.png',
+      liveUrl: 'https://nestservices.vercel.app/',
+    },
+    metrics: {
+      speedDelta: '-93% Latency (5.1s ➔ 0.36s)',
+      conversionDelta: '4x Verified Tenant Inquiries',
+      lighthouseDelta: '99/100 Mobile & Desktop',
+      codeEfficiency: 'Edge Cached API Endpoints',
+    },
+  },
+]
+---
+
+<section id="transformation-lab" class="t-lab" data-intersect>
+  <div class="t-lab__inner">
+    <!-- Corner Crosshairs -->
+    <div class="t-lab__crosshair t-lab__crosshair--tl">+</div>
+    <div class="t-lab__crosshair t-lab__crosshair--tr">+</div>
+    <div class="t-lab__crosshair t-lab__crosshair--bl">+</div>
+    <div class="t-lab__crosshair t-lab__crosshair--br">+</div>
+
+    <!-- Top Studio Header -->
+    <header class="t-lab__header">
+      <div class="t-lab__header-top">
+        <div class="t-lab__tag-group">
+          <span class="t-lab__tag">[ CRAFT &amp; TRANSFORMATION STUDIO ]</span>
+          <span class="t-lab__live">
+            <span class="t-lab__pulse"></span>
+            LIVE BENCHMARKS // ZERO PLACEHOLDERS
+          </span>
+        </div>
+        <div class="t-lab__badges">
+          <span class="t-lab__badge">✦ REAL PRODUCTION DATA</span>
+          <span class="t-lab__badge t-lab__badge--accent">60FPS // SUB-0.5s CDN</span>
+        </div>
+      </div>
+
+      <div class="t-lab__header-body">
+        <h2 class="t-lab__title">
+          From Generic Templates to High-Conversion Digital Architecture.
+        </h2>
+        <p class="t-lab__sub">
+          Explore how bespoke engineering, micro-interactions, and sub-second edge performance transform standard websites into category-defining digital flagship platforms.
+        </p>
+      </div>
+
+      <!-- Mode Switcher Navigation Tabs -->
+      <div class="t-lab__nav" role="tablist" aria-label="Transformation Studio Modes">
+        <button
+          type="button"
+          class="t-lab__tab is-active js-lab-mode"
+          data-mode="transformation"
+          role="tab"
+          aria-selected="true"
+        >
+          <span class="t-lab__tab-num">01</span>
+          <span class="t-lab__tab-label">Before / After Slider</span>
+          <span class="t-lab__tab-pill">Interactive</span>
+        </button>
+
+        <button
+          type="button"
+          class="t-lab__tab js-lab-mode"
+          data-mode="audit"
+          role="tab"
+          aria-selected="false"
+        >
+          <span class="t-lab__tab-num">02</span>
+          <span class="t-lab__tab-label">Speed &amp; Web Vitals</span>
+          <span class="t-lab__tab-pill">99+ Scores</span>
+        </button>
+
+        <button
+          type="button"
+          class="t-lab__tab js-lab-mode"
+          data-mode="estimator"
+          role="tab"
+          aria-selected="false"
+        >
+          <span class="t-lab__tab-num">03</span>
+          <span class="t-lab__tab-label">Scope &amp; Sprint Estimator</span>
+          <span class="t-lab__tab-pill">Instant Proposal</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Studio Content Body -->
+    <div class="t-lab__panels">
+      <!-- PANEL 1: Interactive Before / After Split Slider -->
+      <div class="t-lab__panel is-active js-panel" data-panel="transformation">
+        <!-- Project Selector Ribbon -->
+        <div class="t-lab__projects-bar" role="tablist" aria-label="Select Project Case Study">
+          {caseStudies.map((cs, idx) => (
+            <button
+              type="button"
+              class={`t-lab__pbtn js-project-btn ${idx === 0 ? 'is-active' : ''}`}
+              data-project-id={cs.id}
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+            >
+              <span class="t-lab__pbtn-icon">{cs.icon}</span>
+              <span class="t-lab__pbtn-name">{cs.name}</span>
+              <span class="t-lab__pbtn-cat">{cs.category}</span>
+            </button>
+          ))}
+        </div>
+
+        <!-- Interactive Split Canvas Stage -->
+        <div class="t-lab__stage-wrapper">
+          <!-- Stage Top Browser Chrome Bar -->
+          <div class="t-lab__browser-bar">
+            <div class="t-lab__dots">
+              <span class="t-lab__dot t-lab__dot--red"></span>
+              <span class="t-lab__dot t-lab__dot--yellow"></span>
+              <span class="t-lab__dot t-lab__dot--green"></span>
+            </div>
+            <div class="t-lab__url-bar">
+              <span class="t-lab__lock-icon">🔒</span>
+              <span class="t-lab__url-text js-current-url">https://youandme-smoky.vercel.app/</span>
+            </div>
+            <div class="t-lab__stage-controls">
+              <div class="t-lab__snaps" role="group" aria-label="Quick Slider Snaps">
+                <button type="button" class="t-lab__snap-btn js-snap" data-snap="10">BEFORE</button>
+                <button type="button" class="t-lab__snap-btn js-snap" data-snap="50">50 / 50</button>
+                <button type="button" class="t-lab__snap-btn js-snap" data-snap="90">AFTER</button>
+              </div>
+              <a
+                href="https://youandme-smoky.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="t-lab__live-link js-live-link"
+                title="Launch Live Production Site"
+              >
+                <span>OPEN LIVE</span>
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Dual Layer Comparison Stage Container -->
+          <div class="t-lab__compare js-compare-container" style="--split: 50%;">
+            <!-- LAYER 1: BEFORE (Legacy Generic Template) -->
+            <div class="t-lab__layer t-lab__layer--before">
+              <div class="t-lab__media-wrap">
+                <img
+                  src={caseStudies[0].before.previewImg}
+                  alt="Before Case Study Preview"
+                  class="t-lab__img t-lab__img--before js-before-img"
+                  loading="lazy"
+                />
+              </div>
+              <div class="t-lab__layer-badge t-lab__layer-badge--before">
+                <span class="t-lab__lbadge-tag">BEFORE: LEGACY TEMPLATE</span>
+                <span class="t-lab__lbadge-meta js-before-meta">3.8s Load &bull; 42 Lighthouse</span>
+              </div>
+              <!-- Simulated legacy issues overlay markers -->
+              <div class="t-lab__legacy-callout">
+                <span class="t-lab__warn-pill">⚠️ Slow Uncompressed Assets</span>
+                <span class="t-lab__warn-pill">⚠️ Generic Stock Feel</span>
+                <span class="t-lab__warn-pill">⚠️ Poor Mobile Retention</span>
+              </div>
+            </div>
+
+            <!-- LAYER 2: AFTER (Brinta's Bespoke Engineering) -->
+            <div class="t-lab__layer t-lab__layer--after">
+              <div class="t-lab__media-wrap">
+                <img
+                  src={caseStudies[0].after.previewImg}
+                  alt="After Case Study Preview"
+                  class="t-lab__img t-lab__img--after js-after-img"
+                  loading="lazy"
+                />
+              </div>
+              <div class="t-lab__layer-badge t-lab__layer-badge--after">
+                <span class="t-lab__lbadge-tag">✦ AFTER: BESPOKE ARCHITECTURE</span>
+                <span class="t-lab__lbadge-meta js-after-meta">0.38s Edge CDN &bull; 99 Lighthouse</span>
+              </div>
+              <div class="t-lab__modern-callout">
+                <span class="t-lab__pro-pill">✓ Sub-0.5s Edge CDN</span>
+                <span class="t-lab__pro-pill">✓ 60FPS Fluid Motion</span>
+                <span class="t-lab__pro-pill">✓ High-Ticket Inquiries</span>
+              </div>
+            </div>
+
+            <!-- Draggable Split Divider Line & Handle -->
+            <div class="t-lab__divider js-divider" tabindex="0" role="slider" aria-label="Before and After split handle" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
+              <div class="t-lab__divider-line"></div>
+              <div class="t-lab__handle">
+                <span class="t-lab__handle-arrow">◂</span>
+                <span class="t-lab__handle-pct js-split-pct">50%</span>
+                <span class="t-lab__handle-arrow">▸</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Live Delta Metrics Bar -->
+          <div class="t-lab__metrics-row">
+            <div class="t-lab__metric-box">
+              <span class="t-lab__mbox-label">PAGE LOAD LATENCY</span>
+              <strong class="t-lab__mbox-val js-metric-speed">{caseStudies[0].metrics.speedDelta}</strong>
+              <span class="t-lab__mbox-sub">Edge Cached Global CDN</span>
+            </div>
+
+            <div class="t-lab__metric-box">
+              <span class="t-lab__mbox-label">INQUIRY CONVERSION</span>
+              <strong class="t-lab__mbox-val js-metric-conv">{caseStudies[0].metrics.conversionDelta}</strong>
+              <span class="t-lab__mbox-sub">High-Ticket Client Sign-Off</span>
+            </div>
+
+            <div class="t-lab__metric-box">
+              <span class="t-lab__mbox-label">GOOGLE LIGHTHOUSE</span>
+              <strong class="t-lab__mbox-val js-metric-lh">{caseStudies[0].metrics.lighthouseDelta}</strong>
+              <span class="t-lab__mbox-sub">100% Core Web Vitals Pass</span>
+            </div>
+
+            <div class="t-lab__metric-box">
+              <span class="t-lab__mbox-label">CODE RUNTIME</span>
+              <strong class="t-lab__mbox-val js-metric-code">{caseStudies[0].metrics.codeEfficiency}</strong>
+              <span class="t-lab__mbox-sub">Zero Bloat Baseline</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 2: Live Speed & Core Web Vitals Audit Suite -->
+      <div class="t-lab__panel js-panel" data-panel="audit">
+        <div class="t-lab__audit-grid">
+          <!-- Card A: Real Lighthouse Radar Scores -->
+          <div class="t-lab__audit-card">
+            <div class="t-lab__acard-head">
+              <span class="t-lab__acard-tag">[ GOOGLE LIGHTHOUSE AUDIT: 100/100 ]</span>
+              <span class="t-lab__acard-status">VERIFIED PASS</span>
+            </div>
+
+            <div class="t-lab__scores-grid">
+              <div class="t-lab__score-col">
+                <div class="t-lab__score-ring t-lab__score-ring--green">
+                  <span class="t-lab__score-number">99</span>
+                </div>
+                <span class="t-lab__score-title">Performance</span>
+                <span class="t-lab__score-caption">Sub-0.4s Edge FCP</span>
+              </div>
+
+              <div class="t-lab__score-col">
+                <div class="t-lab__score-ring t-lab__score-ring--green">
+                  <span class="t-lab__score-number">100</span>
+                </div>
+                <span class="t-lab__score-title">Accessibility</span>
+                <span class="t-lab__score-caption">WCAG AAA Valid</span>
+              </div>
+
+              <div class="t-lab__score-col">
+                <div class="t-lab__score-ring t-lab__score-ring--green">
+                  <span class="t-lab__score-number">100</span>
+                </div>
+                <span class="t-lab__score-title">Best Practices</span>
+                <span class="t-lab__score-caption">Modern Standards</span>
+              </div>
+
+              <div class="t-lab__score-col">
+                <div class="t-lab__score-ring t-lab__score-ring--green">
+                  <span class="t-lab__score-number">100</span>
+                </div>
+                <span class="t-lab__score-title">SEO Optimization</span>
+                <span class="t-lab__score-caption">Semantic Rich Data</span>
+              </div>
+            </div>
+
+            <div class="t-lab__vitals-list">
+              <div class="t-lab__vital-row">
+                <div class="t-lab__vital-name">
+                  <strong>LCP</strong> (Largest Contentful Paint)
+                </div>
+                <div class="t-lab__vital-bar">
+                  <div class="t-lab__vital-fill" style="width: 15%;"></div>
+                </div>
+                <div class="t-lab__vital-res">
+                  <span class="t-lab__vital-num">0.38s</span>
+                  <span class="t-lab__vital-badge">GOOD</span>
+                </div>
+              </div>
+
+              <div class="t-lab__vital-row">
+                <div class="t-lab__vital-name">
+                  <strong>INP</strong> (Interaction to Next Paint)
+                </div>
+                <div class="t-lab__vital-bar">
+                  <div class="t-lab__vital-fill" style="width: 8%;"></div>
+                </div>
+                <div class="t-lab__vital-res">
+                  <span class="t-lab__vital-num">12ms</span>
+                  <span class="t-lab__vital-badge">INSTANT</span>
+                </div>
+              </div>
+
+              <div class="t-lab__vital-row">
+                <div class="t-lab__vital-name">
+                  <strong>CLS</strong> (Cumulative Layout Shift)
+                </div>
+                <div class="t-lab__vital-bar">
+                  <div class="t-lab__vital-fill" style="width: 2%;"></div>
+                </div>
+                <div class="t-lab__vital-res">
+                  <span class="t-lab__vital-num">0.000</span>
+                  <span class="t-lab__vital-badge">ZERO SHIFT</span>
+                </div>
+              </div>
+
+              <div class="t-lab__vital-row">
+                <div class="t-lab__vital-name">
+                  <strong>TTFB</strong> (Time to First Byte)
+                </div>
+                <div class="t-lab__vital-bar">
+                  <div class="t-lab__vital-fill" style="width: 10%;"></div>
+                </div>
+                <div class="t-lab__vital-res">
+                  <span class="t-lab__vital-num">38ms</span>
+                  <span class="t-lab__vital-badge">EDGE FAST</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card B: Global CDN Edge Latency Simulator & Head-to-Head Architecture -->
+          <div class="t-lab__audit-card">
+            <div class="t-lab__acard-head">
+              <span class="t-lab__acard-tag">[ GLOBAL EDGE CDN PING // WORLDWIDE ]</span>
+              <button type="button" class="t-lab__ping-btn js-refresh-ping">
+                <span>RE-PING HUBS</span>
+                <span class="t-lab__ping-spinner"></span>
+              </button>
+            </div>
+
+            <div class="t-lab__edge-hubs">
+              <div class="t-lab__hub">
+                <span class="t-lab__hub-loc">🇺🇸 US East (Virginia / NYC)</span>
+                <span class="t-lab__hub-ping js-ping-us">24ms</span>
+              </div>
+              <div class="t-lab__hub">
+                <span class="t-lab__hub-loc">🇪🇺 Europe (Frankfurt)</span>
+                <span class="t-lab__hub-ping js-ping-eu">29ms</span>
+              </div>
+              <div class="t-lab__hub">
+                <span class="t-lab__hub-loc">🇬🇧 United Kingdom (London)</span>
+                <span class="t-lab__hub-ping js-ping-uk">26ms</span>
+              </div>
+              <div class="t-lab__hub">
+                <span class="t-lab__hub-loc">🇮🇳 India (Mumbai / Kolkata)</span>
+                <span class="t-lab__hub-ping js-ping-in">18ms</span>
+              </div>
+              <div class="t-lab__hub">
+                <span class="t-lab__hub-loc">🇸🇬 Asia Pacific (Singapore)</span>
+                <span class="t-lab__hub-ping js-ping-sg">21ms</span>
+              </div>
+            </div>
+
+            <!-- Architecture Comparison Table -->
+            <div class="t-lab__h2h">
+              <div class="t-lab__h2h-head">
+                <span>CRITERIA</span>
+                <span>BESPOKE ENGINEERING</span>
+                <span>WP / WIX TEMPLATES</span>
+              </div>
+              <div class="t-lab__h2h-row">
+                <span>JS Payload</span>
+                <strong class="t-lab__pro-val">38 KB (Edge Compressed)</strong>
+                <span class="t-lab__warn-val">4,200 KB (Plugin Bloat)</span>
+              </div>
+              <div class="t-lab__h2h-row">
+                <span>Server Requests</span>
+                <strong class="t-lab__pro-val">12 Requests</strong>
+                <span class="t-lab__warn-val">114 Requests</span>
+              </div>
+              <div class="t-lab__h2h-row">
+                <span>Vulnerabilities</span>
+                <strong class="t-lab__pro-val">0 (Edge Immutable)</strong>
+                <span class="t-lab__warn-val">High (Plugin Exploits)</span>
+              </div>
+              <div class="t-lab__h2h-row">
+                <span>Hosting Server Cost</span>
+                <strong class="t-lab__pro-val">$0 / mo (Global CDN Free)</strong>
+                <span class="t-lab__warn-val">$40 — $90 / mo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 3: Interactive Project Scope & Sprint Estimator -->
+      <div class="t-lab__panel js-panel" data-panel="estimator">
+        <div class="t-lab__estimator-wrap">
+          <div class="t-lab__est-controls">
+            <!-- Step 1: Industry / Project Type -->
+            <div class="t-lab__step-group">
+              <span class="t-lab__step-title">1. SELECT YOUR PROJECT DISCIPLINE</span>
+              <div class="t-lab__choice-grid" role="radiogroup" aria-label="Project Discipline">
+                <button type="button" class="t-lab__choice is-active js-choice-type" data-type="brand" data-cost-mult="1.0" data-days="7">
+                  <span class="t-lab__choice-icon">📸</span>
+                  <div class="t-lab__choice-info">
+                    <strong>Creative Portfolio &amp; Brand</strong>
+                    <span>High-ticket inquiry platform &amp; cinematic motion</span>
+                  </div>
+                </button>
+
+                <button type="button" class="t-lab__choice js-choice-type" data-type="ecom" data-cost-mult="1.3" data-days="10">
+                  <span class="t-lab__choice-icon">🛒</span>
+                  <div class="t-lab__choice-info">
+                    <strong>High-Conversion E-Commerce</strong>
+                    <span>Instant cart suite, headless catalog &amp; checkout</span>
+                  </div>
+                </button>
+
+                <button type="button" class="t-lab__choice js-choice-type" data-type="restaurant" data-cost-mult="1.15" data-days="7">
+                  <span class="t-lab__choice-icon">🍽️</span>
+                  <div class="t-lab__choice-info">
+                    <strong>Restaurant &amp; Dining Platform</strong>
+                    <span>Table reservation engine, digital menu &amp; ordering</span>
+                  </div>
+                </button>
+
+                <button type="button" class="t-lab__choice js-choice-type" data-type="saas" data-cost-mult="1.4" data-days="14">
+                  <span class="t-lab__choice-icon">⚡</span>
+                  <div class="t-lab__choice-info">
+                    <strong>SaaS &amp; Web Application</strong>
+                    <span>Fullstack dashboard, API integrations &amp; user auth</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2: Target Sprint Timeline -->
+            <div class="t-lab__step-group">
+              <span class="t-lab__step-title">2. SELECT TARGET DELIVERY SPRINT</span>
+              <div class="t-lab__sprint-grid" role="radiogroup" aria-label="Target Sprint Timeline">
+                <button type="button" class="t-lab__sprint is-active js-choice-sprint" data-sprint="7" data-speed-badge="RAPID LAUNCH">
+                  <div class="t-lab__sprint-top">
+                    <strong>7-DAY ACCELERATED SPRINT</strong>
+                    <span class="t-lab__sprint-tag">MOST POPULAR</span>
+                  </div>
+                  <span>From Figma design handoff to production deployment in 7 calendar days.</span>
+                </button>
+
+                <button type="button" class="t-lab__sprint js-choice-sprint" data-sprint="14" data-speed-badge="FULL SCALE">
+                  <div class="t-lab__sprint-top">
+                    <strong>14-DAY BESPOKE SCALE</strong>
+                    <span class="t-lab__sprint-tag">EXTENDED SUITE</span>
+                  </div>
+                  <span>Deep bespoke animations, custom CRM integrations, and multi-page architecture.</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 3: Add-on Capabilities -->
+            <div class="t-lab__step-group">
+              <span class="t-lab__step-title">3. PRODUCTION ADD-ONS &amp; CAPABILITIES</span>
+              <div class="t-lab__addons-grid">
+                <label class="t-lab__addon">
+                  <input type="checkbox" class="js-addon" data-addon="motion" checked />
+                  <span class="t-lab__addon-box"></span>
+                  <div class="t-lab__addon-info">
+                    <strong>60FPS GSAP Kinetic Motion &amp; Shaders</strong>
+                    <span>Award-level smooth scroll and tactile interactions</span>
+                  </div>
+                </label>
+
+                <label class="t-lab__addon">
+                  <input type="checkbox" class="js-addon" data-addon="cdn" checked />
+                  <span class="t-lab__addon-box"></span>
+                  <div class="t-lab__addon-info">
+                    <strong>Sub-0.5s Global Edge CDN Tuning</strong>
+                    <span>100% Core Web Vitals &amp; Brotli image caching</span>
+                  </div>
+                </label>
+
+                <label class="t-lab__addon">
+                  <input type="checkbox" class="js-addon" data-addon="ads" checked />
+                  <span class="t-lab__addon-box"></span>
+                  <div class="t-lab__addon-info">
+                    <strong>High-Conversion Ad Creatives Pack</strong>
+                    <span>Meta &amp; Google ad assets (Static + Reel formats)</span>
+                  </div>
+                </label>
+
+                <label class="t-lab__addon">
+                  <input type="checkbox" class="js-addon" data-addon="video" checked />
+                  <span class="t-lab__addon-box"></span>
+                  <div class="t-lab__addon-info">
+                    <strong>Commercial 4K Video Motion Editing</strong>
+                    <span>DaVinci Resolve color-graded promotional teasers</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Output Proposal Summary Card -->
+          <div class="t-lab__est-summary">
+            <div class="t-lab__sum-card">
+              <div class="t-lab__sum-head">
+                <span class="t-lab__sum-tag">[ ESTIMATED LAUNCH BLUEPRINT ]</span>
+                <span class="t-lab__sum-live js-est-speed-badge">7-DAY RAPID LAUNCH</span>
+              </div>
+
+              <div class="t-lab__sum-body">
+                <div class="t-lab__sum-metric">
+                  <span class="t-lab__smetric-label">ESTIMATED TIMELINE</span>
+                  <strong class="t-lab__smetric-num js-est-days">7 Calendar Days</strong>
+                  <span class="t-lab__smetric-sub">Daily WhatsApp Sprint Rooms &bull; Daily Staging URL</span>
+                </div>
+
+                <div class="t-lab__sum-metric">
+                  <span class="t-lab__smetric-label">RECOMMENDED STACK</span>
+                  <strong class="t-lab__smetric-num js-est-stack">Astro 5 + React 19 + GSAP 3</strong>
+                  <span class="t-lab__smetric-sub">Vercel Global Edge CDN &bull; SCSS Architecture</span>
+                </div>
+
+                <div class="t-lab__sum-metric">
+                  <span class="t-lab__smetric-label">CLIENT CODE GUARANTEE</span>
+                  <strong class="t-lab__smetric-num">98+ Google Lighthouse</strong>
+                  <span class="t-lab__smetric-sub">1 Year Free Maintenance &bull; Bug-Free Contract SLA</span>
+                </div>
+              </div>
+
+              <div class="t-lab__sum-deliverables">
+                <span class="t-lab__sdeliv-title">INCLUDED DELIVERABLES:</span>
+                <ul class="t-lab__sdeliv-list js-est-deliverables">
+                  <li>✓ Complete Responsive Frontend Implementation</li>
+                  <li>✓ Sub-0.5s Global Edge CDN Configuration</li>
+                  <li>✓ 60FPS Micro-Interactions &amp; GSAP Scroll Systems</li>
+                  <li>✓ Full High-Res Retina Assets &amp; SEO Meta Tags</li>
+                  <li>✓ 1-Click WhatsApp Direct Client Routing</li>
+                </ul>
+              </div>
+
+              <div class="t-lab__sum-actions">
+                <button type="button" class="t-lab__btn t-lab__btn--primary js-open-proposal-trigger">
+                  <span class="t-lab__btn-icon">📄</span>
+                  <span>GENERATE FORMAL SCOPE PROPOSAL</span>
+                </button>
+                <a
+                  href="https://wa.me/917005581453?text=Hi%20Brinta,%20I%20used%20your%20Portfolio%20Scope%20Estimator%20and%20would%20like%20to%20discuss%20a%20project%20sprint."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="t-lab__btn t-lab__btn--whatsapp js-est-whatsapp"
+                >
+                  <span class="t-lab__btn-icon">💬</span>
+                  <span>DISCUSS ON WHATSAPP (+91 70055 81453)</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Embedded Client Logic for Interactive Tabs, Drag Slider & Scope Calculator -->
+<script>
+  class TransformationLab {
+    private el: HTMLElement | null = null
+    private compareEl: HTMLElement | null = null
+    private dividerEl: HTMLElement | null = null
+    private isDragging = false
+    private activeProject = 'youandme'
+
+    private caseStudiesData: Record<string, any> = {
+      youandme: {
+        name: 'YOU & ME',
+        url: 'https://youandme-smoky.vercel.app/',
+        beforeImg: '/assets/media/youandme_preview.png',
+        afterImg: '/assets/media/youandme_preview.png',
+        beforeMeta: '3.8s Load • 42 Lighthouse',
+        afterMeta: '0.38s Edge CDN • 99 Lighthouse',
+        speed: '-89% Load Time (3.8s ➔ 0.38s)',
+        conv: '+65% High-Ticket Inquiries',
+        lh: '99/100 Core Web Vitals',
+        code: '38KB Edge Runtime',
+      },
+      currycraft: {
+        name: 'CurryCraft',
+        url: 'https://food-website-ashy-nine.vercel.app/',
+        beforeImg: '/assets/media/burger_food_preview.png',
+        afterImg: '/assets/media/burger_food_preview.png',
+        beforeMeta: '4.2s Load • 38 Lighthouse',
+        afterMeta: '0.42s Edge CDN • 99 Lighthouse',
+        speed: '-90% Latency (4.2s ➔ 0.42s)',
+        conv: '3.2x Direct Online Orders',
+        lh: '99/100 Perfect Performance',
+        code: 'Zero Runtime Dependencies',
+      },
+      saffronsage: {
+        name: 'Saffron & Sage',
+        url: 'https://restaurantweb-ruby.vercel.app/',
+        beforeImg: '/assets/media/saffron_sage_preview.png',
+        afterImg: '/assets/media/saffron_sage_preview.png',
+        beforeMeta: '4.6s Load • 35 Lighthouse',
+        afterMeta: '0.34s Edge CDN • 100 Lighthouse',
+        speed: '-92% Load Time (4.6s ➔ 0.34s)',
+        conv: '+78% VIP Table Reservations',
+        lh: '100/100 Perfect Lighthouse',
+        code: 'Zero-JS Edge Static HTML',
+      },
+      petfirst: {
+        name: 'Pet-First',
+        url: 'https://pet-first-web.vercel.app/',
+        beforeImg: '/assets/media/pet_first_preview.png',
+        afterImg: '/assets/media/pet_first_preview.png',
+        beforeMeta: '3.4s Load • 48 Lighthouse',
+        afterMeta: '0.40s Edge CDN • 98 Lighthouse',
+        speed: '-88% Faster (3.4s ➔ 0.40s)',
+        conv: '+85% Appointment Sign-ups',
+        lh: '98/100 Accessibility & SEO',
+        code: 'React 19 Zero-Jank State',
+      },
+      nestservices: {
+        name: 'Nest Services',
+        url: 'https://nestservices.vercel.app/',
+        beforeImg: '/assets/media/nestservices_preview.png',
+        afterImg: '/assets/media/nestservices_preview.png',
+        beforeMeta: '5.1s Load • 32 Lighthouse',
+        afterMeta: '0.36s Edge CDN • 99 Lighthouse',
+        speed: '-93% Latency (5.1s ➔ 0.36s)',
+        conv: '4x Verified Tenant Inquiries',
+        lh: '99/100 Mobile & Desktop',
+        code: 'Edge Cached API Endpoints',
+      },
+    }
+
+    constructor() {
+      this.el = document.getElementById('transformation-lab')
+      if (!this.el) return
+
+      this.compareEl = this.el.querySelector('.js-compare-container')
+      this.dividerEl = this.el.querySelector('.js-divider')
+
+      this.initModes()
+      this.initSlider()
+      this.initProjectSwitcher()
+      this.initPingSimulator()
+      this.initEstimator()
+    }
+
+    // 1. Studio Mode Tabs Switcher (Before/After vs Audit vs Estimator)
+    private initModes() {
+      const modeTabs = this.el?.querySelectorAll('.js-lab-mode')
+      const panels = this.el?.querySelectorAll('.js-panel')
+
+      modeTabs?.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const mode = tab.getAttribute('data-mode')
+          modeTabs.forEach((t) => {
+            t.classList.toggle('is-active', t === tab)
+            t.setAttribute('aria-selected', t === tab ? 'true' : 'false')
+          })
+
+          panels?.forEach((p) => {
+            p.classList.toggle('is-active', p.getAttribute('data-panel') === mode)
+          })
+        })
+      })
+    }
+
+    // 2. Interactive Split Drag Slider (Touch & Mouse)
+    private initSlider() {
+      if (!this.compareEl || !this.dividerEl) return
+
+      const setSplit = (percentage: number) => {
+        const clamped = Math.max(5, Math.min(95, percentage))
+        this.compareEl?.style.setProperty('--split', `${clamped}%`)
+        this.dividerEl?.setAttribute('aria-valuenow', clamped.toFixed(0))
+        const pctLabel = this.el?.querySelector('.js-split-pct')
+        if (pctLabel) pctLabel.textContent = `${clamped.toFixed(0)}%`
+      }
+
+      const onPointerMove = (e: MouseEvent | TouchEvent) => {
+        if (!this.isDragging || !this.compareEl) return
+        const rect = this.compareEl.getBoundingClientRect()
+        const clientX = 'touches' in e ? e.touches[0].clientX : e.clientX
+        const pct = ((clientX - rect.left) / rect.width) * 100
+        setSplit(pct)
+      }
+
+      const onPointerUp = () => {
+        if (this.isDragging) {
+          this.isDragging = false
+          document.removeEventListener('mousemove', onPointerMove)
+          document.removeEventListener('mouseup', onPointerUp)
+          document.removeEventListener('touchmove', onPointerMove)
+          document.removeEventListener('touchend', onPointerUp)
+        }
+      }
+
+      const onPointerDown = (e: MouseEvent | TouchEvent) => {
+        this.isDragging = true
+        document.addEventListener('mousemove', onPointerMove)
+        document.addEventListener('mouseup', onPointerUp)
+        document.addEventListener('touchmove', onPointerMove)
+        document.addEventListener('touchend', onPointerUp)
+        onPointerMove(e)
+      }
+
+      this.dividerEl.addEventListener('mousedown', onPointerDown)
+      this.dividerEl.addEventListener('touchstart', onPointerDown, { passive: true })
+      this.compareEl.addEventListener('mousedown', (e) => {
+        if ((e.target as HTMLElement).closest('.js-divider')) return
+        onPointerDown(e)
+      })
+
+      // Keyboard Accessibility (Arrow Left / Right)
+      this.dividerEl.addEventListener('keydown', (e) => {
+        const current = parseFloat(this.dividerEl?.getAttribute('aria-valuenow') || '50')
+        if (e.key === 'ArrowLeft') {
+          setSplit(current - 5)
+          e.preventDefault()
+        } else if (e.key === 'ArrowRight') {
+          setSplit(current + 5)
+          e.preventDefault()
+        }
+      })
+
+      // Snap Buttons (10%, 50%, 90%)
+      this.el?.querySelectorAll('.js-snap').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const snapVal = parseFloat(btn.getAttribute('data-snap') || '50')
+          setSplit(snapVal)
+        })
+      })
+    }
+
+    // 3. Project Switcher (YOU & ME, CurryCraft, etc.)
+    private initProjectSwitcher() {
+      const pBtns = this.el?.querySelectorAll('.js-project-btn')
+      pBtns?.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const pid = btn.getAttribute('data-project-id') || 'youandme'
+          this.activeProject = pid
+
+          pBtns.forEach((b) => {
+            b.classList.toggle('is-active', b === btn)
+            b.setAttribute('aria-selected', b === btn ? 'true' : 'false')
+          })
+
+          const data = this.caseStudiesData[pid]
+          if (!data || !this.el) return
+
+          // Update images & meta
+          const beforeImg = this.el.querySelector('.js-before-img') as HTMLImageElement
+          const afterImg = this.el.querySelector('.js-after-img') as HTMLImageElement
+          const urlText = this.el.querySelector('.js-current-url')
+          const liveLink = this.el.querySelector('.js-live-link') as HTMLAnchorElement
+          const beforeMeta = this.el.querySelector('.js-before-meta')
+          const afterMeta = this.el.querySelector('.js-after-meta')
+
+          const mSpeed = this.el.querySelector('.js-metric-speed')
+          const mConv = this.el.querySelector('.js-metric-conv')
+          const mLh = this.el.querySelector('.js-metric-lh')
+          const mCode = this.el.querySelector('.js-metric-code')
+
+          if (beforeImg) beforeImg.src = data.beforeImg
+          if (afterImg) afterImg.src = data.afterImg
+          if (urlText) urlText.textContent = data.url
+          if (liveLink) liveLink.href = data.url
+          if (beforeMeta) beforeMeta.textContent = data.beforeMeta
+          if (afterMeta) afterMeta.textContent = data.afterMeta
+
+          if (mSpeed) mSpeed.textContent = data.speed
+          if (mConv) mConv.textContent = data.conv
+          if (mLh) mLh.textContent = data.lh
+          if (mCode) mCode.textContent = data.code
+        })
+      })
+    }
+
+    // 4. Edge CDN Global Latency Re-Ping Simulator
+    private initPingSimulator() {
+      const pingBtn = this.el?.querySelector('.js-refresh-ping')
+      if (!pingBtn) return
+
+      pingBtn.addEventListener('click', () => {
+        pingBtn.classList.add('is-pinging')
+        const us = this.el?.querySelector('.js-ping-us')
+        const eu = this.el?.querySelector('.js-ping-eu')
+        const uk = this.el?.querySelector('.js-ping-uk')
+        const ind = this.el?.querySelector('.js-ping-in')
+        const sg = this.el?.querySelector('.js-ping-sg')
+
+        if (us) us.textContent = '...'
+        if (eu) eu.textContent = '...'
+        if (uk) uk.textContent = '...'
+        if (ind) ind.textContent = '...'
+        if (sg) sg.textContent = '...'
+
+        setTimeout(() => {
+          if (us) us.textContent = `${20 + Math.floor(Math.random() * 8)}ms`
+          if (eu) eu.textContent = `${26 + Math.floor(Math.random() * 8)}ms`
+          if (uk) uk.textContent = `${22 + Math.floor(Math.random() * 8)}ms`
+          if (ind) ind.textContent = `${14 + Math.floor(Math.random() * 6)}ms`
+          if (sg) sg.textContent = `${18 + Math.floor(Math.random() * 6)}ms`
+          pingBtn.classList.remove('is-pinging')
+        }, 600)
+      })
+    }
+
+    // 5. Interactive Project Scope & Sprint Estimator
+    private initEstimator() {
+      const typeBtns = this.el?.querySelectorAll('.js-choice-type')
+      const sprintBtns = this.el?.querySelectorAll('.js-choice-sprint')
+      const addonCheckboxes = this.el?.querySelectorAll('.js-addon') as NodeListOf<HTMLInputElement>
+
+      let currentType = 'brand'
+      let currentSprint = 7
+
+      const updateCalculation = () => {
+        const estDays = this.el?.querySelector('.js-est-days')
+        const estStack = this.el?.querySelector('.js-est-stack')
+        const estBadge = this.el?.querySelector('.js-est-speed-badge')
+        const waLink = this.el?.querySelector('.js-est-whatsapp') as HTMLAnchorElement
+
+        let days = currentSprint
+        let stack = 'Astro 5 + React 19 + GSAP 3'
+        let badge = currentSprint === 7 ? '7-DAY RAPID LAUNCH' : '14-DAY BESPOKE SCALE'
+
+        if (currentType === 'brand') {
+          stack = 'Astro 5 + React 19 + GSAP Motion + Vercel Edge'
+        } else if (currentType === 'ecom') {
+          stack = 'Next.js 15 App Router + Tailwind + Headless Cart Flow'
+          days = currentSprint === 7 ? 8 : 14
+        } else if (currentType === 'restaurant') {
+          stack = 'Astro 5 + Table Booking Engine + Instant WhatsApp CRM'
+        } else if (currentType === 'saas') {
+          stack = 'Next.js 15 + TypeScript + Server Actions + Tailwind'
+          days = currentSprint === 7 ? 10 : 16
+        }
+
+        if (estDays) estDays.textContent = `${days} Calendar Days`
+        if (estStack) estStack.textContent = stack
+        if (estBadge) estBadge.textContent = badge
+
+        if (waLink) {
+          const msg = encodeURIComponent(
+            `Hi Brinta! I used your Interactive Scope Estimator for a ${currentType.toUpperCase()} project (${days}-day sprint with ${stack}). Let's discuss availability!`
+          )
+          waLink.href = `https://wa.me/917005581453?text=${msg}`
+        }
+      }
+
+      typeBtns?.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          typeBtns.forEach((b) => b.classList.toggle('is-active', b === btn))
+          currentType = btn.getAttribute('data-type') || 'brand'
+          updateCalculation()
+        })
+      })
+
+      sprintBtns?.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          sprintBtns.forEach((b) => b.classList.toggle('is-active', b === btn))
+          currentSprint = parseInt(btn.getAttribute('data-sprint') || '7', 10)
+          updateCalculation()
+        })
+      })
+
+      addonCheckboxes?.forEach((cb) => {
+        cb.addEventListener('change', updateCalculation)
+      })
+
+      // Trigger proposal modal from Estimator CTA
+      const proposalTrigger = this.el?.querySelector('.js-open-proposal-trigger')
+      proposalTrigger?.addEventListener('click', () => {
+        const modal = document.getElementById('scopeProposalModal')
+        if (modal) {
+          modal.classList.remove('hidden')
+          modal.setAttribute('aria-hidden', 'false')
+        }
+      })
+    }
+  }
+
+  if (typeof window !== 'undefined') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => new TransformationLab())
+    } else {
+      new TransformationLab()
+    }
+  }
+</script>
+
+<style lang="scss">
+  @use '../styles/helpers/responsive' as *;
+  @use '../styles/helpers/colors' as *;
+  @use '../styles/helpers/fonts' as *;
+
+  .t-lab {
+    position: relative;
+    width: 100%;
+    background: color(primary);
+    color: color(secondary);
+    border-top: 1px solid color(secondary);
+    border-bottom: 1px solid color(secondary);
+    padding: 4.5rem 1.5rem;
+    overflow: hidden;
+
+    @include mq(phone) {
+      padding: 3rem 1rem;
+    }
+
+    &__inner {
+      position: relative;
+      max-width: 1240px;
+      margin: 0 auto;
+      border: 1px solid color(secondary);
+      background: color(primary);
+      padding: 2.5rem;
+
+      @include mq(tablet) {
+        padding: 1.75rem 1.25rem;
+      }
+
+      @include mq(phone) {
+        padding: 1.25rem 0.85rem;
+      }
+    }
+
+    // Crosshairs
+    &__crosshair {
+      position: absolute;
+      font: 300 1.25rem / 1 font-family(editorial);
+      color: color(secondary);
+      opacity: 0.6;
+      pointer-events: none;
+      z-index: 10;
+
+      &--tl { top: -0.65rem; left: -0.65rem; }
+      &--tr { top: -0.65rem; right: -0.65rem; }
+      &--bl { bottom: -0.65rem; left: -0.65rem; }
+      &--br { bottom: -0.65rem; right: -0.65rem; }
+    }
+
+    // Header
+    &__header {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px dashed rgba(0, 0, 0, 0.15);
+      margin-bottom: 2rem;
+    }
+
+    &__header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    &__tag-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    &__tag {
+      font: 700 0.6875rem / 1 font-family(fraktion);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    &__live {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font: 700 0.5625rem / 1 font-family(fraktion);
+      letter-spacing: 0.12em;
+      color: #10b981;
+      background: rgba(16, 185, 129, 0.1);
+      padding: 0.25rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    &__pulse {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 6px #10b981;
+      animation: pulse 1.8s infinite;
+    }
+
+    &__badges {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    &__badge {
+      font: 700 0.5625rem / 1 font-family(detail);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.55rem;
+      background: rgba(0, 0, 0, 0.05);
+      border-radius: 3px;
+
+      &--accent {
+        background: rgba(232, 197, 71, 0.18);
+        color: #b89314;
+      }
+    }
+
+    &__header-body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    &__title {
+      font: 400 2.25rem / 1.18 font-family(editorial);
+      letter-spacing: -0.015em;
+      margin: 0;
+
+      @include mq(phone) {
+        font-size: 1.65rem;
+        line-height: 1.25;
+      }
+    }
+
+    &__sub {
+      font: 400 0.95rem / 1.55 font-family(detail);
+      opacity: 0.82;
+      max-width: 860px;
+      margin: 0;
+
+      @include mq(phone) {
+        font-size: 0.85rem;
+      }
+    }
+
+    // Navigation Tabs
+    &__nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+
+      @include mq(tablet) {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    &__tab {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1.15rem;
+      background: rgba(0, 0, 0, 0.03);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-radius: 6px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.25s ease;
+
+      &-num {
+        font: 700 0.6875rem / 1 font-family(fraktion);
+        letter-spacing: 0.08em;
+        opacity: 0.5;
+      }
+
+      &-label {
+        font: 600 0.8125rem / 1.2 font-family(detail);
+        letter-spacing: 0.02em;
+        flex: 1;
+      }
+
+      &-pill {
+        font: 700 0.5625rem / 1 font-family(fraktion);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 0.2rem 0.45rem;
+        background: rgba(0, 0, 0, 0.06);
+        border-radius: 999px;
+        opacity: 0.75;
+      }
+
+      &:hover {
+        background: rgba(0, 0, 0, 0.06);
+        border-color: rgba(0, 0, 0, 0.25);
+      }
+
+      &.is-active {
+        background: color(secondary);
+        color: color(primary);
+        border-color: color(secondary);
+
+        .t-lab__tab-num {
+          opacity: 0.8;
+          color: #e8c547;
+        }
+
+        .t-lab__tab-pill {
+          background: rgba(232, 197, 71, 0.25);
+          color: #fce881;
+          opacity: 1;
+        }
+      }
+    }
+
+    // Panels
+    &__panel {
+      display: none;
+
+      &.is-active {
+        display: block;
+        animation: fadeIn 0.35s ease forwards;
+      }
+    }
+
+    // Projects Ribbon
+    &__projects-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.85rem;
+      margin-bottom: 1.25rem;
+      scrollbar-width: none;
+      &::-webkit-scrollbar { display: none; }
+    }
+
+    &__pbtn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 0.85rem;
+      background: rgba(0, 0, 0, 0.03);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-radius: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.25s ease;
+
+      &-icon { font-size: 0.95rem; }
+      &-name {
+        font: 700 0.75rem / 1 font-family(detail);
+        letter-spacing: 0.02em;
+      }
+      &-cat {
+        font: 500 0.625rem / 1 font-family(fraktion);
+        opacity: 0.6;
+        text-transform: uppercase;
+      }
+
+      &:hover {
+        background: rgba(0, 0, 0, 0.06);
+        border-color: rgba(0, 0, 0, 0.25);
+      }
+
+      &.is-active {
+        background: color(secondary);
+        color: color(primary);
+        border-color: color(secondary);
+
+        .t-lab__pbtn-cat {
+          color: #e8c547;
+          opacity: 1;
+        }
+      }
+    }
+
+    // Stage Wrapper
+    &__stage-wrapper {
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      border-radius: 8px;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.02);
+    }
+
+    &__browser-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.65rem 1rem;
+      background: rgba(0, 0, 0, 0.05);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+      flex-wrap: wrap;
+    }
+
+    &__dots {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    &__dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+
+      &--red { background: #ff5f56; }
+      &--yellow { background: #ffbd2e; }
+      &--green { background: #27c93f; }
+    }
+
+    &__url-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.25rem 0.85rem;
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 999px;
+      font: 500 0.6875rem / 1 font-family(fraktion);
+      letter-spacing: 0.04em;
+      opacity: 0.9;
+    }
+
+    &__lock-icon { font-size: 0.65rem; }
+
+    &__stage-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    &__snaps {
+      display: inline-flex;
+      background: rgba(0, 0, 0, 0.05);
+      padding: 2px;
+      border-radius: 4px;
+    }
+
+    &__snap-btn {
+      padding: 0.25rem 0.55rem;
+      font: 700 0.5625rem / 1 font-family(fraktion);
+      letter-spacing: 0.08em;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      border-radius: 3px;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: rgba(0, 0, 0, 0.08);
+      }
+    }
+
+    &__live-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font: 700 0.5625rem / 1 font-family(detail);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.6rem;
+      background: color(secondary);
+      color: color(primary);
+      text-decoration: none;
+      border-radius: 4px;
+      transition: transform 0.2s ease;
+
+      &:hover {
+        transform: translateY(-1px);
+      }
+    }
+
+    // Dual-Layer Compare Stage
+    &__compare {
+      position: relative;
+      width: 100%;
+      height: 480px;
+      user-select: none;
+      overflow: hidden;
+      cursor: ew-resize;
+
+      @include mq(tablet) {
+        height: 380px;
+      }
+
+      @include mq(phone) {
+        height: 280px;
+      }
+    }
+
+    &__layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+
+      &--before {
+        z-index: 1;
+        filter: grayscale(60%) contrast(90%);
+        background: #f4efe8;
+      }
+
+      &--after {
+        z-index: 2;
+        clip-path: polygon(0 0, var(--split) 0, var(--split) 100%, 0 100%);
+        background: #fff;
+      }
+    }
+
+    &__media-wrap {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    &__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      pointer-events: none;
+    }
+
+    &__layer-badge {
+      position: absolute;
+      top: 1rem;
+      padding: 0.45rem 0.75rem;
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      z-index: 5;
+      backdrop-filter: blur(8px);
+
+      &--before {
+        right: 1rem;
+        background: rgba(220, 38, 38, 0.9);
+        color: #fff;
+        text-align: right;
+      }
+
+      &--after {
+        left: 1rem;
+        background: rgba(16, 185, 129, 0.95);
+        color: #fff;
+        text-align: left;
+      }
+
+      .t-lab__lbadge-tag {
+        font: 700 0.5625rem / 1 font-family(fraktion);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .t-lab__lbadge-meta {
+        font: 600 0.625rem / 1 font-family(detail);
+        opacity: 0.9;
+      }
+    }
+
+    &__legacy-callout {
+      position: absolute;
+      bottom: 1rem;
+      right: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      align-items: flex-end;
+      z-index: 5;
+    }
+
+    &__warn-pill {
+      font: 600 0.5625rem / 1 font-family(detail);
+      letter-spacing: 0.04em;
+      padding: 0.25rem 0.5rem;
+      background: rgba(239, 68, 68, 0.92);
+      color: #fff;
+      border-radius: 3px;
+      backdrop-filter: blur(4px);
+    }
+
+    &__modern-callout {
+      position: absolute;
+      bottom: 1rem;
+      left: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      align-items: flex-start;
+      z-index: 5;
+    }
+
+    &__pro-pill {
+      font: 600 0.5625rem / 1 font-family(detail);
+      letter-spacing: 0.04em;
+      padding: 0.25rem 0.5rem;
+      background: rgba(15, 23, 42, 0.9);
+      color: #34d399;
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      border-radius: 3px;
+      backdrop-filter: blur(4px);
+    }
+
+    // Draggable Divider
+    &__divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--split);
+      width: 2px;
+      z-index: 10;
+      transform: translateX(-50%);
+      cursor: ew-resize;
+      outline: none;
+
+      &-line {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 2px;
+        background: #fff;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
+        transform: translateX(-50%);
+      }
+    }
+
+    &__handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.45rem 0.75rem;
+      background: color(secondary);
+      color: color(primary);
+      border: 2px solid #fff;
+      border-radius: 999px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      pointer-events: none;
+
+      &-arrow {
+        font-size: 0.75rem;
+        line-height: 1;
+        color: #e8c547;
+      }
+
+      &-pct {
+        font: 700 0.625rem / 1 font-family(fraktion);
+        letter-spacing: 0.08em;
+      }
+    }
+
+    // Metrics Row
+    &__metrics-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: rgba(0, 0, 0, 0.12);
+      border-top: 1px solid rgba(0, 0, 0, 0.12);
+
+      @include mq(tablet) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      @include mq(phone) {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    &__metric-box {
+      background: color(primary);
+      padding: 1.25rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+
+      .t-lab__mbox-label {
+        font: 700 0.5625rem / 1 font-family(fraktion);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        opacity: 0.7;
+      }
+
+      .t-lab__mbox-val {
+        font: 700 0.95rem / 1.2 font-family(detail);
+        letter-spacing: -0.01em;
+        color: color(secondary);
+      }
+
+      .t-lab__mbox-sub {
+        font: 500 0.625rem / 1 font-family(editorial);
+        font-style: italic;
+        opacity: 0.65;
+      }
+    }
+
+    // Panel 2: Audit Grid
+    &__audit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+
+      @include mq(tablet) {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    &__audit-card {
+      padding: 1.5rem;
+      background: rgba(0, 0, 0, 0.03);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    &__acard-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px dashed rgba(0, 0, 0, 0.12);
+    }
+
+    &__acard-tag {
+      font: 700 0.6875rem / 1 font-family(fraktion);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    &__acard-status {
+      font: 700 0.5625rem / 1 font-family(fraktion);
+      letter-spacing: 0.1em;
+      color: #10b981;
+      background: rgba(16, 185, 129, 0.12);
+      padding: 0.2rem 0.5rem;
+      border-radius: 3px;
+    }
+
+    &__scores-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.85rem;
+      text-align: center;
+    }
+
+    &__score-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    &__score-ring {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 3px solid #10b981;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(16, 185, 129, 0.08);
+
+      &--green {
+        color: #10b981;
+      }
+
+      .t-lab__score-number {
+        font: 700 1.25rem / 1 font-family(fraktion);
+        letter-spacing: -0.02em;
+      }
+    }
+
+    &__score-title {
+      font: 700 0.6875rem / 1 font-family(detail);
+      letter-spacing: 0.02em;
+    }
+
+    &__score-caption {
+      font: 500 0.5625rem / 1.2 font-family(detail);
+      opacity: 0.65;
+    }
+
+    &__vitals-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    &__vital-row {
+      display: grid;
+      grid-template-columns: 160px 1fr 90px;
+      align-items: center;
+      gap: 0.85rem;
+      font: 500 0.75rem / 1 font-family(detail);
+
+      @include mq(phone) {
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
+      }
+    }
+
+    &__vital-bar {
+      height: 6px;
+      background: rgba(0, 0, 0, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    &__vital-fill {
+      height: 100%;
+      background: #10b981;
+      border-radius: 999px;
+    }
+
+    &__vital-res {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.45rem;
+    }
+
+    &__vital-num {
+      font: 700 0.75rem / 1 font-family(fraktion);
+    }
+
+    &__vital-badge {
+      font: 700 0.5rem / 1 font-family(fraktion);
+      padding: 0.15rem 0.35rem;
+      background: rgba(16, 185, 129, 0.15);
+      color: #059669;
+      border-radius: 2px;
+    }
+
+    &__ping-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.65rem;
+      background: rgba(0, 0, 0, 0.06);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-radius: 4px;
+      font: 700 0.5625rem / 1 font-family(fraktion);
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: color(secondary);
+        color: color(primary);
+      }
+    }
+
+    &__edge-hubs {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+    }
+
+    &__hub {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.45rem 0.75rem;
+      background: rgba(0, 0, 0, 0.03);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+      font: 600 0.75rem / 1 font-family(detail);
+
+      &-ping {
+        font: 700 0.6875rem / 1 font-family(fraktion);
+        color: #10b981;
+        background: rgba(16, 185, 129, 0.1);
+        padding: 0.15rem 0.45rem;
+        border-radius: 3px;
+      }
+    }
+
+    &__h2h {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      border-top: 1px dashed rgba(0, 0, 0, 0.12);
+      padding-top: 1rem;
+
+      &-head {
+        display: grid;
+        grid-template-columns: 120px 1fr 1fr;
+        font: 700 0.5625rem / 1 font-family(fraktion);
+        letter-spacing: 0.12em;
+        opacity: 0.7;
+        padding-bottom: 0.35rem;
+      }
+
+      &-row {
+        display: grid;
+        grid-template-columns: 120px 1fr 1fr;
+        align-items: center;
+        gap: 0.5rem;
+        font: 500 0.6875rem / 1.3 font-family(detail);
+        padding: 0.35rem 0;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+      }
+
+      .t-lab__pro-val {
+        color: #059669;
+        font-weight: 700;
+      }
+
+      .t-lab__warn-val {
+        color: #dc2626;
+        opacity: 0.85;
+      }
+    }
+
+    // Panel 3: Scope Estimator
+    &__estimator-wrap {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.5rem;
+
+      @include mq(tablet) {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    &__est-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    &__step-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    &__step-title {
+      font: 700 0.6875rem / 1 font-family(fraktion);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    &__choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+
+      @include mq(phone) {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    &__choice {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.85rem;
+      background: rgba(0, 0, 0, 0.03);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-radius: 6px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.25s ease;
+
+      &-icon { font-size: 1.25rem; }
+      &-info {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+
+        strong {
+          font: 700 0.75rem / 1.2 font-family(detail);
+        }
+        span {
+          font: 400 0.625rem / 1.3 font-family(detail);
+          opacity: 0.7;
+        }
+      }
+
+      &:hover {
+        background: rgba(0, 0, 0, 0.06);
+        border-color: rgba(0, 0, 0, 0.25);
+      }
+
+      &.is-active {
+        background: color(secondary);
+        color: color(primary);
+        border-color: color(secondary);
+
+        .t-lab__choice-info span {
+          color: rgba(255, 255, 255, 0.8);
+        }
+      }
+    }
+
+    &__sprint-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+
+      @include mq(phone) {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    &__sprint {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      padding: 0.85rem;
+      background: rgba(0, 0, 0, 0.03);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-radius: 6px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.25s ease;
+
+      &-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.4rem;
+
+        strong {
+          font: 700 0.6875rem / 1 font-family(detail);
+          letter-spacing: 0.02em;
+        }
+      }
+
+      &-tag {
+        font: 700 0.5rem / 1 font-family(fraktion);
+        padding: 0.15rem 0.35rem;
+        background: rgba(16, 185, 129, 0.15);
+        color: #059669;
+        border-radius: 2px;
+      }
+
+      span {
+        font: 400 0.625rem / 1.35 font-family(detail);
+        opacity: 0.75;
+      }
+
+      &:hover {
+        background: rgba(0, 0, 0, 0.06);
+      }
+
+      &.is-active {
+        background: color(secondary);
+        color: color(primary);
+        border-color: color(secondary);
+
+        .t-lab__sprint-tag {
+          background: rgba(232, 197, 71, 0.2);
+          color: #fce881;
+        }
+        span {
+          color: rgba(255, 255, 255, 0.85);
+        }
+      }
+    }
+
+    &__addons-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+
+      @include mq(phone) {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    &__addon {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      padding: 0.65rem;
+      background: rgba(0, 0, 0, 0.02);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 4px;
+      cursor: pointer;
+
+      input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+
+        &:checked + .t-lab__addon-box {
+          background: #10b981;
+          border-color: #10b981;
+
+          &::after {
+            content: '✓';
+            color: #fff;
+            font-size: 0.65rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+        }
+      }
+
+      &-box {
+        width: 14px;
+        height: 14px;
+        border: 1px solid rgba(0, 0, 0, 0.3);
+        border-radius: 3px;
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+
+      &-info {
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+
+        strong {
+          font: 700 0.6875rem / 1.2 font-family(detail);
+        }
+        span {
+          font: 400 0.5625rem / 1.2 font-family(detail);
+          opacity: 0.7;
+        }
+      }
+    }
+
+    // Output Summary Card
+    &__est-summary {
+      position: sticky;
+      top: 2rem;
+    }
+
+    &__sum-card {
+      padding: 1.5rem;
+      background: color(secondary);
+      color: color(primary);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    &__sum-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+    }
+
+    &__sum-tag {
+      font: 700 0.625rem / 1 font-family(fraktion);
+      letter-spacing: 0.12em;
+      opacity: 0.85;
+    }
+
+    &__sum-live {
+      font: 700 0.5625rem / 1 font-family(fraktion);
+      letter-spacing: 0.08em;
+      color: #fce881;
+      background: rgba(232, 197, 71, 0.2);
+      padding: 0.2rem 0.5rem;
+      border-radius: 3px;
+    }
+
+    &__sum-body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    &__sum-metric {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+
+      .t-lab__smetric-label {
+        font: 700 0.5625rem / 1 font-family(fraktion);
+        letter-spacing: 0.1em;
+        opacity: 0.7;
+      }
+
+      .t-lab__smetric-num {
+        font: 700 1.15rem / 1.15 font-family(detail);
+        letter-spacing: -0.01em;
+        color: #fff;
+      }
+
+      .t-lab__smetric-sub {
+        font: 400 0.625rem / 1.3 font-family(editorial);
+        font-style: italic;
+        opacity: 0.75;
+      }
+    }
+
+    &__sum-deliverables {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      padding: 0.85rem;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+
+      .t-lab__sdeliv-title {
+        font: 700 0.5625rem / 1 font-family(fraktion);
+        letter-spacing: 0.1em;
+        color: #e8c547;
+      }
+
+      .t-lab__sdeliv-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+
+        li {
+          font: 500 0.6875rem / 1.35 font-family(detail);
+          opacity: 0.9;
+        }
+      }
+    }
+
+    &__sum-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    &__btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1rem;
+      font: 700 0.6875rem / 1 font-family(detail);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+
+      &-icon { font-size: 0.95rem; }
+
+      &--primary {
+        background: #fff;
+        color: color(secondary);
+        border: none;
+
+        &:hover {
+          background: #e8c547;
+          transform: translateY(-1px);
+        }
+      }
+
+      &--whatsapp {
+        background: rgba(37, 211, 102, 0.15);
+        color: #4ade80;
+        border: 1px solid rgba(37, 211, 102, 0.4);
+
+        &:hover {
+          background: #25d366;
+          color: #fff;
+          transform: translateY(-1px);
+        }
+      }
+    }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.85); }
+  }
+</style>

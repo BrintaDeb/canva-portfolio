@@ -19,6 +19,7 @@
 @import '/fonts/bigger-display.css';
 @import '/fonts/editorial-new.css';
 @import '/fonts/fraktion-mono.css';
+@import '/fonts/plus-jakarta-sans.css';
 
 /* Motion & Dynamic Kinetic Effects */
 :root {
@@ -48,4 +49,11 @@
   transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform;
 }
+
+/* Minimalistic & Professional Detail Font Utility */
+.u-font-detail,
+.font-detail {
+  font-family: var(--font-family-detail, 'Plus Jakarta Sans', sans-serif) !important;
+}
+
 
