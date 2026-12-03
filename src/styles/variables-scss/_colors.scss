@@ -1,62 +1,46 @@
 /**
- * Colors variables
+ * Colors variables — Minimalist Monochrome & Frosted Glass System
  */
 @use 'sass:map';
 
 $theme-colors: (
   default: (
-    primary: #fff2ed,
-    secondary: #160000,
-    shadow: #4d4040,
-    white: #fff0eb,
-    accent: #ff4d6d,
+    primary: #f4f2ed,
+    secondary: #111111,
+    shadow: rgba(17, 17, 17, 0.08),
+    white: #ffffff,
+    accent: #ff5a45,
   ),
 
   contrasted: (
-    primary: #fff2ed,
-    secondary: #160000,
-    shadow: #4d4040,
-    white: #fff0eb,
-    accent: #ff4d6d,
-  ),
-
-  cyberpunk: (
-    primary: #0a0c16,
-    secondary: #00f0ff,
-    shadow: #002e38,
+    primary: #f4f2ed,
+    secondary: #111111,
+    shadow: rgba(17, 17, 17, 0.08),
     white: #ffffff,
-    accent: #ff007f,
+    accent: #ff5a45,
   ),
 
-  acidlime: (
-    primary: #0b0e0b,
-    secondary: #d4ff00,
-    shadow: #273600,
-    white: #f5f5f5,
-    accent: #00ff88,
-  ),
-
-  royalviolet: (
-    primary: #0d0818,
-    secondary: #d8b4fe,
-    shadow: #2c0e48,
+  minimalglass: (
+    primary: #f4f2ed,
+    secondary: #111111,
+    shadow: rgba(17, 17, 17, 0.08),
     white: #ffffff,
-    accent: #f43f5e,
+    accent: #ff5a45,
   ),
 
-  solaramber: (
-    primary: #120a05,
-    secondary: #ffb326,
-    shadow: #361700,
+  obsidian: (
+    primary: #0f0f10,
+    secondary: #f4f2ed,
+    shadow: rgba(0, 0, 0, 0.45),
     white: #ffffff,
-    accent: #ff5500,
+    accent: #ff5a45,
   ),
 
   monochrome: (
     primary: #f5f5f7,
     secondary: #0a0a0a,
-    shadow: #cccccc,
+    shadow: rgba(10, 10, 10, 0.08),
     white: #ffffff,
-    accent: #555555,
+    accent: #111111,
   ),
 );

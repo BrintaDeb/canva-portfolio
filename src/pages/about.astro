@@ -1,0 +1,52 @@
+---
+import SeoHead from '../components/SeoHead.astro'
+import SiteHead from '../components/SiteHead.astro'
+import SiteScrollbar from '../components/SiteScrollbar.astro'
+import SAbout from '../components/SAbout.astro'
+import SiteFoot from '../components/SiteFoot.astro'
+import ProjectLightbox from '../components/ProjectLightbox.astro'
+import SpotlightNav from '../components/SpotlightNav.astro'
+import ResumeModal from '../components/ResumeModal.astro'
+import ScopeProposalModal from '../components/ScopeProposalModal.astro'
+import CustomCursor from '../components/CustomCursor.astro'
+import InteractiveSvgBackdrop from '../components/InteractiveSvgBackdrop.astro'
+import CharacterCompanion from '../components/CharacterCompanion.astro'
+import '../styles/global.scss'
+---
+
+<html lang="en" class="theme-contrasted" data-theme="minimalglass">
+  <head>
+    <SeoHead
+      title="About Brinta Deb — Senior UI/UX Designer & Creative Developer"
+      description="Learn about Brinta Deb — 5+ years of frontend development, Sr. UI/UX Design at Minerva Infotech, and fullstack digital craft based in Kolkata, India."
+      path="/about"
+      pageType="about"
+    />
+  </head>
+
+  <body class="sketch-bg-canvas">
+    <InteractiveSvgBackdrop />
+    <SiteScrollbar />
+    <SiteHead activePage="about" />
+
+    <main>
+      <SAbout isDedicatedPage={true} />
+    </main>
+
+    <SiteFoot />
+    <ProjectLightbox />
+    <SpotlightNav />
+    <ResumeModal />
+    <ScopeProposalModal />
+    <CharacterCompanion />
+    <CustomCursor />
+
+    <script>
+      import '../utils/ThemeManager.js'
+      document.documentElement.classList.add('is-loaded')
+      setTimeout(() => {
+        document.dispatchEvent(new CustomEvent('intro'))
+      }, 60)
+    </script>
+  </body>
+</html>

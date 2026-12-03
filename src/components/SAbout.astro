@@ -1,2169 +1,645 @@
-<section id="about" class="s-about" data-intersect>
-  <div class="s__inner js-inner">
-    <div class="s__awards-wrapper">
-      <!-- Top Pill Header -->
-      <div class="s__awards-header">
-        <span class="s__awards-header__tag">ABOUT & EXPERIENCE</span>
+---
+import {
+  STACK_ROW_ONE as stackRowOne,
+  STACK_ROW_TWO as stackRowTwo,
+} from '../data/portfolio'
+
+const { isDedicatedPage = false } = Astro.props
+---
+
+<section id="about" class:list={['s-about sketch-bg-canvas', { 'is-dedicated-about': isDedicatedPage }]} data-intersect>
+  <div class="about-shell js-inner">
+    {!isDedicatedPage && (
+      <div class="about-top-bar">
+        <a href="/about" class="about-page-link glass-3d">
+          <span>Full About Page</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    )}
+
+    <!-- Main 2-Column Minimalist 3D Glass & Animated Likeness Character Spread -->
+    <div class="about-spread">
+      <div class="about-char-card glass-3d js-glass-3d js-award" data-pose="chill">
+        <div class="char-viewport">
+          <!-- Crisp monochrome inked craft icons framing the character -->
+          <svg class="char-spot-doodle char-spot-doodle--globe" width="52" height="52" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="32" cy="32" r="24" stroke="#16120e" stroke-opacity="0.22" stroke-width="1.8" />
+            <ellipse cx="32" cy="32" rx="12" ry="24" stroke="#16120e" stroke-opacity="0.22" stroke-width="1.8" />
+            <line x1="8" y1="32" x2="56" y2="32" stroke="#16120e" stroke-opacity="0.22" stroke-width="1.8" />
+          </svg>
+
+          <svg class="char-spot-doodle char-spot-doodle--pen" width="48" height="48" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M46 12L52 18L22 48L12 50L14 40L46 12Z" stroke="#16120e" stroke-opacity="0.24" stroke-width="1.8" stroke-linejoin="round" />
+            <circle cx="48" cy="16" r="3" fill="#ff5a45" fill-opacity="0.35" />
+          </svg>
+
+          <img
+            src="/images/chars/char-boy-center.png"
+            alt="Brinta Deb — realistic inked character likeness with glasses and black striped track jacket"
+            class="about-char-img js-about-char"
+            width="420"
+            height="540"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="char-stage-foot">
+          <div>
+            <strong>Brinta Deb</strong>
+            <small>Creative Dev &amp; UI/UX</small>
+          </div>
+          <div class="about-pose-pills" role="group" aria-label="About character stance">
+            <button type="button" class="about-pose-btn is-active js-about-pose" data-pose="chill">Chill</button>
+            <button type="button" class="about-pose-btn js-about-pose" data-pose="poised">Poised</button>
+          </div>
+        </div>
       </div>
 
-      <!-- Bento Grid -->
-      <div class="s__bento">
-        <!-- Row 1: Motto & Role -->
-        <div class="s__cell s__cell--full js-award">
-          <div class="s__cell__content">
-            <h3 class="s__cell__serif">"Being in a Black & White World, Making Things Colorful."</h3>
-            <p class="s__cell__serif-sub">Creative Developer & UI/UX Specialist — Kolkata, India</p>
-          </div>
-          <span class="s__cell__mask"></span>
-        </div>
+      <!-- Editorial Bio & Experience 3D Glass Cards -->
+      <div class="about-content-col">
+        <div class="manifesto-glass glass-3d js-glass-3d js-award">
+          {isDedicatedPage ? (
+            <h1 class="manifesto-title">
+              Being in a Black &amp; White World,{' '}
+              <span class="title-coral">Making Things Colorful.</span>
+            </h1>
+          ) : (
+            <h2 class="manifesto-title">
+              Being in a Black &amp; White World,{' '}
+              <span class="title-coral">Making Things Colorful.</span>
+            </h2>
+          )}
+          <p class="manifesto-copy">
+            I design and engineer expressive web experiences where subtle craftsmanship meets fluid
+            interactivity &mdash; building minimal, fast, high-craft websites and products from
+            Kolkata for founders and studios worldwide.
+          </p>
 
-        <!-- Row 2: Split 2 Column (5+ YRS EXP left, Minerva & AJIO right) -->
-        <div class="s__row s__row--split">
-          <!-- Left: 5+ YRS EXP tall box -->
-          <div class="s__cell s__cell--awwwards js-award">
-            <div class="s__cell__content">
-              <div class="s__cell__huge">
-                5+ YRS<br />EXP.
-              </div>
-              <div class="s__cell__meta">
-                <span>(5+ Years Experience)</span>
-                <span>(Freelancing Since 2021 • Still Active)</span>
-                <span>(Dev, UI/UX, Ad Creatives & Video)</span>
-              </div>
-            </div>
-            <span class="s__cell__mask"></span>
-          </div>
-
-          <!-- Right: Stacked Column -->
-          <div class="s__col">
-            <!-- Top: Minerva Infotech -->
-            <div class="s__cell s__cell--netmag js-award">
-              <div class="s__cell__content">
-                <h4 class="s__cell__serif">Minerva Infotech</h4>
-                <p class="s__cell__serif-sub">Creative Dev & Video (Mar 2024 — Aug 2024)</p>
-              </div>
-              <span class="s__cell__mask"></span>
-            </div>
-
-            <!-- Bottom: Hatching stripes + AJIO / Netscribes -->
-            <div class="s__subrow">
-              <div class="s__cell s__cell--stripes">
-                <div class="s__stripes-pattern"></div>
-              </div>
-
-              <div class="s__cell s__cell--fwa js-award">
-                <div class="s__cell__content">
-                  <div class="s__cell__bold">AJIO</div>
-                  <div class="s__cell__meta">
-                    <span>@Netscribes India</span>
-                    <span>(Oct 2024 — Mar 2026)</span>
-                  </div>
-                </div>
-                <span class="s__cell__mask"></span>
-              </div>
-            </div>
+          <div class="manifesto-actions">
+            <button type="button" class="pill-btn pill-btn--dark js-open-resume">
+              <span>View Curriculum Vitae</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+            <a href="/work" class="pill-btn pill-btn--glass">
+              <span>Explore Work Shop</span>
+              <span aria-hidden="true">→</span>
+            </a>
           </div>
         </div>
 
-        <!-- Row 3: Multidisciplinary Freelance Practice & Commercial Contracts -->
-        <div class="s__cell s__cell--full s__cell--practice js-award">
-          <div class="s__crosshair s__crosshair--tl">+</div>
-          <div class="s__crosshair s__crosshair--tr">+</div>
-          <div class="s__cell__content">
-            <div class="s__practice-header">
-              <span class="s__practice-tag">[ INDEPENDENT PRACTICE &amp; ENGAGEMENTS ]</span>
-              <div class="s__practice-header-right">
-                <span class="s__practice-status">
-                  <span class="s__practice-pulse"></span>
-                  2021 — PRESENT // ACTIVE
-                </span>
-                <span class="s__practice-badge">✦ COMMERCIAL</span>
-              </div>
-            </div>
-
-            <div class="s__practice-body">
-              <div class="s__practice-title-wrap">
-                <h3 class="s__practice-title">
-                  Independent Freelance Practice (2021 — Present)
-                  <span class="s__practice-sep">•</span>
-                  Commercial Engagements
-                </h3>
-                <p class="s__practice-lead">
-                  Continuously freelancing since 2021 (and still on it!) across fullstack web development, UI/UX systems, ad creatives, graphics &amp; video editing.
-                </p>
-              </div>
-
-              <div class="s__practice-grid">
-                <!-- Disciplines Pill Block -->
-                <div class="s__practice-card">
-                  <div class="s__practice-card-head">
-                    <span class="s__practice-card-title">PRACTICE DISCIPLINES &amp; CRAFT</span>
-                    <span class="s__practice-card-sub">Continuously Active</span>
-                  </div>
-                  <div class="s__practice-pills">
-                    <span class="s__practice-pill">
-                      <svg class="s__practice-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-                      Fullstack Web Development
-                    </span>
-                    <span class="s__practice-pill">
-                      <svg class="s__practice-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-                      UI/UX Systems
-                    </span>
-                    <span class="s__practice-pill">
-                      <svg class="s__practice-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24m6.36 6.36 4.24 4.24m-14.84 0 4.24-4.24m6.36-6.36 4.24-4.24"/></svg>
-                      Ad Creatives
-                    </span>
-                    <span class="s__practice-pill">
-                      <svg class="s__practice-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-                      Graphics &amp; Video Editing
-                    </span>
-                  </div>
-                </div>
-
-                <!-- Contracts Pill Block -->
-                <div class="s__practice-card">
-                  <div class="s__practice-card-head">
-                    <span class="s__practice-card-title">COMMERCIAL CONTRACTS</span>
-                    <span class="s__practice-card-sub">Key Partnerships</span>
-                  </div>
-                  <div class="s__practice-pills">
-                    <span class="s__practice-pill s__practice-pill--client">
-                      <span class="s__practice-dot"></span>
-                      AJIO (@Netscribes)
-                    </span>
-                    <span class="s__practice-pill s__practice-pill--client">
-                      <span class="s__practice-dot"></span>
-                      World Mark Foundation
-                    </span>
-                    <span class="s__practice-pill s__practice-pill--client">
-                      <span class="s__practice-dot"></span>
-                      Minerva Infotech
-                    </span>
-                    <span class="s__practice-pill s__practice-pill--client">
-                      <span class="s__practice-dot"></span>
-                      Angel Engineering
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Literal exact sentence preserved cleanly -->
-              <div class="s__practice-footer">
-                <span class="s__practice-footer-tag">COMMERCIAL SUMMARY</span>
-                <p class="s__practice-footer-text">
-                  Commercial contracts: AJIO (@Netscribes), World Mark Foundation, Minerva Infotech &amp; Angel Engineering
-                </p>
-              </div>
-            </div>
-          </div>
-          <span class="s__cell__mask"></span>
-        </div>
-
-        <!-- Row 3.5: Verified Client & Craft Metrics Bar -->
-        <div class="s__cell s__cell--full s__cell--metrics js-award">
-          <div class="s__crosshair s__crosshair--tl">+</div>
-          <div class="s__crosshair s__crosshair--tr">+</div>
-          <div class="s__cell__content">
-            <div class="s__metrics-header">
-              <span class="s__metrics-tag">[ VERIFIED IMPACT &amp; CLIENT DELIVERIES ]</span>
-              <span class="s__metrics-live"><span class="s__metrics-pulse"></span>ACTIVE ROSTER 2026</span>
-            </div>
-            <div class="s__metrics-grid">
-              <div class="s__metric-card">
-                <strong class="s__metric-num">30+</strong>
-                <span class="s__metric-label">Bespoke Platforms</span>
-                <span class="s__metric-sub">Sub-0.5s Edge CDN</span>
-              </div>
-              <div class="s__metric-card">
-                <strong class="s__metric-num">99.4%</strong>
-                <span class="s__metric-label">Client Satisfaction</span>
-                <span class="s__metric-sub">Milestone Sign-Off</span>
-              </div>
-              <div class="s__metric-card">
-                <strong class="s__metric-num">15+</strong>
-                <span class="s__metric-label">Global Timezones</span>
-                <span class="s__metric-sub">US, UK, EU, UAE, IN</span>
-              </div>
-              <div class="s__metric-card">
-                <strong class="s__metric-num">&lt;24h</strong>
-                <span class="s__metric-label">Revision Turnaround</span>
-                <span class="s__metric-sub">Direct WhatsApp Room</span>
-              </div>
-            </div>
-          </div>
-          <span class="s__cell__mask"></span>
-        </div>
-
-        <!-- Row 4: Bottom 3-cell Row (Globe + Skills + Marquee) -->
-        <div class="s__row s__row--bottom">
-          <!-- Left: Wireframe Globe with Crosshairs -->
-          <div class="s__cell s__cell--globe js-award">
-            <div class="s__crosshair s__crosshair--tl">+</div>
-            <div class="s__crosshair s__crosshair--tr">+</div>
-            <div class="s__cell__content">
-              <svg class="s__globe-icon" width="68" height="68" viewBox="0 0 101 113" fill="none">
-                <path
-                  d="M80.05 107.398c-21.944 12.67-52.875.18-69.085-27.896m69.086 27.896c21.945-12.67 26.594-45.702 10.384-73.778M80.05 107.398c-19.686 11.366-48.786-2.181-64.996-30.258C-1.155 49.063 1.663 17.09 21.35 5.723m58.702 101.675c19.686-11.366 22.504-43.34 6.293-71.417C70.134 7.904 41.034-5.642 21.35 5.723m58.702 101.675c-10.973 6.335-33.009-11.29-49.219-39.367-16.21-28.077-20.456-55.973-9.483-62.308m58.702 101.675c10.972-6.335 6.726-34.231-9.484-62.308C54.357 17.013 32.322-.612 21.35 5.723m58.702 101.675c3.74-2.159-6.262-26.77-22.456-54.818S25.089 3.564 21.349 5.723m58.702 101.675c-3.74 2.159-20.053-18.808-36.246-46.856C27.61 32.493 17.609 7.882 21.349 5.723M10.965 79.502C-5.245 51.425-.596 18.393 21.349 5.723M10.965 79.502c11.366 19.686 38.37 25.373 60.314 12.703 21.946-12.67 30.522-38.9 19.156-58.585m-79.47 45.882C-.401 59.816 8.175 33.586 30.121 20.916c21.945-12.67 48.948-6.982 60.314 12.704m-79.47 45.882c6.335 10.972 29.26 9.596 51.206-3.074C84.115 63.758 96.77 44.592 90.434 33.62m-79.47 45.882C4.63 68.529 17.285 49.363 39.23 36.693c21.945-12.67 44.87-14.046 51.205-3.073M21.349 5.723c21.945-12.67 52.876-.18 69.086 27.897M54.749 63.573C32.778 76.258 13.192 83.358 11.033 79.618c-2.16-3.74 13.783-17.15 35.754-29.836 21.97-12.685 41.557-19.785 43.716-16.045 2.159 3.74-13.783 17.15-35.754 29.836Z"
-                  stroke="currentColor"
-                  stroke-width="1.2"
-                />
+        <!-- 3 Minimalist Glass Experience Cards with Subtle Ink SVG Spot Icons -->
+        <div class="exp-glass-grid">
+          <article class="exp-glass-card glass-3d js-glass-3d js-award">
+            <div class="exp-head-row">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="12" rx="2" />
+                <line x1="2" y1="20" x2="22" y2="20" />
               </svg>
             </div>
-            <span class="s__cell__mask"></span>
-          </div>
+            <strong class="exp-val">5+ YRS EXP.</strong>
+            <span class="exp-sub">Freelancing Since 2021</span>
+            <small>Web &bull; UI/UX &bull; Video</small>
+          </article>
 
-          <!-- Center: Core Skills -->
-          <div class="s__cell s__cell--cssda js-award">
-            <div class="s__cell__content">
-              <div class="s__cell__bold">SKILLS</div>
-              <div class="s__cell__meta">
-                <span>(Next.js & React 19)</span>
-                <span>(TypeScript & Astro)</span>
-                <span>(Figma & UI/UX)</span>
-                <span>(GSAP & Motion)</span>
-              </div>
+          <article class="exp-glass-card glass-3d js-glass-3d js-award">
+            <div class="exp-head-row">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
             </div>
-            <span class="s__cell__mask"></span>
-          </div>
+            <strong class="exp-val">Minerva Infotech</strong>
+            <span class="exp-sub">Creative Dev &amp; Video</span>
+            <small>2024</small>
+          </article>
 
-          <!-- Right: Live Dual-Track Tech Marquee -->
-          <div class="s__cell s__cell--tech-marquee js-award" title="Fullstack Creative Developer Stack">
-            <div class="s__crosshair s__crosshair--tl">+</div>
-            <div class="s__crosshair s__crosshair--tr">+</div>
-            <div class="s__marquee-inner">
-              <div class="s__marquee-header">
-                <span class="s__marquee-pulse"></span>
-                <span class="s__marquee-title">TECH RADAR</span>
-              </div>
-              <div class="s__marquee-track s__marquee-track--left">
-                <div class="s__marquee-content">
-                  <span>Next.js 15 &bull; React 19 &bull; TypeScript &bull; Astro 5 &bull; GSAP 3 &bull; Tailwind CSS &bull; Lenis &bull; SCSS &bull;&nbsp;</span>
-                  <span>Next.js 15 &bull; React 19 &bull; TypeScript &bull; Astro 5 &bull; GSAP 3 &bull; Tailwind CSS &bull; Lenis &bull; SCSS &bull;&nbsp;</span>
-                </div>
-              </div>
-              <div class="s__marquee-track s__marquee-track--right">
-                <div class="s__marquee-content">
-                  <span>Figma &bull; DaVinci Resolve &bull; Illustrator &bull; After Effects &bull; Vercel Edge &bull; Render &bull; Procreate &bull;&nbsp;</span>
-                  <span>Figma &bull; DaVinci Resolve &bull; Illustrator &bull; After Effects &bull; Vercel Edge &bull; Render &bull; Procreate &bull;&nbsp;</span>
-                </div>
-              </div>
+          <article class="exp-glass-card glass-3d js-glass-3d js-award">
+            <div class="exp-head-row">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" />
+                <rect x="14" y="3" width="7" height="7" />
+                <rect x="3" y="14" width="7" height="7" />
+                <rect x="14" y="14" width="7" height="7" />
+              </svg>
             </div>
-            <span class="s__cell__mask"></span>
+            <strong class="exp-val">AJIO</strong>
+            <span class="exp-sub">@Netscribes India</span>
+            <small>2024 &mdash; 2026</small>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <!-- Minimal Glass Toolkit Marquee -->
+    <div class="skills-glass-strip glass-3d js-award">
+      <div class="strip-tracks">
+        <div class="marquee-row">
+          <div class="marquee-track">
+            {[...stackRowOne, ...stackRowOne].map((item) => (
+              <span class="marquee-chip">{item}</span>
+            ))}
           </div>
         </div>
-
-        <!-- Row 4.5: Creative Arsenal & Workstation Rig -->
-        <div class="s__cell s__cell--full s__cell--arsenal js-award">
-          <div class="s__crosshair s__crosshair--tl">+</div>
-          <div class="s__crosshair s__crosshair--tr">+</div>
-          <div class="s__cell__content">
-            <div class="s__arsenal-header">
-              <div class="s__arsenal-title-wrap">
-                <span class="s__arsenal-tag">[ WORKSPACE ARSENAL &amp; PRODUCTION RIG ]</span>
-                <span class="s__arsenal-badge">✦ PRO HARDWARE &amp; SOFTWARE</span>
-              </div>
-              <span class="s__arsenal-loc">📍 KOLKATA (UTC+5:30) &bull; GLOBAL CLIENTS</span>
-            </div>
-
-            <div class="s__arsenal-grid">
-              <div class="s__arsenal-card">
-                <div class="s__arsenal-icon">🖥️</div>
-                <div class="s__arsenal-info">
-                  <strong>Master Display</strong>
-                  <p>M-Series Apple Silicon + 4K Color-Accurate Retina Rig</p>
-                  <span class="s__arsenal-spec">Calibrated Viewports</span>
-                </div>
-              </div>
-
-              <div class="s__arsenal-card">
-                <div class="s__arsenal-icon">🎨</div>
-                <div class="s__arsenal-info">
-                  <strong>Design Studio</strong>
-                  <p>Figma Enterprise + Canva Pro Master + Procreate</p>
-                  <span class="s__arsenal-spec">Vector &amp; 300 DPI Ready</span>
-                </div>
-              </div>
-
-              <div class="s__arsenal-card">
-                <div class="s__arsenal-icon">⚡</div>
-                <div class="s__arsenal-info">
-                  <strong>Fullstack Lab</strong>
-                  <p>Next.js 15 App Router + React 19 + Astro 5 + TypeScript</p>
-                  <span class="s__arsenal-spec">Sub-Second Load Guaranteed</span>
-                </div>
-              </div>
-
-              <div class="s__arsenal-card">
-                <div class="s__arsenal-icon">🎬</div>
-                <div class="s__arsenal-info">
-                  <strong>Motion Systems</strong>
-                  <p>GSAP 3 Shaders + Lenis Smooth Scroll + DaVinci Resolve</p>
-                  <span class="s__arsenal-spec">60FPS Cinema Motion</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <span class="s__cell__mask"></span>
-        </div>
-
-        <!-- Row 5: Verified Client Endorsements Bento Row -->
-        <div class="s__row s__row--testimonials">
-          <!-- Testimonial 1: Minerva Infotech -->
-          <div class="s__cell s__cell--testimonial js-award">
-            <div class="s__crosshair s__crosshair--tl">+</div>
-            <div class="s__crosshair s__crosshair--tr">+</div>
-            <div class="s__cell__content">
-              <div class="s__t-header">
-                <span class="s__t-tag">MINERVA INFOTECH</span>
-                <span class="s__t-badge">✓ VERIFIED</span>
-              </div>
-              <p class="s__t-quote">
-                "Brinta's attention to visual detail, motion timing, and frontend finesse elevated our client deliverables significantly."
-              </p>
-              <div class="s__t-author">
-                <span class="s__t-name">Creative Director</span>
-                <span class="s__t-sub">Web & Video Strategy</span>
-              </div>
-            </div>
-            <span class="s__cell__mask"></span>
-          </div>
-
-          <!-- Testimonial 2: Netscribes (AJIO) -->
-          <div class="s__cell s__cell--testimonial js-award">
-            <div class="s__crosshair s__crosshair--tl">+</div>
-            <div class="s__crosshair s__crosshair--tr">+</div>
-            <div class="s__cell__content">
-              <div class="s__t-header">
-                <span class="s__t-tag">NETSCRIBES &bull; AJIO</span>
-                <span class="s__t-badge">✓ VERIFIED</span>
-              </div>
-              <p class="s__t-quote">
-                "Exceptional delivery speed across high-volume brand collateral while strictly preserving design integrity."
-              </p>
-              <div class="s__t-author">
-                <span class="s__t-name">Design Lead</span>
-                <span class="s__t-sub">Enterprise E-commerce</span>
-              </div>
-            </div>
-            <span class="s__cell__mask"></span>
-          </div>
-
-          <!-- Testimonial 3: World Mark Foundation -->
-          <div class="s__cell s__cell--testimonial js-award">
-            <div class="s__crosshair s__crosshair--tl">+</div>
-            <div class="s__crosshair s__crosshair--tr">+</div>
-            <div class="s__cell__content">
-              <div class="s__t-header">
-                <span class="s__t-tag">WORLD MARK FDN.</span>
-                <span class="s__t-badge">✓ VERIFIED</span>
-              </div>
-              <p class="s__t-quote">
-                "Transformed our digital footprint into an accessible, responsive platform that drove record community trust."
-              </p>
-              <div class="s__t-author">
-                <span class="s__t-name">Managing Director</span>
-                <span class="s__t-sub">NGO & Social Impact</span>
-              </div>
-            </div>
-            <span class="s__cell__mask"></span>
+        <div class="marquee-row marquee-row--rev">
+          <div class="marquee-track">
+            {[...stackRowTwo, ...stackRowTwo].map((item) => (
+              <span class="marquee-chip">{item}</span>
+            ))}
           </div>
         </div>
+      </div>
+    </div>
+  </div>
 
-        <!-- Row 5.5: Visual Craft & Career Trajectory Timeline -->
-        <div class="s__cell s__cell--full s__cell--timeline js-award">
-          <div class="s__crosshair s__crosshair--tl">+</div>
-          <div class="s__crosshair s__crosshair--tr">+</div>
-          <div class="s__cell__content">
-            <div class="s__timeline-header">
-              <span class="s__timeline-tag">[ CAREER &amp; CRAFT TRAJECTORY ]</span>
-              <span class="s__timeline-badge">● 2020 — 2026 // 5+ YEARS</span>
-            </div>
-
-            <div class="s__timeline-track">
-              <div class="s__timeline-item">
-                <div class="s__tl-year">2020-23</div>
-                <div class="s__tl-dot"></div>
-                <div class="s__tl-content">
-                  <strong>Angel Engineering Solutions</strong>
-                  <p>Graphics designing, high-conversion ad creatives, promotional campaign assets &amp; commercial video editing.</p>
-                </div>
-              </div>
-
-              <div class="s__timeline-item">
-                <div class="s__tl-year">2021-NOW</div>
-                <div class="s__tl-dot is-active"></div>
-                <div class="s__tl-content">
-                  <strong>Independent Freelance Practice (Still Active)</strong>
-                  <p>Freelancing continuously since 2021: fullstack React/Next.js/Astro, UI/UX design systems, high-converting ad creatives &amp; commercial video editing.</p>
-                </div>
-              </div>
-
-              <div class="s__timeline-item">
-                <div class="s__tl-year">2024</div>
-                <div class="s__tl-dot"></div>
-                <div class="s__tl-content">
-                  <strong>Minerva Infotech</strong>
-                  <p>Creative frontend interfaces &amp; 4K video motion systems (Mar 2024 — Aug 2024).</p>
-                </div>
-              </div>
-
-              <div class="s__timeline-item">
-                <div class="s__tl-year">2024-25</div>
-                <div class="s__tl-dot"></div>
-                <div class="s__tl-content">
-                  <strong>World Mark Foundation</strong>
-                  <p>Lead Web &amp; UI/UX Designer across Webflow CMS &amp; Wix Studio (Dec 2024 — May 2025).</p>
-                </div>
-              </div>
-
-              <div class="s__timeline-item is-current">
-                <div class="s__tl-year">2024-26</div>
-                <div class="s__tl-dot is-active"></div>
-                <div class="s__tl-content">
-                  <strong>Netscribes India (AJIO)</strong>
-                  <p>Enterprise digital ad suites, retail merchandising &amp; automated batch workflows (Oct 2024 — Mar 2026).</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <span class="s__cell__mask"></span>
-        </div>
-
-        <!-- Row 6: Detailed Bio Narrative -->
-        <div class="s__cell s__cell--full s__cell--bio js-award">
-          <div class="s__cell__content">
-            <p class="s__cell__bio-text">
-              Immersed in digital craft since 2020 and actively freelancing since 2021 (and still continuously on it today) across all core disciplines: modern frontend development (React 19, Next.js 15, Astro 5, TypeScript), UI/UX design systems in Figma, high-conversion ad creatives, graphic design, and commercial video editing (Premiere Pro, After Effects, DaVinci Resolve). From enterprise ad suites at Netscribes (AJIO) and brand campaigns at Angel Engineering Solutions to NGO platforms (World Mark Foundation) and 30+ bespoke international client platforms, turning complex ideas into captivating digital experiences.
-            </p>
-          </div>
-          <span class="s__cell__mask"></span>
-        </div>
-      </div><!-- .s__bento -->
-    </div><!-- .s__awards-wrapper -->
-  </div><!-- .s__inner -->
-
-  <svg class="s__grid js-grid">
-    <path class="js-path" d=""></path>
-  </svg>
-
-  <canvas class="s__canvas js-canvas"></canvas>
+  <canvas class="s__canvas js-canvas" aria-hidden="true"></canvas>
 </section>
 
 <script>
-  import Emitter from '../utils/Emitter'
-  import Ticker from '../utils/Ticker'
+  import SmileyBurst from '../utils/SmileyBurst.js'
+  import initGlass3DTilt from '../utils/Glass3DTilt.js'
+  import { audioEngine } from '../utils/AudioEngine.js'
 
-  class Section {
-    el: HTMLElement
-    inner: HTMLElement
-    svg: HTMLElement
-    path: SVGPathElement
-    canvas: HTMLCanvasElement
-    ctx: CanvasRenderingContext2D | null
-    awards: NodeListOf<HTMLElement>
+  class AboutGlassSection {
+    el: HTMLElement | null
+    charCard: HTMLElement | null
+    charImg: HTMLElement | null
+    smileyBurst: SmileyBurst | null = null
 
-    smileyImages: {
-      main: HTMLImageElement
-      contrasted: HTMLImageElement
-    }
-
-    bounding: {
-      left: number
-      top: number
-      width: number
-      height: number
-      innerWidth: number
-      innerHeight: number
-      offsetY: number
-    }
-
-    scroll: {
-      start: number
-      end: number
-      p: number
-      sp: number
-    }
-
-    lines: any[]
-    smileys: any[]
-
-    isPaused: boolean
-    isForced: boolean
-
-    /**
-     * Constructor
-     */
     constructor() {
-      // Elements
-      this.el = document.querySelector('.s-about') as HTMLElement
-      this.inner = this.el?.querySelector('.js-inner') as HTMLElement
-      this.svg = this.el?.querySelector('.js-grid') as HTMLElement
-      this.path = this.el?.querySelector('.js-path') as SVGPathElement
-      this.canvas = document.querySelector('.js-canvas') as HTMLCanvasElement
-      this.ctx = this.canvas?.getContext('2d')
-      this.awards = this.el?.querySelectorAll('.js-award') as NodeListOf<HTMLElement>
+      this.el = document.getElementById('about')
+      if (!this.el) return
 
-      // Properties
-      this.lines = []
-      this.smileys = []
+      this.charCard = this.el.querySelector('.about-char-card')
+      this.charImg = this.el.querySelector('.js-about-char')
+      initGlass3DTilt('#about .js-glass-3d', 5)
 
-      this.isPaused = true
-      this.isForced = false
-
-      // Init
-      if (document.readyState === 'complete') {
-        Ticker.nextTick(this.init, this)
-      } else {
-        Emitter.once('siteLoaded', this.init, this)
-      }
-    }
-
-    /**
-     * Init
-     */
-    init() {
-      this.createSmiley()
-
-      this.setSize()
-      this.setScroll()
-
-      this.bindEvents()
-
-      if (this.el?.classList.contains('is-in-view') && this.isPaused) {
-        this.isPaused = false
-        Emitter.on('tick', this.tick, this)
-      }
-    }
-
-    /**
-     * Bind events
-     */
-    bindEvents() {
-      Emitter.on('resize', this.onResize, this)
-      Emitter.on('scroll', this.onScroll, this)
-
-      // Reveal on scroll
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-revealed')
-              observer.unobserve(entry.target)
-            }
-          })
-        },
-        {
-          threshold: 0.5,
-        }
-      )
-
-      this.awards?.forEach((award) => {
-        observer.observe(award)
-
-        const awardInteraction = this.onAwardInteraction.bind(this, award)
-        award.addEventListener('mouseenter', awardInteraction, {
-          passive: true,
+      const canvas = this.el.querySelector('.js-canvas') as HTMLCanvasElement | null
+      if (canvas) {
+        this.smileyBurst = new SmileyBurst(this.el, canvas, '.js-award', {
+          countRange: [5, 9],
+          throttleMs: 95,
         })
-        award.addEventListener('touchstart', awardInteraction, {
-          passive: true,
+        this.smileyBurst.setSize()
+      }
+
+      this.el.querySelectorAll('.js-about-pose').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const pose = btn.getAttribute('data-pose') || 'chill'
+          this.charCard?.setAttribute('data-pose', pose)
+          this.el?.querySelectorAll('.js-about-pose').forEach((b) => b.classList.toggle('is-active', b === btn))
+          try { audioEngine.playHoverBlip() } catch {}
         })
       })
 
-      this.el?.addEventListener('intersect', this.onIntersect.bind(this), {
-        passive: true,
-      })
-    }
-
-    /**
-     * Resize handler
-     */
-    onResize(widthChanged: boolean) {
-      if (widthChanged) {
-        this.setSize()
-        this.setScroll()
-
-        this.isForced = true
-      }
-    }
-
-    /**
-     * Scroll handler
-     */
-    onScroll(scrollY: number) {
-      const { scroll } = this
-      if (!scroll) return
-
-      const trigger = scrollY + window.safeHeight
-
-      if (trigger < scroll.start) {
-        scroll.p = 0
-      } else if (trigger > scroll.end) {
-        scroll.p = 1
-      } else {
-        scroll.p = (trigger - scroll.start) / (scroll.end - scroll.start)
-      }
-    }
-
-    /**
-     * Intersect handler
-     */
-    onIntersect(e: any) {
-      this.isPaused = !e.detail.isIntersecting
-
-      if (this.isPaused) {
-        Emitter.off('tick', this.tick, this)
-      } else {
-        Emitter.on('tick', this.tick, this)
-      }
-    }
-
-    /**
-     * Award interaction handler
-     */
-    onAwardInteraction(award: HTMLElement) {
-      award.classList.add('is-active')
-
-      this.throwSmileys(award)
-
-      setTimeout(() => {
-        award.classList.remove('is-active')
-      }, 100)
-    }
-
-    /**
-     * Create smiley
-     */
-    createSmiley() {
-      const mainImg = new Image(100, 100)
-      mainImg.src = '/images/asset-smiley--main.svg'
-
-      const contrastedImg = new Image(100, 100)
-      contrastedImg.src = '/images/asset-smiley--contrasted.svg'
-
-      this.smileyImages = {
-        main: mainImg,
-        contrasted: contrastedImg,
-      }
-    }
-
-    /**
-     * Set size
-     */
-    setSize() {
-      const { canvas, svg, el, inner } = this
-      if (!el || !inner || !svg || !canvas) return
-
-      const bounding = el.getBoundingClientRect()
-
-      this.bounding = {
-        left: bounding.left,
-        top: bounding.top,
-        width: el.clientWidth,
-        height: el.clientHeight,
-        innerWidth: inner.clientWidth,
-        innerHeight: inner.clientHeight,
-        offsetY: 0,
-      }
-
-      svg.style.width = `${this.bounding.width}px`
-      svg.style.height = `${this.bounding.height}px`
-
-      canvas.width = this.bounding.width
-      canvas.height = this.bounding.height
-    }
-
-    /**
-     * Set scroll
-     */
-    setScroll() {
-      const { bounding } = this
-      if (!bounding) return
-
-      this.scroll = {
-        start: bounding.top + window.scrollY,
-        end:
-          bounding.top + window.scrollY + bounding.height + window.safeHeight,
-        p: 0,
-        sp: 0,
-      }
-
-      this.onScroll(window.scrollY)
-      this.scroll.sp = this.scroll.p
-    }
-
-    /**
-     * Set lines
-     */
-    setLines() {
-      const { bounding } = this
-      if (!bounding) return
-
-      this.lines = []
-
-      const innerX = (bounding.width - bounding.innerWidth) / 2
-      const innerY =
-        (bounding.height - bounding.innerHeight) / 2 + bounding.offsetY
-
-      const vLines = window.safeWidth > 767 ? 12 : 8
-      const hLines = 4
-
-      const outerGapX = bounding.width / vLines
-      const outerGapY = bounding.height / vLines
-      const innerGapX = bounding.innerWidth / vLines
-      const innerGapY = bounding.innerHeight / vLines
-      const hGap = 1 / hLines
-
-      const outer = {
-        x1: 0,
-        x2: bounding.width,
-        y1: 0,
-        y2: bounding.height,
-      }
-      const inner = {
-        x1: innerX,
-        x2: innerX + bounding.innerWidth,
-        y1: innerY,
-        y2: innerY + bounding.innerHeight,
-      }
-      const corners: any[] = []
-
-      // Top left
-      corners.push([
-        { x: outer.x1, y: outer.y1 },
-        { x: inner.x1, y: inner.y1 },
-      ])
-
-      // Top right
-      corners.push([
-        { x: outer.x2, y: outer.y1 },
-        { x: inner.x2, y: inner.y1 },
-      ])
-
-      // Bottom right
-      corners.push([
-        { x: outer.x2, y: outer.y2 },
-        { x: inner.x2, y: inner.y2 },
-      ])
-
-      // Bottom left
-      corners.push([
-        { x: outer.x1, y: outer.y2 },
-        { x: inner.x1, y: inner.y2 },
-      ])
-
-      for (let i = 1; i < vLines; i++) {
-        this.lines.push([
-          { x: outerGapX * i, y: outer.y1 },
-          { x: innerX + innerGapX * i, y: inner.y1 },
-        ])
-
-        this.lines.push([
-          { x: outerGapX * i, y: outer.y2 },
-          { x: innerX + innerGapX * i, y: inner.y2 },
-        ])
-      }
-
-      for (let i = 1; i < hLines; i++) {
-        const index = 1 - Math.pow(1 - hGap * i, 2)
-        const l1 = corners[0]
-        const l2 = corners[1]
-
-        const p1 = {
-          x: l1[0].x + (l1[1].x - l1[0].x) * index,
-          y: l1[0].y + (l1[1].y - l1[0].y) * index,
-        }
-        const p2 = {
-          x: l2[0].x + (l2[1].x - l2[0].x) * index,
-          y: l2[0].y + (l2[1].y - l2[0].y) * index,
-        }
-        this.lines.push([p1, p2])
-      }
-
-      for (let i = 1; i < hLines; i++) {
-        const index = 1 - Math.pow(1 - hGap * i, 2)
-        const l1 = corners[3]
-        const l2 = corners[2]
-
-        const p1 = {
-          x: l1[0].x + (l1[1].x - l1[0].x) * index,
-          y: l1[0].y + (l1[1].y - l1[0].y) * index,
-        }
-        const p2 = {
-          x: l2[0].x + (l2[1].x - l2[0].x) * index,
-          y: l2[0].y + (l2[1].y - l2[0].y) * index,
-        }
-        this.lines.push([p1, p2])
-      }
-
-      for (let i = 0; i <= vLines; i++) {
-        this.lines.push([
-          { x: outer.x1, y: outerGapY * i },
-          { x: inner.x1, y: innerY + innerGapY * i },
-        ])
-
-        this.lines.push([
-          { x: outer.x2, y: outerGapY * i },
-          { x: inner.x2, y: innerY + innerGapY * i },
-        ])
-      }
-
-      for (let i = 1; i < hLines; i++) {
-        const index = 1 - Math.pow(1 - hGap * i, 2)
-        const l1 = corners[1]
-        const l2 = corners[2]
-
-        const p1 = {
-          x: l1[0].x + (l1[1].x - l1[0].x) * index,
-          y: l1[0].y + (l1[1].y - l1[0].y) * index,
-        }
-        const p2 = {
-          x: l2[0].x + (l2[1].x - l2[0].x) * index,
-          y: l2[0].y + (l2[1].y - l2[0].y) * index,
-        }
-        this.lines.push([p1, p2])
-      }
-
-      for (let i = 1; i < hLines; i++) {
-        const index = 1 - Math.pow(1 - hGap * i, 2)
-        const l1 = corners[0]
-        const l2 = corners[3]
-
-        const p1 = {
-          x: l1[0].x + (l1[1].x - l1[0].x) * index,
-          y: l1[0].y + (l1[1].y - l1[0].y) * index,
-        }
-        const p2 = {
-          x: l2[0].x + (l2[1].x - l2[0].x) * index,
-          y: l2[0].y + (l2[1].y - l2[0].y) * index,
-        }
-        this.lines.push([p1, p2])
-      }
-    }
-
-    /**
-     * Draw lines
-     */
-    drawLines() {
-      let d = ''
-      this.lines.forEach((line) => {
-        d += `M ${Math.round(line[0].x)} ${Math.round(line[0].y)} L ${Math.round(line[1].x)} ${Math.round(line[1].y)} `
-      })
-      if (this.path) {
-        this.path.setAttribute('d', d)
-      }
-    }
-
-    /**
-     * Throw smileys
-     */
-    throwSmileys(award: HTMLElement) {
-      const awardBounding = award.getBoundingClientRect()
-      const total = 10
-
-      for (let i = 0; i < total; i++) {
-        const size = Math.random() * 20 + 20
-        const x =
-          awardBounding.left +
-          Math.random() * awardBounding.width -
-          this.bounding.left
-        const y =
-          awardBounding.top +
-          Math.random() * awardBounding.height -
-          this.bounding.top
-
-        const velocity = {
-          x: (Math.random() - 0.5) * 15,
-          y: (Math.random() - 0.5) * 15 - 5,
-        }
-
-        this.smileys.push({
-          x,
-          y,
-          size,
-          velocity,
-          gravity: 0.35,
-          rotation: Math.random() * Math.PI * 2,
-          rotationSpeed: (Math.random() - 0.5) * 0.2,
-          opacity: 1,
-        })
-      }
-    }
-
-    /**
-     * Update smileys
-     */
-    updateSmileys() {
-      if (!this.ctx) return
-
-      this.ctx.clearRect(0, 0, this.bounding.width, this.bounding.height)
-
-      const isContrasted =
-        document.documentElement.classList.contains('theme-contrasted')
-      const img = isContrasted
-        ? this.smileyImages.contrasted
-        : this.smileyImages.main
-
-      this.smileys.forEach((smiley, index) => {
-        smiley.x += smiley.velocity.x
-        smiley.y += smiley.velocity.y
-        smiley.velocity.y += smiley.gravity
-        smiley.rotation += smiley.rotationSpeed
-        smiley.opacity -= 0.015
-
-        if (smiley.opacity <= 0) {
-          this.smileys.splice(index, 1)
-          return
-        }
-
-        this.ctx!.save()
-        this.ctx!.globalAlpha = Math.max(0, smiley.opacity)
-        this.ctx!.translate(smiley.x, smiley.y)
-        this.ctx!.rotate(smiley.rotation)
-        this.ctx!.drawImage(
-          img,
-          -smiley.size / 2,
-          -smiley.size / 2,
-          smiley.size,
-          smiley.size
+      if (!window.matchMedia('(hover: none)').matches) {
+        this.el.addEventListener(
+          'mousemove',
+          (e: MouseEvent) => {
+            if (!this.charImg || !this.el) return
+            const rect = this.el.getBoundingClientRect()
+            const nx = (e.clientX - rect.left) / rect.width - 0.5
+            const ny = (e.clientY - rect.top) / rect.height - 0.5
+            this.charImg.style.transform = `translate3d(${(nx * 14).toFixed(1)}px, ${(ny * 8).toFixed(1)}px, 0) rotate(${(nx * 2.4).toFixed(2)}deg)`
+          },
+          { passive: true }
         )
-        this.ctx!.restore()
-      })
-    }
 
-    /**
-     * Tick
-     */
-    tick() {
-      const { scroll } = this
-      if (!scroll) return
-
-      const spDelta = Math.abs(scroll.p - scroll.sp)
-
-      if (spDelta > 0.001 || this.isForced) {
-        scroll.sp += (scroll.p - scroll.sp) * 0.1
-        this.bounding.offsetY = (scroll.sp - 0.5) * -150
-
-        this.setLines()
-        this.drawLines()
-
-        this.isForced = false
+        this.el.addEventListener('mouseleave', () => {
+          if (this.charImg) this.charImg.style.transform = ''
+        })
       }
 
-      if (this.smileys.length > 0) {
-        this.updateSmileys()
-      }
+      // Stylized scroll-linked posture shift
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!this.charImg || !this.el) return
+          const rect = this.el.getBoundingClientRect()
+          if (rect.bottom < 0 || rect.top > window.innerHeight) return
+          const p = (window.innerHeight - rect.top) / (window.innerHeight + rect.height)
+          const lean = (p - 0.5) * 4.5
+          this.charImg.style.setProperty('--about-lean', `${lean.toFixed(2)}deg`)
+        },
+        { passive: true }
+      )
     }
   }
 
-  new Section()
+  new AboutGlassSection()
 </script>
 
 <style lang="scss">
   .s-about {
     position: relative;
     z-index: 3;
-
-    padding: 7rem 0 8rem;
-
-    background: color(primary);
-    border-bottom: 1px solid color(secondary);
+    padding: 5.5rem 2rem 6rem;
+    color: var(--ui-ink, #111111);
     overflow: hidden;
 
-    @include mq(tablet) {
-      padding: 4rem 0 5rem;
+    &.is-dedicated-about {
+      padding-top: calc(7rem + env(safe-area-inset-top, 0px));
+      min-height: 100dvh;
     }
 
     @include mq(phone) {
-      padding: 2.25rem 0 3.5rem;
-    }
+      padding: 3.5rem 1rem 4rem;
 
-    .s__inner {
-      position: relative;
-      z-index: 2;
-
-      margin: 0 auto;
-      width: 38rem;
-      max-width: calc(100% - 2.5rem);
-
-      @include mq(tablet) {
-        width: min(46rem, calc(100% - 2.5rem));
-      }
-
-      @include mq(phone) {
-        width: 100%;
-        max-width: calc(100% - 1.5rem);
-      }
-    }
-
-    .s__awards-wrapper {
-      position: relative;
-      width: 100%;
-    }
-
-    .s__awards-header {
-      display: block;
-      background: color(secondary);
-      color: color(primary);
-      text-align: center;
-      padding: 0.45rem 1rem;
-      border: 1px solid color(secondary);
-      border-bottom: 0;
-
-      &__tag {
-        font: 700 0.6875rem / 1 font-family(fraktion);
-        letter-spacing: 0.22em;
-        text-transform: uppercase;
-      }
-    }
-
-    .s__bento {
-      display: flex;
-      flex-direction: column;
-      width: 100%;
-    }
-
-    .s__row {
-      &--split {
-        display: grid;
-        grid-template-columns: 1.15fr 1fr;
-        margin-top: -1px;
-
-        > .s__cell {
-          margin-top: 0;
-        }
-
-        > .s__col {
-          display: flex;
-          flex-direction: column;
-          margin-left: -1px;
-        }
-
-        @include mq(phone) {
-          grid-template-columns: 1fr;
-
-          > .s__col {
-            margin-left: 0;
-            margin-top: -1px;
-          }
-        }
-      }
-
-      &--bottom {
-        display: grid;
-        grid-template-columns: 1fr 1.35fr 1fr;
-        margin-top: -1px;
-
-        > .s__cell {
-          margin-top: 0;
-        }
-
-        > .s__cell:not(:first-child) {
-          margin-left: -1px;
-        }
-
-        @include mq(phone) {
-          grid-template-columns: 1fr;
-
-          > .s__cell:not(:first-child) {
-            margin-left: 0;
-            margin-top: -1px;
-          }
-        }
-      }
-
-      &--testimonials {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        margin-top: -1px;
-
-        > .s__cell {
-          margin-top: 0;
-        }
-
-        > .s__cell:not(:first-child) {
-          margin-left: -1px;
-        }
-
-        @include mq(tablet) {
-          grid-template-columns: 1fr;
-
-          > .s__cell:not(:first-child) {
-            margin-left: 0;
-            margin-top: -1px;
-          }
-        }
-      }
-    }
-
-    .s__subrow {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      margin-top: -1px;
-      flex: 1;
-
-      > .s__cell {
-        margin-top: 0;
-      }
-
-      > .s__cell:last-child {
-        margin-left: -1px;
-      }
-    }
-
-    .s__cell {
-      position: relative;
-      border: 1px solid color(secondary);
-      margin-top: -1px;
-      background: color(primary);
-      overflow: hidden;
-      cursor: pointer;
-
-      &__content {
-        position: relative;
-        z-index: 2;
-        color: color(secondary);
-        transition: color 0.25s ease;
-      }
-
-      &__mask {
-        position: absolute;
-        top: 0;
-        left: 0;
-        z-index: 1;
-
-        width: 100%;
-        height: 100%;
-
-        background: color(secondary);
-        scale: 0 1;
-        transform-origin: 0 50%;
-
-        transition: scale 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        pointer-events: none;
-      }
-
-      @media (hover: hover) {
-        &:hover {
-          .s__cell__mask {
-            scale: 1 1;
-          }
-
-          .s__cell__content {
-            color: color(primary);
-          }
-
-          svg path {
-            stroke: color(primary);
-          }
-
-          .s__crosshair {
-            color: color(primary);
-          }
-        }
-      }
-
-      &:active {
-        transform: scale(0.99);
-      }
-
-      &--full {
-        padding: 2.25rem 1.5rem;
-        text-align: center;
-      }
-
-      &--practice {
-        padding: 2rem 1.75rem;
-        text-align: left;
-
-        @include mq(phone) {
-          padding: 1.35rem 1rem;
-        }
-
-        .s__practice-header {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          flex-wrap: wrap;
-          gap: 0.65rem;
-          margin-bottom: 1.35rem;
-        }
-
-        .s__practice-tag {
-          font: 700 0.6875rem / 1.3 font-family(fraktion);
-          letter-spacing: 0.16em;
-          text-transform: uppercase;
-          opacity: 0.85;
-        }
-
-        .s__practice-header-right {
-          display: flex;
-          align-items: center;
-          gap: 0.5rem;
-          flex-wrap: wrap;
-        }
-
-        .s__practice-status {
-          display: inline-flex;
-          align-items: center;
-          gap: 0.4rem;
-          font: 700 0.5625rem / 1 font-family(fraktion);
-          letter-spacing: 0.12em;
-          color: #10b981;
-          background: rgba(16, 185, 129, 0.1);
-          padding: 0.22rem 0.5rem;
-          border-radius: 999px;
-        }
-
-        .s__practice-pulse {
-          width: 5px;
-          height: 5px;
-          border-radius: 50%;
-          background: #10b981;
-          animation: pulse 1.8s infinite;
-        }
-
-        .s__practice-badge {
-          font: 700 0.5625rem / 1 font-family(detail);
-          letter-spacing: 0.08em;
-          padding: 0.22rem 0.5rem;
-          background: rgba(0, 0, 0, 0.05);
-          border-radius: 3px;
-          transition: background 0.25s ease, color 0.25s ease;
-        }
-
-        .s__practice-body {
-          display: flex;
-          flex-direction: column;
-          gap: 1.25rem;
-        }
-
-        .s__practice-title-wrap {
-          display: flex;
-          flex-direction: column;
-          gap: 0.45rem;
-        }
-
-        .s__practice-title {
-          font: 400 1.65rem / 1.25 font-family(editorial);
-          letter-spacing: -0.01em;
-          margin: 0;
-          color: color(secondary);
-          transition: color 0.25s ease;
-
-          @include mq(phone) {
-            font-size: 1.3rem;
-            line-height: 1.25;
-          }
-        }
-
-        .s__practice-sep {
-          opacity: 0.4;
-          margin: 0 0.25rem;
-          display: inline-block;
-        }
-
-        .s__practice-lead {
-          font: 400 0.9375rem / 1.55 font-family(detail);
-          letter-spacing: -0.005em;
-          margin: 0;
-          opacity: 0.85;
-          max-width: 960px;
-          transition: color 0.25s ease;
-
-          strong {
-            font-weight: 600;
-            opacity: 1;
-          }
-
-          @include mq(phone) {
-            font-size: 0.875rem;
-            line-height: 1.5;
-          }
-        }
-
-        .s__practice-grid {
-          display: grid;
-          grid-template-columns: repeat(2, 1fr);
-          gap: 1rem;
-
-          @include mq(tablet) {
-            grid-template-columns: 1fr;
-          }
-        }
-
-        .s__practice-card {
-          padding: 1rem 1rem 1.1rem;
-          background: rgba(0, 0, 0, 0.03);
-          border: 1px solid rgba(0, 0, 0, 0.1);
-          border-radius: 6px;
-          display: flex;
-          flex-direction: column;
-          gap: 0.75rem;
-          transition: background 0.25s ease, border-color 0.25s ease;
-        }
-
-        .s__practice-card-head {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          padding-bottom: 0.45rem;
-          border-bottom: 1px dashed rgba(0, 0, 0, 0.1);
-          transition: border-color 0.25s ease;
-        }
-
-        .s__practice-card-title {
-          font: 700 0.625rem / 1.1 font-family(fraktion);
-          letter-spacing: 0.12em;
-          text-transform: uppercase;
-          opacity: 0.85;
-        }
-
-        .s__practice-card-sub {
-          font: 600 0.5625rem / 1 font-family(detail);
-          letter-spacing: 0.06em;
-          opacity: 0.6;
-        }
-
-        .s__practice-pills {
-          display: flex;
-          flex-direction: column;
-          gap: 0.45rem;
-        }
-
-        .s__practice-pill {
-          display: flex;
-          align-items: center;
-          gap: 0.5rem;
-          width: 100%;
-          padding: 0.42rem 0.65rem;
-          background: rgba(0, 0, 0, 0.035);
-          border: 1px solid rgba(0, 0, 0, 0.08);
-          border-radius: 4px;
-          font: 600 0.6875rem / 1.1 font-family(detail);
-          letter-spacing: 0.01em;
-          color: color(secondary);
-          transition: all 0.25s ease;
-
-          .s__practice-icon {
-            opacity: 0.7;
-            flex-shrink: 0;
-          }
-
-          .s__practice-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: #10b981;
-            box-shadow: 0 0 5px rgba(16, 185, 129, 0.5);
-            flex-shrink: 0;
-          }
-
-          &--client {
-            background: rgba(16, 185, 129, 0.05);
-            border-color: rgba(16, 185, 129, 0.2);
-          }
-        }
-
-        .s__practice-footer {
-          display: flex;
-          align-items: baseline;
-          gap: 0.65rem;
-          padding: 0.75rem 0.95rem;
-          background: rgba(0, 0, 0, 0.02);
-          border: 1px dashed rgba(0, 0, 0, 0.12);
-          border-radius: 4px;
-          transition: all 0.25s ease;
-
-          @include mq(phone) {
-            flex-direction: column;
-            gap: 0.35rem;
-          }
-        }
-
-        .s__practice-footer-tag {
-          font: 700 0.5625rem / 1 font-family(fraktion);
-          letter-spacing: 0.12em;
-          text-transform: uppercase;
-          opacity: 0.75;
-          flex-shrink: 0;
-        }
-
-        .s__practice-footer-text {
-          font: 500 0.75rem / 1.45 font-family(detail);
-          letter-spacing: 0.005em;
-          margin: 0;
-          opacity: 0.85;
-          transition: color 0.25s ease;
-        }
-
-        // Cell hover effects (mask inverts color)
-        &:hover {
-          .s__practice-badge {
-            background: rgba(232, 197, 71, 0.2);
-            color: #e8c547;
-          }
-
-          .s__practice-title {
-            color: color(primary);
-          }
-
-          .s__practice-lead {
-            color: rgba(255, 255, 255, 0.9);
-          }
-
-          .s__practice-card {
-            background: rgba(255, 255, 255, 0.05);
-            border-color: rgba(255, 255, 255, 0.15);
-          }
-
-          .s__practice-card-head {
-            border-bottom-color: rgba(255, 255, 255, 0.15);
-          }
-
-          .s__practice-pill {
-            background: rgba(255, 255, 255, 0.08);
-            border-color: rgba(255, 255, 255, 0.2);
-            color: color(primary);
-
-            .s__practice-icon {
-              stroke: color(primary);
-              opacity: 0.95;
-            }
-
-            &--client {
-              background: rgba(232, 197, 71, 0.15);
-              border-color: rgba(232, 197, 71, 0.35);
-              color: #fce881;
-
-              .s__practice-dot {
-                background: #fce881;
-                box-shadow: 0 0 6px #e8c547;
-              }
-            }
-          }
-
-          .s__practice-footer {
-            background: rgba(255, 255, 255, 0.04);
-            border-color: rgba(255, 255, 255, 0.2);
-          }
-
-          .s__practice-footer-text {
-            color: rgba(255, 255, 255, 0.88);
-          }
-        }
-      }
-
-      &--metrics {
-        padding: 1.75rem 1.5rem;
-        text-align: left;
-
-        @include mq(phone) {
-          padding: 1.25rem 1rem;
-        }
-
-        .s__metrics-header {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          flex-wrap: wrap;
-          gap: 0.5rem;
-          margin-bottom: 1.25rem;
-        }
-
-        .s__metrics-tag {
-          font: 700 0.6875rem / 1.3 font-family(fraktion);
-          letter-spacing: 0.16em;
-          text-transform: uppercase;
-          opacity: 0.85;
-        }
-
-        .s__metrics-live {
-          display: inline-flex;
-          align-items: center;
-          gap: 0.35rem;
-          font: 700 0.5625rem / 1 font-family(fraktion);
-          letter-spacing: 0.12em;
-          color: #10b981;
-          background: rgba(16, 185, 129, 0.1);
-          padding: 0.2rem 0.45rem;
-          border-radius: 999px;
-        }
-
-        .s__metrics-pulse {
-          width: 5px;
-          height: 5px;
-          border-radius: 50%;
-          background: #10b981;
-          animation: pulse 1.8s infinite;
-        }
-
-        .s__metrics-grid {
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          gap: 0.85rem;
-
-          @include mq(tablet) {
-            grid-template-columns: repeat(2, 1fr);
-          }
-
-          @include mq(phone) {
-            grid-template-columns: 1fr;
-          }
-        }
-
-        .s__metric-card {
-          padding: 1rem 0.85rem;
-          background: rgba(0, 0, 0, 0.03);
-          border: 1px solid rgba(0, 0, 0, 0.1);
-          border-radius: 6px;
-          display: flex;
-          flex-direction: column;
-          gap: 0.25rem;
-          transition: transform 0.25s ease, border-color 0.25s ease;
-
-          .s__metric-num {
-            font: 700 2.25rem / 0.95 font-family(bigger);
-            letter-spacing: -0.02em;
-            color: color(secondary);
-          }
-
-          .s__metric-label {
-            font: 700 0.625rem / 1.1 font-family(fraktion);
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            opacity: 0.9;
-          }
-
-          .s__metric-sub {
-            font: 400 0.5625rem / 1.2 font-family(editorial);
-            font-style: italic;
-            opacity: 0.7;
-          }
-        }
-
-        &:hover {
-          .s__metric-card {
-            background: rgba(255, 255, 255, 0.05);
-            border-color: rgba(255, 255, 255, 0.15);
-
-            .s__metric-num {
-              color: #e8c547;
-            }
-          }
-        }
-      }
-
-      &--arsenal {
-        padding: 1.75rem 1.5rem;
-        text-align: left;
-
-        @include mq(phone) {
-          padding: 1.25rem 1rem;
-        }
-
-        .s__arsenal-header {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          flex-wrap: wrap;
-          gap: 0.5rem;
-          margin-bottom: 1.25rem;
-        }
-
-        .s__arsenal-title-wrap {
-          display: flex;
-          align-items: center;
-          gap: 0.65rem;
-          flex-wrap: wrap;
-        }
-
-        .s__arsenal-tag {
-          font: 700 0.6875rem / 1.3 font-family(detail);
-          letter-spacing: 0.12em;
-          text-transform: uppercase;
-          opacity: 0.85;
-        }
-
-        .s__arsenal-badge {
-          font: 700 0.5625rem / 1 font-family(detail);
-          letter-spacing: 0.08em;
-          padding: 0.2rem 0.45rem;
-          background: rgba(0, 0, 0, 0.05);
-          border-radius: 2px;
-        }
-
-        .s__arsenal-loc {
-          font: 600 0.5625rem / 1 font-family(detail);
-          letter-spacing: 0.06em;
-          opacity: 0.75;
-        }
-
-        .s__arsenal-grid {
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          gap: 0.85rem;
-
-          @include mq(tablet) {
-            grid-template-columns: repeat(2, 1fr);
-          }
-
-          @include mq(phone) {
-            grid-template-columns: 1fr;
-          }
-        }
-
-        .s__arsenal-card {
-          padding: 1rem 0.85rem;
-          background: rgba(0, 0, 0, 0.03);
-          border: 1px solid rgba(0, 0, 0, 0.1);
-          border-radius: 6px;
-          display: flex;
-          flex-direction: column;
-          gap: 0.65rem;
-          transition: transform 0.25s ease;
-
-          .s__arsenal-icon {
-            font-size: 1.5rem;
-          }
-
-          .s__arsenal-info {
-            display: flex;
-            flex-direction: column;
-            gap: 0.3rem;
-
-            strong {
-              font: 700 0.8125rem / 1.2 font-family(detail);
-              letter-spacing: 0.02em;
-            }
-
-            p {
-              font: 400 0.6875rem / 1.35 font-family(editorial);
-              opacity: 0.85;
-              margin: 0;
-            }
-
-            .s__arsenal-spec {
-              align-self: flex-start;
-              font: 700 0.5rem / 1 font-family(detail);
-              letter-spacing: 0.08em;
-              text-transform: uppercase;
-              padding: 0.15rem 0.35rem;
-              background: rgba(0, 0, 0, 0.06);
-              border-radius: 2px;
-              margin-top: 0.25rem;
-            }
-          }
-        }
-
-        &:hover {
-          .s__arsenal-badge {
-            background: rgba(232, 197, 71, 0.2);
-            color: #e8c547;
-          }
-
-          .s__arsenal-card {
-            background: rgba(255, 255, 255, 0.05);
-            border-color: rgba(255, 255, 255, 0.15);
-
-            .s__arsenal-spec {
-              background: rgba(232, 197, 71, 0.15);
-              color: #e8c547;
-            }
-          }
-        }
-      }
-
-      &--timeline {
-        padding: 1.75rem 1.5rem;
-        text-align: left;
-
-        @include mq(phone) {
-          padding: 1.25rem 1rem;
-        }
-
-        .s__timeline-header {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          flex-wrap: wrap;
-          gap: 0.5rem;
-          margin-bottom: 1.5rem;
-        }
-
-        .s__timeline-tag {
-          font: 700 0.6875rem / 1.3 font-family(detail);
-          letter-spacing: 0.12em;
-          text-transform: uppercase;
-          opacity: 0.85;
-        }
-
-        .s__timeline-badge {
-          font: 700 0.5625rem / 1 font-family(detail);
-          letter-spacing: 0.08em;
-          padding: 0.2rem 0.45rem;
-          background: rgba(0, 0, 0, 0.05);
-          border-radius: 2px;
-        }
-
-        .s__timeline-track {
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          gap: 1rem;
-          position: relative;
-
-          @include mq(tablet) {
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1.25rem 1rem;
-          }
-
-          @include mq(phone) {
-            grid-template-columns: 1fr;
-          }
-        }
-
-        .s__timeline-item {
-          display: flex;
-          flex-direction: column;
-          gap: 0.5rem;
-          position: relative;
-          padding-left: 0.25rem;
-
-          .s__tl-year {
-            font: 700 0.75rem / 1 font-family(detail);
-            letter-spacing: 0.06em;
-            color: color(secondary);
-            opacity: 0.9;
-          }
-
-          .s__tl-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: color(secondary);
-            opacity: 0.4;
-            transition: all 0.25s ease;
-
-            &.is-active {
-              background: #10b981;
-              opacity: 1;
-              box-shadow: 0 0 8px #10b981;
-            }
-          }
-
-          .s__tl-content {
-            display: flex;
-            flex-direction: column;
-            gap: 0.25rem;
-
-            strong {
-              font: 700 0.75rem / 1.25 font-family(detail);
-              letter-spacing: 0.01em;
-            }
-
-            p {
-              font: 400 0.6875rem / 1.4 font-family(editorial);
-              opacity: 0.85;
-              margin: 0;
-            }
-          }
-
-          &.is-current {
-            .s__tl-year {
-              color: #10b981;
-            }
-          }
-        }
-
-        &:hover {
-          .s__timeline-badge {
-            background: rgba(232, 197, 71, 0.2);
-            color: #e8c547;
-          }
-
-          .s__timeline-item {
-            .s__tl-year {
-              color: color(primary);
-            }
-
-            .s__tl-dot:not(.is-active) {
-              background: color(primary);
-              opacity: 0.6;
-            }
-
-            &.is-current .s__tl-year {
-              color: #10b981;
-            }
-          }
-        }
-      }
-
-      &--awwwards {
-        padding: 1.75rem 1.5rem;
-
-        .s__cell__content {
-          height: 100%;
-          display: flex;
-          flex-direction: column;
-          justify-content: space-between;
-        }
-      }
-
-      &--netmag {
-        padding: 1.75rem 1.25rem;
-        text-align: center;
-
-        .s__cell__serif {
-          font-size: 1.75rem;
-        }
-
-        .s__cell__serif-sub {
-          font-size: 1.6rem;
-        }
-      }
-
-      &--fwa {
-        padding: 1.25rem 1rem;
-
-        .s__cell__content {
-          height: 100%;
-          display: flex;
-          flex-direction: column;
-          justify-content: space-between;
-        }
-      }
-
-      &--cssda {
-        padding: 1.25rem 1rem;
-        text-align: center;
-
-        .s__cell__content {
-          height: 100%;
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
-          align-items: center;
-        }
-      }
-
-      &--globe {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 1.25rem;
-        min-height: 7.5rem;
-
-        .s__globe-icon {
-          display: block;
-          margin: 0 auto;
-
-          path {
-            stroke: color(secondary);
-            transition: stroke 0.25s ease;
-          }
-        }
-      }
-
-      &--tech-marquee {
-        position: relative;
-        padding: 0.85rem 0.75rem;
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        background: color(primary);
-        min-height: 7.5rem;
-
-        .s__marquee-inner {
-          position: relative;
-          z-index: 1;
-          display: flex;
-          flex-direction: column;
-          gap: 0.45rem;
-          width: 100%;
-          overflow: hidden;
-        }
-
-        .s__marquee-header {
-          display: flex;
-          align-items: center;
-          gap: 0.35rem;
-          margin-bottom: 0.15rem;
-
-          .s__marquee-pulse {
-            width: 6px;
-            height: 6px;
-            background: #4ade80;
-            border-radius: 50%;
-            box-shadow: 0 0 6px #4ade80;
-            animation: radarPulse 2s infinite ease-in-out;
-          }
-
-          .s__marquee-title {
-            font: 700 9px / 1 font-family(detail);
-            letter-spacing: 0.12em;
-            color: color(secondary);
-            opacity: 0.85;
-            text-transform: uppercase;
-          }
-        }
-
-        .s__marquee-track {
-          display: flex;
-          width: 100%;
-          overflow: hidden;
-          white-space: nowrap;
-
-          .s__marquee-content {
-            display: flex;
-            white-space: nowrap;
-            font: 600 11px / 1.2 font-family(detail);
-            letter-spacing: 0.03em;
-            color: color(secondary);
-          }
-
-          &--left .s__marquee-content {
-            animation: marqueeLeft 18s linear infinite;
-          }
-
-          &--right .s__marquee-content {
-            animation: marqueeRight 22s linear infinite;
-          }
-        }
-
-        &:hover {
-          .s__marquee-track--left .s__marquee-content,
-          .s__marquee-track--right .s__marquee-content {
-            animation-play-state: paused;
-          }
-
-          .s__marquee-header .s__marquee-title {
-            color: color(primary);
-          }
-
-          .s__marquee-track .s__marquee-content {
-            color: color(primary);
-          }
-        }
-      }
-
-      @keyframes marqueeLeft {
-        0% { transform: translateX(0); }
-        100% { transform: translateX(-50%); }
-      }
-
-      @keyframes marqueeRight {
-        0% { transform: translateX(-50%); }
-        100% { transform: translateX(0); }
-      }
-
-      @keyframes radarPulse {
-        0%, 100% { opacity: 1; transform: scale(1); }
-        50% { opacity: 0.3; transform: scale(0.8); }
-      }
-
-      &--stripes {
-        background: repeating-linear-gradient(
-          45deg,
-          transparent,
-          transparent 5px,
-          color(secondary) 5px,
-          color(secondary) 6.2px
-        );
-        cursor: default;
-        min-height: 5.5rem;
-      }
-
-      &--testimonial {
-        padding: 1.5rem 1.25rem;
-        display: flex;
-        flex-direction: column;
-
-        .s__cell__content {
-          height: 100%;
-          display: flex;
-          flex-direction: column;
-          justify-content: space-between;
-        }
-
-        .s__t-header {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 0.5rem;
-          margin-bottom: 0.85rem;
-        }
-
-        .s__t-tag {
-          font: 700 0.625rem / 1 font-family(detail);
-          letter-spacing: 0.1em;
-          text-transform: uppercase;
-        }
-
-        .s__t-badge {
-          font: 700 0.5625rem / 1 font-family(detail);
-          letter-spacing: 0.08em;
-          text-transform: uppercase;
-          background: color(secondary);
-          color: color(primary);
-          padding: 0.2rem 0.4rem;
-          border-radius: 2px;
-          transition: background 0.25s ease, color 0.25s ease;
-        }
-
-        .s__t-quote {
-          font: 300 0.95rem / 1.45 font-family(editorial);
-          letter-spacing: 0.01em;
-          margin: 0 0 1rem;
-          font-style: italic;
-          opacity: 0.95;
-        }
-
-        .s__t-author {
-          display: flex;
-          flex-direction: column;
-          gap: 0.15rem;
-          border-top: 1px dashed color(secondary);
-          padding-top: 0.65rem;
-          transition: border-color 0.25s ease;
-        }
-
-        .s__t-name {
-          font: 700 0.6875rem / 1 font-family(detail);
-          letter-spacing: 0.05em;
-          text-transform: uppercase;
-        }
-
-        .s__t-sub {
-          font: 500 0.625rem / 1.2 font-family(detail);
-          letter-spacing: 0.03em;
-          opacity: 0.8;
-          text-transform: uppercase;
-        }
-
-        &:hover {
-          .s__t-badge {
-            background: color(primary);
-            color: color(secondary);
-          }
-          .s__t-author {
-            border-top-color: color(primary);
-          }
-        }
-      }
-
-      &--bio {
-        padding: 1.75rem 1.5rem;
-        text-align: left;
-      }
-
-      &__bio-text {
-        font: 300 1.15rem / 1.6 font-family(editorial);
-        letter-spacing: 0.01em;
-        margin: 0;
-        opacity: 0.95;
-
-        @include mq(phone) {
-          font-size: 1rem;
-          line-height: 1.5;
-        }
-      }
-
-      &__serif {
-        font: 300 2.15rem / 1.18 font-family(editorial);
-        letter-spacing: -0.01em;
-        margin: 0;
-
-        @include mq(phone) {
-          font-size: 1.5rem;
-        }
-      }
-
-      &__serif-sub {
-        font: italic 300 1.95rem / 1.18 font-family(editorial);
-        letter-spacing: -0.01em;
-        margin: 0.25rem 0 0;
-
-        @include mq(phone) {
-          font-size: 1.35rem;
-        }
-      }
-
-      &__huge {
-        font: 700 4.25rem / 0.82 font-family(bigger);
-        text-transform: uppercase;
-        letter-spacing: -0.02em;
-
-        @include mq(phone) {
-          font-size: 3.2rem;
-        }
-      }
-
-      &__bold {
-        font: 700 2.85rem / 0.85 font-family(bigger);
-        text-transform: uppercase;
-        letter-spacing: -0.02em;
-
-        @include mq(phone) {
-          font-size: 2.2rem;
-        }
-      }
-
-      &__meta {
-        font: 400 0.6875rem / 1.35 font-family(fraktion);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        margin-top: 1.25rem;
-        display: flex;
-        flex-direction: column;
-        gap: 0.15rem;
-        opacity: 0.9;
-      }
-    }
-
-    .s__crosshair {
-      position: absolute;
-      font: 400 12px / 1 font-family(fraktion);
-      color: color(secondary);
-      z-index: 2;
-      transition: color 0.25s ease;
-
-      &--tl {
-        top: 6px;
-        left: 8px;
-      }
-
-      &--tr {
-        top: 6px;
-        right: 8px;
-      }
-    }
-
-    .s__grid {
-      position: absolute;
-      top: 0;
-      left: 0;
-      z-index: 1;
-
-      pointer-events: none;
-
-      path {
-        fill: none;
-        stroke: color(secondary);
-        stroke-width: 0.5px;
-        opacity: 0.35;
+      &.is-dedicated-about {
+        padding-top: calc(5.5rem + env(safe-area-inset-top, 0px));
       }
     }
 
     .s__canvas {
       position: absolute;
-      top: 0;
-      left: 0;
-      z-index: 4;
-
+      inset: 0;
       width: 100%;
       height: 100%;
-
       pointer-events: none;
+      z-index: 6;
     }
+  }
+
+  .about-shell {
+    position: relative;
+    z-index: 3;
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .about-top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+  }
+
+  .about-badge,
+  .about-page-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 40px;
+    padding: 0.42rem 0.95rem;
+    border-radius: 999px;
+    font-family: font-family(fraktion);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--ui-ink, #111111);
+    text-decoration: none;
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ff5a45;
+    }
+  }
+
+  .about-page-link:hover {
+    color: #ff5a45;
+    transform: translateY(-2px);
+  }
+
+  .about-spread {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 1.5rem;
+    align-items: stretch;
+
+    @include mq(tablet) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .about-char-card {
+    border-radius: 24px;
+    padding: 1.25rem 1.25rem 1.05rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  .char-stage-head {
+    display: flex;
+    justify-content: space-between;
+    font-family: font-family(fraktion);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--ui-ink-faint, rgba(17, 17, 17, 0.52));
+
+    .hover-hint {
+      color: #ff5a45;
+    }
+  }
+
+  .char-viewport {
+    position: relative;
+    height: 330px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    margin: 0.5rem 0 0;
+    overflow: hidden;
+  }
+
+  .char-spot-doodle {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+
+    &--globe {
+      top: 10%;
+      left: 6%;
+      animation: orbitSpin 20s linear infinite;
+    }
+
+    &--pen {
+      bottom: 24%;
+      right: 6%;
+    }
+  }
+
+  @keyframes orbitSpin {
+    to { transform: rotate(360deg); }
+  }
+
+  .about-char-img {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 16px 22px rgba(17, 17, 17, 0.16));
+    animation: aboutCharFloat 4.2s ease-in-out infinite;
+    transition: transform 0.22s ease-out;
+  }
+
+  .about-char-card[data-pose='poised'] .about-char-img {
+    animation: aboutCharPoised 3s ease-in-out infinite;
+  }
+
+  @keyframes aboutCharFloat {
+    0%, 100% { transform: translateY(0) rotate(var(--about-lean, 0deg)); }
+    50% { transform: translateY(-5px) rotate(calc(var(--about-lean, 0deg) + 0.8deg)); }
+  }
+
+  @keyframes aboutCharPoised {
+    0%, 100% { transform: translateY(-4px) rotate(-1.5deg) scale(1.035); }
+    50% { transform: translateY(-8px) rotate(1.5deg) scale(1.05); }
+  }
+
+  .char-stage-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--glass-hairline, rgba(17, 17, 17, 0.08));
+
+    strong {
+      display: block;
+      font-family: font-family(detail);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    small {
+      font-family: font-family(fraktion);
+      font-size: 9.5px;
+      color: var(--ui-ink-dim, rgba(17, 17, 17, 0.65));
+    }
+  }
+
+  .about-pose-pills {
+    display: inline-flex;
+    gap: 0.2rem;
+    padding: 0.18rem;
+    border-radius: 999px;
+    background: rgba(17, 17, 17, 0.06);
+  }
+
+  .about-pose-btn {
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    border: none;
+    background: transparent;
+    color: var(--ui-ink, #111111);
+    font-family: font-family(fraktion);
+    font-size: 9px;
+    font-weight: 700;
+    cursor: pointer;
+
+    &.is-active {
+      background: #111111;
+      color: #ffffff;
+    }
+  }
+
+  .about-content-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+  }
+
+  .manifesto-glass {
+    border-radius: 24px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    @include mq(phone) {
+      padding: 1.35rem;
+    }
+  }
+
+  .glass-eyebrow {
+    font-family: font-family(fraktion);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #ff5a45;
+  }
+
+  .manifesto-title {
+    margin: 0;
+    font-family: font-family(detail);
+    font-weight: 800;
+    font-size: clamp(1.7rem, 3vw, 2.55rem);
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+
+    .title-coral {
+      color: #ff5a45;
+    }
+  }
+
+  .manifesto-copy {
+    margin: 0;
+    max-width: 58ch;
+    font-family: font-family(detail);
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--ui-ink-dim, rgba(17, 17, 17, 0.72));
+  }
+
+  .manifesto-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-top: 0.4rem;
+  }
+
+  .pill-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.75rem 1.3rem;
+    border-radius: 999px;
+    font-family: font-family(detail);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.2s ease, background 0.2s ease;
+
+    &--dark {
+      background: #111111;
+      color: #ffffff;
+
+      &:hover {
+        background: #ff5a45;
+        transform: translateY(-2px);
+      }
+    }
+
+    &--glass {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(17, 17, 17, 0.12);
+      color: #111111;
+
+      &:hover {
+        background: #ffffff;
+        transform: translateY(-2px);
+      }
+    }
+  }
+
+  .exp-glass-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.15rem;
+    flex: 1;
+
+    @include mq(tablet-sm) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .exp-glass-card {
+    border-radius: 20px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.3rem;
+
+    .exp-head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--ui-ink-faint, rgba(17, 17, 17, 0.45));
+    }
+
+    .exp-code {
+      font-family: font-family(fraktion);
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      color: #ff5a45;
+      font-weight: 700;
+    }
+
+    .exp-val {
+      font-family: font-family(detail);
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+    }
+
+    .exp-sub {
+      font-family: font-family(detail);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    small {
+      font-family: font-family(fraktion);
+      font-size: 10px;
+      color: var(--ui-ink-faint, rgba(17, 17, 17, 0.52));
+    }
+  }
+
+  .skills-glass-strip {
+    border-radius: 18px;
+    padding: 0.85rem 0;
+    overflow: hidden;
+
+    .strip-label {
+      padding: 0 1.25rem 0.45rem;
+      font-family: font-family(fraktion);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--ui-ink-faint, rgba(17, 17, 17, 0.5));
+    }
+  }
+
+  .strip-tracks {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .marquee-row {
+    overflow: hidden;
+    white-space: nowrap;
+
+    .marquee-track {
+      display: inline-flex;
+      gap: 1.4rem;
+      animation: glassMarquee 28s linear infinite;
+    }
+
+    &--rev .marquee-track {
+      animation-direction: reverse;
+      animation-duration: 32s;
+    }
+  }
+
+  .marquee-chip {
+    font-family: font-family(detail);
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--ui-ink, #111111);
+
+    &::after {
+      content: '·';
+      margin-left: 1.4rem;
+      color: #ff5a45;
+    }
+  }
+
+  @keyframes glassMarquee {
+    to { transform: translateX(-50%); }
   }
 </style>

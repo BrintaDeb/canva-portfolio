@@ -7,6 +7,7 @@ const __dirname = dirname(__filename);
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://brinta-deb-portfolio.onrender.com',
   scopedStyleStrategy: 'class',
 
   server: {

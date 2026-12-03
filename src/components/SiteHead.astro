@@ -1,1889 +1,650 @@
 ---
-const menu = [
-  {
-    id: 'about',
-    text: 'About',
-  },
-  {
-    id: 'work',
-    text: 'Work',
-  },
-  {
-    id: 'process',
-    text: 'Process',
-  },
-  {
-    id: 'lab',
-    text: 'Pay to Call',
-  },
-  {
-    id: 'services',
-    text: 'Services',
-  },
-  {
-    id: 'contact',
-    text: 'Contact',
-  },
+const { activePage = 'home' } = Astro.props
+
+const navLinks = [
+  { id: 'home', label: 'Overview', href: '/' },
+  { id: 'about', label: 'About me', href: activePage === 'home' ? '#about' : '/about' },
+  { id: 'work', label: 'My work', href: '/work' },
+  { id: 'services', label: 'Services', href: activePage === 'home' ? '#services' : '/#services' },
+  { id: 'contact', label: 'Let’s talk', href: activePage === 'home' ? '#contact' : '/#contact' },
 ]
 ---
 
-<header class="site-head" data-intersect>
-  <div class="site-head__container">
-    <div class="sb-logo">
-      <a href="/" title="Brinta Deb — Home" class="sb-logo__link js-home-btn" aria-label="Go to Home">
-        <svg
-          class="js-logo bd-logo-svg"
-          width="280"
-          height="280"
-          viewBox="0 0 280 280"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <!-- Custom BD Architectural Monogram (Balanced & Identical Font Structure) -->
-          <g class="bd-logo-mark">
-            <!-- Letter B with kinetic motion -->
-            <path
-              class="bd-glyph bd-glyph--b"
-              d="M20 20h64c28 0 46 16 46 48 0 20-12 36-32 44 24 8 36 26 36 56 0 38-22 62-58 62H20V20Zm36 36v40h26c14 0 20-7 20-20s-6-20-20-20H56Zm0 76v42h28c14 0 20-7 20-21s-6-21-20-21H56Z"
-              fill="currentColor"
-            />
-            <!-- Letter D matching B identically in height, baseline, stroke weight, and curvature -->
-            <path
-              class="bd-glyph bd-glyph--d"
-              d="M150 20h58c30 0 52 18 52 56v92c0 38-22 56-52 56h-58V20Zm36 36v132h20c16 0 20-10 20-24V96c0-14-4-24-20-24h-20Z"
-              fill="currentColor"
-            />
-          </g>
-        </svg>
+<header class="site-head js-head" role="banner">
+  <div class="bar-wrap">
+    <!-- Left: Floating Animated Black-Haired Boy Head Badge (matches paulfey.me) -->
+    <a href="/" class="me-badge js-home-link" aria-label="Brinta Deb — Home">
+      <div class="me-ring">
+        <img
+          src="/images/chars/boy-head-badge.png"
+          alt="Brinta Deb"
+          class="me-head-img"
+          width="72"
+          height="72"
+        />
+      </div>
+    </a>
 
-        <span class="u-sr-only">Brinta Deb</span>
-      </a>
-    </div><!-- .sb-logo -->
-
-    <div class="sb-console" role="presentation">
-      <div class="sb-console__inner js-console">
-      </div><!-- .sb-console__inner -->
-    </div><!-- .sb-console -->
-
-    <nav class="sb-menu">
-      <ul class="sb__list">
+    <!-- Right: Signature Slanted Dark Frosted Glass Nav Pill -->
+    <nav class="bar-nav" aria-label="Primary navigation">
+      <div class="bar-links">
         {
-          menu.map((item) => (
-            <li class="sb__item js-menu-item">
-              <a href={'#' + item.id} class="js-menu-link">
-                <span class="sb__text">{item.text}</span>
-              </a>
-            </li>
+          navLinks.map((item) => (
+            <a
+              href={item.href}
+              aria-current={activePage === item.id ? 'page' : undefined}
+              class:list={[
+                'bar-link',
+                { 'js-menu-link': item.href.startsWith('#') },
+                { 'is-current': activePage === item.id },
+              ]}
+            >
+              <span>{item.label}</span>
+            </a>
           ))
         }
-      </ul>
-    </nav><!-- .sb-menu -->
+      </div>
 
-    <!-- Mobile Hamburger Button -->
-    <button
-      class="sb-hamburger js-hamburger"
-      type="button"
-      aria-label="Open navigation menu"
-      aria-expanded="false"
-      aria-controls="mobile-nav"
-    >
-      <span class="sb-hamburger__line sb-hamburger__line--1"></span>
-      <span class="sb-hamburger__line sb-hamburger__line--2"></span>
-      <span class="sb-hamburger__line sb-hamburger__line--3"></span>
-      <span class="u-sr-only">Menu</span>
-    </button>
+      <span class="bar-sep" aria-hidden="true"></span>
 
-    <ul class="sb-socials">
-      <li class="sb__item">
-        <a
-          href="https://instagram.com/http.shreyam.adhd"
-          target="_blank"
-          rel="noopener"
-          title="Follow on Instagram"
-        >
-          <span
-            class="sb__icon sb__icon--instagram"
-            style="--path: path('M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z');"
-          >
-          </span>
-
-          <span class="u-sr-only">Instagram</span>
-        </a>
-      </li>
-
-      <li class="sb__item">
-        <a
-          href="https://www.linkedin.com/in/brinta-deb-413656220"
-          target="_blank"
-          rel="noopener"
-          title="Connect on LinkedIn"
-        >
-          <span
-            class="sb__icon sb__icon--linkedin"
-            style="--path: path('M1.13025 14.9839H3.93671V4.6H1.13025V14.9839ZM2.53348 0.0161285C1.598 0.0161285 0.849609 0.764516 0.849609 1.7C0.849609 2.63548 1.598 3.38387 2.53348 3.38387C3.46896 3.38387 4.21735 2.63548 4.21735 1.7C4.21735 0.764516 3.46896 0.0161285 2.53348 0.0161285ZM8.70767 6.19032V4.6H5.90122V14.9839H8.70767V9.65161C8.70767 6.65806 12.5432 6.47097 12.5432 9.65161V14.9839H15.3496V8.62258C15.3496 3.57097 10.0174 3.75806 8.70767 6.19032Z');"
-          >
-          </span>
-
-          <span class="u-sr-only">LinkedIn</span>
-        </a>
-      </li>
-    </ul><!-- .sb-socials -->
-
-    <button
-      class="sb-contrast js-contrast"
-      type="button"
-      aria-label="Cycle Theme: Editorial Sepia"
-      title="Theme: Editorial Sepia — Click to cycle palette"
-    >
-      <span
-        class="sb__icon"
-        style="--path: path('M10.0996 20C8.71628 20 7.41628 19.7373 6.19961 19.212C4.98294 18.6867 3.92461 17.9743 3.02461 17.075C2.12461 16.1757 1.41228 15.1173 0.887611 13.9C0.362944 12.6827 0.100277 11.3827 0.0996106 10C0.098944 8.61733 0.361611 7.31733 0.887611 6.1C1.41361 4.88267 2.12594 3.82433 3.02461 2.925C3.92328 2.02567 4.98161 1.31333 6.19961 0.788C7.41761 0.262667 8.71761 0 10.0996 0C11.4816 0 12.7816 0.262667 13.9996 0.788C15.2176 1.31333 16.2759 2.02567 17.1746 2.925C18.0733 3.82433 18.7859 4.88267 19.3126 6.1C19.8393 7.31733 20.1016 8.61733 20.0996 10C20.0976 11.3827 19.8349 12.6827 19.3116 13.9C18.7883 15.1173 18.0759 16.1757 17.1746 17.075C16.2733 17.9743 15.2149 18.687 13.9996 19.213C12.7843 19.739 11.4843 20.0013 10.0996 20ZM11.0996 17.925C13.0829 17.675 14.7456 16.804 16.0876 15.312C17.4296 13.82 18.1003 12.0493 18.0996 10C18.0989 7.95067 17.4279 6.18 16.0866 4.688C14.7453 3.196 13.0829 2.325 11.0996 2.075V17.925Z');"
+      <button
+        type="button"
+        class="bar-tool js-sound"
+        title="Toggle sound"
+        aria-label="Toggle sound"
       >
-      </span>
-
-      <span class="u-sr-only">Toggle theme</span>
-    </button><!-- .sb-contrast -->
-
-    <button class="sb-sound js-sound" type="button" aria-label="Toggle Soothing Background Music &amp; Audio FX" title="Soothing Music &amp; Sound FX: MUTED">
-      <span class="sb-sound__waves" aria-hidden="true">
-        <span class="sound-bar sound-bar--1"></span>
-        <span class="sound-bar sound-bar--2"></span>
-        <span class="sound-bar sound-bar--3"></span>
-      </span>
-      <span class="u-sr-only">Toggle Sound &amp; Music</span>
-    </button><!-- .sb-sound -->
-
-    <aside class="sb-availability">
-      <p>
-        <span class="sb__line">
-          <span class="sb__status-pill" title="Live Local Time in Kolkata (IST)">
-            <span class="sb__status-pulse" aria-hidden="true"></span>
-            <span class="sb__status-city">KOLKATA</span>
-            <span class="sb__status-time js-kolkata-clock">--:--:--</span>
-            <span class="sb__status-zone">IST</span>
-          </span>
-          <span class="sb__text">Available</span>
+        <span class="bar-eq" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
         </span>
+        <span class="sound-txt js-sound-label">Sound</span>
+      </button>
 
-        <span class="sb__line">
-          <span class="sb__text">Designing globally from India</span>
-        </span>
-      </p>
-    </aside><!-- .sb-availability -->
+      <button
+        type="button"
+        class="bar-tool bar-tool--icon js-contrast"
+        title="Switch glass mode"
+        aria-label="Switch glass mode"
+      >
+        <span class="glass-dot" aria-hidden="true"></span>
+      </button>
 
-    <a
-      href="mailto:brintadeb15@gmail.com"
-      class="sb-qr-code js-qr-code"
-      title="Contact Brinta Deb"
-    >
-      <img src="/images/qr-code.svg" alt="Contact Email QR Code" width="72" height="72" />
-    </a><!-- .sb-qr-code -->
-  </div><!-- .site-head__container -->
+      <button
+        type="button"
+        class="bar-tool bar-tool--cv js-open-resume"
+        title="Curriculum Vitae"
+        aria-label="Open Curriculum Vitae"
+      >
+        <span>CV</span>
+      </button>
 
-  <!-- Theme Switching Toast Notification -->
-  <div class="sb-theme-toast js-theme-toast" aria-live="polite">
-    <span class="sb-theme-toast__dot js-theme-toast-dot"></span>
-    <span class="sb-theme-toast__name js-theme-toast-name">Editorial Sepia</span>
-    <span class="sb-theme-toast__badge js-theme-toast-badge">Default</span>
+      <button
+        type="button"
+        class="bar-tool bar-tool--menu js-hamburger"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+      >
+        <span>Menu</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Minimal Toast -->
+  <div class="bar-toast js-theme-toast" role="status" aria-live="polite">
+    <span class="toast-dot"></span>
+    <span class="js-theme-name">Minimal Glass</span>
+    <span class="toast-badge js-theme-badge">Studio</span>
   </div>
 </header>
 
-<!-- Mobile Fullscreen Navigation Overlay -->
-<div id="mobile-nav" class="mobile-nav js-mobile-nav" aria-hidden="true">
-  <div class="mobile-nav__backdrop js-mobile-nav-backdrop"></div>
-  <nav class="mobile-nav__panel" aria-label="Mobile Navigation">
+<!-- Minimal Frosted Glass Mobile Overlay Drawer -->
+<div class="mobile-nav js-mobile-nav" aria-hidden="true">
+  <div class="mobile-nav__backdrop js-mobile-close"></div>
+  <div class="mobile-nav__sheet">
     <div class="mobile-nav__header">
-      <span class="mobile-nav__label">[ ARCHITECTURE // INDEX ]</span>
-      <button
-        class="mobile-nav__close js-mobile-nav-close"
-        type="button"
-        aria-label="Close navigation menu"
-      >
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
+      <span class="mobile-nav__label">NAVIGATION</span>
+      <button type="button" class="mobile-nav__close js-mobile-close" aria-label="Close navigation">
+        Close ×
       </button>
     </div>
 
     <ul class="mobile-nav__list">
-      {
-        menu.map((item, index) => (
-          <li class="mobile-nav__item" style={`--i: ${index};`}>
-            <a href={'#' + item.id} class="mobile-nav__link js-mobile-menu-link">
-              <span class="mobile-nav__index">{String(index + 1).padStart(2, '0')}</span>
-              <span class="mobile-nav__text">{item.text}</span>
-              <span class="mobile-nav__arrow" aria-hidden="true">&nearr;</span>
-            </a>
-          </li>
-        ))
-      }
-      <li class="mobile-nav__item" style={`--i: ${menu.length};`}>
-        <a href="#resume" class="mobile-nav__link js-mobile-menu-link js-open-resume" aria-label="Open Curriculum Vitae One-Pager">
-          <span class="mobile-nav__index">{String(menu.length + 1).padStart(2, '0')}</span>
-          <span class="mobile-nav__text">Curriculum Vitae</span>
-          <span class="mobile-nav__arrow" aria-hidden="true">&nearr;</span>
-        </a>
-      </li>
+      <li><a href="/" class="mobile-nav__link"><span>Overview</span><span>↗</span></a></li>
+      <li><a href="/about" class="mobile-nav__link"><span>About me</span><span>↗</span></a></li>
+      <li><a href="/work" class="mobile-nav__link"><span>My work</span><span>↗</span></a></li>
+      <li><a href="/#process" class="mobile-nav__link js-menu-link"><span>7-Day Process</span><span>→</span></a></li>
+      <li><a href="/#lab" class="mobile-nav__link js-menu-link"><span>Book 1:1 Call</span><span>→</span></a></li>
+      <li><a href="/#services" class="mobile-nav__link js-menu-link"><span>Services</span><span>→</span></a></li>
+      <li><a href="/#contact" class="mobile-nav__link js-menu-link"><span>Let’s talk</span><span>→</span></a></li>
     </ul>
 
     <div class="mobile-nav__footer">
       <div class="mobile-nav__actions">
-        <a href="tel:+917005581453" class="mobile-nav__action-btn mobile-nav__action-btn--primary">
-          <span>📞 CALL: +91 70055 81453</span>
-        </a>
-        <button type="button" class="mobile-nav__action-btn js-open-resume">
-          <span>📄 VIEW CV ONE-PAGER</span>
-        </button>
+        <a href="https://instagram.com/http.shreyam.adhd" target="_blank" rel="noopener noreferrer" class="mobile-pill">Instagram ↗</a>
+        <a href="https://www.linkedin.com/in/brinta-deb-413656220" target="_blank" rel="noopener noreferrer" class="mobile-pill">LinkedIn ↗</a>
+        <button type="button" class="mobile-pill mobile-pill--accent js-open-resume">CV ↗</button>
       </div>
-
-      <div class="mobile-nav__socials">
-        <a href="https://instagram.com/http.shreyam.adhd" target="_blank" rel="noopener" class="mobile-nav__social-link">Instagram</a>
-        <a href="https://www.linkedin.com/in/brinta-deb-413656220" target="_blank" rel="noopener" class="mobile-nav__social-link">LinkedIn</a>
-        <a href="mailto:brintadeb15@gmail.com" class="mobile-nav__social-link">Email</a>
-      </div>
-      <p class="mobile-nav__tagline">Creative Developer &bull; Kolkata &bull; Global</p>
+      <div class="mobile-nav__meta">Kolkata, India &bull; brintadeb15@gmail.com</div>
     </div>
-  </nav>
+  </div>
 </div>
 
 <script>
-  import Emitter from '../utils/Emitter'
-  import Ticker from '../utils/Ticker'
+  import gsap from 'gsap'
   import { audioEngine } from '../utils/AudioEngine.js'
   import { themeManager } from '../utils/ThemeManager.js'
 
-  import { gsap } from 'gsap'
+  class GlassNav {
+    el: HTMLElement | null
+    links: NodeListOf<HTMLAnchorElement>
+    contrastToggle: HTMLElement | null
+    soundToggle: HTMLElement | null
+    hamburger: HTMLElement | null
+    mobileNav: HTMLElement | null
+    mobileClosers: NodeListOf<HTMLElement>
+    themeToast: HTMLElement | null
+    themeNameEl: HTMLElement | null
+    themeBadgeEl: HTMLElement | null
+    toastTimeout: any = null
 
-  class Section {
-    el: HTMLElement
-    contrastButton: HTMLElement
-    console: HTMLElement
-    contrastMask: HTMLElement
-    links: NodeListOf<HTMLElement>
-    toastEl: HTMLElement | null
-    toastDot: HTMLElement | null
-    toastName: HTMLElement | null
-    toastBadge: HTMLElement | null
-    toastTimer: any
-
-    messages: string[]
-    message: string
-    messageLineBreak: boolean
-    lastMessage: string
-    lastTypeTime: number
-    writeDelay: number
-    canWrite: boolean
-    isPaused: boolean
-
-    /**
-     * Constructor
-     */
     constructor() {
-      // Elements
-      this.el = document.querySelector('.site-head') as HTMLElement
-      this.contrastButton = document.querySelector('.js-contrast') as HTMLElement
-      this.console = document.querySelector('.js-console') as HTMLElement
-      this.contrastMask = document.querySelector('.js-contrast-mask') as HTMLElement
-      this.links = this.el?.querySelectorAll('.js-menu-link') as NodeListOf<HTMLElement>
-      this.toastEl = this.el?.querySelector('.js-theme-toast') as HTMLElement | null
-      this.toastDot = this.el?.querySelector('.js-theme-toast-dot') as HTMLElement | null
-      this.toastName = this.el?.querySelector('.js-theme-toast-name') as HTMLElement | null
-      this.toastBadge = this.el?.querySelector('.js-theme-toast-badge') as HTMLElement | null
+      this.el = document.querySelector('.js-head')
+      if (!this.el) return
 
-      // Properties
-      this.messages = [
-        'Calibrating typography & vector curves',
-        'Bridging graphic artistry with interactive code',
-        'Harmonizing color palettes… CMYK to Hex',
-        'Crafting brand identities in Kolkata',
-        'Refining UI micro-interactions and layout grids',
-        'Exporting 60fps motion timelines in Premiere',
-        'Rendering Procreate anime sketch layers',
-        'Aligning Figma components to pixel perfection',
-        'Designing for human emotion and aesthetic beauty',
-        'Being in a B&W world… making things colorful',
-        'Optimizing Webflow & Wix studio builds',
-        'Creating high-impact posters & social campaigns',
-        'Connecting ideas with striking visuals',
-        'Simulating creative momentum… at full speed',
-        'Polishing gradients, shadows & whitespace',
-        'Everything is designed with purpose & heart',
-      ]
-      this.message = ''
-      this.messageLineBreak = false
-      this.lastMessage = ''
-      this.lastTypeTime = 0
-      this.writeDelay = 0
-      this.canWrite = false
-      this.isPaused = true
+      this.links = document.querySelectorAll('.js-menu-link')
+      this.contrastToggle = this.el.querySelector('.js-contrast')
+      this.soundToggle = this.el.querySelector('.js-sound')
+      this.hamburger = this.el.querySelector('.js-hamburger')
+      this.mobileNav = document.querySelector('.js-mobile-nav')
+      this.mobileClosers = document.querySelectorAll('.js-mobile-close')
+      this.themeToast = this.el.querySelector('.js-theme-toast')
+      this.themeNameEl = this.el.querySelector('.js-theme-name')
+      this.themeBadgeEl = this.el.querySelector('.js-theme-badge')
 
-      // Init
-      Ticker.nextTick(this.init, this)
-    }
-
-    /**
-     * Init
-     */
-    init() {
       this.bindEvents()
-      this.initClock()
-      this.initSound()
-      this.initTheme()
     }
 
-    /**
-     * Theme Controller
-     */
-    initTheme() {
-      const current = themeManager.getCurrentThemeData()
-      this.updateThemeUI(current, false)
-
-      window.addEventListener('theme:change', ((e: CustomEvent) => {
-        if (e.detail?.themeData) {
-          this.updateThemeUI(e.detail.themeData, false)
-        }
-      }) as EventListener)
-    }
-
-    updateThemeUI(theme: any, showToast = false) {
-      if (!theme) return
-
-      if (this.contrastButton) {
-        this.contrastButton.setAttribute(
-          'title',
-          `Theme: ${theme.name} (${theme.badge}) — Click to cycle`
-        )
-        this.contrastButton.setAttribute(
-          'aria-label',
-          `Theme: ${theme.name} (${theme.badge}). Click to cycle theme.`
-        )
-      }
-
-      if (showToast && this.toastEl) {
-        if (this.toastName) this.toastName.textContent = theme.name
-        if (this.toastBadge) this.toastBadge.textContent = theme.badge
-        if (this.toastDot) {
-          this.toastDot.style.backgroundColor = theme.secondary
-          this.toastDot.style.boxShadow = `0 0 8px ${theme.secondary}`
-        }
-
-        clearTimeout(this.toastTimer)
-        this.toastEl.classList.add('is-visible')
-        this.toastTimer = setTimeout(() => {
-          this.toastEl?.classList.remove('is-visible')
-        }, 1800)
-      }
-    }
-
-    /**
-     * Interactive Sound FX Controller
-     */
-    initSound() {
-      const soundBtn = this.el?.querySelector('.js-sound') as HTMLButtonElement | null
-      if (!soundBtn) return
-
-      const updateUI = (enabled: boolean, showToast = false) => {
-        soundBtn.classList.toggle('is-active', enabled)
-        soundBtn.setAttribute(
-          'title',
-          enabled
-            ? 'Music & Sound: ACTIVE (Erik Satie — Gymnopédie No. 1)'
-            : 'Music & Sound: MUTED'
-        )
-        soundBtn.setAttribute(
-          'aria-label',
-          enabled
-            ? 'Mute soothing background music and sound effects'
-            : 'Play soothing background music and sound effects'
-        )
-
-        if (showToast && this.toastEl) {
-          if (this.toastName)
-            this.toastName.textContent = enabled
-              ? 'Erik Satie — Gymnopédie No. 1'
-              : 'Background Audio Muted'
-          if (this.toastBadge)
-            this.toastBadge.textContent = enabled ? 'Soothing Music ♫' : 'Off'
-          if (this.toastDot) {
-            this.toastDot.style.backgroundColor = enabled
-              ? '#4ade80'
-              : 'var(--color-secondary)'
-            this.toastDot.style.boxShadow = enabled
-              ? '0 0 8px #4ade80'
-              : 'none'
-          }
-          clearTimeout(this.toastTimer)
-          this.toastEl.classList.add('is-visible')
-          this.toastTimer = setTimeout(() => {
-            this.toastEl?.classList.remove('is-visible')
-          }, 2400)
-        }
-      }
-
-      updateUI(audioEngine.isEnabled(), false)
-
-      soundBtn.addEventListener('click', () => {
-        const isNowEnabled = audioEngine.toggle()
-        updateUI(isNowEnabled, true)
-      })
-
-      window.addEventListener('sound:state-changed', ((e: CustomEvent) => {
-        updateUI(e.detail.enabled, false)
-      }) as EventListener)
-    }
-
-    /**
-     * Live Kolkata IST Clock
-     */
-    initClock() {
-      const clockEl = this.el?.querySelector('.js-kolkata-clock') as HTMLElement | null
-      if (!clockEl) return
-
-      const updateClock = () => {
-        try {
-          const now = new Date()
-          const timeStr = new Intl.DateTimeFormat('en-US', {
-            timeZone: 'Asia/Kolkata',
-            hour: '2-digit',
-            minute: '2-digit',
-            second: '2-digit',
-            hour12: true,
-          }).format(now)
-          clockEl.textContent = timeStr
-        } catch {
-          const now = new Date()
-          clockEl.textContent = now.toLocaleTimeString()
-        }
-      }
-
-      updateClock()
-      setInterval(updateClock, 1000)
-    }
-
-    /**
-     * Bind events
-     */
     bindEvents() {
-      this.contrastButton?.addEventListener(
-        'click',
-        this.toggleContrast.bind(this),
-        { passive: true }
-      )
+      document.addEventListener('intro', this.onIntro.bind(this), { once: true })
 
-      this.links?.forEach((link) => {
-        link.addEventListener('click', this.moveToSection.bind(this))
-      })
-
-      const homeBtn = this.el?.querySelector('.js-home-btn')
-      homeBtn?.addEventListener('click', (e: Event) => {
-        e.preventDefault()
-        window.scrollTo({ top: 0, behavior: 'smooth' })
-      })
-
-      document.addEventListener('intro', this.intro.bind(this), { once: true })
-
-      this.el?.addEventListener('intersect', this.onIntersect.bind(this), {
-        passive: true,
-      })
-
-      // Mobile nav
-      this.initMobileNav()
-    }
-
-    /**
-     * Mobile Navigation
-     */
-    initMobileNav() {
-      const hamburger = document.querySelector('.js-hamburger') as HTMLButtonElement | null
-      const mobileNav = document.querySelector('.js-mobile-nav') as HTMLElement | null
-      const closeBtn = document.querySelector('.js-mobile-nav-close') as HTMLButtonElement | null
-      const backdrop = document.querySelector('.js-mobile-nav-backdrop') as HTMLElement | null
-      const mobileLinks = document.querySelectorAll('.js-mobile-menu-link') as NodeListOf<HTMLAnchorElement>
-
-      if (!hamburger || !mobileNav) return
-
-      const openNav = () => {
-        audioEngine.playChime()
-        mobileNav.classList.add('is-open')
-        mobileNav.setAttribute('aria-hidden', 'false')
-        hamburger.setAttribute('aria-expanded', 'true')
-        hamburger.setAttribute('aria-label', 'Close navigation menu')
-        document.documentElement.classList.add('is-scroll-blocked')
-        // Focus first link for accessibility
-        setTimeout(() => {
-          const firstLink = mobileNav.querySelector('.mobile-nav__link') as HTMLElement | null
-          firstLink?.focus()
-        }, 120)
-      }
-
-      const closeNav = () => {
-        audioEngine.playClick()
-        mobileNav.classList.remove('is-open')
-        mobileNav.setAttribute('aria-hidden', 'true')
-        hamburger.setAttribute('aria-expanded', 'false')
-        hamburger.setAttribute('aria-label', 'Open navigation menu')
-        document.documentElement.classList.remove('is-scroll-blocked')
-        hamburger.focus()
-      }
-
-      hamburger.addEventListener('click', (e) => {
-        e.stopPropagation()
-        const isOpen = mobileNav.classList.contains('is-open')
-        isOpen ? closeNav() : openNav()
-      })
-
-      closeBtn?.addEventListener('click', (e) => {
-        e.stopPropagation()
-        closeNav()
-      })
-      backdrop?.addEventListener('click', (e) => {
-        e.stopPropagation()
-        closeNav()
-      })
-
-      // Resume triggers inside mobile nav
-      mobileNav.querySelectorAll('.js-open-resume').forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-          e.preventDefault()
-          closeNav()
-          window.dispatchEvent(new CustomEvent('open-resume-modal'))
-        })
-      })
-
-      mobileLinks.forEach((link) => {
-        link.addEventListener('click', (e: Event) => {
-          if (link.classList.contains('js-open-resume')) return
-          e.preventDefault()
-          audioEngine.playClick()
-          closeNav()
-          const id = link.getAttribute('href')
-          setTimeout(() => {
-            if (window.lenis && id) {
-              window.lenis.scrollTo(id, {
-                duration: 1.1,
-                easing: (t: number) =>
-                  t < 0.5 ? 16 * t * t * t * t * t : 1 + 16 * --t * t * t * t * t,
-              })
-            } else if (id) {
-              const el = document.querySelector(id)
-              el?.scrollIntoView({ behavior: 'smooth' })
+      this.links.forEach((link) => {
+        link.addEventListener('click', (e) => {
+          const href = link.getAttribute('href') || ''
+          const hash = href.includes('#') ? '#' + href.split('#')[1] : ''
+          if (!hash) return
+          const target = document.querySelector(hash)
+          if (target) {
+            e.preventDefault()
+            if (this.mobileNav?.classList.contains('is-open')) this.toggleMobileNav(false)
+            if ((window as any).lenis) {
+              ;(window as any).lenis.scrollTo(target, { offset: -72, duration: 1.1 })
+            } else {
+              target.scrollIntoView({ behavior: 'smooth' })
             }
-          }, 180)
+          }
         })
       })
 
-      // Close on Escape key
-      document.addEventListener('keydown', (e: KeyboardEvent) => {
-        if (e.key === 'Escape' && mobileNav.classList.contains('is-open')) {
-          closeNav()
-        }
+      this.hamburger?.addEventListener('click', () => {
+        const isOpen = this.mobileNav?.classList.contains('is-open')
+        this.toggleMobileNav(!isOpen)
       })
 
-      // Trap focus inside mobile nav when open
-      mobileNav.addEventListener('keydown', (e: KeyboardEvent) => {
-        if (e.key !== 'Tab') return
-        const focusable = Array.from(
-          mobileNav.querySelectorAll('a[href], button:not([disabled])')
-        ) as HTMLElement[]
-        if (!focusable.length) return
-        const first = focusable[0]
-        const last = focusable[focusable.length - 1]
-        if (e.shiftKey) {
-          if (document.activeElement === first) {
-            e.preventDefault()
-            last.focus()
-          }
-        } else {
-          if (document.activeElement === last) {
-            e.preventDefault()
-            first.focus()
-          }
+      this.mobileClosers.forEach((btn) => {
+        btn.addEventListener('click', () => this.toggleMobileNav(false))
+      })
+
+      this.contrastToggle?.addEventListener('click', (e) => {
+        e.preventDefault()
+        const nextTheme = themeManager.cycleTheme()
+        if (this.themeNameEl && this.themeBadgeEl && this.themeToast) {
+          this.themeNameEl.textContent = nextTheme.name
+          this.themeBadgeEl.textContent = nextTheme.badge
+          this.themeToast.classList.add('is-visible')
+          clearTimeout(this.toastTimeout)
+          this.toastTimeout = setTimeout(() => {
+            this.themeToast?.classList.remove('is-visible')
+          }, 2000)
         }
+        audioEngine.playThemeSwitch()
+      })
+
+      this.soundToggle?.addEventListener('click', (e) => {
+        e.preventDefault()
+        const muted = audioEngine.toggle()
+        this.el?.classList.toggle('is-muted', muted)
       })
     }
 
-    /**
-     * Intersect handler
-     */
-    onIntersect(e: any) {
-      this.isPaused = !e.detail.isIntersecting
-
-      if (this.isPaused) {
-        Emitter.off('tick', this.updateConsole, this)
-      } else {
-        Emitter.on('tick', this.updateConsole, this)
-      }
-    }
-
-    /**
-     * Intro
-     */
-    intro() {
-      const logo = this.el.querySelector('.js-logo')
-      const menuItems = this.el.querySelectorAll('.js-menu-item')
-      const qrCode = this.el.querySelector('.js-qr-code')
-
-      const items = [logo, ...menuItems]
-
-      const tl = gsap.timeline()
-
-      tl.set(this.el, {
-        opacity: 1,
-      })
-
-      tl.from(
+    onIntro() {
+      if (!this.el) return
+      gsap.fromTo(
         this.el,
-        {
-          y: '-100%',
-          duration: 1.5,
-          ease: 'expo.inOut',
-        },
-        1
-      )
-
-      tl.from(
-        items,
-        {
-          y: '-100%',
-          duration: 1.5,
-          ease: 'expo.out',
-          stagger: 0.1,
-        },
-        1.5
-      )
-
-      if (qrCode) {
-        tl.fromTo(
-          qrCode,
-          {
-            '--bg-p': '0%',
-          },
-          {
-            '--bg-p': '100%',
-            duration: 1.5,
-            ease: 'expo.out',
-          },
-          1.75
-        )
-      }
-
-      tl.call(
-        () => {
-          this.canWrite = true
-        },
-        undefined,
-        1.5
+        { y: -18, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.85, ease: 'power3.out', delay: 0.2 }
       )
     }
 
-    /**
-     * Cycle Theme
-     */
-    toggleContrast() {
-      const nextTheme = themeManager.cycleTheme()
-
-      // Interactive audio click/snap feedback
-      audioEngine.playSnap()
-
-      // Micro-animation on icon
-      const icon = this.contrastButton?.querySelector('.sb__icon')
-      if (icon) {
-        gsap.killTweensOf(icon)
-        gsap.fromTo(
-          icon,
-          { rotate: 0, scale: 0.8 },
-          { rotate: 360, scale: 1, duration: 0.45, ease: 'back.out(2)' }
-        )
-      }
-
-      // Show toast and update accessibility titles
-      this.updateThemeUI(nextTheme, true)
-    }
-
-    /**
-     * Move to section
-     */
-    moveToSection(e: Event) {
-      e.preventDefault()
-
-      const target = e.currentTarget as HTMLElement
-      const id = target.getAttribute('href')
-
-      if (window.lenis && id) {
-        window.lenis.scrollTo(id, {
-          duration: 1.5,
-          easing: (t: number) =>
-            t < 0.5 ? 16 * t * t * t * t * t : 1 + 16 * --t * t * t * t * t,
-        })
-      } else if (id) {
-        const el = document.querySelector(id)
-        el?.scrollIntoView({ behavior: 'smooth' })
-      }
-    }
-
-    /**
-     * Update console
-     */
-    updateConsole(time: number) {
-      if (!this.canWrite || time - this.lastTypeTime < this.writeDelay || !this.console) {
-        return
-      }
-
-      if (this.message === '') {
-        this.message = this.getRandomMessage()
-        this.writeDelay = 2000
+    toggleMobileNav(open: boolean) {
+      if (!this.mobileNav || !this.hamburger) return
+      if (open) {
+        this.mobileNav.classList.add('is-open')
+        this.mobileNav.setAttribute('aria-hidden', 'false')
+        this.hamburger.setAttribute('aria-expanded', 'true')
+        document.documentElement.classList.add('is-scroll-blocked')
+        audioEngine.playHoverBlip()
       } else {
-        if (this.message === this.lastMessage || this.messageLineBreak) {
-          this.console.textContent += '\n'
-        }
-
-        const char = this.message.charAt(0)
-        this.message = this.message.substring(1)
-
-        if (char === ',') {
-          this.writeDelay = 100
-        } else if (char === ' ') {
-          this.writeDelay = 100
-        } else if (char === '') {
-          this.writeDelay = 200
-        } else if (char === '…') {
-          this.writeDelay = 400
-        } else if (char === '.') {
-          this.writeDelay = 400
-        } else {
-          this.writeDelay = 20
-        }
-
-        this.console.textContent += char
-
-        if (char === '…') {
-          this.messageLineBreak = true
-        } else {
-          this.messageLineBreak = false
-        }
+        this.mobileNav.classList.remove('is-open')
+        this.mobileNav.setAttribute('aria-hidden', 'true')
+        this.hamburger.setAttribute('aria-expanded', 'false')
+        document.documentElement.classList.remove('is-scroll-blocked')
       }
-
-      if (this.console.textContent) {
-        this.console.textContent = this.console.textContent
-          .split('\n')
-          .slice(-5)
-          .join('\n')
-      }
-
-      this.lastTypeTime = time
-    }
-
-    /**
-     * Get random message
-     */
-    getRandomMessage() {
-      let message =
-        this.messages[Math.floor(Math.random() * this.messages.length)]
-
-      if (message === this.lastMessage) {
-        message = this.getRandomMessage()
-      }
-
-      this.lastMessage = message
-
-      return message
     }
   }
 
-  new Section()
+  new GlassNav()
 </script>
 
 <style lang="scss">
   .site-head {
-    position: relative;
-    z-index: 5;
-
-    width: 100%;
-    padding-top: env(safe-area-inset-top, 0px);
-    padding-left: env(safe-area-inset-left, 0px);
-    padding-right: env(safe-area-inset-right, 0px);
-
-    border-bottom: 1px solid color(secondary);
-    opacity: 0;
-
-    &__container {
-      @include flex(row, stretch, space-between);
-
-      width: 100%;
-      max-width: 100vw;
-      height: 6rem;
-      overflow: hidden;
-
-      @include mq(tablet) {
-        overflow: visible;
-      }
-
-      @include mq(phone) {
-        height: 4rem;
-        max-width: 100vw;
-        overflow: visible;
-      }
-    }
-
-    .sb-logo {
-      padding: 1.5rem;
-      width: 6rem;
-      height: 6rem;
-      box-sizing: border-box;
-
-      border-right: 1px solid color(secondary);
-      transition: background-color 0.3s ease, border-color 0.3s ease;
-
-      @include mq(tablet) {
-        order: 1;
-      }
-
-      @include mq(phone) {
-        padding: 0.85rem;
-        width: 3.75rem;
-        height: 4rem;
-        flex-shrink: 0;
-      }
-
-      &__link {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 100%;
-        height: 100%;
-        text-decoration: none;
-        outline: none;
-      }
-
-      svg {
-        display: block;
-        width: 3rem;
-        height: 3rem;
-        overflow: visible;
-        color: color(secondary);
-
-        @include mq(phone) {
-          width: 1.875rem;
-          height: 1.875rem;
-        }
-      }
-
-      .bd-logo-mark {
-        transform-origin: center;
-        transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-      }
-
-      .bd-glyph {
-        transform-origin: center;
-        transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), fill 0.3s ease, filter 0.3s ease;
-      }
-
-      &:hover {
-        background: rgba(244, 12, 63, 0.05);
-
-        .bd-logo-mark {
-          transform: scale(1.08);
-        }
-
-        .bd-glyph--b {
-          transform: translateY(-4px);
-          fill: #f40c3f;
-          filter: drop-shadow(0 4px 10px rgba(244, 12, 63, 0.35));
-        }
-
-        .bd-glyph--d {
-          transform: translateY(4px);
-          fill: currentColor;
-          filter: drop-shadow(0 4px 10px rgba(244, 12, 63, 0.25));
-        }
-      }
-
-      &:active {
-        .bd-logo-mark {
-          transform: scale(0.92);
-          transition: transform 0.15s ease;
-        }
-      }
-    }
-
-    .sb-console {
-      @include flex(column, flex-start, flex-end);
-
-      margin: 0 auto 0 0;
-      padding: 1.5rem;
-
-      font: 400 8px / 1.4 font-family(fraktion);
-      text-transform: uppercase;
-      white-space: pre-line;
-
-      @include mq(tablet) {
-        order: 2;
-      }
-
-      @include mq(tablet-sm) {
-        display: none;
-      }
-
-      &__inner {
-        @include flex(column, flex-start, flex-end);
-
-        height: 5.6em;
-
-        overflow: hidden;
-      }
-    }
-
-    .sb-hamburger {
-      display: none;
-      position: relative;
-      flex-shrink: 0;
-      width: 44px;
-      height: 100%;
-      border: 0;
-      border-left: 1px solid color(secondary);
-      background: transparent;
-      cursor: pointer;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      padding: 0;
-      order: 10;
-      -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
-
-      @include mq(tablet) {
-        display: flex;
-      }
-
-      @include mq(phone) {
-        width: 44px;
-        gap: 4px;
-      }
-
-      &__line {
-        display: block;
-        width: 20px;
-        height: 2px;
-        background: color(secondary);
-        border-radius: 1px;
-        transform-origin: center;
-        transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1),
-          opacity 0.2s ease;
-        pointer-events: none;
-
-        @include mq(phone) {
-          width: 18px;
-          height: 1.5px;
-        }
-      }
-
-      &[aria-expanded='true'] {
-        .sb-hamburger__line--1 {
-          transform: translateY(6px) rotate(45deg);
-        }
-
-        .sb-hamburger__line--2 {
-          opacity: 0;
-          transform: scaleX(0);
-        }
-
-        .sb-hamburger__line--3 {
-          transform: translateY(-6px) rotate(-45deg);
-        }
-      }
-    }
-
-    .sb-menu {
-      flex-shrink: 0;
-      border-left: 1px solid color(secondary);
-
-      @include mq(desktop-xs) {
-        padding: 0 1rem;
-      }
-
-      @include mq(tablet) {
-        display: none;
-      }
-
-      .sb__list {
-        @include flex(row, center, flex-start);
-        flex-wrap: nowrap;
-
-        margin: 0;
-        padding: 0;
-        height: 100%;
-
-        list-style: none;
-      }
-
-      .sb__item {
-        margin: 0;
-        padding: 0;
-      }
-
-      .sb__text {
-        position: relative;
-
-        display: inline-block;
-
-        &:before {
-          position: absolute;
-          top: calc(50% - 3px);
-          left: -13px;
-
-          border-top: 3px solid transparent;
-          border-left: 6px solid currentcolor;
-          border-bottom: 3px solid transparent;
-          opacity: 0;
-
-          content: '';
-        }
-      }
-
-      a {
-        display: block;
-        padding: 2rem 1.65rem;
-
-        color: color(secondary);
-        font: 600 13px / 1 font-family(detail);
-        letter-spacing: 0.08em;
-        text-decoration: none;
-        text-transform: uppercase;
-
-        @include mq(desktop-sm) {
-          padding: 2rem 1.15rem;
-        }
-
-        @include mq(desktop-xs) {
-          padding: 2rem 0.75rem;
-        }
-
-        @keyframes blink-in {
-          0%,
-          30%,
-          60% {
-            opacity: 0;
-          }
-
-          15%,
-          45%,
-          75%,
-          100% {
-            opacity: 1;
-          }
-        }
-
-        &:hover {
-          text-shadow: 0 0 1px currentcolor;
-
-          .sb__text:before {
-            animation: blink-in 0.3s ease(in-out-expo) forwards;
-          }
-        }
-      }
-    }
-
-    .sb-socials {
-      margin: 0;
-      padding: 0;
-
-      background: linear-gradient(
-        0deg,
-        transparent calc(50% - 1px),
-        color(secondary) calc(50% - 1px),
-        color(secondary) 50%,
-        transparent 50%
-      );
-      border-left: 1px solid color(secondary);
-      list-style: none;
-
-      @include mq(tablet) {
-        order: 4;
-      }
-
-      @include mq(phone) {
-        display: none !important;
-      }
-
-      .sb__item {
-        margin: 0;
-        padding: 0;
-
-        @include mq(phone) {
-          @include flex(column, center, center);
-
-          height: 100%;
-
-          border-left: 1px solid color(secondary);
-        }
-      }
-
-      .sb__icon {
-        background: color(secondary);
-
-        clip-path: var(--path);
-
-        &:before {
-          position: absolute;
-          top: 0;
-          left: 0;
-
-          display: block;
-          width: 100%;
-          height: 100%;
-
-          background: color(primary);
-          scale: 0 1;
-          transform-origin: 0 50%;
-
-          content: '';
-        }
-
-        &--instagram {
-          width: 18px;
-          height: 18px;
-        }
-
-        &--telegram {
-          width: 18px;
-          height: 18px;
-        }
-
-        &--linkedin {
-          width: 16px;
-          height: 15px;
-        }
-      }
-
-      a {
-        @include flex(row, center, center);
-
-        position: relative;
-
-        width: 48px;
-        height: 48px;
-
-        @include mq(phone) {
-          height: 100%;
-        }
-
-        &:before {
-          position: absolute;
-          top: 0;
-          left: 0;
-
-          width: 100%;
-          height: 100%;
-
-          background: color(secondary);
-          scale: 0 1;
-          transform-origin: 0 50%;
-
-          content: '';
-        }
-
-        &:hover {
-          &:before {
-            scale: 1 1;
-          }
-
-          .sb__icon {
-            &:before {
-              scale: 1 1;
-            }
-          }
-        }
-      }
-
-      a:before,
-      .sb__icon:before {
-        transition: scale 0.3s ease(in-out-expo);
-      }
-    }
-
-    .sb-contrast {
-      @include flex(row, center, center);
-
-      position: relative;
-
-      width: 48px;
-      height: 96px;
-
-      appearance: none;
-      background: none;
-      border: 0;
-      border-left: 1px solid color(secondary);
-      border-radius: 0;
-      cursor: pointer;
-
-      @include mq(tablet) {
-        order: 5;
-      }
-
-      @include mq(phone) {
-        height: 100%;
-        width: 38px;
-        flex-shrink: 0;
-        order: 5;
-      }
-
-      &:before {
-        position: absolute;
-        top: 0;
-        left: 0;
-
-        width: 100%;
-        height: 100%;
-
-        background: color(secondary);
-        scale: 0 1;
-        transform-origin: 0 50%;
-
-        content: '';
-      }
-
-      .sb__icon {
-        width: 20px;
-        height: 20px;
-
-        background: color(secondary);
-        clip-path: var(--path);
-
-        &:before {
-          position: absolute;
-          top: 0;
-          left: 0;
-
-          display: block;
-          width: 100%;
-          height: 100%;
-
-          background: color(primary);
-          scale: 0 1;
-          transform-origin: 0 50%;
-
-          content: '';
-        }
-      }
-
-      @media (hover: hover) {
-        &:hover {
-          &:before {
-            scale: 1 1;
-          }
-
-          .sb__icon {
-            &:before {
-              scale: 1 1;
-            }
-          }
-        }
-      }
-
-      &:before,
-      .sb__icon:before {
-        transition: scale 0.3s ease(in-out-expo);
-      }
-    }
-
-    .sb-theme-toast {
-      position: absolute;
-      top: calc(100% + 10px);
-      right: 1.5rem;
-      z-index: 99;
-
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.45rem 0.85rem;
-
-      background: color(primary);
-      border: 1px solid color(secondary);
-      border-radius: 4px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-
-      font: 600 0.68rem / 1 font-family(detail);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: color(secondary);
-      white-space: nowrap;
-
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(-8px);
-      transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
-
-      @include mq(phone) {
-        right: 0.5rem;
-        top: calc(100% + 6px);
-        padding: 0.35rem 0.65rem;
-        font-size: 0.62rem;
-      }
-
-      &.is-visible {
-        opacity: 1;
-        pointer-events: auto;
-        transform: translateY(0);
-      }
-
-      &__dot {
-        display: inline-block;
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: color(secondary);
-        flex-shrink: 0;
-        transition: background-color 0.3s ease;
-      }
-
-      &__badge {
-        display: inline-block;
-        padding: 0.15rem 0.35rem;
-        font-size: 0.55rem;
-        border: 1px solid color(secondary);
-        border-radius: 2px;
-        opacity: 0.8;
-      }
-    }
-
-    .sb-sound {
-      position: relative;
-      width: 72px;
-      height: 100%;
-      border: 0;
-      border-left: 1px solid color(secondary);
-      background: transparent;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.25s ease;
-
-      @include mq(phone) {
-        width: 38px;
-        order: 2;
-        flex-shrink: 0;
-      }
-
-      &__waves {
-        display: inline-flex;
-        align-items: center;
-        gap: 3px;
-        height: 16px;
-
-        .sound-bar {
-          width: 2px;
-          height: 6px;
-          background: color(secondary);
-          border-radius: 1px;
-          transition: height 0.25s ease, background 0.25s ease;
-
-          &--1 { height: 6px; }
-          &--2 { height: 12px; }
-          &--3 { height: 8px; }
-        }
-      }
-
-      &.is-active {
-        .sound-bar {
-          animation: soundWave 1s infinite ease-in-out;
-
-          &--1 { animation-delay: 0s; }
-          &--2 { animation-delay: 0.18s; }
-          &--3 { animation-delay: 0.36s; }
-        }
-      }
-
-      &:hover {
-        background: rgba(22, 0, 0, 0.08);
-
-        :global(.theme-contrasted) & {
-          background: rgba(255, 255, 255, 0.08);
-        }
-      }
-    }
-
-    @keyframes soundWave {
-      0%, 100% { height: 4px; }
-      50% { height: 16px; }
-    }
-
-    .sb-availability {
-      flex: 0 1 auto;
-      min-width: 0;
-      width: auto;
-      max-width: 100%;
-      height: 100%;
-      background: linear-gradient(
-        0deg,
-        transparent calc(50% - 1px),
-        color(secondary) calc(50% - 1px),
-        color(secondary) 50%,
-        transparent 50%
-      );
-      border-left: 1px solid color(secondary);
-      font: 200 1.125rem / 1.2 font-family(editorial);
-      overflow: hidden;
-
-      @include mq(desktop-xs) {
-        max-width: 280px;
-      }
-
-      @include mq(tablet) {
-        order: 3;
-      }
-
-      @include mq(tablet-sm) {
-        flex-grow: 1;
-        border-left: 0;
-      }
-
-      @include mq(phone) {
-        @include flex(column, center, center);
-        flex: 1 1 auto;
-        min-width: 0;
-        background: none;
-        border-left: 1px solid color(secondary);
-        order: 3;
-        overflow: hidden;
-      }
-
-      p {
-        display: flex;
-        flex-direction: column;
-        height: 100%;
-        margin: 0;
-        width: 100%;
-      }
-
-      .sb__line {
-        display: flex;
-        align-items: center;
-        height: 50%;
-        padding: 0 1.25rem;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        box-sizing: border-box;
-
-        @include mq(desktop-sm) {
-          padding: 0 0.85rem;
-        }
-
-        @include mq(phone) {
-          padding: 0 0.4rem;
-          font-size: 0.8rem;
-          justify-content: center;
-        }
-      }
-
-      .sb__status-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.35rem;
-        margin-right: 0.6rem;
-        padding: 0.15rem 0.5rem;
-        border: 1px solid color(secondary);
-        font: 600 0.675rem / 1 font-family(detail);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        flex-shrink: 0;
-
-        @include mq(phone) {
-          margin-right: 0;
-          font-size: 0.62rem;
-          padding: 0.12rem 0.35rem;
-          gap: 0.25rem;
-        }
-      }
-
-      .sb__status-pulse {
-        display: inline-block;
-        width: 7px;
-        height: 7px;
-        background-color: #10b981;
-        border-radius: 50%;
-        box-shadow: 0 0 8px rgba(16, 185, 129, 0.9);
-        animation: pulseStatus 2s infinite ease-in-out;
-      }
-
-      .sb__status-city {
-        opacity: 0.75;
-
-        @include mq(phone) {
-          display: none;
-        }
-      }
-
-      .sb__status-time {
-        font-variant-numeric: tabular-nums;
-        font-weight: 700;
-        color: color(secondary);
-      }
-
-      .sb__status-zone {
-        opacity: 0.65;
-        font-size: 0.65rem;
-      }
-
-      @keyframes pulseStatus {
-        0%, 100% {
-          transform: scale(1);
-          opacity: 1;
-        }
-        50% {
-          transform: scale(1.35);
-          opacity: 0.6;
-        }
-      }
-
-      .sb__text {
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-
-        @include mq(phone) {
-          display: none;
-        }
-      }
-
-      a {
-        position: relative;
-        display: inline-block;
-        margin-left: 0.35rem;
-        flex-shrink: 0;
-        white-space: nowrap;
-        color: color(secondary);
-        font-weight: 400;
-        text-decoration: none;
-
-        &:before {
-          position: absolute;
-          bottom: calc(50% - 0.5em);
-          left: 0;
-
-          width: 100%;
-          height: 1px;
-
-          background: currentcolor;
-          scale: 0 1;
-          transform-origin: 100% 50%;
-
-          transition: scale 0.3s ease(in-out-expo);
-
-          content: '';
-        }
-
-        &:hover {
-          &:before {
-            scale: 1 1;
-            transform-origin: 0 50%;
-          }
-        }
-      }
-    }
-
-    .sb-qr-code {
-      --bg-p: 0%;
-
-      position: relative;
-
-      display: block;
-      padding: 0.75rem;
-
-      border-left: 1px solid color(secondary);
-
-      @include mq(desktop-sm) {
-        display: none;
-      }
-
-      &:before {
-        position: absolute;
-        top: 0.75rem;
-        right: 0.75rem;
-        bottom: 0.75rem;
-        left: 0.75rem;
-
-        background: linear-gradient(
-            180deg,
-            transparent,
-            transparent var(--bg-p),
-            color(secondary) var(--bg-p),
-            color(secondary)
-          )
-          top / 100% 12.5% repeat;
-
-        content: '';
-      }
-    }
-  }
-</style>
-
-<style is:global>
-  /* ===== MOBILE NAVIGATION OVERLAY ===== */
-  .mobile-nav {
     position: fixed;
-    inset: 0;
-    z-index: 9999;
-    pointer-events: none;
-  }
-
-  .mobile-nav.is-open {
-    pointer-events: auto;
-  }
-
-  .mobile-nav.is-open .mobile-nav__backdrop {
-    opacity: 1;
-  }
-
-  .mobile-nav.is-open .mobile-nav__panel {
-    transform: translateX(0);
-  }
-
-  .mobile-nav.is-open .mobile-nav__item {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .mobile-nav__backdrop {
-    position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.65);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    opacity: 0;
-    transition: opacity 0.4s ease;
-  }
-
-  .mobile-nav__panel {
-    position: absolute;
     top: 0;
-    right: 0;
-    bottom: 0;
-    width: min(320px, 88vw);
-    display: flex;
-    flex-direction: column;
-    background: var(--color-primary);
-    border-left: 1px solid var(--color-secondary);
-    transform: translateX(100%);
-    transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-    overflow-y: auto;
-    overflow-x: hidden;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior: contain;
-    padding-top: env(safe-area-inset-top, 0px);
-    padding-right: env(safe-area-inset-right, 0px);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
+    left: 0;
+    width: 100%;
+    z-index: 40;
+    padding: calc(0.9rem + env(safe-area-inset-top, 0px)) max(1.75rem, env(safe-area-inset-right, 0px)) 0.9rem max(1.75rem, env(safe-area-inset-left, 0px));
+    pointer-events: none;
+
+    @include mq(phone) {
+      padding: calc(0.65rem + env(safe-area-inset-top, 0px)) max(0.85rem, env(safe-area-inset-right, 0px)) 0.65rem max(0.85rem, env(safe-area-inset-left, 0px));
+    }
   }
 
-  .mobile-nav__header {
+  .bar-wrap {
+    max-width: 1440px;
+    margin: 0 auto;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
-    padding: 1.25rem 1.5rem;
-    border-bottom: 1px solid var(--color-secondary);
-    flex-shrink: 0;
-    min-height: 4rem;
+    gap: 1rem;
   }
 
-  .mobile-nav__label {
-    font-size: 0.65rem;
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--color-secondary);
-    opacity: 0.6;
-    font-family: var(--font-family-detail, 'Plus Jakarta Sans', sans-serif);
-  }
-
-  .mobile-nav__close {
-    display: flex;
+  /* Left Floating Boy Head Emblem (paulfey.me me-head motif) */
+  .me-badge {
+    pointer-events: auto;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
-    border: 1px solid var(--color-secondary);
-    background: transparent;
+    text-decoration: none;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: headFloat 5s ease-in-out infinite;
+
+    &:hover {
+      transform: scale(1.1) rotate(-6deg);
+      animation-play-state: paused;
+    }
+  }
+
+  @keyframes headFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-4px) rotate(2deg); }
+  }
+
+  .me-ring {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    padding: 3px;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 12px 26px rgba(17, 17, 17, 0.16);
+    overflow: hidden;
+
+    @include mq(phone) {
+      width: 46px;
+      height: 46px;
+    }
+  }
+
+  .me-head-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  /* Right Tilted Minimal Dark Frosted Glass Pill Bar */
+  .bar-nav {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.62rem 1.15rem;
+    border-radius: 10px;
+    background: rgba(18, 17, 16, 0.88);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+      0 20px 44px rgba(17, 17, 17, 0.24),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    color: #f4f2ed;
+    transform: perspective(800px) rotate(-1.1deg);
+    transform-origin: top right;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+
+    &:hover {
+      transform: perspective(800px) rotate(0deg);
+    }
+
+    @include mq(phone) {
+      transform: none;
+      padding: 0.45rem 0.75rem;
+      gap: 0.55rem;
+    }
+  }
+
+  .bar-links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+
+    @include mq(tablet-sm) {
+      display: none;
+    }
+  }
+
+  .bar-link {
+    position: relative;
+    text-decoration: none;
+    color: rgba(244, 242, 237, 0.84);
+    font-family: font-family(detail);
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.2rem 0;
+    transition: color 0.2s ease;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 1.5px;
+      background: currentColor;
+      opacity: 0.75;
+    }
+
+    &:hover,
+    &.is-current {
+      color: #ff5a45;
+
+      &::after {
+        opacity: 1;
+        background: #ff5a45;
+      }
+    }
+  }
+
+  .bar-sep {
+    width: 1px;
+    height: 16px;
+    background: rgba(255, 255, 255, 0.18);
+
+    @include mq(tablet-sm) {
+      display: none;
+    }
+  }
+
+  .bar-tool {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.28rem 0.55rem;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.06);
+    color: #f4f2ed;
+    font-family: font-family(detail);
+    font-size: 0.78rem;
+    font-weight: 500;
     cursor: pointer;
-    color: var(--color-secondary);
-    padding: 0;
-    transition: background 0.2s ease, color 0.2s ease;
-    -webkit-tap-highlight-color: transparent;
-    flex-shrink: 0;
+    transition: background 0.2s ease, border-color 0.2s ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    &--icon {
+      padding: 0.35rem;
+    }
+
+    &--cv {
+      font-weight: 700;
+    }
+
+    &--menu {
+      display: none;
+
+      @include mq(tablet-sm) {
+        display: inline-flex;
+      }
+    }
   }
 
-  .mobile-nav__close:hover,
-  .mobile-nav__close:focus-visible {
-    background: var(--color-secondary);
-    color: var(--color-primary);
-    outline: none;
-  }
-
-  .mobile-nav__close svg {
+  .glass-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffffff, #888888);
     display: block;
   }
 
-  .mobile-nav__list {
-    flex: 1;
-    margin: 0;
-    padding: 1rem 0;
-    list-style: none;
+  .bar-eq {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 11px;
+
+    i {
+      display: block;
+      width: 2px;
+      background: #f4f2ed;
+      animation: eqDance 0.9s ease-in-out infinite alternate;
+      &:nth-child(1) { height: 5px; animation-delay: 0s; }
+      &:nth-child(2) { height: 11px; animation-delay: 0.2s; }
+      &:nth-child(3) { height: 6px; animation-delay: 0.35s; }
+      &:nth-child(4) { height: 9px; animation-delay: 0.15s; }
+    }
   }
 
-  .mobile-nav__item {
-    opacity: 0;
-    transform: translateY(16px);
-    transition:
-      opacity 0.4s ease calc(var(--i, 0) * 0.06s + 0.15s),
-      transform 0.5s cubic-bezier(0.23, 1, 0.32, 1) calc(var(--i, 0) * 0.06s + 0.15s);
-  }
-
-  .mobile-nav__link {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 1.1rem 1.5rem;
-    color: var(--color-secondary);
-    text-decoration: none;
-    border-bottom: 1px solid transparent;
-    transition: background 0.2s ease, border-color 0.2s ease;
-    -webkit-tap-highlight-color: transparent;
-    touch-action: manipulation;
-  }
-
-  .mobile-nav__link:hover,
-  .mobile-nav__link:focus-visible {
-    background: rgba(0, 0, 0, 0.04);
-    border-bottom-color: var(--color-secondary);
-    outline: none;
-  }
-
-  .mobile-nav__link:hover .mobile-nav__arrow,
-  .mobile-nav__link:focus-visible .mobile-nav__arrow {
-    transform: translateX(4px);
-    opacity: 1;
-  }
-
-  .mobile-nav__index {
-    font-size: 0.6rem;
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: 0.08em;
+  .site-head.is-muted .bar-eq i {
+    animation: none;
+    height: 2px !important;
     opacity: 0.4;
-    flex-shrink: 0;
-    width: 1.5rem;
-    font-family: var(--font-family-detail, 'Plus Jakarta Sans', sans-serif);
   }
 
-  .mobile-nav__text {
-    flex: 1;
-    font-size: 1.45rem;
-    font-weight: 400;
-    line-height: 1;
-    letter-spacing: -0.01em;
-    font-family: var(--font-family-editorial, 'Editorial New', serif);
+  @keyframes eqDance {
+    from { transform: scaleY(0.35); }
+    to { transform: scaleY(1); }
   }
 
-  .mobile-nav__arrow {
-    font-size: 1rem;
-    opacity: 0.3;
-    transition: transform 0.25s ease, opacity 0.25s ease;
-    flex-shrink: 0;
-  }
-
-  .mobile-nav__footer {
-    padding: 1.25rem 1.5rem;
-    border-top: 1px solid var(--color-secondary);
-    flex-shrink: 0;
-  }
-
-  .mobile-nav__actions {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
-  }
-
-  .mobile-nav__action-btn {
+  .bar-toast {
+    position: fixed;
+    top: 4.8rem;
+    right: 1.75rem;
+    z-index: 60;
     display: flex;
     align-items: center;
-    justify-content: center;
-    width: 100%;
-    padding: 0.65rem 1rem;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    text-decoration: none;
-    border-radius: 4px;
-    border: 1px solid var(--color-secondary);
-    background: transparent;
-    color: var(--color-secondary);
-    cursor: pointer;
-    transition: background 0.2s ease, color 0.2s ease;
-    font-family: var(--font-family-fraktion, 'Fraktion Mono', monospace);
-  }
+    gap: 0.5rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(18, 17, 16, 0.88);
+    backdrop-filter: blur(18px);
+    color: #ffffff;
+    font-family: font-family(detail);
+    font-size: 12px;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(-6px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
 
-  .mobile-nav__action-btn--primary {
-    background: var(--color-secondary);
-    color: var(--color-primary);
-  }
-
-  .mobile-nav__action-btn:hover,
-  .mobile-nav__action-btn:focus-visible {
-    background: var(--color-secondary);
-    color: var(--color-primary);
-  }
-
-  .mobile-nav__socials {
-    display: flex;
-    gap: 1.5rem;
-    margin-bottom: 0.85rem;
-  }
-
-  .mobile-nav__social-link {
-    font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-secondary);
-    text-decoration: none;
-    opacity: 0.55;
-    transition: opacity 0.2s ease;
-    font-family: var(--font-family-fraktion, 'Fraktion Mono', monospace);
-  }
-
-  .mobile-nav__social-link:hover {
-    opacity: 1;
-  }
-
-  .mobile-nav__tagline {
-    margin: 0;
-    font-size: 0.9rem;
-    font-weight: 200;
-    line-height: 1.4;
-    color: var(--color-secondary);
-    opacity: 0.5;
-    font-family: var(--font-family-editorial, 'Editorial New', serif);
-  }
-
-  /* Hide mobile nav on desktop */
-  @media (min-width: 1024px) {
-    .mobile-nav {
-      display: none !important;
+    &.is-visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
-    .sb-hamburger {
-      display: none !important;
+    .toast-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ff5a45;
+    }
+
+    .toast-badge {
+      padding: 0.12rem 0.45rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      font-size: 10px;
     }
   }
 
-  /* Dark/contrasted theme link hover */
-  html.theme-contrasted .mobile-nav__link:hover,
-  html.theme-contrasted .mobile-nav__link:focus-visible {
-    background: rgba(255, 255, 255, 0.06);
+  /* Minimal Frosted Mobile Drawer */
+  .mobile-nav {
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+
+    &.is-open {
+      pointer-events: auto;
+      opacity: 1;
+      .mobile-nav__sheet {
+        transform: translateX(0);
+      }
+    }
+
+    &__backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(17, 17, 17, 0.42);
+      backdrop-filter: blur(8px);
+    }
+
+    &__sheet {
+      position: relative;
+      margin-left: auto;
+      width: min(390px, 100%);
+      height: 100%;
+      background: rgba(244, 242, 237, 0.9);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border-left: 1px solid rgba(255, 255, 255, 0.8);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #111111;
+      transform: translateX(40px);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    &__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(17, 17, 17, 0.12);
+    }
+
+    &__label {
+      font-family: font-family(fraktion);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+
+    &__close {
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid rgba(17, 17, 17, 0.2);
+      background: rgba(255, 255, 255, 0.7);
+      font-family: font-family(detail);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    &__list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    &__link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1.1rem;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      color: #111111;
+      font-family: font-family(detail);
+      font-size: 1.1rem;
+      font-weight: 600;
+
+      &:hover {
+        color: #ff5a45;
+      }
+    }
+
+    &__footer {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(17, 17, 17, 0.1);
+    }
+
+    &__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .mobile-pill {
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(17, 17, 17, 0.14);
+      text-decoration: none;
+      color: #111111;
+      font-family: font-family(detail);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+
+      &--accent {
+        background: #111111;
+        color: #ffffff;
+      }
+    }
+
+    &__meta {
+      font-family: font-family(fraktion);
+      font-size: 10px;
+      opacity: 0.6;
+    }
   }
 </style>

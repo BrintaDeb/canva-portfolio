@@ -1,90 +1,49 @@
-/**
- * ThemeManager.js
- * Manages site-wide aesthetic palettes:
- * - sepia (Editorial Sepia: Warm cream & deep espresso)
- * - cyberpunk (Cyberpunk Dark: Obsidian, neon cyan & electric magenta)
- * - acidlime (Acid Lime Brutalist: Studio dark & electric lime)
- * - royalviolet (Royal Amethyst: Velvet obsidian & electric lilac) [NEW]
- * - solaramber (Solar Ember: Basalt carbon & solar amber gold) [NEW]
- * - monochrome (Pure Mono: Platinum paper & pure carbon)
- */
 import Emitter from './Emitter'
 
 class ThemeManager {
   constructor() {
-    this.currentTheme = 'sepia'
+    this.currentTheme = 'minimalglass'
     this.themes = [
       {
-        id: 'sepia',
-        name: 'Editorial Sepia',
-        tagline: 'Warm cream & deep espresso',
-        primary: '#fff2ed',
-        secondary: '#160000',
-        accent: '#ff4d6d',
-        badge: 'Default',
+        id: 'minimalglass',
+        name: 'Minimal Glass',
+        tagline: 'Faint sketch canvas & 3D frosted glass',
+        primary: '#f4f2ed',
+        secondary: '#111111',
+        accent: '#ff5a45',
+        badge: 'Studio',
         isDark: false,
       },
       {
-        id: 'cyberpunk',
-        name: 'Cyberpunk Neon',
-        tagline: 'Obsidian, neon cyan & magenta',
-        primary: '#0a0c16',
-        secondary: '#00f0ff',
-        accent: '#ff007f',
-        badge: 'High Glow',
-        isDark: true,
-      },
-      {
-        id: 'acidlime',
-        name: 'Acid Lime',
-        tagline: 'Studio dark & electric lime',
-        primary: '#0b0e0b',
-        secondary: '#d4ff00',
-        accent: '#00ff88',
-        badge: 'Brutalist',
-        isDark: true,
-      },
-      {
-        id: 'royalviolet',
-        name: 'Royal Amethyst',
-        tagline: 'Velvet obsidian & electric lilac',
-        primary: '#0d0818',
-        secondary: '#d8b4fe',
-        accent: '#f43f5e',
-        badge: 'Luxury Dark',
-        isDark: true,
-      },
-      {
-        id: 'solaramber',
-        name: 'Solar Ember',
-        tagline: 'Basalt carbon & solar amber gold',
-        primary: '#120a05',
-        secondary: '#ffb326',
-        accent: '#ff5500',
-        badge: 'Warm Glow',
+        id: 'obsidian',
+        name: 'Obsidian Glass',
+        tagline: 'Dark slate frosted glass',
+        primary: '#0f0f10',
+        secondary: '#f4f2ed',
+        accent: '#ff5a45',
+        badge: 'Dark',
         isDark: true,
       },
       {
         id: 'monochrome',
         name: 'Pure Mono',
-        tagline: 'Platinum paper & pure carbon',
+        tagline: 'Cool monochrome glass',
         primary: '#f5f5f7',
         secondary: '#0a0a0a',
-        accent: '#555555',
-        badge: 'Minimal',
+        accent: '#111111',
+        badge: 'Mono',
         isDark: false,
       },
     ]
 
     if (typeof window !== 'undefined') {
       try {
-        const saved = localStorage.getItem('bd_theme')
+        const saved = localStorage.getItem('bd_theme_v4')
         if (saved && this.themes.some((t) => t.id === saved)) {
           this.currentTheme = saved
         }
       } catch (_) {}
 
-      // Apply initial theme
       this.applyTheme(this.currentTheme, false)
     }
   }
@@ -105,7 +64,6 @@ class ThemeManager {
     const html = document.documentElement
     html.setAttribute('data-theme', theme.id)
 
-    // Handle light vs dark mode helper classes
     if (theme.isDark) {
       html.classList.add('theme-is-dark')
       html.classList.remove('theme-is-light', 'theme-contrasted')
@@ -115,20 +73,17 @@ class ThemeManager {
     }
 
     try {
-      localStorage.setItem('bd_theme', theme.id)
+      localStorage.setItem('bd_theme_v4', theme.id)
     } catch (_) {}
 
-    // Update browser theme color meta tag
     const metaThemeColor = document.querySelector('meta[name="theme-color"]')
     if (metaThemeColor) {
       metaThemeColor.setAttribute('content', theme.primary)
     }
 
     if (emitEvents) {
-      // Re-trigger canvas redraws across Hero & Work
       Emitter.emit('contrastchange', theme.isDark ? 'dark' : 'contrasted')
       Emitter.emit('themechange', theme)
-
       window.dispatchEvent(
         new CustomEvent('theme:change', {
           detail: { theme: theme.id, themeData: theme, isDark: theme.isDark },

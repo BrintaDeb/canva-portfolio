@@ -1,669 +1,648 @@
 ---
 import AWaves from './AWaves.astro'
-import ASeparator from './ASeparator.astro'
+
+const wordTop = 'CREATIVE'
+const wordBottom = 'DEVELOPER'
 ---
 
-<div id="hero" class="s-hero" data-intersect>
-  <AWaves class="s__waves" />
-
-  <div class="s__content js-content">
-    <ASeparator
-      class="s__separator js-separator"
-      strings={['Brin', 'ta', 'Deb']}
-    />
-
-    <h1 class="s__title">
-      <span class="s__title__word js-word">Creative</span>
-      <img
-        class="s__title__asset js-star"
-        src="/images/asset-star.svg"
-        alt=""
-        width="48"
-        height="48"
-      />
-      <span class="s__title__word js-word">Developer</span>
-    </h1>
-
-    <ASeparator
-      class="s__separator js-separator"
-      strings={['UI/UX', 'Branding', 'Motion', 'Sketches']}
-    />
+<section id="hero" class="s-hero js-hero sketch-bg-canvas" data-intersect>
+  <!-- Fluid Ink Waves + Interactive Tech Node Mesh Canvas -->
+  <div class="hero-waves-wrap" aria-hidden="true">
+    <AWaves class="hero-waves" />
   </div>
+  <canvas class="hero-mesh-canvas js-hero-mesh" aria-hidden="true"></canvas>
 
-  <div class="s__border js-border"></div>
-</div><!-- .s-hero -->
+  <!-- Subtle Technical Corner Reticles -->
+  <div class="tech-corner tech-corner--tl" aria-hidden="true"></div>
+  <div class="tech-corner tech-corner--tr" aria-hidden="true"></div>
+  <div class="tech-corner tech-corner--bl" aria-hidden="true"></div>
+  <div class="tech-corner tech-corner--br" aria-hidden="true"></div>
+
+  <div class="hero-stage">
+    <!-- Monumental Full-Width Interactive Typography -->
+    <div class="hero-typo-field">
+      <h1 class="s__title" aria-label="Creative Developer">
+        <span class="title-band title-band--top">
+          <span class="s__title__word js-word">
+            {
+              wordTop.split('').map((char, idx) => (
+                <span class="char js-char" data-idx={idx}>
+                  <span class="char-face">{char}</span>
+                  <span class="char-ghost" aria-hidden="true">{char}</span>
+                </span>
+              ))
+            }
+          </span>
+        </span>
+
+        <!-- Minimal Midline Geometric Divider (No Small Label Clutter) -->
+        <span class="typo-bridge js-hero-fade" aria-hidden="true">
+          <span class="bridge-line"></span>
+          <svg class="bridge-reticle js-reticle" width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="12" stroke="#111111" stroke-width="1.5" stroke-dasharray="3 3" />
+            <path d="M16 2V30M2 16H30" stroke="#ff5a45" stroke-width="1.5" />
+            <circle cx="16" cy="16" r="3" fill="#ff5a45" />
+          </svg>
+          <span class="bridge-line"></span>
+        </span>
+
+        <span class="title-band title-band--bottom">
+          <span class="s__title__word s__title__word--tech js-word">
+            {
+              wordBottom.split('').map((char, idx) => (
+                <span class="char char--tech js-char" data-idx={idx + 10}>
+                  <span class="char-face">{char}</span>
+                  <span class="char-ghost" aria-hidden="true">{char}</span>
+                </span>
+              ))
+            }
+          </span>
+        </span>
+      </h1>
+    </div>
+
+    <!-- Bottom Frosted 3D Glass Action & Spec Dock -->
+    <div class="hero-dock js-hero-fade">
+      <p class="hero-tagline">
+        Engineering expressive websites, tactile design systems, and real-time motion interfaces.
+      </p>
+
+      <div class="hero-actions">
+        <a href="/work" class="glass-btn glass-btn--primary">
+          <span>Enter Work Shop</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a href="#work" class="glass-btn glass-btn--frosted js-menu-link">
+          <span>Scroll Showcase</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+        <a href="/about" class="glass-btn glass-btn--frosted">
+          <span>About Me</span>
+        </a>
+        <a href="#lab" class="glass-btn glass-btn--frosted js-menu-link">
+          <span>Book 1:1 Call</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
 
 <script>
+  import gsap from 'gsap'
   import Emitter from '../utils/Emitter'
-  import Ticker from '../utils/Ticker'
-
-  import { gsap } from 'gsap'
   import { audioEngine } from '../utils/AudioEngine.js'
+  import initGlass3DTilt from '../utils/Glass3DTilt.js'
 
-  class Section {
-    el: HTMLElement
-    words: NodeListOf<HTMLElement>
+  class TechHeroMatrix {
+    el: HTMLElement | null
+    chars: NodeListOf<HTMLElement>
+    fades: NodeListOf<HTMLElement>
+    reticle: HTMLElement | null
+    canvas: HTMLCanvasElement | null
+    ctx: CanvasRenderingContext2D | null = null
 
-    isPaused: boolean
-    isWaiting: boolean
-    chars: HTMLElement[] = []
+    mouse = { x: -1000, y: -1000, tx: -1000, ty: -1000 }
+    nodes: Array<{ bx: number; by: number; x: number; y: number }> = []
+    width = 0
+    height = 0
+    isPaused = true
 
-    /**
-     * Constructor
-     */
     constructor() {
-      // Elements
-      this.el = document.querySelector('.s-hero') as HTMLElement
-      this.words = this.el?.querySelectorAll('.js-word') as NodeListOf<HTMLElement>
+      this.el = document.querySelector('.js-hero')
+      if (!this.el) return
 
-      // Properties
-      this.isPaused = true
-      this.isWaiting = true
+      this.chars = this.el.querySelectorAll('.js-char')
+      this.fades = this.el.querySelectorAll('.js-hero-fade')
+      this.reticle = this.el.querySelector('.js-reticle')
+      this.canvas = this.el.querySelector('.js-hero-mesh')
 
-      // Init
-      if (document.readyState === 'complete') {
-        Ticker.nextTick(this.init, this)
-      } else {
-        Emitter.once('siteLoaded', this.init, this)
+      initGlass3DTilt('#hero .js-glass-3d', 4)
+
+      if (this.canvas) {
+        this.ctx = this.canvas.getContext('2d')
+        this.buildMesh()
+        window.addEventListener('resize', () => this.buildMesh(), { passive: true })
+      }
+
+      this.bindEvents()
+    }
+
+    buildMesh() {
+      if (!this.el || !this.canvas) return
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const rect = this.el.getBoundingClientRect()
+      this.width = rect.width
+      this.height = rect.height
+      this.canvas.width = Math.round(this.width * dpr)
+      this.canvas.height = Math.round(this.height * dpr)
+      if (this.ctx) this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+
+      this.nodes = []
+      const gap = window.innerWidth < 640 ? 96 : 112
+      for (let x = gap * 0.5; x < this.width; x += gap) {
+        for (let y = gap * 0.5; y < this.height; y += gap) {
+          this.nodes.push({ bx: x, by: y, x, y })
+        }
       }
     }
 
-    /**
-     * Init
-     */
-    init() {
-      this.splitWords()
-      this.bindEvents()
-      if (this.el) this.el.style.opacity = '1'
-    }
-
-    /**
-     * Bind events
-     */
     bindEvents() {
-      Emitter.on('resize', this.onResize, this)
+      document.addEventListener('intro', this.onIntro.bind(this), { once: true })
+      this.el?.addEventListener('intersect', this.onIntersect.bind(this), { passive: true })
 
-      document.addEventListener('intro', this.intro.bind(this), { once: true })
+      const updatePointer = (cx: number, cy: number) => {
+        if (!this.el) return
+        const rect = this.el.getBoundingClientRect()
+        this.mouse.tx = cx - rect.left
+        this.mouse.ty = cy - rect.top
+        if (this.reticle) {
+          const deg = ((this.mouse.tx / Math.max(this.width, 1)) - 0.5) * 180
+          this.reticle.style.transform = `rotate(${deg.toFixed(1)}deg)`
+        }
+      }
 
-      this.el?.addEventListener('intersect', this.onIntersect.bind(this), {
-        passive: true,
+      this.el?.addEventListener('mousemove', (e: MouseEvent) => updatePointer(e.clientX, e.clientY), { passive: true })
+      this.el?.addEventListener(
+        'touchmove',
+        (e: TouchEvent) => {
+          if (e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY)
+        },
+        { passive: true }
+      )
+      this.el?.addEventListener('mouseleave', () => {
+        this.mouse.tx = -1000
+        this.mouse.ty = -1000
+        this.chars.forEach((c) => {
+          c.style.transform = ''
+          c.classList.remove('is-lit')
+        })
       })
 
-      window.addEventListener('mousemove', this.onMouseMove.bind(this), { passive: true })
-      this.el?.addEventListener('mouseleave', this.resetChars.bind(this))
-
-      Emitter.on('tick', this.tick, this)
+      // Interactive tap/click ripple burst on individual glyphs (works smoothly on mobile & desktop!)
+      this.chars.forEach((char) => {
+        char.addEventListener('click', () => {
+          char.classList.add('is-pulse')
+          try { audioEngine.playTone(440 + Math.random() * 240, 0.08) } catch {}
+          setTimeout(() => char.classList.remove('is-pulse'), 450)
+        })
+      })
     }
 
-    /**
-     * Intersect handler
-     */
+    onIntro() {
+      const tl = gsap.timeline()
+      tl.fromTo(
+        this.chars,
+        { y: (i) => (i % 2 === 0 ? 52 : -52), opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.78, stagger: 0.022, ease: 'power4.out' },
+        0.08
+      )
+      tl.fromTo(
+        this.fades,
+        { y: 16, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.68, stagger: 0.08, ease: 'power3.out' },
+        0.2
+      )
+    }
+
     onIntersect(e: any) {
       this.isPaused = !e.detail.isIntersecting
-
       if (this.isPaused) {
         Emitter.off('tick', this.tick, this)
-        this.resetChars()
       } else {
         Emitter.on('tick', this.tick, this)
       }
     }
 
-    /**
-     * Resize handler
-     */
-    onResize() {
-      this.splitWords()
-    }
-
-    /**
-     * Intro
-     */
-    intro() {
-      const waves = this.el.querySelector('a-waves') as HTMLElement
-      const lines = waves?.querySelectorAll('.js-line')
-      const content = this.el.querySelector('.js-content') as HTMLElement
-      const border = this.el.querySelector('.js-border') as HTMLElement
-      const chars = content?.querySelectorAll('.char__inner')
-      const separators = content?.querySelectorAll('.js-separator')
-      const star = content?.querySelector('.js-star') as HTMLElement
-
-      const tl = gsap.timeline()
-
-      if (lines && lines.length > 0) {
-        tl.fromTo(
-          lines,
-          {
-            strokeDashoffset: 1000,
-            strokeDasharray: 1000,
-          },
-          {
-            strokeDashoffset: 0,
-            duration: 3,
-            ease: 'expo.out',
-            stagger: {
-              amount: 0.5,
-              from: 'edges',
-              ease: 'power3.inOut',
-            },
-          },
-          0.5
-        )
-      }
-
-      tl.call(() => {
-        waves?.dispatchEvent(new CustomEvent('introend'))
-      }, undefined, '-=1')
-
-      tl.set(
-        this.el,
-        {
-          opacity: 1,
-        },
-        0
-      )
-
-      tl.to(
-        border,
-        {
-          scaleY: 0.025,
-          y: -(content?.clientHeight || 0),
-          duration: 1,
-          ease: 'expo.inOut',
-        },
-        0
-      )
-
-      tl.from(
-        waves,
-        {
-          y: '100%',
-          duration: 1.35,
-          ease: 'expo.out',
-        },
-        0
-      )
-
-      tl.fromTo(
-        content,
-        {
-          clipPath: 'polygon(0 0, 100% 0, 100% 0, 0 0)',
-        },
-        {
-          clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0 100%)',
-          duration: 1,
-          ease: 'expo.inOut',
-        },
-        1
-      )
-
-      tl.to(
-        border,
-        {
-          scaleY: 1,
-          y: 0,
-          duration: 1,
-          ease: 'expo.inOut',
-        },
-        1
-      )
-
-      if (star) {
-        tl.from(
-          star,
-          {
-            rotate: 90,
-            duration: 2,
-            ease: 'expo.out',
-          },
-          1.5
-        )
-      }
-
-      if (chars && chars.length > 0) {
-        tl.fromTo(
-          chars,
-          {
-            y: '-200%',
-          },
-          {
-            y: '-100%',
-            duration: 2,
-            ease: 'expo.inOut',
-            stagger: 0.02,
-          },
-          0.45
-        )
-      }
-
-      if (separators && separators.length > 0) {
-        tl.from(
-          separators,
-          {
-            y: (index: number) => (index % 2 === 0 ? '-100%' : '100%'),
-            duration: 1.5,
-            ease: 'expo.inOut',
-          },
-          0.75
-        )
-      }
-
-      tl.call(() => {
-        this.isWaiting = false
-      })
-    }
-
-    /**
-     * Split words cleanly into characters
-     */
-    splitWords() {
-      if (this.chars.length > 0) return
-      this.chars = []
-
-      this.words.forEach((word) => {
-        const text = word.getAttribute('data-text') || word.textContent?.trim() || ''
-        word.setAttribute('data-text', text)
-        word.innerHTML = ''
-
-        text.split('').forEach((letter) => {
-          const charSpan = document.createElement('span')
-          charSpan.classList.add('char', `char--${letter.toLowerCase()}`)
-
-          const inner = document.createElement('span')
-          inner.classList.add('char__inner')
-          inner.dataset.letter = letter.toUpperCase()
-          inner.innerHTML = letter
-
-          charSpan.appendChild(inner)
-          word.appendChild(charSpan)
-
-          this.chars.push(charSpan)
-        })
-      })
-    }
-
-    /**
-     * Animate char
-     */
-    animateChar() {
-      if (this.isWaiting || Math.random() > 0.02 || this.chars.length === 0) return
-
-      const char = this.chars[Math.floor(Math.random() * this.chars.length)]
-
-      if (
-        char.classList.contains('to-top') ||
-        char.classList.contains('to-right') ||
-        char.classList.contains('to-bottom') ||
-        char.classList.contains('to-left')
-      )
-        return
-
-      const direction = Math.floor(Math.random() * 4)
-      const className = 'to-' + ['bottom', 'left', 'top', 'right'][direction]
-
-      char.classList.add(className)
-
-      setTimeout(() => {
-        char.classList.remove(className)
-      }, 2000)
-    }
-
-    /**
-     * Tick
-     */
     tick() {
-      this.animateChar()
-    }
+      if (this.isPaused) return
 
-    /**
-     * Mouse move proximity physics
-     */
-    onMouseMove(e: MouseEvent) {
-      if (this.isPaused || this.isWaiting || this.chars.length === 0) return
-      if (window.matchMedia('(hover: none) and (pointer: coarse)').matches) return
+      this.mouse.x += (this.mouse.tx - this.mouse.x) * 0.16
+      this.mouse.y += (this.mouse.ty - this.mouse.y) * 0.16
 
-      const mouseX = e.clientX
-      const mouseY = e.clientY
-
+      // 1. Update magnetic glyph displacement + ghost layer parallax
+      let hit = false
       const heroRect = this.el?.getBoundingClientRect()
-      if (!heroRect) return
+      if (heroRect && this.mouse.tx > -500) {
+        const pxAbs = heroRect.left + this.mouse.x
+        const pyAbs = heroRect.top + this.mouse.y
 
-      if (
-        mouseY < heroRect.top - 120 ||
-        mouseY > heroRect.bottom + 120 ||
-        mouseX < heroRect.left - 120 ||
-        mouseX > heroRect.right + 120
-      ) {
-        this.resetChars()
-        return
+        this.chars.forEach((char) => {
+          const rect = char.getBoundingClientRect()
+          const cx = rect.left + rect.width * 0.5
+          const cy = rect.top + rect.height * 0.5
+          const dx = pxAbs - cx
+          const dy = pyAbs - cy
+          const dist = Math.hypot(dx, dy)
+
+          if (dist < 165) {
+            const p = 1 - dist / 165
+            const tx = (-dx * 0.09 * p).toFixed(1)
+            const ty = (-dy * 0.09 * p - p * 8).toFixed(1)
+            const tilt = (dx * 0.04 * p).toFixed(2)
+            char.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${(1 + p * 0.06).toFixed(3)}) rotate(${tilt}deg)`
+            char.classList.toggle('is-lit', dist < 95)
+            hit = true
+          } else if (char.style.transform) {
+            char.style.transform = ''
+            char.classList.remove('is-lit')
+          }
+        })
       }
 
-      const radius = 140
+      if (hit && Math.random() < 0.025) {
+        try { audioEngine.playKineticWhoosh() } catch {}
+      }
 
-      this.chars.forEach((char) => {
-        const rect = char.getBoundingClientRect()
-        const charCenterX = rect.left + rect.width / 2
-        const charCenterY = rect.top + rect.height / 2
+      // 2. Render interactive tech node lattice & cursor vector links on canvas
+      if (this.ctx) {
+        const ctx = this.ctx
+        ctx.clearRect(0, 0, this.width, this.height)
 
-        const dx = charCenterX - mouseX
-        const dy = charCenterY - mouseY
-        const dist = Math.hypot(dx, dy)
+        for (let i = 0; i < this.nodes.length; i++) {
+          const n = this.nodes[i]
+          if (this.mouse.tx > -500) {
+            const dx = this.mouse.x - n.bx
+            const dy = this.mouse.y - n.by
+            const d = Math.hypot(dx, dy)
+            if (d < 160) {
+              const push = (1 - d / 160) * 14
+              n.x += (n.bx - (dx / (d || 1)) * push - n.x) * 0.18
+              n.y += (n.by - (dy / (d || 1)) * push - n.y) * 0.18
 
-        if (dist < radius && dist > 0) {
-          if (char.dataset.displaced !== 'true') {
-            audioEngine.playKineticWhoosh()
+              // Laser hairline vector to pointer
+              ctx.beginPath()
+              ctx.moveTo(n.x, n.y)
+              ctx.lineTo(this.mouse.x, this.mouse.y)
+              ctx.strokeStyle = `rgba(255, 90, 69, ${(1 - d / 160) * 0.34})`
+              ctx.lineWidth = 1
+              ctx.stroke()
+            } else {
+              n.x += (n.bx - n.x) * 0.12
+              n.y += (n.by - n.y) * 0.12
+            }
+          } else {
+            n.x += (n.bx - n.x) * 0.12
+            n.y += (n.by - n.y) * 0.12
           }
-          const force = 1 - dist / radius
-          const moveX = (dx / dist) * force * 30
-          const moveY = (dy / dist) * force * 24
-          const rot = (dx > 0 ? 1 : -1) * force * 14
-          const scale = 1 + force * 0.1
 
-          gsap.to(char, {
-            x: moveX,
-            y: moveY,
-            rotation: rot,
-            scale: scale,
-            duration: 0.25,
-            ease: 'power2.out',
-            overwrite: 'auto',
-          })
-          char.dataset.displaced = 'true'
-        } else if (char.dataset.displaced === 'true') {
-          gsap.to(char, {
-            x: 0,
-            y: 0,
-            rotation: 0,
-            scale: 1,
-            duration: 0.85,
-            ease: 'elastic.out(1.1, 0.4)',
-            overwrite: 'auto',
-          })
-          char.dataset.displaced = 'false'
+          ctx.fillStyle = 'rgba(17, 17, 17, 0.22)'
+          ctx.fillRect(n.x - 1.2, n.y - 1.2, 2.4, 2.4)
         }
-      })
-    }
-
-    /**
-     * Reset all displaced characters
-     */
-    resetChars() {
-      this.chars.forEach((char) => {
-        if (char.dataset.displaced === 'true') {
-          gsap.to(char, {
-            x: 0,
-            y: 0,
-            rotation: 0,
-            scale: 1,
-            duration: 0.85,
-            ease: 'elastic.out(1.1, 0.4)',
-            overwrite: 'auto',
-          })
-          char.dataset.displaced = 'false'
-        }
-      })
+      }
     }
   }
 
-  new Section()
+  new TechHeroMatrix()
 </script>
 
 <style lang="scss">
   .s-hero {
-    @include flex(column, stretch, stretch);
-
     position: relative;
-    z-index: 4;
-
-    min-height: calc(100svh - 7rem - 1px);
-
-    opacity: 1;
+    z-index: 2;
+    min-height: 100dvh;
+    min-height: 100svh;
+    width: 100%;
+    display: flex;
+    align-items: stretch;
+    padding: calc(5.2rem + env(safe-area-inset-top, 0px)) max(1.5rem, env(safe-area-inset-right, 1rem)) calc(5.2rem + env(safe-area-inset-bottom, 0px)) max(1.5rem, env(safe-area-inset-left, 1rem));
+    color: var(--ui-ink, #111111);
     overflow: hidden;
 
-    @include mq(tablet) {
-      min-height: auto;
+    @include mq(phone) {
+      padding: calc(4.8rem + env(safe-area-inset-top, 0px)) 0.9rem calc(5.2rem + env(safe-area-inset-bottom, 0px));
+      min-height: 92dvh;
     }
+  }
+
+  .hero-waves-wrap {
+    position: absolute;
+    inset: 0;
+    opacity: 0.05;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero-mesh-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Tech Viewport Frame Brackets */
+  .tech-corner {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-color: rgba(17, 17, 17, 0.28);
+    border-style: solid;
+    pointer-events: none;
+    z-index: 2;
+
+    &--tl { top: 4.8rem; left: 1.1rem; border-width: 1.5px 0 0 1.5px; }
+    &--tr { top: 4.8rem; right: 1.1rem; border-width: 1.5px 1.5px 0 0; }
+    &--bl { bottom: 1rem; left: 1.1rem; border-width: 0 0 1.5px 1.5px; }
+    &--br { bottom: 1rem; right: 1.1rem; border-width: 0 1.5px 1.5px 0; }
 
     @include mq(phone) {
-      min-height: auto;
+      display: none;
+    }
+  }
+
+  .hero-stage {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 1460px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+
+  /* Top HUD Bar */
+  .hero-hud {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .hud-pill,
+  .hud-telemetry {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.42rem 0.9rem;
+    border-radius: 999px;
+    font-family: font-family(fraktion);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hud-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ff5a45;
+    box-shadow: 0 0 8px rgba(255, 90, 69, 0.65);
+  }
+
+  .tele-label {
+    color: #ff5a45;
+  }
+
+  .tele-sep,
+  .tele-city {
+    @include mq(phone) {
+      display: none;
+    }
+  }
+
+  /* Centerpiece Full-Screen Interactive Typography Field */
+  .hero-typo-field {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 0.75rem 0;
+  }
+
+  .typo-code-row {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: font-family(fraktion);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--ui-ink-faint, rgba(17, 17, 17, 0.5));
+    margin-bottom: 0.85rem;
+
+    .code-mid {
+      @include mq(tablet-sm) {
+        display: none;
+      }
+    }
+  }
+
+  .s__title {
+    margin: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(0.45rem, 1.4vw, 1rem);
+    user-select: none;
+  }
+
+  .title-band {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .s__title__word {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: font-family(detail);
+    font-weight: 800;
+    font-size: clamp(2.85rem, 13.8vw, 12.6rem);
+    line-height: 0.86;
+    letter-spacing: -0.05em;
+    color: var(--ui-ink, #111111);
+
+    @include mq(phone) {
+      font-size: clamp(2.25rem, 11.2vw, 3.6rem);
+      letter-spacing: -0.04em;
     }
 
-    .s__waves {
-      width: 100%;
-      height: 100%;
-
-      flex-grow: 1;
-      flex-shrink: 1;
-
-      @include mq(tablet) {
-        max-height: 35vh;
-        min-height: 180px;
-        flex-grow: 0;
-      }
+    &--tech {
+      font-size: clamp(2.4rem, 11.9vw, 10.9rem);
+      color: #ff5a45;
 
       @include mq(phone) {
-        max-height: 30vh;
-        min-height: 140px;
-        flex-grow: 0;
+        font-size: clamp(1.95rem, 9.6vw, 3.1rem);
       }
     }
+  }
 
-    .s__border {
-      position: absolute;
-      top: 100%;
-      left: 0;
+  .char {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
 
-      width: 100%;
-      height: 40 * 1rem;
-
-      background: color(secondary);
-      transform-origin: 50% 0;
-
-      @include mq(phone) {
-        height: 40 * 0.5rem;
-      }
-    }
-
-    .s__content {
+    .char-face {
       position: relative;
+      z-index: 2;
+      transition: color 0.18s ease, -webkit-text-stroke 0.18s ease;
+    }
 
-      overflow: hidden;
-      transform-origin: 50% 100%;
+    .char-ghost {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(17, 17, 17, 0.18);
+      transform: translate3d(4px, 4px, 0);
+      opacity: 0;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+    }
 
-      &:before {
-        position: absolute;
-        top: 0;
-        left: 0;
-
-        width: 100%;
-        height: 1px;
-
-        background: color(secondary);
-
-        content: '';
+    &.is-lit,
+    &:hover {
+      .char-face {
+        color: #ff5a45;
+      }
+      .char-ghost {
+        opacity: 1;
+        transform: translate3d(7px, 7px, 0);
       }
     }
 
-    .s__title,
-    .s__separator {
-      flex-grow: 0;
-      flex-shrink: 0;
+    &.is-pulse {
+      animation: glyphPulse 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  }
+
+  .char--tech {
+    &.is-lit,
+    &:hover {
+      .char-face {
+        color: #111111;
+      }
+      .char-ghost {
+        -webkit-text-stroke: 1.5px rgba(255, 90, 69, 0.35);
+      }
+    }
+  }
+
+  @keyframes glyphPulse {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.16) rotate(-5deg); }
+    100% { transform: scale(1); }
+  }
+
+  /* Tech Spec Midline Bridge */
+  .typo-bridge {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.25rem 0;
+
+    @include mq(phone) {
+      gap: 0.35rem;
+
+      .bridge-line {
+        min-width: 8px;
+      }
+    }
+  }
+
+  .bridge-line {
+    flex: 1;
+    height: 1px;
+    background: rgba(17, 17, 17, 0.16);
+  }
+
+  .bridge-tag {
+    padding: 0.32rem 0.78rem;
+    border-radius: 999px;
+    font-family: font-family(fraktion);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+
+    @include mq(phone) {
+      font-size: 8.5px;
+      padding: 0.26rem 0.55rem;
+    }
+  }
+
+  .bridge-reticle {
+    flex-shrink: 0;
+    transition: transform 0.15s ease-out;
+  }
+
+  /* Bottom Glass Action Dock */
+  .hero-dock {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(17, 17, 17, 0.1);
+  }
+
+  .hero-tagline {
+    margin: 0;
+    max-width: 44ch;
+    font-family: font-family(detail);
+    font-size: clamp(0.92rem, 1.15vw, 1.04rem);
+    line-height: 1.5;
+    color: var(--ui-ink-dim, rgba(17, 17, 17, 0.74));
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .glass-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.78rem 1.35rem;
+    border-radius: 999px;
+    text-decoration: none;
+    font-family: font-family(detail);
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), background 0.22s ease;
+
+    &--primary {
+      background: #111111;
+      color: #ffffff;
+      box-shadow: 0 12px 26px rgba(17, 17, 17, 0.18);
+
+      &:hover {
+        background: #ff5a45;
+        transform: translateY(-2px);
+      }
     }
 
-    .s__title {
-      @include flex(row, center, center);
+    &--frosted {
+      background: var(--glass-bg, rgba(255, 255, 255, 0.6));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.9));
+      color: var(--ui-ink, #111111);
 
-      margin: 0;
-      padding: 1.5rem 0;
-
-      cursor: default;
-
-      font: 700 min(15vw, 18.5rem) / 0.8 font-family(bigger);
-      text-transform: uppercase;
-
-      @include mq(desktop-xs) {
-        font-size: 14vw;
-      }
-
-      @include mq(tablet) {
-        padding: 1rem;
-        flex-wrap: wrap;
-        justify-content: flex-start;
-
-        font-size: calc(31vw - 1rem);
-      }
-
-      @include mq(phone) {
-        font-size: calc(27vw - 0.75rem);
-        padding: 0.75rem 0.5rem;
-      }
-
-      &__word {
-        position: relative;
-
-        display: block;
-        height: 0.7975em;
-
-        @include mq(tablet) {
-          flex-grow: 0;
-          flex-shrink: 0;
-        }
-
-        @include mq(phone) {
-          height: 0.825em;
-        }
-      }
-
-      &__asset {
-        display: block;
-        margin: 0 2rem;
-
-        @include mq(tablet) {
-          margin: 0 0 0 auto;
-          width: 0.375em;
-          height: auto;
-        }
-      }
-
-      @keyframes s-hero-move-to-left {
-        0% {
-          transform: translate3d(0, 0, 0);
-        }
-
-        100% {
-          transform: translate3d(100%, 0, 0);
-        }
-      }
-
-      @keyframes s-hero-move-to-right {
-        0% {
-          transform: translate3d(0, 0, 0);
-        }
-
-        100% {
-          transform: translate3d(-100%, 0, 0);
-        }
-      }
-
-      @keyframes s-hero-move-to-top {
-        0% {
-          transform: translate3d(0, 0, 0);
-        }
-
-        100% {
-          transform: translate3d(0, -100%, 0);
-        }
-      }
-
-      @keyframes s-hero-move-to-bottom {
-        0% {
-          transform: translate3d(0, 0, 0);
-        }
-
-        100% {
-          transform: translate3d(0, 100%, 0);
-        }
-      }
-
-      :global(.char) {
-        position: relative;
-        display: inline-block;
-        clip-path: inset(0 0.005em);
-
-        color: transparent;
-        transform-origin: center center;
-        will-change: transform;
-      }
-
-      :global(.char__inner) {
-        position: relative;
-        top: 0.0725em;
-
-        display: block;
-
-        color: transparent;
-
-        will-change: transform;
-
-        @at-root {
-          :global(.is-windows) &,
-          :global(.is-android) & {
-            top: 0.1025em;
-
-            @include mq(phone) {
-              top: 0.105em;
-            }
-          }
-
-          :global(.is-firefox) & {
-            top: 0.1015em;
-          }
-        }
-
-        &:before {
-          position: absolute;
-          top: 0;
-          left: 50%;
-
-          transform: translate3d(-50%, 0, 0);
-
-          color: color(secondary);
-
-          content: attr(data-letter) attr(data-letter) attr(data-letter);
-        }
-
-        &:after {
-          position: absolute;
-          top: 50%;
-          left: 0;
-
-          transform: translate3d(0, -50%, 0);
-
-          color: color(secondary);
-          word-break: break-all;
-
-          content: attr(data-letter) attr(data-letter) attr(data-letter);
-        }
-      }
-
-      :global(.char--t) {
-        margin-left: -0.035em;
-      }
-
-      :global(.to-top .char__inner) {
-        animation: s-hero-move-to-top 1s ease(in-out-quint) 1 forwards;
-      }
-
-      :global(.to-right .char__inner) {
-        animation: s-hero-move-to-right 1s ease(in-out-quint) 1 forwards;
-      }
-
-      :global(.to-bottom .char__inner) {
-        animation: s-hero-move-to-bottom 1s ease(in-out-quint) 1 forwards;
-      }
-
-      :global(.to-left .char__inner) {
-        animation: s-hero-move-to-left 1s ease(in-out-quint) 1 forwards;
+      &:hover {
+        background: rgba(255, 255, 255, 0.9);
+        transform: translateY(-2px);
       }
     }
   }

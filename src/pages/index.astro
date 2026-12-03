@@ -1,4 +1,5 @@
 ---
+import SeoHead from '../components/SeoHead.astro'
 import SiteHead from '../components/SiteHead.astro'
 import SiteFoot from '../components/SiteFoot.astro'
 import SiteScrollbar from '../components/SiteScrollbar.astro'
@@ -13,145 +14,54 @@ import ASeparator from '../components/ASeparator.astro'
 import ProjectLightbox from '../components/ProjectLightbox.astro'
 import ResumeModal from '../components/ResumeModal.astro'
 import ScopeProposalModal from '../components/ScopeProposalModal.astro'
-import TransformationLab from '../components/TransformationLab.astro'
-import FactsFAQWidget from '../components/FactsFAQWidget.astro'
 import CustomCursor from '../components/CustomCursor.astro'
 import SpotlightNav from '../components/SpotlightNav.astro'
+import InteractiveSvgBackdrop from '../components/InteractiveSvgBackdrop.astro'
+import CharacterCompanion from '../components/CharacterCompanion.astro'
 
 import '../styles/global.scss'
 ---
 
-<html lang="en" class="is-scroll-blocked theme-contrasted">
+<html lang="en" class="is-scroll-blocked theme-contrasted" data-theme="minimalglass">
   <head>
-    <meta charset="utf-8" />
-
-    <title>Brinta Deb — Creative Developer &amp; UI/UX Portfolio</title>
-
-    <meta
-      name="description"
-      content="Brinta Deb is a Creative Developer, UI/UX Specialist, and Digital Nomad based in Kolkata, India. Specializing in bespoke digital experiences, responsive web architecture, motion systems, and creative design." />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="generator" content={Astro.generator} />
-
-    <link
-      rel="icon"
-      type="image/png"
-      href="/icons/favicon-48x48.png"
-      sizes="48x48"
+    <SeoHead
+      title="Brinta Deb — Creative Developer & UI/UX Portfolio"
+      description="Brinta Deb is a Creative Developer, UI/UX Specialist, and Fullstack Product Builder based in Kolkata, India. Explore interactive web flagships, motion reels, 7-day sprint pricing, and direct consultation booking."
+      path="/"
+      pageType="home"
+      preloadLoadingLogo={true}
     />
-    <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg" />
-    <link rel="shortcut icon" href="/icons/favicon.ico" />
-    <link
-      rel="apple-touch-icon"
-      sizes="180x180"
-      href="/icons/apple-touch-icon.png"
-    />
-    <meta name="apple-mobile-web-app-title" content="Brinta Deb" />
-    <link rel="manifest" href="/site.webmanifest" />
-
-    <meta name="theme-color" content="#160000" />
-    <meta name="msapplication-navbutton-color" content="#160000" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="#160000" />
-
-    <meta property="og:locale" content="en_IN" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Brinta Deb — Creative Developer &amp; UI/UX Portfolio" />
-    <meta property="og:description" content="Portfolio of Brinta Deb — Creative Developer, UI/UX Specialist, and Digital Nomad based in Kolkata. Specializing in bespoke digital experiences, responsive web architecture, and motion systems." />
-    <meta property="og:site_name" content="Brinta Deb Portfolio" />
-    <meta property="og:image" content="/assets/media/og-image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Brinta Deb — Creative Developer &amp; UI/UX Portfolio" />
-    <meta name="twitter:description" content="Bespoke digital experiences, responsive web architecture, and motion systems." />
-    <meta name="twitter:image" content="/assets/media/og-image.png" />
-
-    <link
-      rel="preload"
-      href="/fonts/PPEditorialNew-Regular.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin="anonymous"
-    />
-    <link
-      rel="preload"
-      href="/fonts/PPEditorialNew-Ultralight.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin="anonymous"
-    />
-    <link
-      rel="preload"
-      href="/fonts/PPFraktionMono-Regular.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin="anonymous"
-    />
-    <link
-      rel="preload"
-      href="/fonts/PPFraktionMono-Bold.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin="anonymous"
-    />
-    <link
-      rel="preload"
-      href="/fonts/Bigger-Display.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin="anonymous"
-    />
-    <link
-      rel="preload"
-      href="/fonts/PlusJakartaSans-Variable.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin="anonymous"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&display=swap"
-      rel="stylesheet"
-    />
-    <script is:inline>
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('/sw.js').catch((err) => {
-            console.debug('ServiceWorker registration error:', err);
-          });
-        });
-      }
-    </script>
   </head>
 
   <body>
+    <InteractiveSvgBackdrop />
+
     <div class="site-wrapper js-site-wrapper">
       <SiteHead />
 
-      <SHero />
+      <main>
+        <SHero />
 
-      <SAbout />
+        <SAbout />
 
-      <ASeparator style="secondary" strings={['UI/UX', 'Branding', 'Graphics', 'Motion']} />
+        <ASeparator style="secondary" strings={['UI/UX', 'Branding', 'Graphics', 'Motion']} />
 
-      <SWork />
+        <SWork />
 
-      <TransformationLab />
+        <ASeparator style="secondary" strings={['Process', '4 Steps', '7 Days']} />
 
-      <ASeparator style="secondary" strings={['Four', 'Steps', 'Seven', 'Days']} />
+        <SSteps />
 
-      <SSteps />
+        <ASeparator style="secondary" strings={['Book a Call', 'Direct', '1-on-1']} />
 
-      <ASeparator style="secondary" strings={['Consultation', 'Direct Line', 'WhatsApp', 'Advisory']} />
+        <SLab />
 
-      <SLab />
+        <ASeparator style="secondary" strings={['Services', 'Pricing', 'Scope']} />
 
-      <ASeparator style="secondary" strings={['Services', 'Packages', 'Pricing', 'Bespoke']} />
+        <SServices />
 
-      <SServices />
-
-      <SCTA />
+        <SCTA />
+      </main>
 
       <SiteFoot />
 
@@ -162,37 +72,48 @@ import '../styles/global.scss'
       <ResumeModal />
 
       <ScopeProposalModal />
-
-      <FactsFAQWidget />
     </div><!-- .site-wrapper -->
 
     <div
       class="site-intro js-intro"
       style="position: fixed; top: 0; left: 0; z-index: 50; width: 100%; height: 100%; pointer-events: none;"
+      aria-hidden="true"
     >
-      <div class="sb-logo js-logo">
-        <div class="sb__path sb__path--v sb__path--v-1 js-logo-line-v"></div>
-        <div class="sb__path sb__path--h sb__path--h-1 js-logo-line-h"></div>
-        <div class="sb__path sb__path--v sb__path--v-2 js-logo-line-v"></div>
-        <div class="sb__path sb__path--v sb__path--v-3 js-logo-line-v"></div>
-        <div class="sb__path sb__path--h sb__path--h-2 js-logo-line-h"></div>
-        <div class="sb__path sb__path--v sb__path--v-4 js-logo-line-v"></div>
-        <div class="sb__path sb__path--h sb__path--h-3 js-logo-line-h"></div>
-        <div class="sb__path sb__path--v sb__path--v-5 js-logo-line-v"></div>
-      </div><!-- .sb-logo -->
+      <div class="intro-ambient"></div>
+      <div class="intro-grid"></div>
 
-      <div class="site-intro__border site-intro__border--top js-border-top">
+      <div class="intro-stage js-intro-stage">
+        <div class="intro-ring js-intro-ring"></div>
+
+        <div class="intro-logo-wrap js-intro-logo-wrap">
+          <img
+            src="/images/loading-logo.png"
+            alt=""
+            class="intro-logo js-intro-logo"
+            decoding="sync"
+            fetchpriority="high"
+          />
+          <div class="intro-sheen js-intro-sheen"></div>
+        </div>
+
+        <div class="intro-progress-wrap js-intro-progress-wrap">
+          <div class="intro-progress-track">
+            <div class="intro-progress-fill js-intro-progress"></div>
+          </div>
+          <span class="intro-percent js-intro-percent">00%</span>
+        </div>
       </div>
-      <div class="site-intro__border site-intro__border--left js-border-left">
-      </div>
-      <div class="site-intro__border site-intro__border--right js-border-right">
-      </div>
+
+      <div class="site-intro__border site-intro__border--top js-border-top"></div>
+      <div class="site-intro__border site-intro__border--left js-border-left"></div>
+      <div class="site-intro__border site-intro__border--right js-border-right"></div>
     </div><!-- .site-intro -->
 
     <div class="site-mount js-mount"></div>
     <div class="site-contrast-mask js-contrast-mask"></div>
 
     <SiteScrollbar />
+    <CharacterCompanion />
     <CustomCursor />
   </body>
 
@@ -471,45 +392,102 @@ import '../styles/global.scss'
         const wrapper = document.querySelector('.js-site-wrapper') as HTMLElement
         const intro = document.querySelector('.js-intro') as HTMLElement
         const mount = document.querySelector('.js-mount') as HTMLElement
-        const logoLinesV = intro?.querySelectorAll('.js-logo-line-v')
-        const logoLinesH = intro?.querySelectorAll('.js-logo-line-h')
+        const logoWrap = intro?.querySelector('.js-intro-logo-wrap') as HTMLElement | null
+        const logoImg = intro?.querySelector('.js-intro-logo') as HTMLElement | null
+        const ring = intro?.querySelector('.js-intro-ring') as HTMLElement | null
+        const sheen = intro?.querySelector('.js-intro-sheen') as HTMLElement | null
+        const progressFill = intro?.querySelector('.js-intro-progress') as HTMLElement | null
+        const percentEl = intro?.querySelector('.js-intro-percent') as HTMLElement | null
+        const progressWrap = intro?.querySelector('.js-intro-progress-wrap') as HTMLElement | null
 
         const tl = gsap.timeline()
 
         if (wrapper) {
-          tl.set(wrapper, {
-            opacity: 1,
-          })
-        }
-
-        // Fire intro event immediately
-        document.dispatchEvent(new CustomEvent('intro'))
-
-        if (logoLinesV && logoLinesV.length > 0) {
-          tl.fromTo(
-            logoLinesV,
-            { scaleY: 0 },
-            { scaleY: 1, duration: 0.4, ease: 'power4.inOut', stagger: 0.05 },
-            0
-          )
-        }
-
-        if (logoLinesH && logoLinesH.length > 0) {
-          tl.fromTo(
-            logoLinesH,
-            { scaleX: 0 },
-            { scaleX: 1, duration: 0.25, ease: 'power4.inOut' },
-            0.2
-          )
+          tl.set(wrapper, { opacity: 1 })
         }
 
         if (intro) {
+          if (ring) {
+            tl.fromTo(
+              ring,
+              { scale: 0.72, opacity: 0 },
+              { scale: 1, opacity: 1, duration: 0.9, ease: 'expo.out' },
+              0
+            )
+          }
+
+          if (logoWrap && logoImg) {
+            tl.fromTo(
+              logoWrap,
+              { clipPath: 'inset(0 50% 0 50%)', opacity: 0.4 },
+              { clipPath: 'inset(0 0% 0 0%)', opacity: 1, duration: 0.85, ease: 'expo.inOut' },
+              0.08
+            )
+            tl.fromTo(
+              logoImg,
+              { scale: 0.92 },
+              { scale: 1, duration: 1.0, ease: 'power3.out' },
+              0.08
+            )
+          }
+
+          if (sheen) {
+            tl.fromTo(
+              sheen,
+              { x: '-130%', opacity: 0 },
+              { x: '150%', opacity: 0.85, duration: 0.85, ease: 'power2.inOut' },
+              0.55
+            )
+          }
+
+          const counter = { val: 0 }
+          if (progressFill) {
+            tl.fromTo(
+              progressFill,
+              { scaleX: 0 },
+              { scaleX: 1, duration: 1.25, ease: 'power2.inOut' },
+              0.1
+            )
+          }
+          if (percentEl) {
+            tl.to(
+              counter,
+              {
+                val: 100,
+                duration: 1.25,
+                ease: 'power2.inOut',
+                onUpdate: () => {
+                  percentEl.textContent = `${String(Math.round(counter.val)).padStart(2, '0')}%`
+                },
+              },
+              0.1
+            )
+          }
+
+          // Trigger site hero & header animations right before curtain lifts
+          tl.call(() => {
+            document.dispatchEvent(new CustomEvent('intro'))
+          }, undefined, 1.2)
+
+          if (logoWrap || progressWrap) {
+            tl.to(
+              [logoWrap, progressWrap, ring].filter(Boolean),
+              {
+                y: -14,
+                opacity: 0,
+                duration: 0.4,
+                ease: 'power2.in',
+              },
+              1.35
+            )
+          }
+
           tl.to(
             intro,
             {
-              opacity: 0,
-              duration: 0.4,
-              ease: 'power2.out',
+              clipPath: 'inset(0 0 100% 0)',
+              duration: 0.65,
+              ease: 'expo.inOut',
               onComplete: () => {
                 if (mount) mount.style.opacity = '1'
                 intro.remove()
@@ -519,9 +497,10 @@ import '../styles/global.scss'
                 })
               },
             },
-            0.6
+            1.45
           )
         } else {
+          document.dispatchEvent(new CustomEvent('intro'))
           document.documentElement.classList.remove('is-scroll-blocked')
         }
       }
@@ -533,20 +512,6 @@ import '../styles/global.scss'
       document.addEventListener('DOMContentLoaded', () => site.init(), { once: true })
     } else {
       site.init()
-    }
-
-    // PWA Service Worker Registration
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker
-          .register('/sw.js')
-          .then((reg) => {
-            console.log('PWA ServiceWorker registered with scope:', reg.scope)
-          })
-          .catch((err) => {
-            console.warn('PWA ServiceWorker registration notice:', err)
-          })
-      })
     }
   </script>
 
@@ -592,66 +557,139 @@ import '../styles/global.scss'
       left: 0;
       z-index: 50;
 
+      display: flex;
+      align-items: center;
+      justify-content: center;
       width: 100%;
       height: 100%;
 
-      background: color(primary);
+      background: #ffffff;
+      clip-path: inset(0 0 0% 0);
+      overflow: hidden;
 
-      .sb-logo {
+      .intro-ambient {
         position: absolute;
-        top: 50%;
-        left: 50%;
+        inset: 0;
+        background: radial-gradient(
+          circle at 50% 48%,
+          rgba(0, 0, 0, 0.03) 0%,
+          rgba(0, 0, 0, 0.01) 30%,
+          transparent 62%
+        );
+        pointer-events: none;
+      }
 
-        width: 3rem;
-        height: 3rem;
+      .intro-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, rgba(0, 0, 0, 0.045) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(0, 0, 0, 0.045) 1px, transparent 1px);
+        background-size: 64px 64px;
+        mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.7), transparent 75%);
+        -webkit-mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.7), transparent 75%);
+        pointer-events: none;
+      }
 
-        transform: translate3d(-50%, -50%, 0);
+      .intro-stage {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1.5rem;
+      }
 
-        @include mq(phone) {
-          width: 1.875rem;
-          height: 1.875rem;
-        }
+      .intro-ring {
+        position: absolute;
+        width: min(340px, 76vw);
+        height: min(340px, 76vw);
+        border-radius: 50%;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        pointer-events: none;
 
-        .sb__path {
+        &::after {
+          content: '';
           position: absolute;
-          background: color(secondary);
-
-          &--v {
-            top: 0;
-            width: 14.2857%;
-            height: 100%;
-            transform-origin: 50% 100%;
-
-            &-1 { left: 0; }
-            &-2 { left: 21.3214%; }
-            &-3 { left: 43.2143%; }
-            &-4 { left: 64.7857%; }
-            &-5 { right: 0; }
-          }
-
-          &--h {
-            width: 7.5%;
-            height: 6%;
-
-            &-1 {
-              top: 0;
-              left: 14.2857%;
-              transform-origin: 100% 0;
-            }
-
-            &-2 {
-              left: 57.5%;
-              bottom: 0;
-              transform-origin: 0 0;
-            }
-
-            &-3 {
-              right: 14.2857%;
-              bottom: 0;
-              transform-origin: 0% 0;
-            }
-          }
+          inset: -1px;
+          border-radius: 50%;
+          border: 1px solid transparent;
+          border-top-color: rgba(0, 0, 0, 0.55);
+          animation: introSpin 4s linear infinite;
         }
+      }
+
+      @keyframes introSpin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .intro-logo-wrap {
+        position: relative;
+        overflow: hidden;
+        padding: 0.75rem 1.25rem;
+        will-change: clip-path, opacity, transform;
+      }
+
+      .intro-logo {
+        display: block;
+        width: min(260px, 60vw);
+        height: auto;
+        image-rendering: auto;
+        filter: brightness(0);
+        user-select: none;
+        pointer-events: none;
+        will-change: transform;
+      }
+
+      .intro-sheen {
+        position: absolute;
+        top: -20%;
+        left: 0;
+        width: 45%;
+        height: 140%;
+        background: linear-gradient(
+          105deg,
+          transparent 0%,
+          rgba(255, 255, 255, 0.35) 50%,
+          transparent 100%
+        );
+        mix-blend-mode: screen;
+        transform: skewX(-18deg);
+        pointer-events: none;
+      }
+
+      .intro-progress-wrap {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        width: min(200px, 50vw);
+      }
+
+      .intro-progress-track {
+        flex: 1;
+        height: 1px;
+        background: rgba(0, 0, 0, 0.14);
+        overflow: hidden;
+      }
+
+      .intro-progress-fill {
+        width: 100%;
+        height: 100%;
+        background: #000000;
+        transform-origin: 0 50%;
+        transform: scaleX(0);
+      }
+
+      .intro-percent {
+        font: 600 10px / 1 font-family(fraktion);
+        letter-spacing: 0.14em;
+        color: rgba(0, 0, 0, 0.75);
+        font-variant-numeric: tabular-nums;
+        min-width: 2.2em;
+        text-align: right;
       }
 
       &__border {
@@ -696,7 +734,7 @@ import '../styles/global.scss'
       position: relative;
       z-index: 2;
 
-      background: color(primary);
+      background: transparent;
       clip-path: inset(0 -1rem);
 
       @include mq(phone) {

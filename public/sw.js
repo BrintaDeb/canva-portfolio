@@ -5,10 +5,12 @@
  * and Network-First with Cache fallback for navigation routes.
  */
 
-const CACHE_NAME = 'brinta-portfolio-v1'
+const CACHE_NAME = 'brinta-portfolio-v4'
 
 const PRECACHE_ASSETS = [
   '/',
+  '/work',
+  '/about',
   '/offline.html',
   '/site.webmanifest',
   '/fonts/PPEditorialNew-Regular.woff2',
@@ -16,12 +18,15 @@ const PRECACHE_ASSETS = [
   '/fonts/PPFraktionMono-Regular.woff2',
   '/fonts/PPFraktionMono-Bold.woff2',
   '/fonts/Bigger-Display.woff2',
-  '/images/qr-portfolio.svg',
-  '/images/qr-code.svg',
+  '/fonts/PlusJakartaSans-Variable.woff2',
+  '/images/loading-logo.png',
+  '/images/bg-sketch-pattern.jpg',
+  '/images/chars/char-boy-center.png',
+  '/images/chars/boy-head-badge.png',
   '/icons/favicon.svg',
   '/icons/web-app-manifest-192x192.png',
   '/icons/web-app-manifest-512x512.png',
-  '/assets/media/youandme_preview.png',
+  '/assets/media/youandme_preview.webp',
   '/assets/media/saffron_sage_preview.png',
   '/assets/media/burger_food_preview.png',
 ]
@@ -106,6 +111,7 @@ self.addEventListener('fetch', (event) => {
     url.pathname.endsWith('.woff') ||
     url.pathname.endsWith('.svg') ||
     url.pathname.endsWith('.png') ||
+    url.pathname.endsWith('.webp') ||
     url.pathname.endsWith('.jpg') ||
     url.pathname.endsWith('.css') ||
     url.pathname.endsWith('.js')

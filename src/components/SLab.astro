@@ -1,395 +1,132 @@
 ---
-/**
- * SLab.astro
- * PAY TO CALL // 1-ON-1 WHATSAPP CONSULTATION (₹100 UPI SCANNER)
- * Dedicated Brutalist Pay & Get to Call Station:
- * - Real-time UPI Scanner Terminal with Navi UPI QR Code
- * - ₹100 Upfront Reservation Fee (50% Refundable Guarantee)
- * - Instant Direct WhatsApp Call Line (Strictly Pay-Gated)
- * - Relevant Consultation Scope & Topic Options
- */
-
 const callTopics = [
-  {
-    id: 'web-dev',
-    code: '01',
-    category: 'FULLSTACK WEB',
-    title: 'Fullstack Web & 3D Motion Architecture',
-    desc: 'Review tech stack fit (Astro, Next.js, GSAP motion, Three.js WebGL), site performance, and responsive frontend feasibility.',
-    icon: '🌐',
-    badge: '3D & SPEED',
-  },
-  {
-    id: 'ui-ux',
-    code: '02',
-    category: 'UI/UX & FIGMA',
-    title: 'UI/UX Architecture & Figma Audit',
-    desc: 'Deep-dive into your design tokens, component libraries, conversion pathways, and user experience bottlenecks.',
-    icon: '🎨',
-    badge: 'CONVERSION',
-  },
-  {
-    id: 'canva-brand',
-    code: '03',
-    category: 'BRAND & CANVA',
-    title: 'Canva Pro & Brand System Review',
-    desc: 'Review pitch decks, brand identity guidelines, corporate presentation toolkits, and marketing collateral.',
-    icon: '📐',
-    badge: 'IDENTITY',
-  },
-  {
-    id: 'motion-video',
-    code: '04',
-    category: 'VIDEO & REELS',
-    title: 'Commercial Video Editing & Motion FX',
-    desc: 'Audit reel pacing, kinetic typography, Premiere Pro workflows, and high-retention social content strategy.',
-    icon: '🎬',
-    badge: '60FPS MOTION',
-  },
-  {
-    id: 'sprint-scoping',
-    code: '05',
-    category: '7-DAY SPRINT',
-    title: '7-Day Sprint Scoping & Feasibility',
-    desc: 'Evaluate your project scope, deliverable milestones, turn-around roadmap, and exact flat-rate budget fit.',
-    icon: '🚀',
-    badge: '1-WEEK LAUNCH',
-  },
-  {
-    id: 'general-advisory',
-    code: '06',
-    category: 'ADVISORY',
-    title: '1-on-1 Strategic Creative Advisory',
-    desc: 'Open discussion on design-to-code bridging, creative direction, freelance collaboration, and project architecture.',
-    icon: '💼',
-    badge: 'DIRECT 1-ON-1',
-  },
-]
-
-const consultationGuarantees = [
-  {
-    num: '01',
-    code: 'DIRECT DIALOGUE',
-    title: 'Direct WhatsApp Call',
-    desc: 'Voice, video, or screenshare directly with Brinta Deb. Zero agency middle-men or junior salespeople.',
-  },
-  {
-    num: '02',
-    code: 'CONCENTRATED TIME',
-    title: '15–30 Mins Strategy',
-    desc: 'Focused, high-velocity discussion on your specific design, codebase, or project roadblock.',
-  },
-  {
-    num: '03',
-    code: 'VALUING TIME',
-    title: 'Serious Clients Only',
-    desc: 'A small upfront commitment ensuring dedicated, high-intent focus strictly worth both our time.',
-  },
-  {
-    num: '04',
-    code: '50% REFUND / 100% REBATE',
-    title: '50% Refund Guarantee',
-    desc: '50% refundable if not interested or not proceeding. 100% credited against your final project invoice if we work together.',
-  },
+  'Web & Motion Architecture',
+  'UI/UX & Design Audit',
+  'Brand & Canva Deck',
+  'Video & Motion Reels',
+  '7-Day Sprint Scoping',
 ]
 ---
 
-<section id="lab" class="s-lab s-pay-to-call" data-intersect>
-  <div class="s-lab__wrapper">
-    <!-- Top Pill Header (1:1 with Portfolio Bento Standard) -->
-    <div class="s-lab__pill-header">
-      <span class="s-lab__pill-text">SECTION // 05 &bull; PAY TO CALL &bull; 1-ON-1 WHATSAPP CONSULTATION &bull; ₹100 INR</span>
+<section id="lab" class="s-lab s-pay-to-call sketch-bg-canvas" data-intersect>
+  <div class="lab-shell">
+    <div class="lab-head glass-3d js-glass-3d">
+      <h2 class="s-lab__title">
+        Book a 1-on-1 Call. <span class="s-lab__title--accent">WhatsApp Direct</span>
+      </h2>
+      <p class="s-lab__lead">
+        ₹100 upfront reservation &mdash; 50% refundable if we don&rsquo;t proceed, 100% credited to
+        your project if we do.
+      </p>
     </div>
 
-    <!-- Outer Bento Grid with Hairline Collapsed Borders -->
-    <div class="s-lab__bento">
-      <!-- Row 1: Full-Width Section Header Cell -->
-      <div class="s-lab__cell s-lab__cell--hero">
-        <div class="s-lab__crosshair s-lab__crosshair--tl">+</div>
-        <div class="s-lab__crosshair s-lab__crosshair--tr">+</div>
-        <div class="s-lab__crosshair s-lab__crosshair--bl">+</div>
-        <div class="s-lab__crosshair s-lab__crosshair--br">+</div>
-
-        <div class="s-lab__hero-content">
-          <div class="s-lab__coords-badge">
-            <span class="pulse-dot"></span>
-            <span>22.57° N, 88.36° E • KOLKATA // DEPLOYING GLOBALLY &bull; ACTIVE CONSULTATION LINE</span>
-          </div>
-
-          <h2 class="s-lab__title">
-            PAY &amp; GET TO CALL. <span class="s-lab__title--italic">WhatsApp Direct</span>
-          </h2>
-
-          <p class="s-lab__lead">
-            &ldquo;This upfront reservation fee is in place to ensure our time together is focused, dedicated, and strictly reserved for serious clients. If after our call you feel we are not the right fit or decide not to work together, 50% is immediately refundable — zero hassle.&rdquo;
-          </p>
-
-          <!-- Top Metrics Summary Strip -->
-          <div class="pay-metrics-strip">
-            <div class="pay-metric">
-              <span class="pay-metric__label">UPFRONT FEE</span>
-              <span class="pay-metric__val">₹100 INR ONLY</span>
-            </div>
-            <div class="pay-metric">
-              <span class="pay-metric__label">GUARANTEE</span>
-              <span class="pay-metric__val">50% REFUNDABLE</span>
-            </div>
-            <div class="pay-metric">
-              <span class="pay-metric__label">PROJECT REBATE</span>
-              <span class="pay-metric__val">100% FEE DEDUCTED</span>
-            </div>
-            <div class="pay-metric">
-              <span class="pay-metric__label">CHANNEL</span>
-              <span class="pay-metric__val">WHATSAPP CALL / CHAT</span>
-            </div>
-          </div>
+    <!-- 2-Column Frosted 3D Glass Split -->
+    <div class="s-lab__split-row">
+      <!-- Step 01: Scan & Pay -->
+      <div class="lab-card glass-3d js-glass-3d">
+        <div class="card-bar">
+          <span>Scan &amp; Pay ₹100</span>
+          <span>UPI</span>
         </div>
-        <span class="s-lab__cell-mask"></span>
-      </div>
 
-      <!-- Row 2: 2-Column Split Terminal (UPI Scanner Gateway on Left, Call Connect Form on Right) -->
-      <div class="s-lab__split-row">
-        <!-- Left Cell: UPI Scanner Gateway Terminal -->
-        <div class="s-lab__cell s-lab__cell--scanner js-lab-cell">
-          <div class="s-lab__crosshair s-lab__crosshair--tl">+</div>
-          <div class="s-lab__crosshair s-lab__crosshair--tr">+</div>
-          <div class="s-lab__crosshair s-lab__crosshair--bl">+</div>
-          <div class="s-lab__crosshair s-lab__crosshair--br">+</div>
+        <div class="terminal-content">
+          <div class="scanner-frame">
+            <img
+              src="/images/brinta-navi-upi-qr.jpg"
+              alt="UPI QR Code — Brinta Deb"
+              class="qr-code-img"
+              loading="lazy"
+              width="220"
+              height="330"
+            />
+          </div>
 
-          <div class="terminal-content">
-            <div class="terminal-header">
-              <div class="terminal-header__left">
-                <span class="step-num">[ STEP 01 ]</span>
-                <span class="terminal-title">UPI SCANNER GATEWAY</span>
-              </div>
-              <div class="terminal-header__badge">
-                <span class="pulse-green"></span>
-                <span>LIVE &bull; ₹100</span>
-              </div>
-            </div>
-
-            <p class="terminal-instruction">
-              Scan with <strong>Google Pay, PhonePe, Paytm, BHIM, Cred</strong> or any UPI app to pay the ₹100 call reservation fee:
-            </p>
-
-            <!-- Interactive QR Scanner Display with Animated Laser Sweep -->
-            <div class="scanner-frame">
-              <!-- Corner Crosshair / Registration L-Brackets -->
-              <div class="frame-bracket frame-bracket--tl"></div>
-              <div class="frame-bracket frame-bracket--tr"></div>
-              <div class="frame-bracket frame-bracket--bl"></div>
-              <div class="frame-bracket frame-bracket--br"></div>
-
-              <!-- Animated Laser Scanline -->
-              <div class="scanner-laser-line"></div>
-
-              <!-- QR Code Asset Frame: High-Resolution Official Navi UPI QR Code -->
-              <div class="qr-wrapper">
-                <img
-                  src="/images/brinta-navi-upi-qr.jpg"
-                  alt="UPI QR Code - Brinta Deb (₹100 Call Reservation)"
-                  class="qr-code-img js-qr-code-img"
-                  loading="eager"
-                  width="260"
-                  height="390"
-                />
-                <div class="qr-verified-tag">
-                  <span class="amount-tag">₹100</span>
-                  <span class="upi-tag">NAVI &bull; UPI VERIFIED</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Copyable UPI ID Box -->
-            <div class="upi-id-box">
-              <div class="upi-id-text-wrap">
-                <span class="upi-id-label">OR PAY DIRECTLY TO UPI ID:</span>
-                <span class="upi-id-value js-upi-id-val">brintadeb1453@nyes</span>
-              </div>
-              <button type="button" class="copy-upi-btn js-copy-upi" aria-label="Copy UPI ID to clipboard">
-                <span class="copy-label js-copy-upi-label">COPY UPI ID</span>
-                <span class="copy-icon">⎘</span>
-              </button>
-            </div>
-
-            <!-- Direct Mobile UPI Deep-Link -->
-            <a
-              href="upi://pay?pa=brintadeb1453@nyes&pn=BRINTA%20DEB&am=100&cu=INR&tn=Consultation%20Call%20Booking"
-              class="upi-direct-app-btn"
-              title="Open directly inside your UPI App on Mobile"
-            >
-              <span>⚡ OPEN IN UPI APP (GPAY / PHONEPE / PAYTM / NAVI)</span>
-              <span class="btn-arrow">↗</span>
-            </a>
-
-            <!-- Accepted Payment Apps Pill Grid -->
-            <div class="accepted-modes">
-              <span class="modes-label">ACCEPTED PAYMENT APPS:</span>
-              <div class="modes-pills">
-                <span class="mode-pill">Google Pay</span>
-                <span class="mode-pill">PhonePe</span>
-                <span class="mode-pill">Paytm</span>
-                <span class="mode-pill">Navi UPI</span>
-                <span class="mode-pill">BHIM UPI</span>
-                <span class="mode-pill">Cred</span>
-                <span class="mode-pill">Any UPI App</span>
-              </div>
-            </div>
-
-            <!-- Quick Trigger to Unlock Call -->
-            <button type="button" class="scanner-paid-trigger js-trigger-paid" title="Click after transferring ₹100">
-              <span class="paid-trigger-check">✓</span>
-              <span>I HAVE TRANSFERRED ₹100 &bull; ENTER UTR TO UNLOCK CALL</span>
-              <span class="paid-trigger-arrow">→</span>
+          <div class="upi-id-box">
+            <span class="upi-id-value">brintadeb1453@nyes</span>
+            <button type="button" class="copy-upi-btn js-copy-upi" aria-label="Copy UPI ID">
+              <span class="js-copy-upi-label">COPY</span>
             </button>
           </div>
-          <span class="s-lab__cell-mask"></span>
-        </div><!-- .s-lab__cell--scanner -->
 
-        <!-- Right Cell: Locked Gate & Unlocked Call System -->
-        <div class="s-lab__cell s-lab__cell--form js-lab-cell">
-          <div class="s-lab__crosshair s-lab__crosshair--tl">+</div>
-          <div class="s-lab__crosshair s-lab__crosshair--tr">+</div>
-          <div class="s-lab__crosshair s-lab__crosshair--bl">+</div>
-          <div class="s-lab__crosshair s-lab__crosshair--br">+</div>
+          <a
+            href="upi://pay?pa=brintadeb1453@nyes&pn=BRINTA%20DEB&am=100&cu=INR&tn=Consultation%20Call%20Booking"
+            class="upi-direct-app-btn"
+          >
+            <span>Open in UPI App</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
 
-          <!-- State 1: Locked System Gate (Default - Payment Required) -->
-          <div class="terminal-content js-gate-locked">
-            <div class="terminal-header">
-              <div class="terminal-header__left">
-                <span class="step-num">[ STEP 02 // CALL GATE ]</span>
-                <span class="terminal-title">PAYMENT VERIFICATION</span>
-              </div>
-              <div class="terminal-header__badge terminal-header__badge--locked">
-                <span class="lock-pulse-dot"></span>
-                <span>🔒 CALL SYSTEM LOCKED</span>
-              </div>
-            </div>
+      <!-- Step 02: Unlock WhatsApp Call -->
+      <div class="lab-card glass-3d js-glass-3d">
+        <!-- State 1: Locked -->
+        <div class="js-gate-locked gate-state">
+          <div class="card-bar">
+            <span>Unlock Call Line</span>
+            <span class="status-pill status-pill--locked">LOCKED</span>
+          </div>
 
-            <!-- Brutalist Locked Notice Card -->
-            <div class="lock-notice-box">
-              <div class="lock-notice-top">
-                <div class="lock-icon-badge">🔒</div>
-                <div class="lock-notice-headings">
-                  <h4 class="lock-notice-title">ONLY OPENS WHEN UPFRONT FEE IS PAID</h4>
-                  <p class="lock-notice-sub">
-                    Direct WhatsApp call &amp; messaging is strictly pay-gated to filter spam and reserve dedicated time for genuine, serious inquiries. Unlocks immediately after your ₹100 payment is verified.
-                  </p>
-                </div>
-              </div>
+          <div class="terminal-content">
+            <p class="terminal-instruction">
+              After paying ₹100, enter your UPI Transaction Ref / UTR to unlock direct WhatsApp
+              access.
+            </p>
 
-              <div class="lock-checklist">
-                <div class="checklist-item">
-                  <span class="checklist-num">01</span>
-                  <span>Scan the UPI QR code on the left &amp; transfer ₹100.</span>
-                </div>
-                <div class="checklist-item">
-                  <span class="checklist-num">02</span>
-                  <span>Enter your 12-digit UPI UTR / Transaction Ref from your receipt below.</span>
-                </div>
-                <div class="checklist-item">
-                  <span class="checklist-num">03</span>
-                  <span>Click Unlock — the direct WhatsApp call line opens instantly.</span>
-                </div>
-              </div>
-
-              <div class="refund-guarantee-notice">
-                <span class="refund-badge">50% REFUNDABLE</span>
-                <span>If after our call you are not interested or decide not to work together, 50% is refunded immediately. If you proceed, 100% is credited toward your project bill.</span>
-              </div>
-            </div>
-
-            <!-- UTR Verification Input & Unlock Button -->
             <div class="gate-unlock-form">
-              <div class="field-wrap field-wrap--full">
-                <label for="gateUtrInput" class="field-label">
-                  <span>ENTER 12-DIGIT UPI REFERENCE / UTR NUMBER *</span>
-                  <span class="field-sub">From GPay, PhonePe, Paytm, Navi or Bank receipt</span>
-                </label>
+              <div class="field-wrap">
+                <label for="gateUtrInput" class="field-label">UPI Reference / UTR *</label>
                 <input
                   type="text"
                   id="gateUtrInput"
                   class="field-input js-gate-utr-input"
-                  placeholder="e.g. 423589123456 or Paid via PhonePe"
+                  placeholder="e.g. 423589123456"
                   required
                 />
                 <div class="gate-error js-gate-error" style="display: none;">
-                  ⚠️ Please enter your UPI UTR / Transaction Reference to unlock the call system.
+                  Please enter a valid UPI Reference / UTR.
                 </div>
               </div>
 
               <button type="button" class="gate-unlock-btn js-btn-unlock-gate">
-                <span class="btn-glow-bar"></span>
-                <span class="btn-content">
-                  <span class="btn-lock-icon">🔓</span>
-                  <span class="btn-text">PAYMENT DONE &bull; UNLOCK CALL SYSTEM NOW</span>
-                </span>
-                <span class="btn-arrow-icon">→</span>
+                <span>Unlock WhatsApp Call</span>
+                <span aria-hidden="true">→</span>
               </button>
-
-              <div class="gate-disclaimer">
-                <span>Direct client guarantee: 50% refundable if not proceeding, or 100% credited against your final project invoice.</span>
-              </div>
             </div>
-          </div><!-- .js-gate-locked -->
+          </div>
+        </div>
 
-          <!-- State 2: Unlocked Call System (Opens only after payment is logged) -->
-          <div class="terminal-content js-gate-unlocked" style="display: none;">
-            <div class="terminal-header">
-              <div class="terminal-header__left">
-                <span class="step-num">[ STEP 03 // CALL SYSTEM OPEN ]</span>
-                <span class="terminal-title">1-ON-1 WHATSAPP CALL</span>
-              </div>
-              <div class="terminal-header__badge terminal-header__badge--wa">
-                <span class="wa-dot"></span>
-                <span>🟢 UNLOCKED &bull; VIP LINE ACTIVE</span>
-              </div>
-            </div>
+        <!-- State 2: Unlocked -->
+        <div class="js-gate-unlocked gate-state" style="display: none;">
+          <div class="card-bar">
+            <span>[ 02 ] WHATSAPP DIRECT</span>
+            <span class="status-pill status-pill--open">OPEN</span>
+          </div>
 
-            <!-- Verified Payment Success Ribbon -->
+          <div class="terminal-content">
             <div class="verified-ribbon">
-              <div class="verified-ribbon__left">
-                <span class="verified-badge-icon">✓</span>
-                <div class="verified-info">
-                  <span class="verified-status-label">₹100 PAYMENT LOGGED &bull; CALL SYSTEM OPEN</span>
-                  <span class="verified-utr-text">TRANSACTION REF: <strong class="js-display-utr">--</strong></span>
-                </div>
-              </div>
-              <button type="button" class="relock-btn js-btn-relock" title="Change payment reference or relock">
-                CHANGE REF / RELOCK ↺
-              </button>
+              <span>REF: <strong class="js-display-utr">--</strong></span>
+              <button type="button" class="relock-btn js-btn-relock">Change Ref</button>
             </div>
-
-            <p class="terminal-instruction">
-              Payment verified! Fill your details below to connect directly with Brinta Deb on WhatsApp:
-            </p>
 
             <form id="payToCallForm" class="call-booking-form js-call-form" novalidate>
               <input type="hidden" id="callUtr" name="utrRef" class="js-input-utr" />
 
               <div class="form-fields">
-                <!-- Client Name / Brand -->
                 <div class="field-wrap">
-                  <label for="callName" class="field-label">
-                    <span>YOUR NAME / BRAND *</span>
-                    <span class="field-sub">e.g. Alex Morgan / Studio Pulse</span>
-                  </label>
+                  <label for="callName" class="field-label">Name *</label>
                   <input
                     type="text"
                     id="callName"
                     name="clientName"
                     class="field-input js-input-name"
-                    placeholder="Enter your name or business"
+                    placeholder="Your name or brand"
                     required
                   />
                 </div>
 
-                <!-- WhatsApp Phone Number -->
                 <div class="field-wrap">
-                  <label for="callPhone" class="field-label">
-                    <span>YOUR WHATSAPP NUMBER *</span>
-                    <span class="field-sub">with country code</span>
-                  </label>
+                  <label for="callPhone" class="field-label">WhatsApp Number *</label>
                   <input
                     type="tel"
                     id="callPhone"
@@ -400,85 +137,36 @@ const consultationGuarantees = [
                   />
                 </div>
 
-                <!-- Discussion Focus / Topic -->
-                <div class="field-wrap field-wrap--full">
-                  <label for="callTopicSelect" class="field-label">
-                    <span>SELECT CALL DISCUSSION TOPIC *</span>
-                    <span class="field-sub">Select discussion focus for the consultation</span>
-                  </label>
-                  <div class="select-container">
-                    <select id="callTopicSelect" name="callTopic" class="field-select js-select-topic">
-                      {callTopics.map((topic, i) => (
-                        <option value={topic.title} data-topic-id={topic.id} selected={i === 0}>
-                          [{topic.code}] {topic.title}
-                        </option>
-                      ))}
-                    </select>
-                    <span class="select-arrow">▼</span>
-                  </div>
+                <div class="field-wrap">
+                  <label for="callTopicSelect" class="field-label">Topic</label>
+                  <select id="callTopicSelect" name="callTopic" class="field-select js-select-topic">
+                    {callTopics.map((topic, i) => (
+                      <option value={topic} selected={i === 0}>{topic}</option>
+                    ))}
+                  </select>
                 </div>
               </div>
 
-              <!-- Main Submit CTA Button -->
-              <div class="submit-wrap">
-                <button type="submit" class="call-submit-btn js-btn-connect">
-                  <span class="btn-glow-bar"></span>
-                  <span class="btn-content">
-                    <span class="btn-phone-icon">📞</span>
-                    <span class="btn-text">INITIATE WHATSAPP CALL NOW</span>
-                  </span>
-                  <span class="btn-arrow-icon">→</span>
-                </button>
-              </div>
+              <button type="submit" class="call-submit-btn js-btn-connect">
+                <span>Start WhatsApp Call</span>
+                <span aria-hidden="true">→</span>
+              </button>
 
-              <!-- Success Feedback Box -->
               <div class="call-feedback-box js-call-feedback" style="display: none;">
-                <span class="feedback-badge">✓</span>
-                <span class="feedback-msg js-feedback-msg">Connecting to Brinta Deb on WhatsApp...</span>
-              </div>
-
-              <!-- Privacy & Direct Guarantee Notice -->
-              <div class="form-disclaimer">
-                <span class="lock-icon">🔒</span>
-                <span>
-                  Direct end-to-end encrypted connection to Brinta Deb on WhatsApp. 
-                  Unlocked exclusively for verified clients after upfront reservation. 
-                  If on an active client call, I will reply with your exact call slot in &lt;15 minutes.
-                </span>
+                <span class="js-feedback-msg">Connecting on WhatsApp...</span>
               </div>
             </form>
-          </div><!-- .js-gate-unlocked -->
-        </div><!-- .s-lab__cell--form -->
-      </div><!-- .s-lab__split-row -->
-
-      <!-- Row 3: 4 Guarantees & Perks -->
-      <div class="s-lab__perks-row">
-        {consultationGuarantees.map((item) => (
-          <div class="s-lab__cell s-lab__cell--perk js-lab-cell">
-            <div class="s-lab__crosshair s-lab__crosshair--tl">+</div>
-            <div class="s-lab__crosshair s-lab__crosshair--tr">+</div>
-            <div class="s-lab__crosshair s-lab__crosshair--bl">+</div>
-            <div class="s-lab__crosshair s-lab__crosshair--br">+</div>
-
-            <div class="perk-content">
-              <div class="perk-header">
-                <span class="perk-code">[{item.num}]</span>
-                <span class="perk-tag">{item.code}</span>
-              </div>
-              <h5 class="perk-title">{item.title}</h5>
-              <p class="perk-desc">{item.desc}</p>
-            </div>
-            <span class="s-lab__cell-mask"></span>
           </div>
-        ))}
+        </div>
       </div>
-    </div><!-- .s-lab__bento -->
-  </div><!-- .s-lab__wrapper -->
+    </div>
+  </div>
 </section>
 
 <script>
   import gsap from 'gsap'
   import { audioEngine } from '../utils/AudioEngine.js'
+  import initGlass3DTilt from '../utils/Glass3DTilt.js'
 
   class PayToCallStation {
     el: HTMLElement | null
@@ -491,7 +179,6 @@ const consultationGuarantees = [
     feedbackMsg: HTMLElement | null
     copyBtn: HTMLButtonElement | null
     copyLabel: HTMLElement | null
-    cells: NodeListOf<HTMLElement>
     gateLocked: HTMLElement | null
     gateUnlocked: HTMLElement | null
     gateUtrInput: HTMLInputElement | null
@@ -499,11 +186,12 @@ const consultationGuarantees = [
     unlockGateBtn: HTMLButtonElement | null
     relockBtn: HTMLButtonElement | null
     verifiedUtrDisplay: HTMLElement | null
-    quickUnlockTrigger: HTMLElement | null
 
     constructor() {
       this.el = document.getElementById('lab')
       if (!this.el) return
+
+      initGlass3DTilt('#lab .js-glass-3d', 4)
 
       this.form = this.el.querySelector('.js-call-form')
       this.nameInput = this.el.querySelector('.js-input-name')
@@ -514,8 +202,6 @@ const consultationGuarantees = [
       this.feedbackMsg = this.el.querySelector('.js-feedback-msg')
       this.copyBtn = this.el.querySelector('.js-copy-upi')
       this.copyLabel = this.el.querySelector('.js-copy-upi-label')
-      this.cells = this.el.querySelectorAll('.js-lab-cell')
-
       this.gateLocked = this.el.querySelector('.js-gate-locked')
       this.gateUnlocked = this.el.querySelector('.js-gate-unlocked')
       this.gateUtrInput = this.el.querySelector('.js-gate-utr-input')
@@ -523,47 +209,36 @@ const consultationGuarantees = [
       this.unlockGateBtn = this.el.querySelector('.js-btn-unlock-gate')
       this.relockBtn = this.el.querySelector('.js-btn-relock')
       this.verifiedUtrDisplay = this.el.querySelector('.js-display-utr')
-      this.quickUnlockTrigger = this.el.querySelector('.js-trigger-paid')
 
       this.init()
     }
 
     init() {
-      this.bindCellHover()
       this.bindCopyUPI()
       this.initPaymentGate()
       this.bindForm()
     }
 
-    /**
-     * Payment Gate: Only open call system when payment is completed & verified
-     */
     initPaymentGate() {
-      // Check session storage for existing verified payment
       try {
         const savedUtr = sessionStorage.getItem('call_payment_utr')
-        if (savedUtr) {
-          this.unlockCallSystem(savedUtr, false)
-        }
-      } catch (e) {}
+        if (savedUtr) this.unlockCallSystem(savedUtr, false)
+      } catch {}
 
-      // Unlock button handler
       this.unlockGateBtn?.addEventListener('click', () => {
         const utrVal = this.gateUtrInput?.value.trim()
         if (!utrVal || utrVal.length < 3) {
           if (this.gateError) this.gateError.style.display = 'block'
           this.gateUtrInput?.focus()
           this.gateUtrInput?.classList.add('has-error')
-          try { audioEngine?.playError?.() } catch (e) {}
+          try { audioEngine?.playError?.() } catch {}
           setTimeout(() => this.gateUtrInput?.classList.remove('has-error'), 2500)
           return
         }
-
         if (this.gateError) this.gateError.style.display = 'none'
         this.unlockCallSystem(utrVal, true)
       })
 
-      // Enter key on UTR input
       this.gateUtrInput?.addEventListener('keydown', (e: KeyboardEvent) => {
         if (e.key === 'Enter') {
           e.preventDefault()
@@ -571,16 +246,10 @@ const consultationGuarantees = [
         }
       })
 
-      // Relock / Change UTR handler
       this.relockBtn?.addEventListener('click', () => {
-        try {
-          sessionStorage.removeItem('call_payment_utr')
-        } catch (e) {}
-
+        try { sessionStorage.removeItem('call_payment_utr') } catch {}
         if (this.utrInput) this.utrInput.value = ''
         if (this.gateUtrInput) this.gateUtrInput.value = ''
-
-        try { audioEngine?.playTone?.(400, 0.08) } catch (e) {}
 
         if (this.gateUnlocked && this.gateLocked) {
           gsap.to(this.gateUnlocked, {
@@ -589,103 +258,44 @@ const consultationGuarantees = [
             onComplete: () => {
               if (this.gateUnlocked) this.gateUnlocked.style.display = 'none'
               if (this.gateLocked) {
-                this.gateLocked.style.display = 'block'
-                gsap.fromTo(
-                  this.gateLocked,
-                  { opacity: 0, y: 8 },
-                  { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out' }
-                )
+                this.gateLocked.style.display = 'flex'
+                gsap.fromTo(this.gateLocked, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.25 })
                 this.gateUtrInput?.focus()
               }
-            }
+            },
           })
-        }
-      })
-
-      // Quick trigger from scanner terminal
-      this.quickUnlockTrigger?.addEventListener('click', () => {
-        try { audioEngine?.playTone?.(550, 0.08) } catch (e) {}
-        if (this.gateLocked && this.gateLocked.style.display !== 'none') {
-          this.gateUtrInput?.focus()
-          this.gateUtrInput?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-          this.gateUtrInput?.classList.add('pulse-focus')
-          setTimeout(() => this.gateUtrInput?.classList.remove('pulse-focus'), 1500)
-        } else {
-          this.nameInput?.focus()
-          this.nameInput?.scrollIntoView({ behavior: 'smooth', block: 'center' })
         }
       })
     }
 
     unlockCallSystem(utr: string, playSound = true) {
       if (playSound) {
-        try { audioEngine?.playSuccess?.() } catch (e) {}
+        try { audioEngine?.playSuccess?.() } catch {}
       }
-
-      try {
-        sessionStorage.setItem('call_payment_utr', utr)
-      } catch (e) {}
-
+      try { sessionStorage.setItem('call_payment_utr', utr) } catch {}
       if (this.utrInput) this.utrInput.value = utr
       if (this.verifiedUtrDisplay) this.verifiedUtrDisplay.textContent = utr
 
       if (this.gateLocked && this.gateUnlocked) {
         gsap.to(this.gateLocked, {
           opacity: 0,
-          duration: 0.22,
+          duration: 0.2,
           onComplete: () => {
             if (this.gateLocked) this.gateLocked.style.display = 'none'
             if (this.gateUnlocked) {
-              this.gateUnlocked.style.display = 'block'
-              gsap.fromTo(
-                this.gateUnlocked,
-                { opacity: 0, y: 14 },
-                { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' }
-              )
-              setTimeout(() => this.nameInput?.focus(), 250)
+              this.gateUnlocked.style.display = 'flex'
+              gsap.fromTo(this.gateUnlocked, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3 })
+              setTimeout(() => this.nameInput?.focus(), 200)
             }
-          }
+          },
         })
       }
     }
 
-    /**
-     * Subtle Cell Hover Masks
-     */
-    bindCellHover() {
-      this.cells.forEach((cell) => {
-        const mask = cell.querySelector('.s-lab__cell-mask') as HTMLElement
-        if (!mask) return
-
-        cell.addEventListener('mouseenter', (e: MouseEvent) => {
-          const rect = cell.getBoundingClientRect()
-          const x = e.clientX - rect.left
-          const y = e.clientY - rect.top
-
-          gsap.killTweensOf(mask)
-          gsap.fromTo(
-            mask,
-            { opacity: 0, scale: 0.85, transformOrigin: `${x}px ${y}px` },
-            { opacity: 1, scale: 1, duration: 0.4, ease: 'power2.out' }
-          )
-        })
-
-        cell.addEventListener('mouseleave', () => {
-          gsap.to(mask, { opacity: 0, duration: 0.3, ease: 'power2.in' })
-        })
-      })
-    }
-
-    /**
-     * Copy UPI ID Button
-     */
     bindCopyUPI() {
-      if (!this.copyBtn) return
-
-      this.copyBtn.addEventListener('click', async () => {
+      this.copyBtn?.addEventListener('click', async () => {
         const upiId = 'brintadeb1453@nyes'
-        audioEngine?.playTone(750, 0.08)
-
+        try { audioEngine?.playTone?.(750, 0.08) } catch {}
         try {
           if (navigator.clipboard && window.isSecureContext) {
             await navigator.clipboard.writeText(upiId)
@@ -697,1235 +307,357 @@ const consultationGuarantees = [
             document.execCommand('copy')
             document.body.removeChild(temp)
           }
-
           if (this.copyLabel) {
             const orig = this.copyLabel.textContent
-            this.copyLabel.textContent = '✓ COPIED TO CLIPBOARD'
-            this.copyBtn?.classList.add('is-copied')
-
+            this.copyLabel.textContent = 'COPIED'
             setTimeout(() => {
               if (this.copyLabel) this.copyLabel.textContent = orig
-              this.copyBtn?.classList.remove('is-copied')
-            }, 2500)
+            }, 2000)
           }
-        } catch {
-          if (this.copyLabel) this.copyLabel.textContent = 'brintadeb1453@nyes'
-        }
+        } catch {}
       })
     }
 
-    /**
-     * Form Submission: Generates Pre-filled WhatsApp Call Request
-     */
     bindForm() {
-      if (!this.form) return
-
-      this.form.addEventListener('submit', (e: Event) => {
+      this.form?.addEventListener('submit', (e: Event) => {
         e.preventDefault()
-
         const name = this.nameInput?.value.trim() || 'Client'
         const phone = this.phoneInput?.value.trim() || ''
-        const topic = this.topicSelect?.value || 'Consultation & Strategy Call'
+        const topic = this.topicSelect?.value || 'Consultation Call'
         const utr = this.utrInput?.value.trim() || 'Paid via UPI (₹100)'
 
         if (!phone) {
-          if (this.phoneInput) {
-            this.phoneInput.focus()
-            this.phoneInput.classList.add('has-error')
-            setTimeout(() => this.phoneInput?.classList.remove('has-error'), 2000)
-          }
+          this.phoneInput?.focus()
+          this.phoneInput?.classList.add('has-error')
+          setTimeout(() => this.phoneInput?.classList.remove('has-error'), 2000)
           return
         }
 
-        try { audioEngine?.playSuccess?.() } catch (e) {}
-
+        try { audioEngine?.playSuccess?.() } catch {}
         const messageLines = [
-          `*PAY TO CALL // 1-ON-1 WHATSAPP CONSULTATION (₹100)*`,
-          ``,
-          `Hi Brinta! I have paid ₹100 via UPI scanner for a 1-on-1 consultation call.`,
-          ``,
-          `👤 *Name / Brand:* ${name}`,
-          `📞 *WhatsApp:* ${phone}`,
-          `🎯 *Call Topic:* ${topic}`,
-          `🧾 *UPI Ref / UTR:* ${utr}`,
-          ``,
-          `Please confirm my booking and let me know your immediate availability for the call!`,
+          `*1-ON-1 CONSULTATION CALL (₹100)*`,
+          `Name: ${name}`,
+          `WhatsApp: ${phone}`,
+          `Topic: ${topic}`,
+          `UPI Ref: ${utr}`,
         ]
-
-        const encoded = encodeURIComponent(messageLines.join('\n'))
-        // Phone number is obfuscated so it is not visible in plain text anywhere in source or DOM
         const _waTarget = atob('OTE3MDA1NTgxNDUz')
-        const targetUrl = `https://wa.me/${_waTarget}?text=${encoded}`
+        const targetUrl = `https://wa.me/${_waTarget}?text=${encodeURIComponent(messageLines.join('\n'))}`
 
         if (this.feedbackBox && this.feedbackMsg) {
           this.feedbackBox.style.display = 'flex'
-          this.feedbackMsg.textContent = `✓ Payment logged for ${name}! Connecting to Brinta Deb on WhatsApp...`
-          gsap.fromTo(
-            this.feedbackBox,
-            { opacity: 0, y: 8 },
-            { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' }
-          )
+          this.feedbackMsg.textContent = `Opening WhatsApp for ${name}...`
         }
-
         setTimeout(() => {
           window.open(targetUrl, '_blank', 'noopener,noreferrer')
-        }, 350)
+        }, 300)
       })
     }
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => new PayToCallStation())
-  } else {
-    new PayToCallStation()
-  }
+  new PayToCallStation()
 </script>
 
 <style lang="scss">
   .s-lab.s-pay-to-call {
     position: relative;
     z-index: 2;
-    padding-top: 5rem;
-    padding-bottom: 5rem;
-    border-bottom: 1px solid color(secondary);
-    background-color: color(primary);
+    padding: 5.5rem 2rem 6rem;
+    color: var(--ui-ink, #111111);
     overflow: hidden;
 
     @include mq(phone) {
-      padding-top: 3rem;
-      padding-bottom: 3rem;
+      padding: 3.5rem 1rem 4rem;
+    }
+  }
+
+  .lab-shell {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .lab-head {
+    border-radius: 24px;
+    padding: 1.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .lab-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: font-family(fraktion);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+
+    .lab-tag {
+      color: #ff5a45;
     }
 
-    .s-lab__wrapper {
-      width: 100%;
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-      box-sizing: border-box;
+    .lab-refund {
+      color: var(--ui-ink-faint, rgba(17, 17, 17, 0.52));
+    }
+  }
 
-      @include mq(phone) {
-        padding: 0 1rem;
-      }
+  .s-lab__title {
+    margin: 0;
+    font-family: font-family(detail);
+    font-weight: 800;
+    font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+    letter-spacing: -0.03em;
+
+    &--accent {
+      color: #ff5a45;
+    }
+  }
+
+  .s-lab__lead {
+    margin: 0;
+    max-width: 58ch;
+    font-family: font-family(detail);
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: var(--ui-ink-dim, rgba(17, 17, 17, 0.72));
+  }
+
+  .s-lab__split-row {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 1.35rem;
+    align-items: stretch;
+
+    @include mq(tablet-sm) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .lab-card {
+    border-radius: 24px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .gate-state {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .card-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.85rem 1.25rem;
+    border-bottom: 1px solid var(--glass-hairline, rgba(17, 17, 17, 0.08));
+    font-family: font-family(fraktion);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  .status-pill {
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+    font-size: 9px;
+
+    &--locked {
+      background: rgba(17, 17, 17, 0.08);
+      color: var(--ui-ink, #111111);
     }
 
-    .s-lab__pill-header {
-      margin-bottom: 1.5rem;
-    }
-
-    .s-lab__pill-text {
-      display: inline-block;
-      padding: 0.4rem 1rem;
-      border: 1px solid color(secondary);
-      border-radius: 999px;
-      font: 700 11px / 1 font-family(fraktion);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: color(secondary);
-      background: rgba(0, 0, 0, 0.03);
-    }
-
-    /* Bento Structure with Collapsed 1px Borders */
-    .s-lab__bento {
-      display: flex;
-      flex-direction: column;
-      border: 1px solid color(secondary);
-      background-color: color(secondary);
-      gap: 1px;
-    }
-
-    .s-lab__split-row {
-      display: flex;
-      flex-direction: row;
-      gap: 1px;
-      width: 100%;
-
-      @include mq(tablet) {
-        flex-direction: column;
-      }
-    }
-
-    .s-lab__cell {
-      position: relative;
-      background-color: color(primary);
-      padding: 2.5rem;
-      box-sizing: border-box;
-      overflow: hidden;
-
-      @include mq(phone) {
-        padding: 1.5rem;
-      }
-
-      &--hero {
-        width: 100%;
-      }
-
-      &--scanner {
-        flex: 1.05;
-        display: flex;
-        flex-direction: column;
-      }
-
-      &--form {
-        flex: 1.25;
-        display: flex;
-        flex-direction: column;
-      }
-
-      &--topic {
-        flex: 1;
-        cursor: pointer;
-        transition: background-color 0.25s ease, transform 0.25s ease;
-
-        &:hover {
-          background-color: rgba(0, 0, 0, 0.02);
-        }
-
-        &.is-selected {
-          background-color: rgba(37, 211, 102, 0.06);
-          box-shadow: inset 0 0 0 1px #25D366;
-
-          .topic-num {
-            color: #128C7E;
-          }
-
-          .topic-badge {
-            border-color: #25D366;
-            color: #128C7E;
-            background: rgba(37, 211, 102, 0.1);
-          }
-
-          .topic-select-action {
-            background: #25D366;
-            color: #000000;
-            border-color: #25D366;
-          }
-        }
-      }
-
-      &--perk {
-        flex: 1;
-      }
-    }
-
-    .s-lab__cell-mask {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: radial-gradient(circle at center, rgba(0, 0, 0, 0.03) 0%, transparent 70%);
-      pointer-events: none;
-      opacity: 0;
-      z-index: 1;
-    }
-
-    .s-lab__crosshair {
-      position: absolute;
-      font: 400 13px / 1 font-family(fraktion);
-      color: color(secondary);
-      opacity: 0.4;
-      pointer-events: none;
-      z-index: 3;
-
-      &--tl { top: 0.6rem; left: 0.75rem; }
-      &--tr { top: 0.6rem; right: 0.75rem; }
-      &--bl { bottom: 0.6rem; left: 0.75rem; }
-      &--br { bottom: 0.6rem; right: 0.75rem; }
-    }
-
-    /* Hero Cell Content */
-    .s-lab__hero-content {
-      position: relative;
-      z-index: 2;
-    }
-
-    .s-lab__coords-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      margin-bottom: 1rem;
-      padding: 0.35rem 0.75rem;
-      border: 1px solid color(secondary);
-      font: 700 9px / 1 font-family(fraktion);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: color(secondary);
-      background: rgba(0, 0, 0, 0.02);
-
-      .pulse-dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background-color: #25D366;
-        box-shadow: 0 0 8px #25D366;
-        animation: pulse 1.5s infinite;
-      }
-    }
-
-    @keyframes pulse {
-      0% { transform: scale(0.9); opacity: 0.7; }
-      50% { transform: scale(1.3); opacity: 1; }
-      100% { transform: scale(0.9); opacity: 0.7; }
-    }
-
-    .s-lab__title {
-      font: 900 clamp(2.5rem, 6vw, 4.5rem) / 0.95 font-family(editorial);
-      letter-spacing: -0.03em;
-      text-transform: uppercase;
-      color: color(secondary);
-      margin: 0 0 1rem 0;
-
-      &--italic {
-        font-style: italic;
-        font-weight: 400;
-      }
-    }
-
-    .s-lab__lead {
-      font: 400 clamp(1rem, 2vw, 1.25rem) / 1.5 font-family(editorial);
-      font-style: italic;
-      color: color(secondary);
-      opacity: 0.85;
-      max-width: 900px;
-      margin: 0 0 2rem 0;
-    }
-
-    /* Metrics Summary Strip */
-    .pay-metrics-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid rgba(0, 0, 0, 0.12);
-
-      @include mq(tablet) {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      @include mq(phone) {
-        grid-template-columns: 1fr;
-        gap: 0.75rem;
-      }
-    }
-
-    .pay-metric {
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-
-      &__label {
-        font: 700 9px / 1 font-family(fraktion);
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: color(secondary);
-        opacity: 0.55;
-      }
-
-      &__val {
-        font: 700 12px / 1.3 font-family(fraktion);
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-        color: color(secondary);
-      }
-    }
-
-    /* Terminal Headers */
-    .terminal-content {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-    }
-
-    .terminal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
-      padding-bottom: 0.75rem;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-
-      &__left {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-      }
-
-      .step-num {
-        font: 700 11px / 1 font-family(fraktion);
-        color: #128C7E;
-      }
-
-      .terminal-title {
-        font: 700 11px / 1 font-family(fraktion);
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: color(secondary);
-      }
-
-      &__badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.4rem;
-        padding: 0.25rem 0.65rem;
-        border: 1px solid color(secondary);
-        font: 700 9px / 1 font-family(fraktion);
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: color(secondary);
-
-        .pulse-green {
-          width: 6px;
-          height: 6px;
-          border-radius: 50%;
-          background-color: #25D366;
-        }
-
-        &--wa {
-          border-color: #25D366;
-          color: #128C7E;
-          background: rgba(37, 211, 102, 0.08);
-
-          .wa-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background-color: #25D366;
-          }
-        }
-
-        &--locked {
-          border-color: #ff3366;
-          color: #ff3366;
-          background: rgba(255, 51, 102, 0.08);
-
-          .lock-pulse-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background-color: #ff3366;
-            animation: lockPulse 1.8s infinite ease-in-out;
-          }
-        }
-      }
-    }
-
-    @keyframes lockPulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.35; transform: scale(0.85); }
-    }
-
-    .terminal-instruction {
-      font: 400 12px / 1.5 font-family(fraktion);
-      color: color(secondary);
-      opacity: 0.8;
-      margin: 0 0 1.5rem 0;
-
-      strong {
-        color: color(secondary);
-        opacity: 1;
-      }
-    }
-
-    /* Scanner Frame */
-    .scanner-frame {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem;
-      background: rgba(0, 0, 0, 0.04);
-      border: 1px dashed rgba(0, 0, 0, 0.25);
-      margin-bottom: 1.5rem;
-      overflow: hidden;
-
-      @include mq(phone) {
-        padding: 1.25rem;
-      }
-    }
-
-    .frame-bracket {
-      position: absolute;
-      width: 14px;
-      height: 14px;
-      border-color: color(secondary);
-      border-style: solid;
-      pointer-events: none;
-      z-index: 4;
-
-      &--tl { top: 8px; left: 8px; border-width: 2px 0 0 2px; }
-      &--tr { top: 8px; right: 8px; border-width: 2px 2px 0 0; }
-      &--bl { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; }
-      &--br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; }
-    }
-
-    .scanner-laser-line {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 3px;
-      background: linear-gradient(90deg, transparent, #25D366 30%, #FFFFFF 50%, #25D366 70%, transparent);
-      box-shadow: 0 0 12px #25D366, 0 0 20px rgba(37, 211, 102, 0.7);
-      pointer-events: none;
-      z-index: 5;
-      animation: sweepLaser 3s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
-    }
-
-    @keyframes sweepLaser {
-      0% { top: 6%; opacity: 0; }
-      15% { opacity: 1; }
-      85% { opacity: 1; }
-      100% { top: 94%; opacity: 0; }
-    }
-
-    .qr-wrapper {
-      position: relative;
-      display: inline-block;
-      padding: 0.75rem;
-      background: #FFFFFF;
-      border: 1px solid color(secondary);
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
-      text-align: center;
-
-      .qr-code-img {
-        display: block;
-        width: 250px;
-        height: auto;
-        max-width: 100%;
-        border-radius: 4px;
-        object-fit: contain;
-
-        @include mq(phone) {
-          width: 200px;
-        }
-      }
-
-      .qr-code-svg {
-        display: block;
-        width: 220px;
-        height: 220px;
-
-        @include mq(phone) {
-          width: 180px;
-          height: 180px;
-        }
-      }
-    }
-
-    .qr-verified-tag {
-      position: absolute;
-      bottom: -10px;
-      right: 12px;
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
+    &--open {
       background: #111111;
-      border: 1px solid #25D366;
-      padding: 0.2rem 0.6rem;
+      color: #ffffff;
+    }
+  }
+
+  .terminal-content {
+    padding: 1.45rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    flex: 1;
+    justify-content: center;
+  }
+
+  .scanner-frame {
+    align-self: center;
+    padding: 0.55rem;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 28px rgba(17, 17, 17, 0.08);
+
+    .qr-code-img {
+      display: block;
+      width: 170px;
+      height: auto;
+      border-radius: 10px;
+    }
+  }
+
+  .upi-id-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.5rem 0.65rem 0.5rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(17, 17, 17, 0.12);
+  }
+
+  .upi-id-value {
+    font-family: font-family(fraktion);
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .copy-upi-btn {
+    padding: 0.34rem 0.75rem;
+    border-radius: 999px;
+    border: none;
+    background: #111111;
+    color: #ffffff;
+    font-family: font-family(fraktion);
+    font-size: 9.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .upi-direct-app-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(17, 17, 17, 0.14);
+    background: rgba(255, 255, 255, 0.78);
+    color: #111111;
+    text-decoration: none;
+    font-family: font-family(detail);
+    font-size: 0.88rem;
+    font-weight: 600;
+
+    &:hover {
+      background: #ffffff;
+    }
+  }
+
+  .terminal-instruction {
+    margin: 0;
+    font-family: font-family(detail);
+    font-size: 0.96rem;
+    line-height: 1.55;
+    color: var(--ui-ink-dim, rgba(17, 17, 17, 0.74));
+  }
+
+  .gate-unlock-form,
+  .call-booking-form,
+  .form-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .field-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .field-label {
+    font-family: font-family(fraktion);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .field-input,
+  .field-select {
+    width: 100%;
+    padding: 0.75rem 0.95rem;
+    border-radius: 14px;
+    border: 1px solid rgba(17, 17, 17, 0.14);
+    background: rgba(255, 255, 255, 0.85);
+    color: #111111;
+    font-family: font-family(detail);
+    font-size: 0.95rem;
+
+    &.has-error {
+      border-color: #ff5a45;
+    }
+  }
+
+  .gate-error {
+    font-family: font-family(fraktion);
+    font-size: 10px;
+    color: #ff5a45;
+    font-weight: 700;
+  }
+
+  .gate-unlock-btn,
+  .call-submit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.85rem 1.25rem;
+    border-radius: 999px;
+    border: none;
+    background: #111111;
+    color: #ffffff;
+    font-family: font-family(detail);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      background: #ff5a45;
+      transform: translateY(-2px);
+    }
+  }
+
+  .verified-ribbon {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.48rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(17, 17, 17, 0.12);
+    font-family: font-family(fraktion);
+    font-size: 10.5px;
+
+    .relock-btn {
+      background: #111111;
+      color: #ffffff;
+      border: none;
       border-radius: 999px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
-
-      .amount-tag {
-        font: 900 12px / 1 font-family(editorial);
-        color: #25D366;
-      }
-
-      .upi-tag {
-        font: 700 8px / 1 font-family(detail);
-        letter-spacing: 0.08em;
-        color: #FFFFFF;
-      }
-    }
-
-    /* UPI ID Box */
-    .upi-id-box {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0.75rem 1rem;
-      background: rgba(0, 0, 0, 0.03);
-      border: 1px solid rgba(0, 0, 0, 0.15);
-      margin-bottom: 1rem;
-
-      @include mq(phone) {
-        flex-direction: column;
-        align-items: stretch;
-      }
-    }
-
-    .upi-id-text-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
-    }
-
-    .upi-id-label {
-      font: 700 8px / 1 font-family(fraktion);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: color(secondary);
-      opacity: 0.6;
-    }
-
-    .upi-id-value {
-      font: 700 13px / 1.2 font-family(fraktion);
-      letter-spacing: 0.05em;
-      color: color(secondary);
-      user-select: all;
-    }
-
-    .copy-upi-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      padding: 0.5rem 0.85rem;
-      background: transparent;
-      border: 1px solid color(secondary);
-      color: color(secondary);
-      font: 700 10px / 1 font-family(fraktion);
-      letter-spacing: 0.1em;
+      padding: 0.2rem 0.6rem;
+      font-size: 9.5px;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
-      white-space: nowrap;
-
-      &:hover {
-        background: color(secondary);
-        color: color(primary);
-      }
-
-      &.is-copied {
-        background: #25D366;
-        border-color: #25D366;
-        color: #000000;
-      }
     }
-
-    /* Mobile Deep Link */
-    .upi-direct-app-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.75rem 1rem;
-      margin-bottom: 1.25rem;
-      border: 1px solid #25D366;
-      background: rgba(37, 211, 102, 0.08);
-      color: #128C7E;
-      font: 700 10px / 1 font-family(fraktion);
-      letter-spacing: 0.1em;
-      text-decoration: none;
-      transition: all 0.2s ease;
-
-      &:hover {
-        background: rgba(37, 211, 102, 0.2);
-        transform: translateY(-1px);
-      }
-    }
-
-    /* Modes Pills */
-    .accepted-modes {
-      margin-top: auto;
-      padding-top: 1rem;
-      border-top: 1px solid rgba(0, 0, 0, 0.08);
-
-      .modes-label {
-        display: block;
-        font: 700 8px / 1 font-family(fraktion);
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: color(secondary);
-        opacity: 0.5;
-        margin-bottom: 0.5rem;
-      }
-
-      .modes-pills {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.4rem;
-      }
-
-      .mode-pill {
-        display: inline-block;
-        padding: 0.25rem 0.5rem;
-        background: rgba(0, 0, 0, 0.03);
-        border: 1px solid rgba(0, 0, 0, 0.12);
-        font: 600 9px / 1 font-family(detail);
-        letter-spacing: 0.04em;
-        color: color(secondary);
-        opacity: 0.85;
-      }
-    }
-
-    /* Quick Trigger to Unlock Call */
-    .scanner-paid-trigger {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      margin-top: 1.25rem;
-      padding: 0.85rem 1rem;
-      background: rgba(37, 211, 102, 0.08);
-      border: 1px dashed #25D366;
-      color: color(secondary);
-      font: 700 9.5px / 1.2 font-family(detail);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.2s ease;
-
-      .paid-trigger-check {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 18px;
-        height: 18px;
-        border-radius: 50%;
-        background: #25D366;
-        color: #000000;
-        font-size: 11px;
-        font-weight: 900;
-      }
-
-      .paid-trigger-arrow {
-        font-size: 13px;
-        transition: transform 0.2s ease;
-      }
-
-      &:hover {
-        background: #25D366;
-        color: #000000;
-        border-style: solid;
-
-        .paid-trigger-arrow {
-          transform: translateX(4px);
-        }
-      }
-    }
-
-    /* Locked Gate Notice Box */
-    .lock-notice-box {
-      border: 1px solid rgba(0, 0, 0, 0.16);
-      background: rgba(0, 0, 0, 0.03);
-      padding: 1rem 1.15rem;
-      margin-bottom: 1.15rem;
-
-      @include mq(phone) {
-        padding: 0.85rem;
-      }
-    }
-
-    .lock-notice-top {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.85rem;
-      margin-bottom: 0.85rem;
-    }
-
-    .lock-icon-badge {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 36px;
-      height: 36px;
-      min-width: 36px;
-      background: rgba(255, 51, 102, 0.1);
-      border: 1px solid #ff3366;
-      font-size: 16px;
-    }
-
-    .lock-notice-headings {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-
-      .lock-notice-title {
-        font: 700 12px / 1.2 font-family(detail);
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-        color: color(secondary);
-        margin: 0;
-      }
-
-      .lock-notice-sub {
-        font: 400 10.5px / 1.4 font-family(fraktion);
-        color: color(secondary);
-        opacity: 0.75;
-        margin: 0;
-      }
-    }
-
-    .lock-checklist {
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-      padding-top: 0.75rem;
-      border-top: 1px dashed rgba(0, 0, 0, 0.12);
-    }
-
-    .checklist-item {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      font: 500 10.5px / 1.3 font-family(fraktion);
-      color: color(secondary);
-
-      .checklist-num {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font: 700 8px / 1 font-family(fraktion);
-        padding: 0.15rem 0.4rem;
-        background: color(secondary);
-        color: color(primary);
-        letter-spacing: 0.05em;
-        min-width: 18px;
-      }
-    }
-
-    .refund-guarantee-notice {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      margin-top: 0.85rem;
-      padding: 0.55rem 0.75rem;
-      background: rgba(37, 211, 102, 0.08);
-      border: 1px solid rgba(37, 211, 102, 0.4);
-      font: 500 10px / 1.4 font-family(detail);
-      color: color(secondary);
-
-      .refund-badge {
-        display: inline-flex;
-        align-items: center;
-        padding: 0.2rem 0.5rem;
-        background: #25D366;
-        color: #000000;
-        font: 700 8.5px / 1 font-family(detail);
-        letter-spacing: 0.06em;
-        white-space: nowrap;
-      }
-    }
-
-    /* Gate Unlock Form */
-    .gate-unlock-form {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .gate-error {
-      padding: 0.6rem 0.85rem;
-      background: rgba(255, 51, 102, 0.1);
-      border: 1px solid #ff3366;
-      color: #ff3366;
-      font: 700 10px / 1.35 font-family(fraktion);
-      letter-spacing: 0.02em;
-    }
-
-    .gate-unlock-btn {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      padding: 1rem 1.25rem;
-      background: color(secondary);
-      border: 1px solid color(secondary);
-      color: color(primary);
-      font: 700 11.5px / 1 font-family(detail);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      cursor: pointer;
-      overflow: hidden;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
-      transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-
-      @include mq(phone) {
-        padding: 0.9rem 1rem;
-        font-size: 10px;
-      }
-
-      .btn-content {
-        display: flex;
-        align-items: center;
-        gap: 0.65rem;
-        position: relative;
-        z-index: 2;
-      }
-
-      .btn-lock-icon {
-        font-size: 16px;
-      }
-
-      .btn-arrow-icon {
-        font-size: 16px;
-        position: relative;
-        z-index: 2;
-        transition: transform 0.2s ease;
-      }
-
-      &:hover {
-        background: #25D366;
-        border-color: #25D366;
-        color: #000000;
-        box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
-
-        .btn-arrow-icon {
-          transform: translateX(4px);
-        }
-      }
-
-      &:active {
-        transform: scale(0.99);
-      }
-    }
-
-    .gate-disclaimer {
-      font: 400 9.5px / 1.4 font-family(fraktion);
-      color: color(secondary);
-      opacity: 0.6;
-      text-align: center;
-    }
-
-    /* Verified Payment Ribbon (Inside Unlocked State) */
-    .verified-ribbon {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 0.85rem 1.15rem;
-      background: rgba(37, 211, 102, 0.08);
-      border: 1px solid #25D366;
-      margin-bottom: 1.25rem;
-
-      @include mq(phone) {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      &__left {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-      }
-
-      .verified-badge-icon {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 24px;
-        height: 24px;
-        border-radius: 50%;
-        background: #25D366;
-        color: #000000;
-        font-weight: 900;
-        font-size: 13px;
-      }
-
-      .verified-info {
-        display: flex;
-        flex-direction: column;
-        gap: 0.2rem;
-      }
-
-      .verified-status-label {
-        font: 700 9.5px / 1 font-family(fraktion);
-        letter-spacing: 0.08em;
-        color: #128C7E;
-        text-transform: uppercase;
-      }
-
-      .verified-utr-text {
-        font: 700 11.5px / 1.2 font-family(fraktion);
-        color: color(secondary);
-        letter-spacing: 0.04em;
-
-        strong {
-          color: #25D366;
-        }
-      }
-
-      .relock-btn {
-        background: transparent;
-        border: 1px solid rgba(0, 0, 0, 0.2);
-        color: color(secondary);
-        font: 700 8.5px / 1 font-family(fraktion);
-        letter-spacing: 0.08em;
-        padding: 0.45rem 0.7rem;
-        cursor: pointer;
-        transition: all 0.2s ease;
-        white-space: nowrap;
-
-        &:hover {
-          background: color(secondary);
-          color: color(primary);
-        }
-      }
-    }
-
-    /* Call Booking Form */
-    .call-booking-form {
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-      margin-top: 0.5rem;
-    }
-
-    .form-fields {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.25rem;
-
-      @include mq(phone) {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-      }
-    }
-
-    .field-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-
-      &--full {
-        grid-column: 1 / -1;
-      }
-    }
-
-    .field-label {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font: 700 10px / 1 font-family(fraktion);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: color(secondary);
-
-      .field-sub {
-        font-weight: 400;
-        font-size: 9px;
-        opacity: 0.55;
-        text-transform: none;
-      }
-    }
-
-    .field-input {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 0.85rem 1rem;
-      background: rgba(0, 0, 0, 0.02);
-      border: 1px solid rgba(0, 0, 0, 0.25);
-      color: color(secondary);
-      font: 500 13px / 1.4 font-family(fraktion);
-      outline: none;
-      transition: all 0.2s ease;
-
-      &::placeholder {
-        color: color(secondary);
-        opacity: 0.4;
-      }
-
-      &:focus {
-        border-color: color(secondary);
-        background: rgba(0, 0, 0, 0.05);
-        box-shadow: 0 0 0 1px color(secondary);
-      }
-
-      &.has-error {
-        border-color: #ff3366;
-        background: rgba(255, 51, 102, 0.08);
-      }
-    }
-
-    .select-container {
-      position: relative;
-      width: 100%;
-
-      .field-select {
-        width: 100%;
-        box-sizing: border-box;
-        padding: 0.85rem 2.5rem 0.85rem 1rem;
-        background: color(primary);
-        border: 1px solid rgba(0, 0, 0, 0.25);
-        color: color(secondary);
-        font: 500 13px / 1.4 font-family(fraktion);
-        outline: none;
-        appearance: none;
-        cursor: pointer;
-        transition: all 0.2s ease;
-
-        &:focus {
-          border-color: color(secondary);
-          box-shadow: 0 0 0 1px color(secondary);
-        }
-
-        option {
-          background: color(primary);
-          color: color(secondary);
-          padding: 0.5rem;
-        }
-      }
-
-      .select-arrow {
-        position: absolute;
-        top: 50%;
-        right: 1rem;
-        transform: translateY(-50%);
-        font-size: 10px;
-        color: color(secondary);
-        opacity: 0.6;
-        pointer-events: none;
-      }
-    }
-
-    .submit-wrap {
-      margin-top: 0.5rem;
-    }
-
-    .call-submit-btn {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      padding: 1.25rem 1.5rem;
-      background: #25D366;
-      border: 1px solid #1EBE5D;
-      color: #000000;
-      font: 900 13px / 1 font-family(fraktion);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      cursor: pointer;
-      overflow: hidden;
-      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.25);
-      transition: all 0.3s cubic-bezier(0.2, 1, 0.3, 1);
-
-      @include mq(phone) {
-        padding: 1.1rem 1rem;
-        font-size: 11px;
-      }
-
-      .btn-content {
-        display: flex;
-        align-items: center;
-        gap: 0.65rem;
-        position: relative;
-        z-index: 2;
-      }
-
-      .btn-phone-icon {
-        font-size: 16px;
-      }
-
-      .btn-arrow-icon {
-        font-size: 18px;
-        transition: transform 0.3s ease;
-        position: relative;
-        z-index: 2;
-      }
-
-      &:hover {
-        background: #1EBE5D;
-        box-shadow: 0 8px 30px rgba(37, 211, 102, 0.4);
-        transform: translateY(-2px);
-
-        .btn-arrow-icon {
-          transform: translateX(4px);
-        }
-      }
-
-      &:active {
-        transform: translateY(0);
-      }
-    }
-
-    .call-feedback-box {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.85rem 1rem;
-      background: rgba(37, 211, 102, 0.12);
-      border: 1px solid #25D366;
-      color: #128C7E;
-      font: 700 12px / 1.4 font-family(fraktion);
-      letter-spacing: 0.05em;
-
-      .feedback-badge {
-        font-size: 16px;
-      }
-    }
-
-    .form-disclaimer {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.5rem;
-      font: 400 10px / 1.5 font-family(fraktion);
-      color: color(secondary);
-      opacity: 0.6;
-
-      .lock-icon {
-        font-size: 11px;
-        opacity: 0.8;
-      }
-    }
-
-
-    /* Perks Row */
-    .s-lab__perks-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1px;
-      background: color(secondary);
-
-      @include mq(tablet) {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      @include mq(phone) {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .perk-content {
-      position: relative;
-      z-index: 2;
-    }
-
-    .perk-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 0.75rem;
-
-      .perk-code {
-        font: 700 10px / 1 font-family(fraktion);
-        color: #128C7E;
-      }
-
-      .perk-tag {
-        font: 700 8px / 1 font-family(fraktion);
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: color(secondary);
-        opacity: 0.5;
-      }
-    }
-
-    .perk-title {
-      font: 900 1.15rem / 1.2 font-family(editorial);
-      color: color(secondary);
-      margin: 0 0 0.5rem 0;
-    }
-
-    .perk-desc {
-      font: 400 11px / 1.5 font-family(fraktion);
-      color: color(secondary);
-      opacity: 0.75;
-      margin: 0;
-    }
+  }
+
+  .call-feedback-box {
+    padding: 0.65rem 0.95rem;
+    border-radius: 12px;
+    background: rgba(17, 17, 17, 0.08);
+    font-family: font-family(fraktion);
+    font-size: 10.5px;
+    font-weight: 700;
   }
 </style>

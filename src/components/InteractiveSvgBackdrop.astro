@@ -1,0 +1,127 @@
+---
+/**
+ * InteractiveSvgBackdrop.astro
+ * Hardware-accelerated fixed background layer (zero background-attachment:fixed iOS jitter)
+ * featuring faint architectural sketch lines + interactive inked SVG botanical leaves & studio icons.
+ */
+---
+
+<div class="svg-studio-bg js-svg-bg" aria-hidden="true">
+  <!-- GPU-promoted faintly tiled line-art sketch wallpaper -->
+  <div class="bg-sketch-tile js-sketch-tile"></div>
+
+  <!-- Interactive Subtle Inked Corner Botanical Vines (matching Work Bookshop leaves) -->
+  <svg class="corner-vine corner-vine--tl js-vine-tl" viewBox="0 0 180 220" fill="none">
+    <path d="M12 0C22 65 44 128 78 196" stroke="#16120e" stroke-opacity="0.22" stroke-width="2" />
+    <path d="M26 42C4 34 2 62 24 68C40 58 38 44 26 42Z" fill="#16120e" fill-opacity="0.06" stroke="#16120e" stroke-opacity="0.24" stroke-width="1.8" />
+    <path d="M44 96C72 86 80 112 56 122C40 116 38 102 44 96Z" fill="#16120e" fill-opacity="0.06" stroke="#16120e" stroke-opacity="0.24" stroke-width="1.8" />
+    <path d="M64 148C42 152 44 176 66 180C80 168 74 152 64 148Z" fill="#16120e" fill-opacity="0.06" stroke="#16120e" stroke-opacity="0.24" stroke-width="1.8" />
+  </svg>
+
+  <svg class="corner-vine corner-vine--tr js-vine-tr" viewBox="0 0 180 220" fill="none">
+    <path d="M168 0C156 70 136 130 98 198" stroke="#16120e" stroke-opacity="0.22" stroke-width="2" />
+    <path d="M150 48C174 40 176 66 154 72C138 62 140 50 150 48Z" fill="#16120e" fill-opacity="0.06" stroke="#16120e" stroke-opacity="0.24" stroke-width="1.8" />
+    <path d="M132 104C106 94 98 118 122 128C138 122 140 108 132 104Z" fill="#16120e" fill-opacity="0.06" stroke="#16120e" stroke-opacity="0.24" stroke-width="1.8" />
+  </svg>
+
+  <!-- Floating Geometric Compass & Sun Orbit Doodles (Gentle scroll-linked rotation) -->
+  <svg class="margin-orb margin-orb--left js-orb-left" width="120" height="120" viewBox="0 0 120 120" fill="none">
+    <circle cx="60" cy="60" r="46" stroke="#16120e" stroke-opacity="0.14" stroke-width="1.4" stroke-dasharray="5 6" />
+    <circle cx="60" cy="60" r="24" stroke="#ff5a45" stroke-opacity="0.24" stroke-width="1.4" />
+    <path d="M60 4L63 18M60 102L63 116M4 60L18 60M102 60L116 60" stroke="#16120e" stroke-opacity="0.2" stroke-width="1.5" stroke-linecap="round" />
+  </svg>
+
+  <svg class="margin-orb margin-orb--right js-orb-right" width="96" height="96" viewBox="0 0 96 96" fill="none">
+    <path d="M48 8L53 43L88 48L53 53L48 88L43 53L8 48L43 43L48 8Z" stroke="#16120e" stroke-opacity="0.18" stroke-width="1.5" stroke-linejoin="round" />
+    <circle cx="48" cy="48" r="7" stroke="#ff5a45" stroke-opacity="0.3" stroke-width="1.5" />
+  </svg>
+</div>
+
+<script>
+  const tile = document.querySelector('.js-sketch-tile') as HTMLElement | null
+  const orbLeft = document.querySelector('.js-orb-left') as HTMLElement | null
+  const orbRight = document.querySelector('.js-orb-right') as HTMLElement | null
+  const vineTL = document.querySelector('.js-vine-tl') as HTMLElement | null
+  const vineTR = document.querySelector('.js-vine-tr') as HTMLElement | null
+
+  let ticking = false
+  const updateScrollArt = () => {
+    const sy = window.scrollY || 0
+    if (tile) tile.style.transform = `translate3d(0, ${(-sy * 0.08).toFixed(1)}px, 0)`
+    if (orbLeft) orbLeft.style.transform = `translate3d(0, ${(-sy * 0.05).toFixed(1)}px, 0) rotate(${(sy * 0.06).toFixed(1)}deg)`
+    if (orbRight) orbRight.style.transform = `translate3d(0, ${(-sy * 0.09).toFixed(1)}px, 0) rotate(${(-sy * 0.08).toFixed(1)}deg)`
+    if (vineTL) vineTL.style.transform = `rotate(${(Math.sin(sy * 0.005) * 2.5).toFixed(2)}deg)`
+    if (vineTR) vineTR.style.transform = `rotate(${(-Math.sin(sy * 0.005) * 2.5).toFixed(2)}deg)`
+    ticking = false
+  }
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!ticking) {
+        requestAnimationFrame(updateScrollArt)
+        ticking = true
+      }
+    },
+    { passive: true }
+  )
+</script>
+
+<style lang="scss">
+  .svg-studio-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background-color: var(--ui-bg, #f4f2ed);
+    pointer-events: none;
+    overflow: hidden;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .bg-sketch-tile {
+    position: absolute;
+    inset: -15% 0;
+    background-image: url('/images/bg-sketch-pattern.jpg');
+    background-size: 720px auto;
+    background-repeat: repeat;
+    opacity: var(--bg-pattern-opacity, 0.72);
+    will-change: transform;
+  }
+
+  .corner-vine {
+    position: absolute;
+    top: 3.5rem;
+    width: clamp(95px, 12vw, 175px);
+    height: auto;
+    transform-origin: top center;
+    will-change: transform;
+
+    &--tl { left: 0; }
+    &--tr { right: 0; }
+
+    @include mq(phone) {
+      width: 78px;
+      top: 3rem;
+      opacity: 0.7;
+    }
+  }
+
+  .margin-orb {
+    position: absolute;
+    will-change: transform;
+
+    &--left {
+      left: 2.5%;
+      top: 46%;
+    }
+
+    &--right {
+      right: 3%;
+      top: 68%;
+    }
+
+    @include mq(tablet-sm) {
+      display: none;
+    }
+  }
+</style>

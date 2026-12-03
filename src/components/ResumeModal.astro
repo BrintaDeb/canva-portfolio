@@ -299,7 +299,7 @@
             <div class="section-label">[ FEATURED PRODUCTION DELIVERABLES ]</div>
             <div class="project-tags">
               <span class="p-tag">
-                <strong><a href="https://youandme-smoky.vercel.app/" target="_blank" rel="noopener noreferrer">YOU &amp; ME (Live) ↗</a>:</strong> Next.js 15, React, Vercel Edge, Tailwind CSS. Luxury booking platform with interactive inquiry architecture (+65% inquiry conversion).
+                <strong><a href="https://you-me-less-features.vercel.app/" target="_blank" rel="noopener noreferrer">YOU &amp; ME (Live) ↗</a>:</strong> Next.js 15, React, Vercel Edge, Tailwind CSS. Luxury booking platform with interactive inquiry architecture (+65% inquiry conversion).
               </span>
               <span class="p-tag">
                 <strong><a href="https://restaurantweb-ruby.vercel.app/" target="_blank" rel="noopener noreferrer">Saffron &amp; Sage (Live) ↗</a>:</strong> Astro 5, GSAP Motion, SCSS. Fine dining digital experience with interactive table reservation flow and sub-second LCP.
@@ -453,6 +453,7 @@
       this.modal?.classList.remove('hidden')
       this.modal?.setAttribute('aria-hidden', 'false')
       document.body.style.overflow = 'hidden'
+      ;(window as any).lenis?.stop?.()
     }
 
     close() {
@@ -460,6 +461,7 @@
       this.modal?.classList.add('hidden')
       this.modal?.setAttribute('aria-hidden', 'true')
       document.body.style.overflow = ''
+      ;(window as any).lenis?.start?.()
     }
   }
 

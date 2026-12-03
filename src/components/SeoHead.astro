@@ -1,0 +1,215 @@
+---
+import {
+  SITE_PROFILE,
+  WORKS,
+  SERVICE_CATEGORIES,
+} from '../data/portfolio'
+
+interface Props {
+  title: string
+  description: string
+  path?: string
+  pageType?: 'home' | 'work' | 'about'
+  preloadLoadingLogo?: boolean
+}
+
+const {
+  title,
+  description,
+  path = '/',
+  pageType = 'home',
+  preloadLoadingLogo = false,
+} = Astro.props
+
+const siteOrigin = (Astro.site?.origin || SITE_PROFILE.baseUrl).replace(/\/$/, '')
+const normalizedPath = path.startsWith('/') ? path : `/${path}`
+const canonicalUrl = `${siteOrigin}${normalizedPath === '/' ? '/' : normalizedPath}`
+const ogImageUrl = `${siteOrigin}${SITE_PROFILE.ogImage}`
+
+const personSchema = {
+  '@type': 'Person',
+  '@id': `${siteOrigin}/#person`,
+  name: SITE_PROFILE.name,
+  url: `${siteOrigin}/`,
+  image: `${siteOrigin}/images/chars/char-boy-center.png`,
+  jobTitle: SITE_PROFILE.role,
+  description: SITE_PROFILE.tagline,
+  email: `mailto:${SITE_PROFILE.email}`,
+  telephone: SITE_PROFILE.phone,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: SITE_PROFILE.location.city,
+    addressRegion: SITE_PROFILE.location.region,
+    addressCountry: SITE_PROFILE.location.country,
+  },
+  sameAs: [SITE_PROFILE.linkedinUrl],
+  knowsAbout: [
+    'Frontend Web Development',
+    'UI/UX Engineering',
+    'Next.js',
+    'Astro',
+    'React',
+    'TypeScript',
+    'GSAP Animation',
+    'Three.js',
+    'Technical SEO',
+    'Brand & Graphic Design',
+  ],
+}
+
+const websiteSchema = {
+  '@type': 'WebSite',
+  '@id': `${siteOrigin}/#website`,
+  url: `${siteOrigin}/`,
+  name: SITE_PROFILE.shortTitle,
+  description: SITE_PROFILE.tagline,
+  publisher: { '@id': `${siteOrigin}/#person` },
+  inLanguage: 'en-IN',
+}
+
+const worksListSchema = {
+  '@type': 'ItemList',
+  '@id': `${siteOrigin}/work/#portfolio-list`,
+  name: 'Selected Digital, Web, Motion & Design Projects by Brinta Deb',
+  numberOfItems: WORKS.length,
+  itemListElement: WORKS.slice(0, 12).map((w, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    item: {
+      '@type': w.type === 'video' ? 'VideoObject' : 'CreativeWork',
+      name: w.caption,
+      description: w.summary,
+      url: w.site && w.site.startsWith('http') ? w.site : `${siteOrigin}/work`,
+      image: `${siteOrigin}${w.poster || w.src}`,
+      creator: { '@id': `${siteOrigin}/#person` },
+    },
+  })),
+}
+
+const servicesCatalogSchema = {
+  '@type': 'OfferCatalog',
+  '@id': `${siteOrigin}/#services`,
+  name: 'Web Development, Brand Design & SEO Services by Brinta Deb',
+  itemListElement: SERVICE_CATEGORIES.map((cat) => ({
+    '@type': 'OfferCatalog',
+    name: cat.title,
+    description: cat.tagline,
+    itemListElement: cat.tiers.map((tier) => ({
+      '@type': 'Offer',
+      name: `${cat.title} — ${tier.name}`,
+      priceSpecification: {
+        '@type': 'PriceSpecification',
+        priceCurrency: 'INR',
+        price: tier.price.replace(/[^0-9]/g, ''),
+      },
+    })),
+  })),
+}
+
+const pageSchema =
+  pageType === 'work'
+    ? {
+        '@type': 'CollectionPage',
+        '@id': canonicalUrl,
+        url: canonicalUrl,
+        name: title,
+        description,
+        isPartOf: { '@id': `${siteOrigin}/#website` },
+        about: { '@id': `${siteOrigin}/#person` },
+        mainEntity: { '@id': `${siteOrigin}/work/#portfolio-list` },
+      }
+    : pageType === 'about'
+      ? {
+          '@type': 'ProfilePage',
+          '@id': canonicalUrl,
+          url: canonicalUrl,
+          name: title,
+          description,
+          isPartOf: { '@id': `${siteOrigin}/#website` },
+          mainEntity: { '@id': `${siteOrigin}/#person` },
+        }
+      : {
+          '@type': 'WebPage',
+          '@id': canonicalUrl,
+          url: canonicalUrl,
+          name: title,
+          description,
+          isPartOf: { '@id': `${siteOrigin}/#website` },
+          about: { '@id': `${siteOrigin}/#person` },
+        }
+
+const jsonLdGraph = {
+  '@context': 'https://schema.org',
+  '@graph':
+    pageType === 'about'
+      ? [personSchema, websiteSchema, pageSchema]
+      : [personSchema, websiteSchema, pageSchema, worksListSchema, servicesCatalogSchema],
+}
+---
+
+<meta charset="utf-8" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="keywords" content={SITE_PROFILE.keywords.join(', ')} />
+<meta name="author" content={SITE_PROFILE.name} />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="generator" content={Astro.generator} />
+<link rel="canonical" href={canonicalUrl} />
+
+<meta name="geo.region" content="IN-WB" />
+<meta name="geo.placename" content={SITE_PROFILE.location.city} />
+<meta name="geo.position" content={SITE_PROFILE.location.geo} />
+<meta name="ICBM" content={`${SITE_PROFILE.location.latitude}, ${SITE_PROFILE.location.longitude}`} />
+
+<link rel="icon" type="image/png" href="/icons/favicon-48x48.png" sizes="48x48" />
+<link rel="icon" type="image/svg+xml" href="/icons/favicon.svg" />
+<link rel="shortcut icon" href="/icons/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content={SITE_PROFILE.name} />
+<link rel="manifest" href="/site.webmanifest" />
+
+<meta name="theme-color" content="#f4f2ed" />
+<meta name="msapplication-navbutton-color" content="#f4f2ed" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+<meta property="og:locale" content="en_IN" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:site_name" content={SITE_PROFILE.shortTitle} />
+<meta property="og:image" content={ogImageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Brinta Deb — Creative Developer & UI/UX Specialist Portfolio" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl} />
+
+<link rel="preload" href="/fonts/PPEditorialNew-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+<link rel="preload" href="/fonts/PPEditorialNew-Ultralight.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+<link rel="preload" href="/fonts/PPFraktionMono-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+<link rel="preload" href="/fonts/PPFraktionMono-Bold.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+<link rel="preload" href="/fonts/Bigger-Display.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+<link rel="preload" href="/fonts/PlusJakartaSans-Variable.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+{preloadLoadingLogo && <link rel="preload" href="/images/loading-logo.png" as="image" />}
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Playfair+Display:ital,wght@0,400..800;1,400..800&family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&display=swap"
+  rel="stylesheet"
+/>
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonLdGraph)} />
+
+<script is:inline>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch(() => {})
+    })
+  }
+</script>

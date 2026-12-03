@@ -1,121 +1,36 @@
 ---
-// Spotlight Projects Floating Quick-Nav Dock
-const spotlightItems = [
-  {
-    id: 'youandme',
-    caption: 'YOU & ME — Cinematic Wedding Photography Platform',
-    name: 'YOU & ME',
-    icon: '📸',
-    tag: 'Fullstack Web & UI/UX',
-    site: 'https://youandme-smoky.vercel.app/',
-    src: '/assets/media/youandme_preview.png',
-    stack: 'React / Next.js, Vercel Edge, Cinematic Motion, Tailwind CSS',
-    impact: '+65% Inquiry Conversion • High-Ticket Booking Flow',
-    isLive: true,
-  },
-  {
-    id: 'currycraft',
-    caption: 'CurryCraft — Authentic Indian Gourmet Dining Platform',
-    name: 'CurryCraft',
-    icon: '🍛',
-    tag: 'Fullstack Web & UI/UX',
-    site: 'https://food-website-ashy-nine.vercel.app/',
-    src: '/assets/media/burger_food_preview.png',
-    stack: 'Next.js App Router, React, Tailwind CSS, Gourmet Cart',
-    impact: 'Sub-1s Load Time • Instant Drag-and-Drop Cart & Ordering',
-    isLive: true,
-  },
-  {
-    id: 'petfirst',
-    caption: 'Pet-First — Modern Pet Wellness & Healthcare Platform',
-    name: 'Pet-First',
-    icon: '🐾',
-    tag: 'Fullstack Web & UI/UX',
-    site: 'https://pet-first-web.vercel.app/',
-    src: '/assets/media/pet_first_preview.png',
-    stack: 'React, Nutrition Calculator, Accessible UX, Vercel',
-    impact: 'Custom Nutrition Tool & Vet Booking for 10K+ Pets',
-    isLive: true,
-  },
-  {
-    id: 'saffronsage',
-    caption: 'Saffron & Sage — Royal Indian Fine Dining Web Experience',
-    name: 'Saffron & Sage',
-    icon: '🏰',
-    tag: 'Fullstack Web & UI/UX',
-    site: 'https://restaurantweb-ruby.vercel.app/',
-    src: '/assets/media/saffron_sage_preview.png',
-    stack: 'Astro, GSAP Motion, SCSS Architecture, Reservation Flow',
-    impact: 'Royal Heritage Visual Identity & Table Booking',
-    isLive: true,
-  },
-  {
-    id: 'nestservices',
-    caption: 'Nest Services — Rental Marketplace & Tenant Platform',
-    name: 'Nest Services',
-    icon: '🏠',
-    tag: 'Fullstack Web & UI/UX',
-    site: 'https://nestservices.vercel.app/',
-    src: '/assets/media/nestservices_preview.png',
-    stack: 'Fullstack Web, Vercel, Marketplace Architecture, Filters',
-    impact: 'Frictionless Tenant Onboarding & Search',
-    isLive: true,
-  },
-]
+import { SPOTLIGHT_WORKS, WORKS } from '../data/portfolio'
+
+const playlistJson = JSON.stringify(
+  WORKS.map((w) => ({
+    caption: w.caption,
+    site: w.site,
+    src: w.modalSrc || w.src,
+    type: w.type,
+    poster: w.poster || '',
+  }))
+)
 ---
 
-<nav id="spotlightDock" class="spotlight-dock" aria-label="Spotlight Live Projects Quick Navigation">
+<nav id="spotlightDock" class="spotlight-dock" aria-label="Featured Projects" data-playlist={playlistJson}>
   <div class="dock-container">
-    <div class="dock-header">
-      <span class="dock-live-dot"></span>
-      <span class="dock-label">LIVE WORK</span>
-    </div>
-
+    <span class="dock-live-dot" aria-hidden="true"></span>
     <div class="dock-items">
       {
-        spotlightItems.map((item) => (
+        SPOTLIGHT_WORKS.map((item) => (
           <button
             type="button"
             class="dock-item js-dock-trigger"
             data-caption={item.caption}
-            data-tag={item.tag}
             data-site={item.site}
-            data-src={item.src}
-            data-stack={item.stack}
-            data-impact={item.impact}
-            data-live={item.isLive ? 'true' : 'false'}
-            title={`Preview ${item.name} (${item.tag})`}
+            data-src={item.modalSrc || item.src}
+            title={item.caption}
           >
-            <span class="dock-item-icon">{item.icon}</span>
-            <span class="dock-item-name">{item.name}</span>
+            <span class="dock-item-name">{item.spotlightName || item.caption}</span>
           </button>
         ))
       }
     </div>
-
-    <!-- PWA 1-Click Install Button -->
-    <button
-      type="button"
-      class="dock-install-btn js-pwa-install-btn"
-      style="display: none;"
-      title="Install App onto Desktop or Mobile Home Screen for Instant Sub-100ms Offline Access"
-      aria-label="Install Portfolio App for Offline Access"
-    >
-      <span class="install-icon">⚡</span>
-      <span class="install-label js-pwa-text">INSTALL</span>
-    </button>
-
-    <!-- PWA Offline Status Beacon -->
-    <div class="dock-offline-badge js-offline-badge" style="display: none;" title="PWA Offline Storage Active • Sub-100ms Loading">
-      <span class="offline-dot"></span>
-      <span>OFFLINE</span>
-    </div>
-
-    <a href="#work" class="dock-jump-btn" title="Jump to 3D Work Experience">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-        <path d="M7 13l5 5 5-5M7 6l5 5 5-5" />
-      </svg>
-    </a>
   </div>
 </nav>
 
@@ -131,108 +46,53 @@ const spotlightItems = [
     }
 
     bindEvents() {
-      // Click on item pills -> launch Lightbox preview
+      const playlistRaw = this.dock?.dataset.playlist
+      let fallbackList: any[] = []
+      if (playlistRaw) {
+        try {
+          fallbackList = JSON.parse(playlistRaw)
+        } catch {}
+      }
+
       this.dock?.querySelectorAll('.js-dock-trigger').forEach((btn) => {
         btn.addEventListener('click', (e) => {
           e.preventDefault()
           const target = e.currentTarget as HTMLElement
-          const caption = target.dataset.caption || ''
-          const tag = target.dataset.tag || ''
-          const site = target.dataset.site || ''
-          const src = target.dataset.src || ''
-          const stack = target.dataset.stack ? target.dataset.stack.split(',').map((s) => s.trim()) : []
-          const impact = target.dataset.impact || ''
-          const isLive = target.dataset.live === 'true'
-
+          const list = Array.isArray((window as any).__portfolioWorks) && (window as any).__portfolioWorks.length
+            ? (window as any).__portfolioWorks
+            : fallbackList
           window.dispatchEvent(
             new CustomEvent('open-project-lightbox', {
               detail: {
-                caption,
-                tag,
-                site,
-                src,
+                caption: target.dataset.caption || '',
+                site: target.dataset.site || '',
+                src: target.dataset.src || '',
                 type: 'image',
-                stack,
-                impact,
-                isLive,
+                list,
               },
             })
           )
         })
       })
 
-      // Hide dock when Project Lightbox or any modal is open
       window.addEventListener('open-project-lightbox', () => {
-        if (this.dock) this.dock.classList.add('is-hidden')
+        this.dock?.classList.add('is-hidden')
       })
 
       const modalCloseObserver = new MutationObserver(() => {
-        const lightbox = document.getElementById('projectLightbox')
-        const isLightboxOpen = lightbox?.classList.contains('is-open')
+        const isLightboxOpen = document.getElementById('projectLightbox')?.classList.contains('is-open')
         const isResumeOpen = !document.getElementById('resumeModal')?.classList.contains('hidden')
         const isProposalOpen = !document.getElementById('scopeProposalModal')?.classList.contains('hidden')
 
         if (this.dock) {
-          if (isLightboxOpen || isResumeOpen || isProposalOpen) {
-            this.dock.classList.add('is-hidden')
-          } else {
-            this.dock.classList.remove('is-hidden')
-          }
+          this.dock.classList.toggle('is-hidden', Boolean(isLightboxOpen || isResumeOpen || isProposalOpen))
         }
       })
 
-      const observeModal = (id: string) => {
+      ;['projectLightbox', 'resumeModal', 'scopeProposalModal'].forEach((id) => {
         const el = document.getElementById(id)
         if (el) modalCloseObserver.observe(el, { attributes: true, attributeFilter: ['class'] })
-      }
-
-      observeModal('projectLightbox')
-      observeModal('resumeModal')
-      observeModal('scopeProposalModal')
-
-      // PWA 1-Click Installation Logic
-      let deferredPrompt: any = null
-      const installBtn = this.dock?.querySelector('.js-pwa-install-btn') as HTMLButtonElement | null
-      const installLabel = this.dock?.querySelector('.js-pwa-text') as HTMLElement | null
-      const offlineBadge = this.dock?.querySelector('.js-offline-badge') as HTMLElement | null
-
-      window.addEventListener('beforeinstallprompt', (e: Event) => {
-        e.preventDefault()
-        deferredPrompt = e
-        if (installBtn) installBtn.style.display = 'inline-flex'
       })
-
-      installBtn?.addEventListener('click', async () => {
-        if (deferredPrompt) {
-          deferredPrompt.prompt()
-          const { outcome } = await deferredPrompt.userChoice
-          if (outcome === 'accepted') {
-            if (installLabel) installLabel.textContent = 'INSTALLED ✓'
-            setTimeout(() => {
-              if (installBtn) installBtn.style.display = 'none'
-            }, 3500)
-          }
-          deferredPrompt = null
-        }
-      })
-
-      window.addEventListener('appinstalled', () => {
-        if (installBtn) installBtn.style.display = 'none'
-      })
-
-      // Network Status Monitor
-      const syncNetworkState = () => {
-        if (!offlineBadge) return
-        if (!navigator.onLine) {
-          offlineBadge.style.display = 'inline-flex'
-        } else {
-          offlineBadge.style.display = 'none'
-        }
-      }
-
-      window.addEventListener('online', syncNetworkState)
-      window.addEventListener('offline', syncNetworkState)
-      syncNetworkState()
     }
   }
 
@@ -262,14 +122,7 @@ const spotlightItems = [
 
     @include mq(phone) {
       bottom: max(12px, calc(6px + env(safe-area-inset-bottom, 0px)));
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100vw - 2rem);
-      max-width: 360px;
-
-      &.is-hidden {
-        transform: translateX(-50%) translateY(16px);
-      }
+      max-width: calc(100vw - 1.5rem);
     }
   }
 
@@ -277,219 +130,88 @@ const spotlightItems = [
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    padding: 0.35rem 0.5rem 0.35rem 0.75rem;
-    background: rgba(18, 5, 5, 0.78);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 240, 235, 0.18);
+    padding: 0.38rem 0.55rem 0.38rem 0.8rem;
+    background: rgba(255, 253, 250, 0.84);
+    backdrop-filter: blur(22px) saturate(135%);
+    -webkit-backdrop-filter: blur(22px) saturate(135%);
+    border: 1px solid rgba(17, 17, 17, 0.14);
     border-radius: 999px;
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45), 0 0 1px rgba(255, 255, 255, 0.2);
-    box-sizing: border-box;
+    box-shadow:
+      0 14px 36px rgba(17, 17, 17, 0.12),
+      0 1px 0 rgba(255, 255, 255, 0.85) inset;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
 
-    @include mq(phone) {
-      width: 100%;
-      justify-content: space-between;
-      padding: 0.3rem 0.4rem 0.3rem 0.5rem;
-      overflow-x: auto;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-      &::-webkit-scrollbar {
-        display: none;
-      }
-    }
-  }
-
-  .dock-header {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    padding-right: 0.4rem;
-    border-right: 1px solid rgba(255, 240, 235, 0.12);
-    flex-shrink: 0;
-
-    .dock-live-dot {
-      width: 6px;
-      height: 6px;
-      background: #4ade80;
-      border-radius: 50%;
-      box-shadow: 0 0 6px #4ade80;
-      animation: dockDotPulse 2s infinite ease-in-out;
-    }
-
-    .dock-label {
-      font: 700 9px / 1 font-family(fraktion);
-      letter-spacing: 0.12em;
-      color: color(primary);
-      opacity: 0.85;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    @include mq(phone) {
+    &::-webkit-scrollbar {
       display: none;
     }
   }
 
-  @keyframes dockDotPulse {
-    0%, 100% {
-      transform: scale(1);
-      opacity: 1;
-    }
-    50% {
-      transform: scale(0.85);
-      opacity: 0.4;
-    }
+  :global(html.contrast-mode) .dock-container {
+    background: rgba(20, 18, 16, 0.86);
+    border-color: rgba(244, 242, 237, 0.18);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.52);
+  }
+
+  .dock-live-dot {
+    width: 6px;
+    height: 6px;
+    background: #ff5a45;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-right: 0.25rem;
+    box-shadow: 0 0 0 3px rgba(255, 90, 69, 0.18);
   }
 
   .dock-items {
     display: inline-flex;
     align-items: center;
-    gap: 0.25rem;
-
-    @include mq(phone) {
-      gap: 0.2rem;
-      flex: 1 1 auto;
-      justify-content: space-around;
-    }
+    gap: 0.2rem;
   }
 
   .dock-item {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    padding: 0.35rem 0.65rem;
+    padding: 0.38rem 0.72rem;
     background: transparent;
     border: 1px solid transparent;
     border-radius: 999px;
-    color: color(primary);
+    color: color(secondary);
     cursor: pointer;
-    text-decoration: none;
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     white-space: nowrap;
-
-    &-icon {
-      font-size: 13px;
-      line-height: 1;
-      transform: translateY(-0.5px);
-    }
 
     &-name {
       font: 600 11px / 1 font-family(detail);
       letter-spacing: 0.02em;
-      opacity: 0.9;
-      transition: opacity 0.2s ease;
+      opacity: 0.78;
     }
 
     &:hover {
-      background: rgba(255, 240, 235, 0.12);
-      border-color: rgba(255, 240, 235, 0.22);
-      transform: translateY(-1px);
+      background: rgba(17, 17, 17, 0.08);
+      border-color: rgba(17, 17, 17, 0.14);
 
       .dock-item-name {
         opacity: 1;
       }
     }
 
-    &:active {
-      transform: translateY(0);
-      background: rgba(255, 240, 235, 0.18);
+    :global(html.contrast-mode) & {
+      color: #f4f2ed;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.12);
+        border-color: rgba(255, 255, 255, 0.2);
+      }
     }
 
     @include mq(phone) {
-      padding: 0.35rem 0.45rem;
+      padding: 0.32rem 0.55rem;
 
       &-name {
-        display: none;
+        font-size: 10px;
       }
-
-      &-icon {
-        font-size: 15px;
-      }
-    }
-  }
-
-  .dock-jump-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 26px;
-    height: 26px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 240, 235, 0.15);
-    border-radius: 50%;
-    color: color(primary);
-    text-decoration: none;
-    margin-left: 0.25rem;
-    flex-shrink: 0;
-    transition: all 0.2s ease;
-
-    &:hover {
-      background: color(primary);
-      color: color(secondary);
-      transform: translateY(1px);
-    }
-
-    @include mq(phone) {
-      width: 24px;
-      height: 24px;
-      margin-left: 0.1rem;
-    }
-  }
-
-  .dock-install-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    padding: 0.32rem 0.65rem;
-    background: #4ade80;
-    color: #111111;
-    border: 1px solid #4ade80;
-    border-radius: 999px;
-    font: 700 10px / 1 font-family(detail);
-    letter-spacing: 0.08em;
-    cursor: pointer;
-    box-shadow: 0 0 10px rgba(74, 222, 128, 0.4);
-    margin-left: 0.25rem;
-    flex-shrink: 0;
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-
-    .install-icon {
-      font-size: 11px;
-    }
-
-    &:hover {
-      background: #22c55e;
-      transform: translateY(-1px);
-      box-shadow: 0 0 14px rgba(74, 222, 128, 0.6);
-    }
-
-    @include mq(phone) {
-      padding: 0.3rem 0.45rem;
-      .install-label {
-        font-size: 9px;
-      }
-    }
-  }
-
-  .dock-offline-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    padding: 0.3rem 0.55rem;
-    background: rgba(245, 158, 11, 0.15);
-    border: 1px solid rgba(245, 158, 11, 0.5);
-    border-radius: 999px;
-    color: #f59e0b;
-    font: 700 9px / 1 font-family(detail);
-    letter-spacing: 0.08em;
-    margin-left: 0.25rem;
-    flex-shrink: 0;
-
-    .offline-dot {
-      width: 5px;
-      height: 5px;
-      background: #f59e0b;
-      border-radius: 50%;
     }
   }
 </style>

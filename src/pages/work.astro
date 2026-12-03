@@ -1,0 +1,121 @@
+---
+import SeoHead from '../components/SeoHead.astro'
+import SiteHead from '../components/SiteHead.astro'
+import SiteScrollbar from '../components/SiteScrollbar.astro'
+import InteractiveSvgBackdrop from '../components/InteractiveSvgBackdrop.astro'
+import SWork from '../components/SWork.astro'
+import ProjectLightbox from '../components/ProjectLightbox.astro'
+import SpotlightNav from '../components/SpotlightNav.astro'
+import ResumeModal from '../components/ResumeModal.astro'
+import ScopeProposalModal from '../components/ScopeProposalModal.astro'
+import CustomCursor from '../components/CustomCursor.astro'
+import '../styles/global.scss'
+---
+
+<html lang="en" class="theme-contrasted" data-theme="minimalglass">
+  <head>
+    <SeoHead
+      title="Selected Work & Interactive Archive — Brinta Deb"
+      description="Explore 33 flagship web applications, motion reels, brand identities, and UI/UX case studies crafted by Brinta Deb inside an interactive studio shop."
+      path="/work"
+      pageType="work"
+    />
+  </head>
+
+  <body class="sketch-bg-canvas">
+    <InteractiveSvgBackdrop />
+    <SiteScrollbar />
+    <SiteHead activePage="work" />
+
+    <main>
+      <SWork isDedicatedPage={true} />
+
+      <!-- Reference Footer Email Strip (matches paulfey.me/work bottom band) -->
+      <footer class="work-page-footer">
+        <a href="mailto:brintadeb15@gmail.com" class="work-email-cta">
+          <span>brintadeb15@gmail.com</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <div class="work-footer-sub">
+          <a href="/">Home Overview</a>
+          <span>·</span>
+          <a href="/about">About Me</a>
+          <span>·</span>
+          <button type="button" class="js-open-resume">Curriculum Vitae ↗</button>
+        </div>
+      </footer>
+    </main>
+
+    <ProjectLightbox />
+    <SpotlightNav />
+    <ResumeModal />
+    <ScopeProposalModal />
+    <CustomCursor />
+
+    <script>
+      import '../utils/ThemeManager.js'
+      document.documentElement.classList.add('is-loaded')
+      setTimeout(() => {
+        document.dispatchEvent(new CustomEvent('intro'))
+      }, 60)
+    </script>
+
+    <style lang="scss">
+      .work-page-footer {
+        background: #141311;
+        color: #f4f2ed;
+        padding: 4rem 1.5rem 5.5rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+        text-align: center;
+      }
+
+      .work-email-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        font-family: font-family(detail);
+        font-weight: 700;
+        font-size: clamp(1.75rem, 5vw, 3.6rem);
+        letter-spacing: -0.03em;
+        color: #ffffff;
+        text-decoration: none;
+        padding-bottom: 0.35rem;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.8);
+        transition: color 0.25s ease, border-color 0.25s ease;
+
+        &:hover {
+          color: #ff5a45;
+          border-color: #ff5a45;
+        }
+      }
+
+      .work-footer-sub {
+        display: inline-flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.85rem;
+        font-family: font-family(detail);
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.65);
+
+        a,
+        button {
+          background: none;
+          border: none;
+          padding: 0;
+          color: inherit;
+          font: inherit;
+          text-decoration: none;
+          cursor: pointer;
+
+          &:hover {
+            color: #ffffff;
+          }
+        }
+      }
+    </style>
+  </body>
+</html>

@@ -519,6 +519,7 @@
       this.modal?.classList.remove('hidden')
       this.modal?.setAttribute('aria-hidden', 'false')
       document.body.style.overflow = 'hidden'
+      ;(window as any).lenis?.stop?.()
     }
 
     close() {
@@ -526,6 +527,7 @@
       this.modal?.classList.add('hidden')
       this.modal?.setAttribute('aria-hidden', 'true')
       document.body.style.overflow = ''
+      ;(window as any).lenis?.start?.()
     }
   }
 

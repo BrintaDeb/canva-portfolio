@@ -1,0 +1,185 @@
+---
+/**
+ * CharacterCompanion.astro
+ * Floating styled scroll/hover companion showing your animated likeness character
+ * shifting smoothly across poses & leaning with scroll velocity & section state.
+ */
+---
+
+<aside class="char-companion js-companion" aria-label="Interactive Character Companion">
+  <button type="button" class="companion-card glass-3d js-companion-btn" title="Tap to switch stance / scroll to Work">
+    <div class="companion-sprite-wrap">
+      <img
+        src="/images/chars/char-boy-center.png"
+        alt="Brinta Deb Companion"
+        class="companion-sprite js-companion-sprite"
+        width="120"
+        height="160"
+      />
+    </div>
+    <div class="companion-info">
+      <span class="companion-state js-companion-state">STUDIO // CHILL</span>
+      <strong class="companion-chapter js-companion-chapter">Overview</strong>
+    </div>
+  </button>
+</aside>
+
+<script>
+  const dock = document.querySelector('.js-companion') as HTMLElement | null
+  const btn = dock?.querySelector('.js-companion-btn') as HTMLElement | null
+  const sprite = dock?.querySelector('.js-companion-sprite') as HTMLElement | null
+  const stateEl = dock?.querySelector('.js-companion-state')
+  const chapEl = dock?.querySelector('.js-companion-chapter')
+
+  if (dock && sprite) {
+    let lastY = window.scrollY || 0
+    let vel = 0
+    let currentPose = 0
+    const poses = ['STUDIO // CHILL', 'FOCUS // DESIGN', 'GROOVE // BUILD']
+
+    const chapters = [
+      { id: '#hero', label: 'Studio Desk' },
+      { id: '#about', label: 'About Me' },
+      { id: '#work', label: 'Work Shop' },
+      { id: '#process', label: '7-Day Sprint' },
+      { id: '#lab', label: '1:1 Call Line' },
+      { id: '#services', label: 'Pricing Menu' },
+      { id: '#contact', label: 'Let’s Talk' },
+    ]
+
+    const syncScroll = () => {
+      const sy = window.scrollY || 0
+      const dy = sy - lastY
+      lastY = sy
+      vel += (Math.max(-18, Math.min(18, dy)) - vel) * 0.25
+
+      // Show after scrolling slightly below hero top
+      dock.classList.toggle('is-visible', sy > 360)
+
+      // Smooth styled lean angle + buoyant lift while scrolling
+      const lean = Math.max(-7, Math.min(7, vel * 0.42))
+      const lift = Math.min(10, Math.abs(vel) * 0.65)
+      sprite.style.transform = `translate3d(0, ${(-lift).toFixed(1)}px, 0) rotate(${lean.toFixed(2)}deg)`
+
+      if (Math.abs(vel) > 1.5 && stateEl) {
+        stateEl.textContent = vel > 0 ? 'SCROLLING ↓' : 'SCROLLING ↑'
+      } else if (stateEl) {
+        stateEl.textContent = poses[currentPose]
+      }
+
+      // Detect active chapter
+      let activeLabel = 'Exploring'
+      for (const ch of chapters) {
+        const target = document.querySelector(ch.id)
+        if (target) {
+          const rect = target.getBoundingClientRect()
+          if (rect.top <= window.innerHeight * 0.55) {
+            activeLabel = ch.label
+          }
+        }
+      }
+      if (chapEl && chapEl.textContent !== activeLabel) {
+        chapEl.textContent = activeLabel
+      }
+    }
+
+    let rafId: number | null = null
+    const loop = () => {
+      syncScroll()
+      rafId = requestAnimationFrame(loop)
+    }
+    rafId = requestAnimationFrame(loop)
+
+    btn?.addEventListener('click', () => {
+      currentPose = (currentPose + 1) % poses.length
+      dock.setAttribute('data-pose', String(currentPose))
+      if (stateEl) stateEl.textContent = poses[currentPose]
+    })
+
+    // Cleanup guard on view transition
+    window.addEventListener('beforeunload', () => {
+      if (rafId) cancelAnimationFrame(rafId)
+    })
+  }
+</script>
+
+<style lang="scss">
+  .char-companion {
+    position: fixed;
+    right: max(1.35rem, env(safe-area-inset-right, 1rem));
+    bottom: max(1.35rem, env(safe-area-inset-bottom, 1rem));
+    z-index: 35;
+    opacity: 0;
+    transform: translate3d(0, 20px, 0) scale(0.94);
+    pointer-events: none;
+    transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+
+    &.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      pointer-events: auto;
+    }
+
+    @include mq(tablet-sm) {
+      display: none;
+    }
+  }
+
+  .companion-card {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.45rem 0.95rem 0.45rem 0.55rem;
+    border-radius: 999px;
+    cursor: pointer;
+    text-align: left;
+    color: var(--ui-ink, #111111);
+
+    &:hover {
+      .companion-sprite {
+        transform: translate3d(0, -6px, 0) scale(1.06) rotate(-3deg) !important;
+      }
+    }
+  }
+
+  .companion-sprite-wrap {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: rgba(244, 242, 237, 0.9);
+    border: 1px solid rgba(17, 17, 17, 0.14);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .companion-sprite {
+    width: 112%;
+    height: auto;
+    transform-origin: bottom center;
+    transition: transform 0.22s ease-out;
+    will-change: transform;
+  }
+
+  .companion-info {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .companion-state {
+    font-family: font-family(fraktion);
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #ff5a45;
+  }
+
+  .companion-chapter {
+    font-family: font-family(detail);
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+</style>

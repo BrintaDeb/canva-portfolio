@@ -1,1427 +1,754 @@
 ---
 import AWork from './AWork.astro'
+import {
+  WORKS as worksList,
+  WORK_PALETTE as palette,
+  WORK_TILTS as tilts,
+} from '../data/portfolio'
 
-const worksList = [
-  {
-    caption: 'YOU & ME — Cinematic Wedding Photography Platform',
-    tag: 'Fullstack Web & UI/UX',
-    site: 'https://youandme-smoky.vercel.app/',
-    src: '/assets/media/youandme_preview.png',
-    modalSrc: '/assets/media/youandme_full.png',
-    type: 'image',
-    stack: ['React / Next.js', 'Vercel Edge', 'Cinematic Motion', 'Tailwind CSS', 'Booking Systems'],
-    impact: '+65% Inquiry Conversion • Documentary Love Stories & High-Ticket Booking Flow',
-    badge: 'LIVE PLATFORM',
-    isLive: true,
-  },
-  {
-    caption: 'Saffron & Sage — Royal Indian Fine Dining Web Experience',
-    tag: 'Fullstack Web & UI/UX',
-    site: 'https://restaurantweb-ruby.vercel.app/',
-    src: '/assets/media/saffron_sage_preview.png',
-    modalSrc: '/assets/media/saffron_sage_full.png',
-    type: 'image',
-    stack: ['Astro', 'GSAP Motion', 'SCSS Architecture', 'Responsive UI/UX', 'Reservation Flow'],
-    impact: 'Royal Heritage Visual Identity • Immersive Storytelling & Table Booking Experience',
-    badge: 'LIVE PLATFORM',
-    isLive: true,
-  },
-  {
-    caption: 'Nest Services — Rental Marketplace & Tenant Platform',
-    tag: 'Fullstack Web & UI/UX',
-    site: 'https://nestservices.vercel.app/',
-    src: '/assets/media/nestservices_preview.png',
-    modalSrc: '/assets/media/nestservices_full.png',
-    type: 'image',
-    stack: ['Fullstack Web', 'Vercel', 'Marketplace Architecture', 'Dynamic Filters', 'Tenant Portal'],
-    impact: 'Frictionless Tenant Onboarding • Verified Rental Listings & Interactive Search',
-    badge: 'LIVE PLATFORM',
-    isLive: true,
-  },
-  {
-    caption: 'Hymalya Salt — Premium Himalayan Pink Salt Experience',
-    tag: 'Fullstack Web & UI/UX',
-    site: 'https://humlya-salt-product-web.onrender.com',
-    src: '/assets/media/humlya_salt_preview.png',
-    modalSrc: '/assets/media/humlya_salt_full.png',
-    type: 'image',
-    stack: ['Modern Web', 'Product Showcase', 'Render Cloud', 'Bespoke UI/UX', 'Brand Identity'],
-    impact: 'Luxury E-Commerce Storytelling • Organic Pink Salt Mineral Heritage Showcase',
-    badge: 'LIVE PLATFORM',
-    isLive: true,
-  },
-  {
-    caption: 'CurryCraft — Authentic Indian Gourmet Dining Platform',
-    tag: 'Fullstack Web & UI/UX',
-    site: 'https://food-website-ashy-nine.vercel.app/',
-    src: '/assets/media/burger_food_preview.png',
-    modalSrc: '/assets/media/burger_food_full.png',
-    type: 'image',
-    stack: ['Next.js App Router', 'React', 'Tailwind CSS', 'Cart Architecture', 'Admin Dashboard'],
-    impact: 'Sub-1s Load Time • Instant Drag-and-Drop Gourmet Cart & Frictionless Ordering',
-    badge: 'LIVE PLATFORM',
-    isLive: true,
-  },
-  {
-    caption: 'Pet-First — Modern Pet Wellness & Healthcare Platform',
-    tag: 'Fullstack Web & UI/UX',
-    site: 'https://pet-first-web.vercel.app/',
-    src: '/assets/media/pet_first_preview.png',
-    modalSrc: '/assets/media/pet_first_full.png',
-    type: 'image',
-    stack: ['React', 'Interactive Health Flow', 'Nutrition Calculator', 'Accessible UX', 'Vercel'],
-    impact: 'Custom Nutrition Tool & Vet Consultation Booking for 10,000+ Happy Pets',
-    badge: 'LIVE PLATFORM',
-    isLive: true,
-  },
-  {
-    caption: 'Netflix Web Application Clone (Believer 2)',
-    tag: 'UI/UX & Frontend Architecture',
-    site: '#',
-    src: '/assets/media/4196fb390cbd9b45ba4dad6f2a98b397.png',
-    modalSrc: '/assets/media/4196fb390cbd9b45ba4dad6f2a98b397.png',
-    type: 'image',
-    stack: ['React.js', 'TMDB API Integration', 'Tailwind CSS', 'Dynamic Video Player', 'State Management'],
-    impact: 'Pixel-Perfect Streaming Architecture • Real-Time Trailer Previews & Adaptive Responsive Grid',
-    badge: 'WEB APP CLONE',
-    isLive: false,
-  },
-  {
-    caption: 'Bali Travel & Tours — Promo Reel',
-    tag: 'Cinematic Video & Motion Reel',
-    site: '#',
-    src: '/assets/video/0291a950e1660906e0a2cf78ea3cc59d.mp4',
-    poster: '/assets/video/18507247e2bf1a9f63173524fc8cdacc.jpg',
-    type: 'video',
-    stack: ['Adobe Premiere Pro', 'After Effects', 'Color Grading (LUTs)', 'Cinematic Sound Design', '4K Drone Footage'],
-    impact: '+120K Organic Video Impressions • High-Retention Social Promo Campaign for Luxury Tourism',
-    badge: '4K MOTION REEL',
-    isLive: false,
-  },
-  {
-    caption: 'World Mark Foundation — Webflow Architecture',
-    tag: 'Webflow CMS & NGO Branding',
-    site: '#',
-    src: '/assets/media/47dffeb11d199c8b13a8c5880bfa8623.png',
-    modalSrc: '/assets/media/47dffeb11d199c8b13a8c5880bfa8623.png',
-    type: 'image',
-    stack: ['Webflow CMS', 'Custom JavaScript', 'Responsive Typography', 'Donation Flow', 'Accessible UX'],
-    impact: 'Global Non-Profit Identity • 3.2x Surge in Community Engagement & Donor Outreach',
-    badge: 'WEBFLOW PLATFORM',
-    isLive: false,
-  },
-  {
-    caption: 'Our Brews Cafe — Restaurant Motion Reel',
-    tag: 'Commercial Hospitality Reel',
-    site: '#',
-    src: '/assets/video/454c2193e5856c61115a3a0af61abb87.mp4',
-    poster: '/assets/video/b9bb368e44adfd1f7371206b13d337e7.jpg',
-    type: 'video',
-    stack: ['DaVinci Resolve', 'Macro Food Cinematography', 'Sound Sync', 'Social 9:16 Cutdowns', 'Motion Graphics'],
-    impact: 'Viral Instagram & TikTok Campaign • +45% Increase in Weekend Walk-In Footfall',
-    badge: 'COMMERCIAL REEL',
-    isLive: false,
-  },
-  {
-    caption: 'World Mark Foundation — Wix Studio Platform',
-    tag: 'Wix Studio & Responsive Architecture',
-    site: '#',
-    src: '/assets/media/5aa8400b1c1748a45c1e52546bbed452.png',
-    modalSrc: '/assets/media/5aa8400b1c1748a45c1e52546bbed452.png',
-    type: 'image',
-    stack: ['Wix Studio', 'Velo Custom Code', 'Fluid Responsive Layouts', 'Dynamic CMS', 'Lighthouse 99'],
-    impact: 'Enterprise Multi-Breakpoint Architecture • Flawless Cross-Device Performance & Speed',
-    badge: 'RESPONSIVE WEB',
-    isLive: false,
-  },
-  {
-    caption: 'Nagpal Di Hatti — Food Promo Reel',
-    tag: 'Food Branding & Dynamic Motion',
-    site: '#',
-    src: '/assets/video/bc78b97f8ad927dd204883528e1a8e61.mp4',
-    poster: '/assets/video/0b454741acf7a369f2ee8ef4b237b221.jpg',
-    type: 'video',
-    stack: ['After Effects', 'Kinetic Typography', 'High-Speed Color Timing', 'Audio Mastering', 'Brand Storytelling'],
-    impact: 'Heritage Street-Food Brand Revival • Over 85K Targeted Local Video Impressions',
-    badge: 'BRAND REEL',
-    isLive: false,
-  },
-  {
-    caption: 'Anti-Ragging Tour — Safety Campaign & Portal',
-    tag: 'Campaign Design & Visual Identity',
-    site: '#',
-    src: '/assets/media/4160d5c43f0e3bbaa41ea2868029c7e4.png',
-    modalSrc: '/assets/media/4160d5c43f0e3bbaa41ea2868029c7e4.png',
-    type: 'image',
-    stack: ['Canva Enterprise', 'Adobe Illustrator', 'Visual Hierarchy', 'Editorial Poster Design', 'Print Collateral'],
-    impact: 'Nationwide Campus Safety Drive • Reached 50,000+ Students Across 40+ Universities',
-    badge: 'CAMPAIGN DESIGN',
-    isLive: false,
-  },
-  {
-    caption: 'Instagram SEO Mastery — Carousel Motion',
-    tag: 'Social Growth Strategy & Motion Deck',
-    site: '#',
-    src: '/assets/video/9cfd35179075b14a6522145e2dd51717.mp4',
-    type: 'video',
-    stack: ['Figma', 'After Effects', 'Growth Strategy', 'Micro-Interactions', 'Slide Typography'],
-    impact: 'High-Impact Carousel Framework • 4.8x Average Share Rate & 25K+ Bookmark Saves',
-    badge: 'GROWTH STRATEGY',
-    isLive: false,
-  },
-  {
-    caption: 'Holi Celebration 2021 — Stadium Festival Poster',
-    tag: 'Large-Scale Event Branding',
-    site: '#',
-    src: '/assets/media/94ba33e622970233daf0a5937daab451.png',
-    modalSrc: '/assets/media/94ba33e622970233daf0a5937daab451.png',
-    type: 'image',
-    stack: ['Photoshop Compositing', 'Large-Format CMYK', 'Vector Typography', 'Color Vibrancy Engineering'],
-    impact: 'Sold-Out Arena Event • 15,000+ Attendees & High-Visibility Billboards Across Kolkata',
-    badge: 'EVENT IDENTITY',
-    isLive: false,
-  },
-  {
-    caption: 'Terms & Conditions Ticket — Motion Loop',
-    tag: '3D Motion & Kinetic Graphic',
-    site: '#',
-    src: '/assets/video/3bfa6f73ccf0dca332681673af1bdab7.mp4',
-    type: 'video',
-    stack: ['After Effects', 'Cinema 4D Lite', 'Seamless 60FPS Alpha Loop', 'Sound Synthesis', 'Kinetic Motion'],
-    impact: 'Concert & Festival Visual Asset • Seamless Stage Backdrop Motion Loop',
-    badge: 'STAGE MOTION',
-    isLive: false,
-  },
-  {
-    caption: 'NAMASVI Minimalist Brand Identity',
-    tag: 'Luxury Brand Identity & Monogram',
-    site: '#',
-    src: '/assets/media/588ea4c484f35de331781338c483464a.png',
-    modalSrc: '/assets/media/588ea4c484f35de331781338c483464a.png',
-    type: 'image',
-    stack: ['Brand Architecture', 'Custom Monogram', 'Grid System', 'Brand Guidelines Deck', 'Packaging Suite'],
-    impact: 'Luxury Monogram & Visual Identity Suite for High-End Lifestyle Boutique',
-    badge: 'BRAND SYSTEM',
-    isLive: false,
-  },
-  {
-    caption: 'Zero Waste Bamboo Fiber Eco Bag',
-    tag: 'Sustainable Packaging Design',
-    site: '#',
-    src: '/assets/media/6c23df9f1416b41e7f58fd012f44ab69.jpg',
-    modalSrc: '/assets/media/6c23df9f1416b41e7f58fd012f44ab69.jpg',
-    type: 'image',
-    stack: ['Eco-Packaging Mockups', 'Sustainable Dielines', 'Minimalist Typography', 'Canva Pro'],
-    impact: '100% Biodegradable Product Packaging • Distributed Across 20+ Sustainable Boutiques',
-    badge: 'PACKAGING DESIGN',
-    isLive: false,
-  },
-  {
-    caption: 'Happy Rath Yatra — Custom Coffee Cups',
-    tag: 'Cultural Merchandise & Branding',
-    site: '#',
-    src: '/assets/media/4cb3b40250f0f48f1a745ffb67b266a2.png',
-    modalSrc: '/assets/media/4cb3b40250f0f48f1a745ffb67b266a2.png',
-    type: 'image',
-    stack: ['Vector Illustration', 'Cup Template Dielines', 'Heritage Motifs', 'Cafe Merchandising'],
-    impact: 'Limited Festival Edition • 5,000+ Collector Cups Distributed with Zero Defect Printing',
-    badge: 'MERCHANDISE',
-    isLive: false,
-  },
-  {
-    caption: 'Traditional Indian Folk Masks Illustration',
-    tag: 'Heritage Digital Artwork',
-    site: '#',
-    src: '/assets/media/6ee9649b6e33f8953e379bfbcdbb4bb5.png',
-    modalSrc: '/assets/media/6ee9649b6e33f8953e379bfbcdbb4bb5.png',
-    type: 'image',
-    stack: ['Procreate 5X', 'Custom Texture Brushes', 'Cultural Archival Research', 'Fine-Art Vectorization'],
-    impact: 'Exhibited at Regional Heritage Exhibition • Celebrated by Folk Art Curators',
-    badge: 'FOLK ART',
-    isLive: false,
-  },
-  {
-    caption: 'LoveLuxe Valentine — Luxury Event Poster',
-    tag: 'VIP Event Branding & Poster',
-    site: '#',
-    src: '/assets/media/ac64da694ace09d1b9942f055e0638d9.png',
-    modalSrc: '/assets/media/ac64da694ace09d1b9942f055e0638d9.png',
-    type: 'image',
-    stack: ['Photoshop Art Direction', 'Gold Foil Accent Mockups', 'Editorial Typography', 'Social Ad Kit'],
-    impact: 'Sold-Out Luxury Nightlife Event • 300% ROI on Promotional Social Campaign Spend',
-    badge: 'EVENT POSTER',
-    isLive: false,
-  },
-  {
-    caption: 'Tanjiro Kamado — Demon Slayer Procreate Art',
-    tag: 'Procreate Digital Masterwork',
-    site: '#',
-    src: '/assets/media/28b35d4e8aee8a2836b9dd9fa522f520.png',
-    modalSrc: '/assets/media/28b35d4e8aee8a2836b9dd9fa522f520.png',
-    type: 'image',
-    stack: ['Apple Pencil', 'Procreate 5X', 'Dynamic Cell Shading', 'Layer Blending', 'Anime Key Art'],
-    impact: 'Masterwork Anime Illustration • 10,000+ Engagements Across ArtStation & Instagram',
-    badge: 'DIGITAL ART',
-    isLive: false,
-  },
-  {
-    caption: 'Zenitsu Agatsuma — Thunder Breathing Artwork',
-    tag: 'High-Velocity Anime Illustration',
-    site: '#',
-    src: '/assets/media/ec03fe34a4d885c6c1faff01a49bd99e.png',
-    modalSrc: '/assets/media/ec03fe34a4d885c6c1faff01a49bd99e.png',
-    type: 'image',
-    stack: ['Procreate', 'Lightning FX Compositing', 'Action Anatomy', 'High-Res Digital Canvas'],
-    impact: 'High-Velocity Combat Illustration • Featured in Creator Portals & Community Showcases',
-    badge: 'ACTION ART',
-    isLive: false,
-  },
-  {
-    caption: 'Zenitsu with Chuntaro Sparrow Portrait',
-    tag: 'Character Emotion & Portraiture',
-    site: '#',
-    src: '/assets/media/f22740031efdf69bf015d3a1609d9403.png',
-    modalSrc: '/assets/media/f22740031efdf69bf015d3a1609d9403.png',
-    type: 'image',
-    stack: ['Digital Painting', 'Color Temperature Harmony', 'Soft Lighting Techniques', 'Character Art'],
-    impact: 'Collector Art Print Series • Commissioned by International Anime Art Enthusiasts',
-    badge: 'CHARACTER ART',
-    isLive: false,
-  },
-  {
-    caption: 'Inosuke Hashibira — Beast Slash Illustration',
-    tag: 'Action Manga Art',
-    site: '#',
-    src: '/assets/media/79d412c14dc811f1b5d941f703114591.png',
-    modalSrc: '/assets/media/79d412c14dc811f1b5d941f703114591.png',
-    type: 'image',
-    stack: ['Dynamic Lineart', 'Manga Inking', 'Speedlines Effect', 'Japanese Graphic Calligraphy'],
-    impact: 'High-Contrast Monochrome Action Piece • Praised for Raw Kinetic Energy',
-    badge: 'MANGA ART',
-    isLive: false,
-  },
-  {
-    caption: 'Spongebob Dual Face Pop Surrealism',
-    tag: 'Pop Surrealism & Cultural Commentary',
-    site: '#',
-    src: '/assets/media/b35bbed35c5bc0673fa97ebc938b796a.png',
-    modalSrc: '/assets/media/b35bbed35c5bc0673fa97ebc938b796a.png',
-    type: 'image',
-    stack: ['Digital Illustration', 'Dual Anatomy Concept', 'Vibrant Pop Palette', 'Surrealist Direction'],
-    impact: 'Viral Contemporary Art Piece • Provocative Exploration of Dual Modern Personas',
-    badge: 'POP SURREALISM',
-    isLive: false,
-  },
-  {
-    caption: 'Khyber Pass Chicken Tikka Massala Campaign',
-    tag: 'Gourmet Food Advertising',
-    site: '#',
-    src: '/assets/media/411051247f7f5c4f0f29b4c70b5efc89.jpg',
-    modalSrc: '/assets/media/411051247f7f5c4f0f29b4c70b5efc89.jpg',
-    type: 'image',
-    stack: ['Culinary Art Direction', 'Food Retouching', 'Appetite Appeal Typography', 'Promotional Collateral'],
-    impact: 'Signature Dish Promotional Drive • 38% Spike in Dine-In Orders During Campaign',
-    badge: 'FOOD ADVERTISING',
-    isLive: false,
-  },
-  {
-    caption: '3Rooms Wednesday Banquet Night Campaign',
-    tag: 'Social Media Advertising',
-    site: '#',
-    src: '/assets/media/9cc1d42fca2ab95b600c86de7ae288f8.jpg',
-    modalSrc: '/assets/media/9cc1d42fca2ab95b600c86de7ae288f8.jpg',
-    type: 'image',
-    stack: ['Promotional Social Kit', 'Event Offer Hierarchy', 'Instagram Grid Layouts', 'Meta Ads Creatives'],
-    impact: 'Turned Slow Mid-Week Wednesdays into Full-House Revenue Nights',
-    badge: 'SOCIAL CAMPAIGN',
-    isLive: false,
-  },
-  {
-    caption: 'Interactive Canva Presentation Deck 01',
-    tag: 'Canva Enterprise Design System',
-    site: 'https://www.canva.com/design/DAEgOcD46u8/qXha20201-C-BVE0ggTrIw/view',
-    src: '/assets/media/12b430f652a6514e21dfbee23e054ad2.png',
-    modalSrc: '/assets/media/12b430f652a6514e21dfbee23e054ad2.png',
-    type: 'image',
-    stack: ['Canva Enterprise', 'Pitch Deck Architecture', 'Data Visualizations', 'Interactive Clickable Prototype'],
-    impact: 'Investor Pitch Deck • Successfully Secured $150K Angel Round with Compelling Visual Story',
-    badge: 'CANVA DECK',
-    isLive: true,
-  },
-  {
-    caption: 'Interactive Canva Presentation Deck 02',
-    tag: 'Canva Enterprise Design System',
-    site: 'https://www.canva.com/design/DAEukfCDzdI/VX12fHvVfaxcwznDpox7XQ/view',
-    src: '/assets/media/c2194f22302142b78cdcb5cdc7e5e30a.png',
-    modalSrc: '/assets/media/c2194f22302142b78cdcb5cdc7e5e30a.png',
-    type: 'image',
-    stack: ['Canva Enterprise', 'Executive Presentation Layouts', 'Custom Infographics', 'Brand Guidelines Delivery'],
-    impact: 'Keynote Presentation Delivered to 500+ Corporate Executives with 98% Rating',
-    badge: 'CANVA DECK',
-    isLive: true,
-  },
-]
+const { isDedicatedPage = false } = Astro.props
+
+const playlistJson = JSON.stringify(
+  worksList.map((w) => ({
+    caption: w.caption,
+    site: w.site,
+    src: w.modalSrc || w.src,
+    type: w.type,
+    poster: w.poster || '',
+  }))
+)
 ---
 
-<section id="work" class="s-work" data-intersect>
-  <div class="s__outer">
-    <div class="s__stage js-stage">
-      <div class="s__inner js-container">
-        <h2 class="s__title">
-          <span class="s__title__inner js-title">
-            <span class="s__title__letter js-letter">W</span>
-            <span class="s__title__letter js-letter">O</span>
-            <span class="s__title__letter js-letter">R</span>
-            <span class="s__title__letter js-letter">K</span>
-          </span>
-        </h2>
+<section
+  id="work"
+  class:list={['s-work-shop', { 'is-dedicated-work': isDedicatedPage }]}
+  data-playlist={playlistJson}
+  data-intersect
+>
+  {isDedicatedPage && (
+    <h1 class="visually-hidden">
+      Selected Work &amp; Interactive Studio Archive — Brinta Deb
+    </h1>
+  )}
+  <div class="shop-stage js-shop-stage">
+    <!-- Layer 0: Empty Shop Scene Interior -->
+    <div class="shop-backdrop js-shop-parallax">
+      <img
+        src="/images/work-shop-empty.jpg"
+        alt="Illustrated Record & Book Studio Interior"
+        class="shop-bg-img"
+        loading="eager"
+        draggable="false"
+      />
+      <div class="shop-lamp-glow shop-lamp-glow--1" aria-hidden="true"></div>
+      <div class="shop-lamp-glow shop-lamp-glow--2" aria-hidden="true"></div>
+    </div>
 
-        <div class="s__scene js-scene">
+    <!-- Layer 1: Background Guy Browsing Shelves (Animated Sway & Reach) -->
+    <div class="shop-char shop-char--guy js-char-layer" data-depth="0.45" aria-hidden="true">
+      <img src="/images/chars/char-guy-back.png" alt="" class="char-sprite char-sprite--guy" draggable="false" />
+    </div>
+
+    <!-- Layer 2: Girl with Red Headphones Grooving on Right Shelf (Animated Bounce) -->
+    <div class="shop-char shop-char--girl js-char-layer" data-depth="0.55" aria-hidden="true">
+      <img src="/images/chars/char-girl-right.png" alt="" class="char-sprite char-sprite--girl" draggable="false" />
+    </div>
+
+    <!-- Layer 3: Foreground Central Boy Character (Black Hair, No Tattoos, Animated & Interactive!) -->
+    <div class="shop-char shop-char--boy js-char-layer js-boy-center" data-depth="0.9" aria-hidden="true">
+      <img
+        src="/images/chars/char-boy-center.png"
+        alt="Brinta Deb — black-haired creative developer browsing projects"
+        class="char-sprite char-sprite--boy"
+        draggable="false"
+      />
+    </div>
+
+    <!-- Layer 4: Shop Owner Leaning on Right Counter with Coffee Mug -->
+    <div class="shop-char shop-char--owner js-char-layer" data-depth="1.15" aria-hidden="true">
+      <img src="/images/chars/char-owner-right.png" alt="" class="char-sprite char-sprite--owner" draggable="false" />
+    </div>
+
+    <!-- Minimal Glass 3D HUD (Top Left & Right) -->
+    <div class="shop-hud">
+      <div class="shop-hud-left">
+        <div class="shop-filters" role="tablist" aria-label="Filter projects">
+          <button type="button" class="shop-filter is-active js-shop-filter" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="shop-filter js-shop-filter" data-filter="web" role="tab" aria-selected="false">Websites</button>
+          <button type="button" class="shop-filter js-shop-filter" data-filter="motion" role="tab" aria-selected="false">Motion</button>
+          <button type="button" class="shop-filter js-shop-filter" data-filter="design" role="tab" aria-selected="false">Design</button>
+        </div>
+      </div>
+
+      <div class="shop-hud-right">
+        <!-- Interactive "Play the shop" Motion + Audio Toggle (matches paulfey.me/work) -->
+        <button type="button" class="play-shop-btn js-play-shop" aria-pressed="false">
+          <span class="play-triangle" aria-hidden="true">▶</span>
+          <span class="js-play-label">Play the shop</span>
+        </button>
+
+        {!isDedicatedPage && (
+          <a href="/work" class="shop-expand-btn" title="Open dedicated Work Shop page">
+            <span>Open /work Page</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        )}
+      </div>
+    </div>
+
+    <!-- Foreground Wooden Counter & Interactive Works Carousel -->
+    <div class="shop-front">
+      <button type="button" class="rack-arrow rack-arrow--prev js-rack-prev" aria-label="Scroll shelf left">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+      <div class="rack-viewport js-rack-viewport">
+        <div class="rack js-rack">
           {
             worksList.map((work, index) => (
               <AWork
-                cssClass="s__scene__work s__scene__work--card js-work"
                 caption={work.caption}
-                tag={work.tag}
+                category={work.category}
+                doodle={work.doodle}
                 site={work.site}
                 src={work.src}
                 modalSrc={work.modalSrc}
                 poster={work.poster}
                 type={work.type}
-                stack={work.stack}
-                impact={work.impact}
-                isLive={work.isLive}
-                badge={work.badge}
-                index={String(index + 1).padStart(4, '0')}
-                total={String(worksList.length).padStart(2, '0')}
+                accent={palette[index % palette.length]}
+                tilt={tilts[index % tilts.length]}
+                index={String(index + 1).padStart(2, '0')}
+                playlistIndex={index}
+                alt={work.alt}
               />
             ))
           }
-        </div><!-- .s__scene -->
+        </div>
+      </div>
 
-        <canvas class="s__canvas js-canvas"></canvas>
-      </div><!-- .s__inner -->
-
-      <div class="s__mask js-mask">
-        <svg class="s__mask__svg js-mask-svg">
-          <defs>
-            <clipPath id="workMaskLinesClip" clipPathUnits="userSpaceOnUse">
-              <path class="js-lines-clip" clip-rule="evenodd" fill-rule="evenodd" d=""></path>
-            </clipPath>
-          </defs>
-          <path class="s__mask__path-outer js-mask-path-outer" fill-rule="evenodd" d=""></path>
-          <path class="s__mask__path-lines js-mask-path-lines" clip-path="url(#workMaskLinesClip)" d=""></path>
+      <button type="button" class="rack-arrow rack-arrow--next js-rack-next" aria-label="Scroll shelf right">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <polyline points="9 18 15 12 9 6"></polyline>
         </svg>
-      </div><!-- .s__mask -->
+      </button>
 
-      <div class="s__ruler js-ruler"></div>
-    </div><!-- .s__stage -->
-  </div><!-- .s__outer -->
+      <!-- Warm Oak Counter Lip -->
+      <div class="shop-counter-ledge" aria-hidden="true">
+        <div class="ledge-grain"></div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <script>
-  import Emitter from '../utils/Emitter'
-  import Ticker from '../utils/Ticker'
+  import { audioEngine } from '../utils/AudioEngine.js'
 
-  import { gsap } from 'gsap'
-  import { ScrollTrigger } from 'gsap/ScrollTrigger'
-  gsap.registerPlugin(ScrollTrigger)
+  class InteractiveCharacterShop {
+    el: HTMLElement | null
+    parallaxEl: HTMLElement | null
+    charLayers: NodeListOf<HTMLElement>
+    boyCenter: HTMLElement | null
+    viewport: HTMLElement | null
+    filters: NodeListOf<HTMLButtonElement>
+    books: NodeListOf<HTMLElement>
+    prevBtn: HTMLButtonElement | null
+    nextBtn: HTMLButtonElement | null
+    playBtn: HTMLButtonElement | null
+    playLabel: HTMLElement | null
 
-  class Section {
-    el: HTMLElement
-    stage: HTMLElement
-    container: HTMLElement
-    ruler: HTMLElement
-    scene: HTMLElement
-    canvas: HTMLCanvasElement
-    ctx: CanvasRenderingContext2D | null
-    title: HTMLElement
-    videos: NodeListOf<HTMLVideoElement>
+    targetX = 0
+    targetY = 0
+    currentX = 0
+    currentY = 0
+    isPlayingShop = false
+    shopInterval: any = null
 
-    mask: {
-      width: number
-      height: number
-      maxScale: number
-      lines: any[]
-      el: HTMLElement
-      svg: HTMLElement
-      pathOuter: SVGPathElement
-      pathLines: SVGPathElement
-    }
-
-    bounding: {
-      left: number
-      top: number
-      width: number
-      height: number
-    }
-    letters: any[]
-    works: any[]
-    points: any[]
-
-    tl: gsap.core.Timeline | null
-    animationProgress: number
-    pointsProgress: number
-    last: {
-      animationProgress: number
-      pointsProgress: number
-    }
-    scrollProgress: number
-    smoothScrollProgress: number
-    state: number
-    speed: number
-    isPaused: boolean
-    loadIsStarted: boolean
-
-    /**
-     * Constructor
-     */
     constructor() {
-      // Elements
-      this.el = document.querySelector('.s-work') as HTMLElement
-      this.stage = this.el?.querySelector('.js-stage') as HTMLElement
-      this.container = this.el?.querySelector('.js-container') as HTMLElement
-      this.ruler = this.el?.querySelector('.js-ruler') as HTMLElement
-      this.scene = this.container?.querySelector('.js-scene') as HTMLElement
-      this.canvas = this.container?.querySelector('.js-canvas') as HTMLCanvasElement
-      this.ctx = this.canvas?.getContext('2d')
-      this.title = this.container?.querySelector('.js-title') as HTMLElement
-      this.videos = this.container?.querySelectorAll('video') as NodeListOf<HTMLVideoElement>
-
-      // Properties
-      this.mask = {
-        width: 0,
-        height: 0,
-        maxScale: 1,
-        lines: [],
-        el: this.el?.querySelector('.js-mask') as HTMLElement,
-        svg: this.el?.querySelector('.js-mask-svg') as HTMLElement,
-        pathOuter: this.el?.querySelector('.js-mask-path-outer') as SVGPathElement,
-        pathLines: this.el?.querySelector('.js-mask-path-lines') as SVGPathElement,
-      }
-
-      this.letters = []
-      this.title?.querySelectorAll('.js-letter').forEach((_letter) => {
-        const letter = {
-          el: _letter,
-          ghosts: [] as any[],
-          width: 0,
-          height: 0,
-          top: 0,
-          left: 0,
-          freq: 1,
-          total: 0,
-        }
-
-        this.letters.push(letter)
-      })
-
-      this.works = []
-      this.container?.querySelectorAll('.js-work').forEach((_work) => {
-        const work = {
-          el: _work,
-        }
-
-        this.works.push(work)
-      })
-
-      this.points = []
-
-      this.scrollProgress = 0
-      this.smoothScrollProgress = 0
-      this.animationProgress = 0
-      this.pointsProgress = 0
-      this.state = 0
-      this.speed = 1000
-      this.last = {
-        animationProgress: 0,
-        pointsProgress: 0,
-      }
-
-      this.isPaused = true
-      this.loadIsStarted = false
-      this.tl = null
-
-      // Init
-      if (document.readyState === 'complete') {
-        Ticker.nextTick(this.init, this)
-      } else {
-        Emitter.once('siteLoaded', this.init, this)
-      }
-    }
-
-    /**
-     * Init
-     */
-    init() {
-      this.setCtxStyle()
-      this.setSize()
-      this.setMask()
-      this.setPoints()
-      this.setLetters()
-      this.setWorks()
-      this.setTimeline()
-
-      this.bindEvents()
-    }
-
-    /**
-     * Bind events
-     */
-    bindEvents() {
-      Emitter.on('contrastchange', this.setCtxStyle, this)
-      Emitter.on('resize', this.onResize, this)
-
-      this.el?.addEventListener('intersect', this.onIntersect.bind(this), {
-        passive: true,
-      })
-    }
-
-    /**
-     * Resize handler
-     */
-    onResize(widthChanged: boolean) {
-      if (widthChanged) {
-        this.setCtxStyle()
-        this.setSize()
-        this.setMask()
-        this.setPoints()
-        this.setLetters()
-        this.setWorks()
-        this.setTimeline()
-      }
-    }
-
-    /**
-     * Intersect handler
-     */
-    onIntersect(e: any) {
-      this.isPaused = !e.detail.isIntersecting
-
-      if (this.isPaused) {
-        Emitter.off('tick', this.tick, this)
-      } else {
-        Emitter.on('tick', this.tick, this)
-      }
-
-      if (!this.loadIsStarted) {
-        this.loadNextVideo()
-        this.loadIsStarted = true
-      }
-    }
-
-    /**
-     * Set canvas style
-     */
-    setCtxStyle() {
+      this.el = document.getElementById('work')
       if (!this.el) return
-      const color = getComputedStyle(this.el).getPropertyValue('--color-primary')
 
-      Ticker.nextTick(() => {
-        if (this.ctx) this.ctx.strokeStyle = color
-      })
+      const rawPlaylist = this.el.dataset.playlist
+      if (rawPlaylist) {
+        try {
+          ;(window as any).__portfolioWorks = JSON.parse(rawPlaylist)
+        } catch {}
+      }
+
+      this.parallaxEl = this.el.querySelector('.js-shop-parallax')
+      this.charLayers = this.el.querySelectorAll('.js-char-layer')
+      this.boyCenter = this.el.querySelector('.js-boy-center')
+      this.viewport = this.el.querySelector('.js-rack-viewport')
+      this.filters = this.el.querySelectorAll('.js-shop-filter')
+      this.books = this.el.querySelectorAll('a-work')
+      this.prevBtn = this.el.querySelector('.js-rack-prev')
+      this.nextBtn = this.el.querySelector('.js-rack-next')
+      this.playBtn = this.el.querySelector('.js-play-shop')
+      this.playLabel = this.el.querySelector('.js-play-label')
+
+      this.bindCharacterMotion()
+      this.bindPlayShop()
+      this.bindFilters()
+      this.bindRackScroll()
     }
 
-    /**
-     * Set size
-     */
-    setSize() {
-      if (!this.el || !this.container || !this.canvas) return
+    bindCharacterMotion() {
+      if (!this.el) return
 
-      const vw = window.safeWidth || window.innerWidth
-      const isMobile = vw <= 767
-      const isTablet = vw > 767 && vw <= 1024
+      const tick = () => {
+        this.currentX += (this.targetX - this.currentX) * 0.08
+        this.currentY += (this.targetY - this.currentY) * 0.08
 
-      // Fewer scroll-vh per card on smaller screens
-      const heightMultiplier = isMobile ? 38 : isTablet ? 52 : 65
-      this.el.style.setProperty('--height', (this.works.length * heightMultiplier + 160) + 'lvh')
-
-      const bounding = this.container.getBoundingClientRect()
-
-      this.bounding = {
-        left: bounding.left,
-        top: bounding.top,
-        width: vw,
-        height: window.safeHeight || window.innerHeight,
-      }
-
-      this.canvas.width = this.bounding.width
-      this.canvas.height = this.bounding.height
-
-      this.speed = Math.hypot(this.bounding.width, this.bounding.height) * 4
-    }
-
-    /**
-     * Set mask
-     */
-    setMask() {
-      const { mask, el } = this
-      if (!mask.el || !el || !this.bounding) return
-
-      const width = this.bounding.width || window.innerWidth
-      const height = this.bounding.height || window.innerHeight
-
-      mask.width = width
-      mask.height = height
-
-      mask.svg.style.width = width + 'px'
-      mask.svg.style.height = height + 'px'
-      mask.svg.setAttribute('viewBox', `0 0 ${width} ${height}`)
-
-      const isMobile = width <= 767
-      const isTablet = width > 767 && width <= 1024
-
-      const rulerWidth = isMobile ? width * 0.5 : (isTablet ? width * 0.3333 : Math.min(width * 0.16667, 314))
-      const rulerHeight = height * 0.8
-      const offsetX = (width - rulerWidth) / 2
-      const offsetY = height * 0.1
-
-      const dOuter = `M -2 -2 L ${width + 4} -2 L ${width + 4} ${height + 4} L -2 ${height + 4} Z`
-
-      const corners = {
-        tl: { x: offsetX, y: offsetY },
-        tr: { x: offsetX + rulerWidth, y: offsetY },
-        br: { x: offsetX + rulerWidth, y: offsetY + rulerHeight },
-        bl: { x: offsetX, y: offsetY + rulerHeight },
-      }
-
-      let size = (corners.tr.x - corners.tl.x) / 2
-      // Compute diagonal from center to screen corner to guarantee mask completely exits viewport
-      const distToCorner = Math.hypot(width * 0.5, height * 0.5)
-      mask.maxScale = Math.max(16, (distToCorner / (size || 1)) * 2.2)
-
-      let dInner = `M ${corners.tl.x} ${corners.tl.y + size} L ${corners.bl.x} ${corners.bl.y - size} A ${size} ${size} 0 0 0 ${corners.br.x} ${corners.br.y - size} L ${corners.tr.x} ${corners.tr.y + size} A ${size} ${size} 0 0 0 ${corners.tl.x} ${corners.tl.y + size} Z`
-      const linesClip = `${dOuter} ${dInner}`
-
-      mask.pathOuter?.setAttribute('d', linesClip)
-
-      const linesClipEl = this.el?.querySelector('.js-lines-clip')
-      if (linesClipEl) {
-        linesClipEl.setAttribute('d', linesClip)
-      }
-
-      mask.lines = []
-      const vLines = isMobile ? 8 : 12
-      const gapX = width / vLines
-      const gapY = height * 0.1
-      const hLines = Math.ceil(height / (gapY || 1))
-
-      for (let i = 1; i < vLines; i++) {
-        const x = gapX * i
-        if (x > offsetX && x < offsetX + rulerWidth) {
-          mask.lines.push({
-            p1: { x, y: 0 },
-            p2: { x, y: offsetY },
-          })
-          mask.lines.push({
-            p1: { x, y: offsetY + rulerHeight },
-            p2: { x, y: height },
-          })
-        } else {
-          mask.lines.push({
-            p1: { x, y: 0 },
-            p2: { x, y: height },
-          })
+        if (this.parallaxEl) {
+          this.parallaxEl.style.transform = `scale(1.045) translate3d(${(this.currentX * 0.45).toFixed(2)}px, ${(this.currentY * 0.45).toFixed(2)}px, 0)`
         }
-      }
 
-      for (let i = 0; i < hLines; i++) {
-        const y = gapY * i
-        if (y > offsetY && y < offsetY + rulerHeight) {
-          mask.lines.push({
-            p1: { x: 0, y },
-            p2: { x: offsetX, y },
-          })
-          mask.lines.push({
-            p1: { x: offsetX + rulerWidth, y },
-            p2: { x: width, y },
-          })
-        } else {
-          mask.lines.push({
-            p1: { x: 0, y },
-            p2: { x: width, y },
-          })
-        }
-      }
-
-      let dLines = ''
-      mask.lines.forEach((line) => {
-        dLines += `M ${line.p1.x} ${line.p1.y} L ${line.p2.x} ${line.p2.y} `
-      })
-
-      mask.pathLines?.setAttribute('d', dLines)
-    }
-
-    /**
-     * Set letters
-     */
-    setLetters() {
-      const { letters, scene } = this
-      if (!scene || !this.bounding) return
-
-      const vw = window.safeWidth || window.innerWidth
-      const isMobile = vw <= 767
-
-      letters.forEach((letter, j) => {
-        letter.ghosts.forEach((ghost: any) => {
-          ghost.el.remove()
+        this.charLayers.forEach((layer) => {
+          const depth = parseFloat(layer.dataset.depth || '0.7')
+          const tx = this.currentX * depth
+          const ty = this.currentY * depth * 0.55
+          const lean = layer.classList.contains('js-boy-center') ? this.currentX * 0.14 : 0
+          layer.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) rotate(${lean.toFixed(2)}deg)`
         })
-        letter.ghosts = []
 
-        const bounding = letter.el.getBoundingClientRect()
-
-        letter.width = bounding.width
-        letter.height = bounding.height
-        letter.top = bounding.top - this.bounding.top
-        letter.left = bounding.left
-
-        letter.freq = 1 + Math.random()
-
-        // Mobile: fewer ghosts = less DOM + paint cost
-        const multiplier = isMobile ? 0.3 : vw > 1024 ? 0.75 : 0.55
-
-        letter.total =
-          Math.round(((this.bounding.width || 1000) / (letter.width || 100)) * multiplier) + 2
-
-        for (let i = 0; i < letter.total; i++) {
-          const el = document.createElement('span')
-          el.classList.add('s__scene__letter', 'js-letter')
-          el.innerText = letter.el.innerText
-          el.dataset.letter = letter.el.innerText
-
-          scene.appendChild(el)
-
-          const ghost = {
-            el,
-            x: letter.left,
-            y: letter.top,
-            z: Math.random() * 100,
-            i: i - letter.total * 0.5,
-            p: (i / letter.total - 0.5) * 2,
-            ap: Math.abs(i / letter.total - 0.5) * 2,
-          }
-
-          el.style.top = ghost.y + 'px'
-          el.style.left = ghost.x + 'px'
-          el.style.zIndex = String(j !== 1 && j !== 2 && (j + letters.length + i) % 5 === 0 ? 3 : 1)
-          el.style.setProperty('--ix', String(ghost.i))
-          el.style.setProperty(
-            '--iy',
-            String(((j + 1) / (letters.length + 1) - 0.5) * 2)
-          )
-          el.style.setProperty('--ap', String(ghost.ap))
-          el.style.setProperty('--p', String(ghost.p))
-
-          letter.ghosts.push(ghost)
-        }
-      })
-    }
-
-    /**
-     * Set works
-     */
-    setWorks() {
-      this.works.forEach((work, i) => {
-        const el = work.el
-        el.style.setProperty('--size', String(0.7 + Math.random() * 0.3))
-        el.style.setProperty(
-          '--y',
-          String((0.25 + Math.random() * 0.35) * (i % 2 ? -1 : 1))
-        )
-      })
-    }
-
-    /**
-     * Set timeline
-     */
-    setTimeline() {
-      const { el, container, works, scene, mask } = this
-      if (!el || !container || !scene || !mask.el) return
-
-      if (this.tl) {
-        this.tl.kill()
+        requestAnimationFrame(tick)
       }
 
-      this.tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: el,
-          start: 'top top',
-          end: 'bottom bottom',
-          pin: this.stage,
-          pinSpacing: false,
-          scrub: 1,
+      requestAnimationFrame(tick)
+
+      this.el.addEventListener(
+        'mousemove',
+        (e: MouseEvent) => {
+          const rect = this.el!.getBoundingClientRect()
+          const nx = (e.clientX - rect.left) / Math.max(rect.width, 1) - 0.5
+          const ny = (e.clientY - rect.top) / Math.max(rect.height, 1) - 0.5
+          this.targetX = -nx * 24
+          this.targetY = -ny * 12
         },
-        onUpdate: () => {
-          scene.style.setProperty('--state', String(this.state))
-        },
+        { passive: true }
+      )
+
+      this.el.addEventListener('mouseleave', () => {
+        this.targetX = 0
+        this.targetY = 0
       })
 
-      const isMobile = (window.safeWidth || window.innerWidth) <= 767
-
-      const introDuration = 0.5
-      const enterDuration = 0.6
-      const glideDuration = isMobile ? 1.0 : 1.3
-      const exitDuration = 0.6
-      const stepDuration = enterDuration + glideDuration + exitDuration
-
-      // Initial intro transition: Expand aperture smoothly to reveal WORK universe with graceful fade
-      this.tl.fromTo(
-        mask.el,
-        { scale: 1, opacity: 1 },
-        { scale: mask.maxScale, opacity: 0, duration: introDuration, ease: 'power2.inOut' },
-        0
-      )
-
-      this.tl.fromTo(
-        scene,
-        { scale: 0.75 },
-        { scale: 1, duration: introDuration, ease: 'power2.inOut' },
-        0
-      )
-
-      this.tl.fromTo(
-        this,
-        { pointsProgress: 0 },
-        { pointsProgress: 1, duration: introDuration, ease: 'power2.inOut' },
-        0
-      )
-
-      this.tl.fromTo(
-        this,
-        { state: 0 },
-        { state: 1, duration: introDuration, ease: 'power2.inOut' },
-        0
-      )
-
-      // Sequentially animate each project:
-      // Enter smoothly from right (1.15 -> 0.25) -> Glide gently across center (0.25 -> -0.25) -> Exit smoothly to left (-0.25 -> -1.15)
-      // Never a hard dead-stop; smooth continuous motion with slide delay and zero overlapping!
-      works.forEach((work, i) => {
-        const workEl = work.el
-        const startTime = introDuration + i * stepDuration
-
-        gsap.set(workEl, { attr: { progress: 1.15 } })
-
-        // 1. Enter from right towards center (Fading in)
-        this.tl!.fromTo(
-          workEl,
-          { attr: { progress: 1.15 } },
-          {
-            attr: { progress: 0.25 },
-            duration: enterDuration,
-            ease: 'power2.out',
-          },
-          startTime
-        )
-
-        // 2. Luxurious glide across center (Active spotlight focus, smooth organic drift)
-        this.tl!.to(
-          workEl,
-          {
-            attr: { progress: -0.25 },
-            duration: glideDuration,
-            ease: 'sine.inOut',
-          },
-          startTime + enterDuration
-        )
-
-        // 3. Exit to left (Fading out)
-        this.tl!.to(
-          workEl,
-          {
-            attr: { progress: -1.15 },
-            duration: exitDuration,
-            ease: 'power2.in',
-          },
-          startTime + enterDuration + glideDuration
-        )
-      })
-
-      const outroStart = introDuration + (works.length - 1) * stepDuration + enterDuration + glideDuration + 0.4
-
-      this.tl.fromTo(
-        this,
-        { animationProgress: 0 },
-        { animationProgress: 30000, duration: this.tl.totalDuration(), ease: 'none' },
-        0
-      )
-
-      this.tl.fromTo(
-        this,
-        { state: 1 },
-        { state: 0, duration: introDuration, ease: 'power2.inOut', immediateRender: false },
-        outroStart
-      )
-
-      this.tl.fromTo(
-        mask.el,
-        { scale: mask.maxScale, opacity: 0 },
-        { scale: 1, opacity: 1, duration: introDuration, ease: 'power2.inOut', immediateRender: false },
-        outroStart
-      )
-
-      this.tl.fromTo(
-        scene,
-        { scale: 1 },
-        { scale: 0.75, duration: introDuration, ease: 'power2.inOut', immediateRender: false },
-        outroStart
-      )
-
-      this.tl.fromTo(
-        this,
-        { pointsProgress: 1 },
-        { pointsProgress: 0, duration: introDuration, ease: 'power2.inOut' },
-        outroStart
-      )
-    }
-
-    /**
-     * Load next video
-     */
-    loadNextVideo() {
-      if (!this.videos) return
-      const video = Array.from(this.videos).find(
-        (v) => !v.classList.contains('is-loaded')
-      )
-
-      if (video) {
-        if (video.readyState >= 3) {
-          this.videoLoaded(video)
-        } else {
-          video.addEventListener(
-            'canplaythrough',
-            () => {
-              this.videoLoaded(video)
-            },
-            { once: true }
-          )
-
-          const dataSrc = video.getAttribute('data-src')
-          if (dataSrc) {
-            video.setAttribute('src', dataSrc)
-            video.load()
-          }
-        }
-      }
-    }
-
-    /**
-     * Video loaded
-     */
-    videoLoaded(video: HTMLVideoElement) {
-      video.classList.add('is-loaded')
-      this.loadNextVideo()
-    }
-
-    /**
-     * Move letters
-     */
-    moveLetters() {
-      const { speed, letters, animationProgress } = this
-
-      letters.forEach((letter) => {
-        const letterSpeed = speed * letter.freq
-        letter.ghosts.forEach((ghost: any, index: number) => {
-          let progress =
-            (((animationProgress % letterSpeed) / letterSpeed +
-              index / letter.total) %
-              1) /
-              0.7 -
-            0.15
-
-          ghost.el.style.setProperty('--progress', String(progress))
+      // When hovering any work cover, foreground boy subtly leans & looks toward that book
+      this.books.forEach((book) => {
+        book.addEventListener('mouseenter', () => {
+          const rect = book.getBoundingClientRect()
+          const stageRect = this.el!.getBoundingClientRect()
+          const relX = (rect.left + rect.width * 0.5 - stageRect.left) / stageRect.width - 0.5
+          this.targetX = -relX * 26
+          this.boyCenter?.classList.add('is-inspecting')
+        })
+        book.addEventListener('mouseleave', () => {
+          this.boyCenter?.classList.remove('is-inspecting')
         })
       })
     }
 
-    /**
-     * Set points
-     */
-    setPoints() {
-      const { bounding } = this
-      if (!bounding) return
-
-      this.points = []
-
-      const isMobile = (window.safeWidth || window.innerWidth) <= 767
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-      // Skip dot canvas on reduced-motion or very small screens
-      if (prefersReducedMotion) return
-
-      // Larger gap on mobile = 60% fewer dots = major perf win
-      const gap = isMobile ? 36 : 24
-      const cols = Math.ceil((bounding.width * 1.2) / gap)
-      const rows = Math.ceil((bounding.height * 1.2) / gap)
-
-      const offsetX = (bounding.width - cols * gap) * 0.5
-      const offsetY = (bounding.height - rows * gap) * 0.5
-
-      const hWidth = bounding.width * 0.5
-      const hHeight = bounding.height * 0.5
-
-      for (let i = 0; i < cols; i++) {
-        for (let j = 0; j < rows; j++) {
-          const x = i * gap + offsetX
-          const y = j * gap + offsetY
-
-          const dx = hWidth - x
-          const dy = hHeight - y
-
-          this.points.push({
-            x,
-            y,
-            dx,
-            dy,
-            flowX: 0,
-          })
+    bindPlayShop() {
+      this.playBtn?.addEventListener('click', () => {
+        this.isPlayingShop = !this.isPlayingShop
+        this.el?.classList.toggle('is-playing', this.isPlayingShop)
+        this.playBtn?.setAttribute('aria-pressed', String(this.isPlayingShop))
+        if (this.playLabel) {
+          this.playLabel.textContent = this.isPlayingShop ? 'Shop grooving' : 'Play the shop'
         }
-      }
-    }
 
-    /**
-     * Move points
-     */
-    movePoints() {
-      const { points, animationProgress } = this
-      if (!points || !points.length) return
-
-      points.forEach((p) => {
-        p.flowX = (animationProgress * -0.05) % 24
+        if (this.isPlayingShop) {
+          let beat = 0
+          try { audioEngine?.playTone?.(330, 0.08) } catch {}
+          clearInterval(this.shopInterval)
+          this.shopInterval = setInterval(() => {
+            beat = (beat + 1) % 4
+            try {
+              audioEngine?.playTone?.(beat === 0 ? 220 : beat === 2 ? 277 : 330, 0.05)
+            } catch {}
+          }, 680)
+        } else {
+          clearInterval(this.shopInterval)
+        }
       })
     }
 
-    /**
-     * Draw points
-     */
-    drawPoints() {
-      const { bounding, ctx, points, animationProgress, pointsProgress, last } =
-        this
-      if (!ctx || !bounding || !points || !points.length) return
+    bindFilters() {
+      this.filters.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter || 'all'
+          try { audioEngine?.playHoverBlip?.() } catch {}
 
-      const rAnimationProgress = Math.round(animationProgress * 100) / 100
-      const rPointsProgress = Math.round(pointsProgress * 100) / 100
+          this.filters.forEach((b) => {
+            const active = b === btn
+            b.classList.toggle('is-active', active)
+            b.setAttribute('aria-selected', String(active))
+          })
 
-      if (
-        rPointsProgress === last.pointsProgress &&
-        rAnimationProgress === last.animationProgress
-      )
-        return
+          this.books.forEach((book) => {
+            const cat = book.getAttribute('data-category') || 'web'
+            const show = filter === 'all' || cat === filter
+            book.classList.toggle('is-filtered-out', !show)
+          })
 
-      ctx.clearRect(0, 0, bounding.width, bounding.height)
-      ctx.beginPath()
-
-      points.forEach((point) => {
-        const x = point.x + point.dx * (1 - pointsProgress) * 0.2 + point.flowX
-        const y = point.y + point.dy * (1 - pointsProgress) * 0.2
-
-        ctx.rect(x, y, 0.5, 0.5)
+          if (this.viewport) {
+            this.viewport.scrollTo({ left: 0, behavior: 'smooth' })
+          }
+        })
       })
-
-      ctx.stroke()
-
-      last.pointsProgress = rPointsProgress
-      last.animationProgress = rAnimationProgress
     }
 
-    /**
-     * Tick
-     */
-    tick() {
-      if (!this.el) return
+    bindRackScroll() {
+      if (!this.viewport) return
 
-      this.scrollProgress =
-        Math.max(
-          Math.min(1, ScrollTrigger.positionInViewport(this.el, 'top')),
-          0
-        ) *
-          -1 +
-        (1 -
-          Math.max(
-            Math.min(1, ScrollTrigger.positionInViewport(this.el, 'bottom')),
-            0
-          ))
-      this.smoothScrollProgress +=
-        (this.scrollProgress - this.smoothScrollProgress) * 0.1
+      this.prevBtn?.addEventListener('click', () => {
+        this.viewport?.scrollBy({ left: -340, behavior: 'smooth' })
+      })
 
-      this.el.style.setProperty(
-        '--scroll-progress',
-        String(this.scrollProgress)
+      this.nextBtn?.addEventListener('click', () => {
+        this.viewport?.scrollBy({ left: 340, behavior: 'smooth' })
+      })
+
+      // Mobile & desktop rack scroll reaction: character subtly leans as projects scroll past
+      let lastLeft = this.viewport.scrollLeft
+      let settleTimer: any = null
+      this.viewport.addEventListener(
+        'scroll',
+        () => {
+          const cur = this.viewport?.scrollLeft || 0
+          const delta = cur - lastLeft
+          lastLeft = cur
+          this.targetX = Math.max(-18, Math.min(18, -delta * 0.45))
+          this.boyCenter?.classList.add('is-inspecting')
+          clearTimeout(settleTimer)
+          settleTimer = setTimeout(() => {
+            this.targetX = 0
+            this.boyCenter?.classList.remove('is-inspecting')
+          }, 260)
+        },
+        { passive: true }
       )
-
-      this.movePoints()
-      this.moveLetters()
-      this.drawPoints()
     }
   }
 
-  new Section()
+  new InteractiveCharacterShop()
 </script>
 
 <style lang="scss">
-  .s-work {
-    --height: 100lvh;
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
 
+  .s-work-shop {
     position: relative;
     z-index: 2;
+    width: 100%;
+    overflow: hidden;
+    background: #ece8df;
+    border-top: 1px solid rgba(17, 17, 17, 0.1);
+    border-bottom: 1px solid rgba(17, 17, 17, 0.1);
 
-    height: var(--height);
+    &.is-dedicated-work {
+      min-height: 100svh;
 
-    background: color(secondary);
-    overflow: visible;
-    max-width: 100%;
+      .shop-stage {
+        height: 100svh;
+        min-height: 680px;
+      }
+    }
+  }
 
-    &:before {
-      position: absolute;
-      top: 0;
-      left: 0;
+  .shop-stage {
+    position: relative;
+    width: 100%;
+    height: min(92svh, 760px);
+    min-height: 580px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .shop-backdrop {
+    position: absolute;
+    inset: -2%;
+    z-index: 1;
+    pointer-events: none;
+    will-change: transform;
+
+    .shop-bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+    }
+  }
+
+  .shop-lamp-glow {
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 224, 150, 0.18), transparent 70%);
+    pointer-events: none;
+    mix-blend-mode: soft-light;
+
+    &--1 { top: 8%; left: 22%; }
+    &--2 { top: 8%; right: 20%; }
+  }
+
+  /* Layered Animated Character Planes (paulfey.me/work spatial staging) */
+  .shop-char {
+    position: absolute;
+    pointer-events: none;
+    will-change: transform;
+    transition: transform 0.18s ease-out;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 14px 20px rgba(17, 17, 17, 0.22));
+    }
+
+    &--guy {
+      left: 17%;
+      bottom: 24%;
+      width: clamp(120px, 12.2vw, 188px);
       z-index: 2;
 
-      width: 100%;
-      height: 1px;
-
-      background: color(secondary);
-
-      content: '';
+      @include mq(tablet-sm) {
+        left: 2%;
+        bottom: 26%;
+        width: 108px;
+      }
     }
 
-    .s__outer {
-      position: relative;
-      height: var(--height);
-      overflow: visible;
-      max-width: 100%;
+    &--girl {
+      left: 60%;
+      bottom: 29%;
+      width: clamp(115px, 11.2vw, 170px);
+      z-index: 2;
+
+      @include mq(tablet-sm) {
+        display: none;
+      }
     }
 
-    .s__stage {
-      position: relative;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100vh;
-      height: 100lvh;
-      overflow: hidden;
-      background: color(secondary);
-      contain: paint;
+    &--boy {
+      left: 49%;
+      bottom: 16%;
+      margin-left: calc(clamp(205px, 21vw, 315px) * -0.5);
+      width: clamp(205px, 21vw, 315px);
+      z-index: 4;
+      transform-origin: bottom center;
+
+      @include mq(phone) {
+        width: 195px;
+        margin-left: -97px;
+        bottom: 18%;
+      }
+    }
+
+    &--owner {
+      right: 2.5%;
+      bottom: 18%;
+      width: clamp(150px, 15.2vw, 235px);
+      z-index: 4;
+
+      @include mq(tablet-sm) {
+        display: none;
+      }
+    }
+  }
+
+  /* Continuous Organic Character Keyframes */
+  .char-sprite--guy {
+    transform-origin: bottom center;
+    animation: guyBrowse 5.2s ease-in-out infinite;
+  }
+
+  .char-sprite--girl {
+    transform-origin: bottom center;
+    animation: girlGroove 2.4s ease-in-out infinite;
+  }
+
+  .char-sprite--boy {
+    transform-origin: bottom center;
+    animation: boyIdle 3.8s ease-in-out infinite;
+  }
+
+  .char-sprite--owner {
+    transform-origin: bottom center;
+    animation: ownerSip 6.4s ease-in-out infinite;
+  }
+
+  /* Faster Beat Motion when "Play the shop" is Active */
+  .s-work-shop.is-playing {
+    .char-sprite--boy {
+      animation: boyGroove 0.68s ease-in-out infinite alternate;
+    }
+    .char-sprite--girl {
+      animation: girlGrooveFast 0.68s ease-in-out infinite alternate;
+    }
+    .char-sprite--owner {
+      animation: ownerNod 1.36s ease-in-out infinite alternate;
+    }
+    .char-sprite--guy {
+      animation: guyBrowse 2.6s ease-in-out infinite;
+    }
+  }
+
+  .shop-char--boy.is-inspecting .char-sprite--boy {
+    transform: translateY(-4px) scale(1.025);
+  }
+
+  @keyframes guyBrowse {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-5px) rotate(1.8deg); }
+  }
+
+  @keyframes girlGroove {
+    0%, 100% { transform: translateY(0) rotate(-1.2deg); }
+    50% { transform: translateY(-7px) rotate(2.2deg); }
+  }
+
+  @keyframes girlGrooveFast {
+    from { transform: translateY(0) rotate(-2.5deg); }
+    to { transform: translateY(-9px) rotate(3deg); }
+  }
+
+  @keyframes boyIdle {
+    0%, 100% { transform: translateY(0) scaleY(1); }
+    50% { transform: translateY(-4px) scaleY(1.012); }
+  }
+
+  @keyframes boyGroove {
+    from { transform: translateY(0) rotate(-1.5deg); }
+    to { transform: translateY(-9px) rotate(1.5deg); }
+  }
+
+  @keyframes ownerSip {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    45% { transform: translateY(-3px) rotate(-1.5deg); }
+    75% { transform: translateY(1px) rotate(1deg); }
+  }
+
+  @keyframes ownerNod {
+    from { transform: translateY(0) rotate(-1.2deg); }
+    to { transform: translateY(-5px) rotate(1.2deg); }
+  }
+
+  /* Minimal Frosted 3D Glass HUD */
+  .shop-hud {
+    position: relative;
+    z-index: 8;
+    padding: 5.5rem 2rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    pointer-events: none;
+
+    @include mq(phone) {
+      padding: 4.8rem 0.9rem 0;
+    }
+
+    > * {
       pointer-events: auto;
     }
+  }
 
-    .s__mask {
-      position: absolute;
-      top: 0;
-      left: 0;
+  .shop-hud-left,
+  .shop-hud-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+  }
 
-      width: 100%;
-      height: 100%;
+  .shop-glass-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.42rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.76);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    box-shadow: 0 8px 24px rgba(17, 17, 17, 0.08);
+    font-family: font-family(fraktion);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #111111;
 
-      pointer-events: none;
-      transform-origin: 50% 50%;
-      will-change: transform, opacity;
+    .shop-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ff5a45;
+    }
+  }
 
-      &__svg {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        overflow: visible;
-      }
+  .shop-filters {
+    display: inline-flex;
+    padding: 0.25rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 8px 24px rgba(17, 17, 17, 0.08);
+    gap: 0.2rem;
+  }
 
-      &__path-outer {
-        fill: color(primary);
-        fill-rule: evenodd;
-        stroke: color(secondary);
-        stroke-width: 1px;
-      }
+  .shop-filter {
+    padding: 0.34rem 0.85rem;
+    border-radius: 999px;
+    border: none;
+    background: transparent;
+    color: #111111;
+    font-family: font-family(detail);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
 
-      &__path-lines {
-        fill: none;
-        stroke: color(secondary);
-        stroke-width: 1px;
-      }
+    &.is-active {
+      background: #111111;
+      color: #ffffff;
+    }
+  }
+
+  .play-shop-btn,
+  .shop-expand-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.95rem;
+    border-radius: 999px;
+    background: rgba(17, 17, 17, 0.86);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    text-decoration: none;
+    font-family: font-family(detail);
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: 0 10px 24px rgba(17, 17, 17, 0.2);
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      background: #111111;
     }
 
-    .s__inner {
-      @include flex(column, center, center);
+    .play-triangle {
+      color: #ff5a45;
+      font-size: 10px;
+    }
+  }
 
-      position: absolute;
-      top: 0;
-      left: 0;
+  .s-work-shop.is-playing .play-shop-btn {
+    background: #ff5a45;
+    color: #ffffff;
 
-      width: 100%;
-      height: 100%;
+    .play-triangle {
+      color: #ffffff;
+    }
+  }
 
-      background: color(secondary);
-      color: color(primary);
+  /* Foreground Counter Ledge + Scrollable Crate Carousel */
+  .shop-front {
+    position: relative;
+    z-index: 7;
+    margin-top: auto;
+    padding-bottom: 18px;
+  }
 
-      will-change: transform;
+  .rack-viewport {
+    position: relative;
+    z-index: 3;
+    overflow-x: auto;
+    overflow-y: visible;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
+    scroll-snap-type: x proximity;
+    padding: 1.5rem 3.5rem 0.35rem;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
     }
 
-    .s__ruler {
-      --width: min(16.6667%, 19.625rem);
+    @include mq(phone) {
+      padding: 1rem 1rem 0.35rem;
+    }
+  }
 
-      position: absolute;
-      top: 10lvh;
-      left: calc(50% - var(--width) / 2);
+  .rack {
+    display: flex;
+    align-items: flex-end;
+    gap: 1.15rem;
+    width: max-content;
+  }
 
-      width: var(--width);
-      height: 80lvh;
+  .rack-arrow {
+    position: absolute;
+    top: 52%;
+    z-index: 9;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 8px 20px rgba(17, 17, 17, 0.16);
+    color: #111111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: transform 0.2s ease, background 0.2s ease;
 
-      pointer-events: none;
-
-      @include mq(tablet) {
-        --width: 33.3333%;
-      }
-
-      @include mq(phone) {
-        --width: 50%;
-      }
+    &:hover {
+      background: #111111;
+      color: #ffffff;
     }
 
-    .s__title,
-    .s__scene {
-      font: 700 min(18.75rem, 25lvh) / 1 font-family(bigger);
-      text-align: center;
-      text-transform: uppercase;
+    &--prev { left: 1rem; }
+    &--next { right: 1rem; }
+
+    @include mq(phone) {
+      display: none;
     }
+  }
 
-    .s__title__inner,
-    :global(.s__scene__letter) {
-      line-height: 0.85;
-    }
-
-    .s__title {
-      width: 0.7em;
-
-      opacity: 0;
-      word-break: break-all;
-
-      &__inner {
-        @include flex(column, center, center);
-
-        margin: 0.075em 0 -0.125em;
-      }
-    }
-
-    .s__scene {
-      --shadow: #{color(shadow)};
-      --progress: 0.5;
-      --state: 0;
-
-      position: absolute;
-      top: 0;
-      left: 0;
-      z-index: 2;
-
-      width: 100%;
-      height: 100%;
-
-      perspective: 40rem;
-
-      will-change: transform;
-
-      @include mq(phone) {
-        perspective: 28rem;
-      }
-
-      :global(.s__scene__letter) {
-        --head: calc((var(--progress) - 0.5) * -2);
-        --ahead: calc(var(--head) * var(--head));
-
-        position: absolute;
-        top: 0;
-        left: 0;
-
-        display: block;
-
-        transform: rotateY(calc(var(--head) * -10deg * var(--state)))
-          translate3d(
-            calc(var(--head) * 50vw * var(--state)),
-            calc(var(--iy) * 50% * var(--ahead) * var(--state)),
-            0
-          );
-
-        pointer-events: none;
-        will-change: transform;
-
-        &:before {
-          position: absolute;
-          top: 0;
-          left: 0;
-          z-index: -1;
-
-          color: color(shadow);
-
-          opacity: min(calc( var(--state) * 2 ), 1);
-          transform: scale(
-              1.05, 1.02
-            )
-            translate3d(
-              calc(var(--head) * 0.1rem * var(--state) * var(--state)),
-              0,
-              0
-            );
-          transform-origin: calc(50% - var(--head) * 50%) -50%;
-
-          will-change: opacity, transform;
-
-          content: attr(data-letter);
-        }
-      }
-
-      :global(.s__scene__work) {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        z-index: 10;
-        cursor: pointer;
-
-        transform: rotateY(calc(var(--progress) * -16deg))
-          translate3d(
-            calc(var(--progress) * (52vw + 60%) - 50%),
-            calc(var(--y) * 35% - 50%),
-            calc(var(--progress) * var(--progress) * -6rem)
-          )
-          scale(calc(var(--size) * (1 - var(--progress) * var(--progress) * 0.15)));
-
-        will-change: transform, opacity;
-
-        @include mq(tablet) {
-          transform: rotateY(calc(var(--progress) * -16deg))
-            translate3d(
-              calc(var(--progress) * (52vw + 60%) - 50%),
-              calc(var(--y) * 35% - 50%),
-              calc(var(--progress) * var(--progress) * -6rem)
-            )
-            scale(calc(var(--size) * (1 - var(--progress) * var(--progress) * 0.15)));
-        }
-
-        @include mq(phone) {
-          transform: rotateY(calc(var(--progress) * -8deg))
-            translate3d(
-              calc(var(--progress) * (55vw + 55%) - 50%),
-              calc(var(--y) * 20% - 50%),
-              calc(var(--progress) * var(--progress) * -2rem)
-            )
-            scale(calc(var(--size) * (1 - var(--progress) * var(--progress) * 0.1)));
-        }
-      }
-    }
-
-    .s__canvas {
-      position: absolute;
-      top: 0;
-      left: 0;
-      z-index: 1;
-
-      width: 100%;
-      height: 100%;
-
-      pointer-events: none;
-      transform: translate3d(0, calc(var(--scroll-progress) * -5%), 0);
-
-      @include mq(phone) {
-        transform: none;
-      }
-    }
+  .shop-counter-ledge {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 22px;
+    z-index: 1;
+    background: linear-gradient(to bottom, #d18944, #a9672a);
+    border-top: 2px solid #16120e;
   }
 </style>
