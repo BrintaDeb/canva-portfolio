@@ -1,5 +1,6 @@
 /**
- * Colors variables — Minimalist Background Illustration + 3D Frosted Glass Tokens
+ * Colors variables — Swiss Editorial Monograph & Tactile Atelier System
+ * Strict 60-30-10 color budget across Light, Obsidian Dark, and Pure Mono themes
  */
 @use "sass:map";
 @use "../variables-scss/colors" as *;
@@ -8,61 +9,96 @@
   @each $variable, $color in map.get($theme-colors, 'minimalglass') {
     --color-#{"" + $variable}: #{$color};
   }
-  --theme-glow: rgba(17, 17, 17, 0.08);
-  --theme-accent: #ff5a45;
 
-  --ui-bg: #f4f2ed;
-  --ui-ink: #111111;
-  --ui-ink-dim: rgba(17, 17, 17, 0.68);
-  --ui-ink-faint: rgba(17, 17, 17, 0.44);
-  --ui-accent: #ff5a45;
+  /* 60% Neutral Canvas */
+  --ui-bg: #f6f4ef;
+  --ui-bg-subtle: #eeebe3;
 
-  /* 3D Frosted Glass Tokens */
-  --glass-bg: rgba(255, 255, 255, 0.56);
-  --glass-bg-strong: rgba(255, 255, 255, 0.78);
-  --glass-border: rgba(255, 255, 255, 0.88);
-  --glass-hairline: rgba(17, 17, 17, 0.09);
+  /* 30% Structural Surfaces & Typography */
+  --ui-ink: #12110f;
+  --ui-ink-dim: rgba(18, 17, 15, 0.72);
+  --ui-ink-faint: rgba(18, 17, 15, 0.48);
+  --surface-elevated: rgba(255, 255, 255, 0.86);
+  --surface-muted: rgba(18, 17, 15, 0.04);
+
+  /* 10% High-Intent Focal Accent (International Vermilion) */
+  --theme-accent: #e03e2d;
+  --ui-accent: #e03e2d;
+  --ui-accent-hover: #c53020;
+  --accent-rgb: 224, 62, 45;
+  --theme-glow: rgba(224, 62, 45, 0.08);
+
+  /* Single-Elevation Architectural Glass & Hairlines */
+  --glass-bg: rgba(255, 255, 255, 0.82);
+  --glass-bg-strong: rgba(255, 255, 255, 0.95);
+  --glass-border: rgba(18, 17, 15, 0.095);
+  --glass-hairline: rgba(18, 17, 15, 0.095);
+  --hairline-strong: rgba(18, 17, 15, 0.2);
+  --glass-inset: rgba(255, 255, 255, 0.85);
+
   --glass-shadow:
-    0 24px 54px rgba(17, 17, 17, 0.08),
-    0 6px 16px rgba(17, 17, 17, 0.04),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    0 1px 2px rgba(18, 17, 15, 0.045),
+    0 14px 36px -14px rgba(18, 17, 15, 0.085);
   --glass-shadow-hover:
-    0 32px 68px rgba(17, 17, 17, 0.12),
-    0 10px 24px rgba(17, 17, 17, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 1);
-  --bg-pattern-opacity: 0.72;
+    0 6px 16px rgba(18, 17, 15, 0.065),
+    0 28px 60px -18px rgba(18, 17, 15, 0.145);
+
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --bg-grid-line: rgba(18, 17, 15, 0.045);
+  --bg-pattern-opacity: 1;
 }
 
 html[data-theme='obsidian'] {
   @each $variable, $color in map.get($theme-colors, 'obsidian') {
     --color-#{"" + $variable}: #{$color};
   }
-  --ui-bg: #0f0f10;
+
+  --ui-bg: #0a0a0b;
+  --ui-bg-subtle: #121214;
   --ui-ink: #f4f2ed;
-  --ui-ink-dim: rgba(244, 242, 237, 0.72);
-  --ui-ink-faint: rgba(244, 242, 237, 0.45);
-  --glass-bg: rgba(26, 26, 28, 0.62);
-  --glass-bg-strong: rgba(34, 34, 38, 0.78);
-  --glass-border: rgba(255, 255, 255, 0.14);
-  --glass-hairline: rgba(255, 255, 255, 0.1);
+  --ui-ink-dim: rgba(244, 242, 237, 0.74);
+  --ui-ink-faint: rgba(244, 242, 237, 0.48);
+  --surface-elevated: rgba(22, 22, 25, 0.84);
+  --surface-muted: rgba(255, 255, 255, 0.05);
+
+  --theme-accent: #ff5540;
+  --ui-accent: #ff5540;
+  --ui-accent-hover: #ff6e5c;
+  --accent-rgb: 255, 85, 64;
+  --theme-glow: rgba(255, 85, 64, 0.12);
+
+  --glass-bg: rgba(20, 20, 23, 0.78);
+  --glass-bg-strong: rgba(26, 26, 30, 0.94);
+  --glass-border: rgba(255, 255, 255, 0.11);
+  --glass-hairline: rgba(255, 255, 255, 0.095);
+  --hairline-strong: rgba(255, 255, 255, 0.22);
+  --glass-inset: rgba(255, 255, 255, 0.08);
+
   --glass-shadow:
-    0 24px 54px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    0 1px 2px rgba(0, 0, 0, 0.35),
+    0 22px 50px -18px rgba(0, 0, 0, 0.62);
   --glass-shadow-hover:
-    0 32px 70px rgba(0, 0, 0, 0.6),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  --bg-pattern-opacity: 0.14;
+    0 8px 22px rgba(0, 0, 0, 0.48),
+    0 34px 68px -18px rgba(0, 0, 0, 0.76);
+
+  --bg-grid-line: rgba(255, 255, 255, 0.045);
 }
 
 html[data-theme='monochrome'] {
   @each $variable, $color in map.get($theme-colors, 'monochrome') {
     --color-#{"" + $variable}: #{$color};
   }
+
   --ui-bg: #f5f5f7;
-  --ui-ink: #0a0a0a;
-  --ui-ink-dim: rgba(10, 10, 10, 0.68);
-  --ui-ink-faint: rgba(10, 10, 10, 0.44);
-  --ui-accent: #111111;
+  --ui-bg-subtle: #ebebf0;
+  --ui-ink: #09090b;
+  --ui-ink-dim: rgba(9, 9, 11, 0.7);
+  --ui-ink-faint: rgba(9, 9, 11, 0.46);
+  --theme-accent: #09090b;
+  --ui-accent: #09090b;
+  --ui-accent-hover: #27272a;
+  --accent-rgb: 9, 9, 11;
+  --bg-grid-line: rgba(9, 9, 11, 0.04);
 }
 
 html,

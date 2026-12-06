@@ -2,286 +2,93 @@
 const {
   class: className,
   style = 'primary',
-  strings = ['Do', 'Things', 'Your', 'Way'],
+  strings = ['UI/UX Direction', 'Interactive Engineering', 'Motion Systems', 'Brand Craft'],
 } = Astro.props
 
-const binaries = strings.map((string: string) => {
-  return string
-    .split('')
-    .map((char: string) => char.charCodeAt(0).toString(2))
-    .join(' ')
-})
+const repeated = [...strings, ...strings, ...strings, ...strings]
 ---
 
-<a-separator class:list={['style--' + style, className]} data-intersect>
-  <span class="a__triangle"></span>
-
-  <span class="a__binaries">
+<div class:list={['editorial-ribbon', 'style--' + style, className]} aria-hidden="true">
+  <div class="ribbon-track">
     {
-      binaries.map((binary: string) => (
-        <>
-          <span class="a__code js-code">
-            {binary.split('').map((char: string) => (
-              <span
-                class:list={[
-                  'a__char',
-                  'a__char--' + (char === ' ' ? 'blank' : char),
-                  'js-char',
-                ]}
-              >
-                {char}
-              </span>
-            ))}
-          </span>
-          <span class="a__stripes" />
-        </>
+      repeated.map((label: string, idx: number) => (
+        <span class:list={['ribbon-item', { 'is-serif': idx % 2 === 1 }]}>
+          <span class="ribbon-text">{label}</span>
+          <span class="ribbon-diamond">◆</span>
+        </span>
       ))
     }
-  </span>
-
-  <span class="a__triangle"></span>
-</a-separator>
-
-<script>
-  import Emitter from '../utils/Emitter'
-
-  class ASeparator extends HTMLElement {
-    chars: NodeListOf<HTMLElement>
-    codes: NodeListOf<HTMLElement>
-
-    isPaused: boolean
-
-    /**
-     * Init
-     */
-    connectedCallback() {
-      // Elements
-      this.codes = this.querySelectorAll('.js-code')
-      this.chars = this.querySelectorAll('.js-char')
-
-      // Properties
-      this.isPaused = true
-
-      // Init
-      this.bindEvents()
-    }
-
-    /**
-     * Bind events
-     */
-    bindEvents() {
-      this.addEventListener('intersect', this.onIntersect.bind(this), {
-        passive: true,
-      })
-    }
-
-    /**
-     * Intersect handler
-     */
-    onIntersect(e: any) {
-      this.isPaused = !e.detail.isIntersecting
-
-      if (this.isPaused) {
-        Emitter.off('tick', this.tick, this)
-      } else {
-        Emitter.on('tick', this.tick, this)
-      }
-    }
-
-    /**
-     * Tick
-     */
-    tick() {
-      this.chars.forEach((char) => {
-        if (char.classList.contains('a__char--blank') || Math.random() > 0.1)
-          return
-
-        char.classList.remove('a__char--0')
-        char.classList.remove('a__char--1')
-        char.classList.add('a__char--' + (Math.random() > 0.5 ? '0' : '1'))
-      })
-    }
-  }
-
-  if (!customElements.get('a-separator')) {
-    customElements.define('a-separator', ASeparator)
-  }
-</script>
+  </div>
+</div>
 
 <style lang="scss">
-  a-separator {
-    @include flex(row, center, space-between);
-
+  .editorial-ribbon {
     position: relative;
-    overflow: hidden;
-    max-width: 100%;
-
-    padding: 0 1.25rem;
     width: 100%;
-    height: 2.35rem;
+    overflow: hidden;
+    padding: 0.85rem 0;
+    border-top: 1px solid var(--glass-hairline, rgba(18, 17, 15, 0.09));
+    border-bottom: 1px solid var(--glass-hairline, rgba(18, 17, 15, 0.09));
+    background: var(--glass-bg, rgba(255, 255, 255, 0.56));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: background-color 0.3s ease;
 
-    background: var(--glass-bg, rgba(255, 255, 255, 0.52));
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-top: 1px solid var(--glass-hairline, rgba(17, 17, 17, 0.08));
-    border-bottom: 1px solid var(--glass-hairline, rgba(17, 17, 17, 0.08));
-
-    font: 600 8.5px / 16px font-family(detail);
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-
-    @include mq(phone) {
-      padding: 0 1.25rem;
-    }
-
-    .a__triangle {
-      position: absolute;
-      top: 50%;
-
-      border-top: 2px solid transparent;
-      border-bottom: 2px solid transparent;
-      transform: translate3d(0, -40%, 0);
-
-      &:first-child {
-        left: 0.65rem;
-
-        border-left: 4px solid color(secondary);
+    &:hover {
+      .ribbon-track {
+        animation-play-state: paused;
       }
 
-      &:last-child {
-        right: 0.65rem;
-
-        border-right: 4px solid color(secondary);
+      .ribbon-text {
+        color: var(--ui-ink, #12110f);
       }
     }
+  }
 
-    .a__binaries {
-      @include flex(row, center, space-between);
+  .ribbon-track {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    width: max-content;
+    animation: ribbonGlide 34s linear infinite;
+    will-change: transform;
+  }
 
-      padding: 0 0.5rem;
-      overflow: hidden;
-      max-width: 100%;
-      width: 100%;
+  .ribbon-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding-right: 1.5rem;
+    font-family: font-family(detail);
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--ui-ink-dim, rgba(18, 17, 15, 0.72));
+
+    &.is-serif {
+      font-family: 'PP Editorial New', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.05rem;
     }
+  }
 
-    .a__code {
-      @include flex(row, flex-start, flex-start);
+  .ribbon-text {
+    transition: color 0.25s ease;
+  }
 
-      flex-grow: 0;
-      flex-shrink: 0;
+  .ribbon-diamond {
+    font-size: 0.52rem;
+    color: var(--ui-accent, #e03e2d);
+    opacity: 0.85;
+  }
 
-      @include mq(tablet-sm) {
-        &:nth-child(4n + 3) {
-          display: none;
-        }
-      }
-
-      @include mq(phone) {
-        &:nth-child(1n) {
-          display: flex;
-        }
-
-        &:nth-child(6n + 3),
-        &:nth-child(6n + 5) {
-          display: none;
-        }
-      }
+  @keyframes ribbonGlide {
+    from {
+      transform: translate3d(0, 0, 0);
     }
-
-    .a__char {
-      position: relative;
-
-      display: block;
-      overflow: hidden;
-
-      color: transparent;
-
-      &:before {
-        position: absolute;
-        top: 0;
-        left: 0;
-
-        width: 100%;
-        height: 2em;
-
-        color: color(secondary);
-        word-break: break-all;
-
-        will-change: translate;
-
-        content: '01';
-      }
-
-      &--1 {
-        &:before {
-          translate: 0 -100%;
-        }
-      }
-
-      &--blank {
-        &:before {
-          content: none;
-        }
-      }
-    }
-
-    .a__stripes {
-      margin: 0 8px;
-      height: 8px;
-
-      overflow: hidden;
-
-      text-shadow: 0 0 1px color(secondary);
-      line-height: 8px;
-
-      @include mq(tablet-sm) {
-        &:nth-child(4n + 4) {
-          display: none;
-        }
-      }
-
-      @include mq(phone) {
-        &:nth-child(1n) {
-          display: block;
-        }
-
-        &:nth-child(6n + 4),
-        &:nth-child(6n + 6) {
-          display: none;
-        }
-      }
-
-      &:before {
-        content: '/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////';
-        word-break: break-word;
-      }
-
-      &:last-child {
-        display: none;
-      }
-    }
-
-    &.style--secondary {
-      background: var(--glass-bg, rgba(255, 255, 255, 0.52));
-      color: var(--ui-ink-dim, rgba(17, 17, 17, 0.65));
-
-      .a__char:before {
-        color: var(--ui-ink-dim, rgba(17, 17, 17, 0.65));
-      }
-
-      .a__triangle {
-        &:first-child {
-          border-left-color: var(--ui-ink-dim, rgba(17, 17, 17, 0.65));
-        }
-
-        &:last-child {
-          border-right-color: var(--ui-ink-dim, rgba(17, 17, 17, 0.65));
-        }
-      }
-
-      .a__stripes {
-        text-shadow: 0 0 1px var(--ui-ink-dim, rgba(17, 17, 17, 0.65));
-      }
+    to {
+      transform: translate3d(-50%, 0, 0);
     }
   }
 </style>

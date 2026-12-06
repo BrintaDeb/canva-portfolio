@@ -324,7 +324,17 @@
         }
 
         this.img.onload = markReady
-        this.img.onerror = markReady
+        this.img.onerror = () => {
+          if (this.img && this.img.src.includes('_full')) {
+            const fallback = this.img.src.replace('_full', '_preview')
+            if (fallback !== this.img.src) {
+              this.img.onerror = markReady
+              this.img.src = fallback
+              return
+            }
+          }
+          markReady()
+        }
         this.img.src = data.src
         this.img.alt = data.caption || 'Project'
 

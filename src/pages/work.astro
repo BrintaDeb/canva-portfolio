@@ -9,14 +9,31 @@ import SpotlightNav from '../components/SpotlightNav.astro'
 import ResumeModal from '../components/ResumeModal.astro'
 import ScopeProposalModal from '../components/ScopeProposalModal.astro'
 import CustomCursor from '../components/CustomCursor.astro'
+import { WORKS } from '../data/portfolio'
 import '../styles/global.scss'
+
+const liveLaunches = WORKS.map((w, idx) => ({ ...w, playlistIndex: idx })).filter(
+  (w) => w.site && w.site.startsWith('http') && !w.site.includes('canva.com')
+)
+
+const craftTicker = [
+  'ASTRO',
+  'NEXT.JS',
+  'REACT',
+  'TYPESCRIPT',
+  'GSAP MOTION',
+  'THREE.JS',
+  'UI/UX SYSTEMS',
+  'TECHNICAL SEO',
+  `${WORKS.length} ARCHIVED WORKS`,
+]
 ---
 
 <html lang="en" class="theme-contrasted" data-theme="minimalglass">
   <head>
     <SeoHead
       title="Selected Work & Interactive Archive — Brinta Deb"
-      description="Explore 33 flagship web applications, motion reels, brand identities, and UI/UX case studies crafted by Brinta Deb inside an interactive studio shop."
+      description={`Explore ${WORKS.length} flagship web applications, motion reels, brand identities, and UI/UX case studies crafted by Brinta Deb inside an interactive studio shop.`}
       path="/work"
       pageType="work"
     />
@@ -30,7 +47,113 @@ import '../styles/global.scss'
     <main>
       <SWork isDedicatedPage={true} />
 
-      <!-- Reference Footer Email Strip (matches paulfey.me/work bottom band) -->
+      <!-- Interactive Vinyl Listening Deck & Live Archive Micro-Animation Studio Band -->
+      <section class="work-micro-studio" aria-label="Interactive vinyl studio deck and live launch index">
+        <div class="micro-studio-grid">
+          <!-- Left: Interactive Tactile Vinyl Turntable -->
+          <div class="turntable-card js-turntable is-spinning" role="button" tabindex="0" aria-pressed="true" aria-label="Toggle vinyl turntable rotation">
+            <div class="turntable-head">
+              <span class="turntable-tag">STUDIO LISTENING DECK</span>
+              <span class="turntable-rpm js-turntable-rpm">33⅓ RPM · SPINNING</span>
+            </div>
+
+            <div class="turntable-platter-wrap">
+              <!-- Animated Vinyl Disc -->
+              <div class="vinyl-disc">
+                <div class="vinyl-grooves"></div>
+                <div class="vinyl-sheen"></div>
+                <div class="vinyl-center-label">
+                  <span class="label-top">BRINTA</span>
+                  <span class="label-mid">VOL.{WORKS.length}</span>
+                  <span class="label-hole"></span>
+                </div>
+              </div>
+
+              <!-- Pivoting Tonearm -->
+              <div class="tonearm" aria-hidden="true">
+                <span class="tonearm-base"></span>
+                <span class="tonearm-rod"></span>
+                <span class="tonearm-head"></span>
+              </div>
+
+              <!-- Strobe Dots -->
+              <div class="strobe-dots" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <div class="turntable-foot">
+              <span class="turntable-now js-deck-now">Now Highlighted: NORTH 6</span>
+              <span class="turntable-hint">Click turntable to pause/spin</span>
+            </div>
+          </div>
+
+          <!-- Right: Kinetic Spectrum Visualizer & Live Launch Quick-Jump Rack -->
+          <div class="archive-console-card">
+            <div class="console-top">
+              <div>
+                <span class="console-kicker">LIVE PRODUCTION LAUNCHES · QUICK INSPECT</span>
+                <h2 class="console-title">
+                  Spin Any Build. <span class="console-title--accent">Inspect Live.</span>
+                </h2>
+              </div>
+
+              <!-- Live 16-bar Kinetic Spectrum -->
+              <div class="console-spectrum js-console-spectrum is-spinning" aria-hidden="true">
+                {Array.from({ length: 16 }).map((_, idx) => (
+                  <span style={`--i: ${idx};`}></span>
+                ))}
+              </div>
+            </div>
+
+            <div class="live-launches-grid">
+              {
+                liveLaunches.map((item) => {
+                  let domain = ''
+                  try {
+                    domain = new URL(item.site).hostname.replace(/^www\./, '')
+                  } catch {}
+                  return (
+                    <button
+                      type="button"
+                      class="launch-chip js-launch-chip"
+                      data-caption={item.caption}
+                      data-site={item.site}
+                      data-src={item.modalSrc || item.src}
+                      data-type={item.type}
+                      data-index={item.playlistIndex}
+                      data-domain={domain}
+                    >
+                      <span class="launch-chip__num">
+                        {String(item.playlistIndex + 1).padStart(2, '0')}
+                      </span>
+                      <span class="launch-chip__body">
+                        <strong class="launch-chip__name">{item.caption}</strong>
+                        <span class="launch-chip__domain">{domain}</span>
+                      </span>
+                      <span class="launch-chip__arrow" aria-hidden="true">↗</span>
+                    </button>
+                  )
+                })
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Seamless Kinetic Studio Craft Marquee -->
+        <div class="studio-craft-marquee" aria-hidden="true">
+          <div class="marquee-track">
+            {[...craftTicker, ...craftTicker, ...craftTicker].map((label) => (
+              <span class="marquee-item">
+                <span>{label}</span>
+                <span class="marquee-dot">◆</span>
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- Editorial Dark Footer Email Strip -->
       <footer class="work-page-footer">
         <a href="mailto:brintadeb15@gmail.com" class="work-email-cta">
           <span>brintadeb15@gmail.com</span>
@@ -54,17 +177,543 @@ import '../styles/global.scss'
 
     <script>
       import '../utils/ThemeManager.js'
+      import { initSectionChoreography } from '../utils/scrollEffects'
+      import { audioEngine } from '../utils/AudioEngine.js'
+
       document.documentElement.classList.add('is-loaded')
+      initSectionChoreography()
       setTimeout(() => {
         document.dispatchEvent(new CustomEvent('intro'))
       }, 60)
+
+      // Interactive Turntable & Live Launch Quick-Jump Studio Deck
+      const turntable = document.querySelector('.js-turntable') as HTMLElement | null
+      const rpmLabel = document.querySelector('.js-turntable-rpm')
+      const deckNow = document.querySelector('.js-deck-now')
+      const spectrum = document.querySelector('.js-console-spectrum')
+      const launchChips = document.querySelectorAll<HTMLButtonElement>('.js-launch-chip')
+
+      let spinning = true
+      const toggleSpin = () => {
+        spinning = !spinning
+        turntable?.classList.toggle('is-spinning', spinning)
+        turntable?.setAttribute('aria-pressed', String(spinning))
+        spectrum?.classList.toggle('is-spinning', spinning)
+        if (rpmLabel) {
+          rpmLabel.textContent = spinning ? '33⅓ RPM · SPINNING' : '00 RPM · PAUSED'
+        }
+        try {
+          audioEngine?.playTone?.(spinning ? 440 : 240, 0.07)
+        } catch {}
+      }
+
+      turntable?.addEventListener('click', toggleSpin)
+      turntable?.addEventListener('keydown', (e: KeyboardEvent) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault()
+          toggleSpin()
+        }
+      })
+
+      launchChips.forEach((chip) => {
+        chip.addEventListener('mouseenter', () => {
+          const name = chip.dataset.caption || ''
+          if (deckNow && name) deckNow.textContent = `Now Highlighted: ${name}`
+          spectrum?.classList.add('is-boosted')
+          try { audioEngine?.playHoverBlip?.() } catch {}
+        })
+
+        chip.addEventListener('mouseleave', () => {
+          spectrum?.classList.remove('is-boosted')
+        })
+
+        chip.addEventListener('click', () => {
+          const caption = chip.dataset.caption || ''
+          const site = chip.dataset.site || ''
+          const src = chip.dataset.src || ''
+          const type = chip.dataset.type || 'image'
+          const index = parseInt(chip.dataset.index || '0', 10)
+          window.dispatchEvent(
+            new CustomEvent('open-project-lightbox', {
+              detail: { caption, site, src, type, index },
+            })
+          )
+        })
+      })
     </script>
 
     <style lang="scss">
+      /* Interactive Vinyl Listening & Archive Band Filling Space Below Full Shop */
+      .work-micro-studio {
+        position: relative;
+        z-index: 3;
+        background:
+          radial-gradient(circle at 18% 20%, rgba(224, 62, 45, 0.14), transparent 45%),
+          radial-gradient(circle at 82% 80%, rgba(214, 147, 72, 0.12), transparent 50%),
+          #141311;
+        color: #f4f2ed;
+        padding: 3.5rem 2rem 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+
+        @include mq(phone) {
+          padding: 2.5rem 1rem 0;
+        }
+      }
+
+      .micro-studio-grid {
+        max-width: 1380px;
+        margin: 0 auto 3rem;
+        display: grid;
+        grid-template-columns: minmax(290px, 370px) 1fr;
+        gap: 1.5rem;
+        align-items: stretch;
+
+        @include mq(tablet) {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Tactile Vinyl Turntable Deck */
+      .turntable-card {
+        position: relative;
+        background: linear-gradient(155deg, #24201c, #151311);
+        border: 1px solid rgba(255, 245, 232, 0.14);
+        border-radius: 24px;
+        padding: 1.4rem 1.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 1.15rem;
+        cursor: pointer;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.08),
+          0 24px 48px rgba(0, 0, 0, 0.42);
+        transition: border-color 0.25s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+
+        &:hover {
+          border-color: rgba(255, 107, 87, 0.58);
+          transform: translateY(-3px);
+        }
+      }
+
+      .turntable-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        font-family: font-family(fraktion);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+      }
+
+      .turntable-tag {
+        color: rgba(244, 242, 237, 0.65);
+      }
+
+      .turntable-rpm {
+        color: #ff6b57;
+      }
+
+      .turntable-platter-wrap {
+        position: relative;
+        height: 214px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .vinyl-disc {
+        position: relative;
+        width: 188px;
+        height: 188px;
+        border-radius: 50%;
+        background:
+          radial-gradient(circle at center, #121110 26%, transparent 27%),
+          repeating-radial-gradient(
+            circle at center,
+            #191716 0px,
+            #191716 3px,
+            #262321 4px,
+            #151312 5px
+          );
+        box-shadow:
+          0 0 0 4px #2c2824,
+          0 0 0 6px rgba(255, 107, 87, 0.14),
+          0 18px 36px rgba(0, 0, 0, 0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: recordRotate 5.4s linear infinite;
+        animation-play-state: paused;
+        transition: box-shadow 0.4s ease;
+      }
+
+      .turntable-card.is-spinning .vinyl-disc {
+        animation-play-state: running;
+        box-shadow:
+          0 0 0 4px #2c2824,
+          0 0 24px rgba(224, 62, 45, 0.28),
+          0 18px 36px rgba(0, 0, 0, 0.72);
+      }
+
+      .vinyl-sheen {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background: conic-gradient(
+          from 35deg,
+          transparent 0deg,
+          rgba(255, 255, 255, 0.14) 24deg,
+          transparent 55deg,
+          transparent 180deg,
+          rgba(255, 255, 255, 0.11) 208deg,
+          transparent 240deg
+        );
+        pointer-events: none;
+      }
+
+      .vinyl-grooves {
+        position: absolute;
+        inset: 14px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        pointer-events: none;
+      }
+
+      .vinyl-center-label {
+        position: relative;
+        z-index: 2;
+        width: 66px;
+        height: 66px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 30% 30%, #ff6b57, #d63524);
+        border: 2px solid #141311;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        color: #fffcf5;
+        font-family: font-family(fraktion);
+        font-weight: 700;
+
+        .label-top { font-size: 7.5px; letter-spacing: 0.12em; }
+        .label-mid { font-size: 9px; letter-spacing: 0.06em; opacity: 0.9; }
+        .label-hole {
+          position: absolute;
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          background: #141311;
+          border: 1px solid rgba(255, 255, 255, 0.35);
+        }
+      }
+
+      @keyframes recordRotate {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .tonearm {
+        position: absolute;
+        right: 16px;
+        top: 18px;
+        width: 44px;
+        height: 138px;
+        transform-origin: 24px 18px;
+        transform: rotate(-16deg);
+        transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        pointer-events: none;
+
+        .tonearm-base {
+          position: absolute;
+          top: 6px;
+          right: 8px;
+          width: 24px;
+          height: 24px;
+          border-radius: 50%;
+          background: radial-gradient(circle at 35% 35%, #d6cfc5, #6c655d);
+          border: 2px solid #141311;
+          box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+        }
+
+        .tonearm-rod {
+          position: absolute;
+          top: 22px;
+          right: 18px;
+          width: 4px;
+          height: 98px;
+          background: linear-gradient(to bottom, #d6cfc5, #8f8880);
+          border-radius: 99px;
+        }
+
+        .tonearm-head {
+          position: absolute;
+          bottom: 8px;
+          right: 13px;
+          width: 14px;
+          height: 22px;
+          border-radius: 3px;
+          background: #e03e2d;
+          border: 1.5px solid #141311;
+          transform: rotate(18deg);
+        }
+      }
+
+      .turntable-card.is-spinning .tonearm {
+        transform: rotate(20deg);
+      }
+
+      .strobe-dots {
+        position: absolute;
+        left: 12px;
+        bottom: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+
+        span {
+          width: 5px;
+          height: 5px;
+          border-radius: 50%;
+          background: rgba(255, 255, 255, 0.2);
+
+          &:first-child {
+            background: #ff6b57;
+            box-shadow: 0 0 10px #ff6b57;
+            animation: strobeBlink 1.4s ease-in-out infinite;
+          }
+        }
+      }
+
+      @keyframes strobeBlink {
+        0%, 100% { opacity: 0.45; }
+        50% { opacity: 1; }
+      }
+
+      .turntable-foot {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        padding-top: 0.85rem;
+      }
+
+      .turntable-now {
+        font-family: font-family(detail);
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: #fffcf5;
+      }
+
+      .turntable-hint {
+        font-family: font-family(fraktion);
+        font-size: 10px;
+        color: rgba(244, 242, 237, 0.52);
+      }
+
+      /* Right Archive Console & Live Launches Grid */
+      .archive-console-card {
+        background: rgba(255, 252, 245, 0.03);
+        border: 1px solid rgba(255, 245, 232, 0.1);
+        border-radius: 22px;
+        padding: 1.5rem 1.65rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.35rem;
+      }
+
+      .console-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .console-kicker {
+        display: block;
+        font-family: font-family(fraktion);
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        color: #ff6b57;
+        margin-bottom: 0.35rem;
+      }
+
+      .console-title {
+        margin: 0;
+        font-family: font-family(detail);
+        font-weight: 800;
+        font-size: clamp(1.5rem, 2.7vw, 2.3rem);
+        letter-spacing: -0.03em;
+        line-height: 1.05;
+
+        &--accent {
+          font-family: 'PP Editorial New', Georgia, serif;
+          font-style: italic;
+          font-weight: 400;
+          color: #ff6b57;
+        }
+      }
+
+      .console-spectrum {
+        display: inline-flex;
+        align-items: flex-end;
+        gap: 4px;
+        height: 36px;
+        padding: 0.35rem 0.65rem;
+        border-radius: 12px;
+        background: rgba(0, 0, 0, 0.32);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+
+        span {
+          display: block;
+          width: 4px;
+          height: 26px;
+          border-radius: 99px;
+          background: linear-gradient(to top, #e03e2d, #ff9966);
+          transform-origin: bottom center;
+          transform: scaleY(0.2);
+          animation: spectrumWave 1.15s ease-in-out infinite alternate;
+          animation-delay: calc(var(--i) * -0.09s);
+          animation-play-state: paused;
+        }
+
+        &.is-spinning span {
+          animation-play-state: running;
+        }
+
+        &.is-boosted span {
+          animation-duration: 0.45s;
+        }
+      }
+
+      @keyframes spectrumWave {
+        0% { transform: scaleY(0.18); opacity: 0.55; }
+        50% { transform: scaleY(0.96); opacity: 1; }
+        100% { transform: scaleY(0.36); opacity: 0.72; }
+      }
+
+      .live-launches-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+        gap: 0.7rem;
+      }
+
+      .launch-chip {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem 0.9rem;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.035);
+        color: #f4f2ed;
+        text-align: left;
+        cursor: pointer;
+        transition:
+          transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+          background-color 0.22s ease,
+          border-color 0.22s ease;
+
+        &:hover {
+          transform: translateY(-3px);
+          background: rgba(224, 62, 45, 0.14);
+          border-color: rgba(255, 107, 87, 0.6);
+
+          .launch-chip__arrow {
+            transform: translate(2px, -2px);
+            color: #ff6b57;
+          }
+        }
+
+        &__num {
+          font-family: font-family(fraktion);
+          font-size: 10px;
+          font-weight: 700;
+          color: #ff6b57;
+          flex-shrink: 0;
+        }
+
+        &__body {
+          display: flex;
+          flex-direction: column;
+          min-width: 0;
+          flex: 1;
+          gap: 0.08rem;
+        }
+
+        &__name {
+          font-family: font-family(detail);
+          font-size: 0.88rem;
+          font-weight: 700;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+        &__domain {
+          font-family: font-family(fraktion);
+          font-size: 9.5px;
+          color: rgba(244, 242, 237, 0.56);
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+        &__arrow {
+          font-size: 0.9rem;
+          color: rgba(244, 242, 237, 0.5);
+          transition: transform 0.22s ease, color 0.22s ease;
+        }
+      }
+
+      /* Continuous Kinetic Marquee Ribbon */
+      .studio-craft-marquee {
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 0.95rem 0;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      .marquee-track {
+        display: flex;
+        width: max-content;
+        gap: 1.5rem;
+        animation: workCraftScroll 28s linear infinite;
+      }
+
+      .marquee-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 1.5rem;
+        font-family: font-family(fraktion);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: rgba(244, 242, 237, 0.72);
+        white-space: nowrap;
+      }
+
+      .marquee-dot {
+        color: #ff6b57;
+        font-size: 0.65rem;
+      }
+
+      @keyframes workCraftScroll {
+        from { transform: translateX(0); }
+        to { transform: translateX(-33.333%); }
+      }
+
       .work-page-footer {
         background: #141311;
         color: #f4f2ed;
-        padding: 4rem 1.5rem 5.5rem;
+        padding: 3.5rem 1.5rem 5rem;
         display: flex;
         flex-direction: column;
         align-items: center;

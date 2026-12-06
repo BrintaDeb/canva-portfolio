@@ -43,7 +43,9 @@ import '../styles/global.scss'
 
     <script>
       import '../utils/ThemeManager.js'
+      import { initSectionChoreography } from '../utils/scrollEffects'
       document.documentElement.classList.add('is-loaded')
+      initSectionChoreography()
       setTimeout(() => {
         document.dispatchEvent(new CustomEvent('intro'))
       }, 60)

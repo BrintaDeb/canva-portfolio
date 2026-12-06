@@ -2,16 +2,21 @@
 import { SERVICE_CATEGORIES as categories } from '../data/portfolio'
 ---
 
-<section id="services" class="s-services sketch-bg-canvas" data-intersect>
+<section id="services" class="s-services sketch-bg-canvas" data-intersect data-hover-section data-scroll-section>
   <div class="services-shell js-inner">
-    <div class="services-head">
+    <div class="services-section-bar" data-reveal>
+      <span class="section-index">04. Services &amp; Rates</span>
+      <span class="section-meta">Transparent Scopes · Fixed Sprints</span>
+    </div>
+
+    <div class="services-head" data-reveal data-reveal-delay="1">
       <h2 class="services-title">
         Crafted Scopes. <span class="services-title--accent">Clear Rates.</span>
       </h2>
     </div>
 
-    <!-- Minimal Glass Tab Switcher -->
-    <div class="s__tabs-bar" role="tablist">
+    <!-- Editorial Segmented Tab Switcher -->
+    <div class="s__tabs-bar" role="tablist" data-reveal data-reveal-delay="1">
       {
         categories.map((cat, idx) => (
           <button
@@ -27,7 +32,7 @@ import { SERVICE_CATEGORIES as categories } from '../data/portfolio'
     </div>
 
     <!-- Category Views -->
-    <div class="s__bento-container">
+    <div class="s__bento-container" data-reveal data-reveal-delay="2">
       {
         categories.map((cat, idx) => (
           <div
@@ -43,7 +48,7 @@ import { SERVICE_CATEGORIES as categories } from '../data/portfolio'
               </div>
             </div>
 
-            <div class="s__tiers-grid">
+            <div class="s__tiers-grid editorial-focus-grid">
               {cat.tiers.map((tier) => (
                 <div
                   class:list={['tier-card glass-3d js-glass-3d js-open-quote js-service-hover', { 'is-popular': tier.isPopular }]}
@@ -390,31 +395,33 @@ import { SERVICE_CATEGORIES as categories } from '../data/portfolio'
   .services-shell {
     position: relative;
     z-index: 3;
-    max-width: 1220px;
+    max-width: 1380px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: 1.75rem;
   }
 
-  .services-kicker {
-    display: inline-flex;
+  .services-section-bar {
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.36rem 0.85rem;
-    border-radius: 999px;
-    font-family: font-family(fraktion);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    margin-bottom: 0.75rem;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--glass-hairline, rgba(18, 17, 15, 0.1));
+    font-family: font-family(detail);
+    font-size: 0.88rem;
+  }
 
-    .kicker-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #ff5a45;
-    }
+  .section-index {
+    font-weight: 600;
+    color: var(--ui-ink-dim);
+  }
+
+  .section-meta {
+    color: var(--ui-ink-faint);
+    font-size: 0.84rem;
   }
 
   .services-title {
@@ -423,72 +430,69 @@ import { SERVICE_CATEGORIES as categories } from '../data/portfolio'
     font-weight: 800;
     font-size: clamp(2.1rem, 4.4vw, 3.6rem);
     letter-spacing: -0.04em;
+    text-wrap: balance;
 
     &--accent {
-      color: #ff5a45;
+      font-family: 'PP Editorial New', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--ui-accent, #e03e2d);
     }
   }
 
   .s__tabs-bar {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.65rem;
+    gap: 0.55rem;
   }
 
   .s__tab-cell {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.65rem 1.25rem;
+    min-height: 44px;
+    padding: 0.58rem 1.35rem;
     border-radius: 999px;
-    font-family: font-family(fraktion);
-    font-size: 11px;
+    font-family: font-family(detail);
+    font-size: 0.85rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
-    color: var(--ui-ink, #111111);
+    letter-spacing: 0.03em;
+    color: var(--ui-ink);
     cursor: pointer;
 
     &.is-active {
-      background: #111111;
-      color: #ffffff;
-      border-color: #111111;
+      background: var(--ui-ink, #12110f);
+      color: var(--ui-bg, #f6f4ef);
+      border-color: var(--ui-ink, #12110f);
+      box-shadow: 0 10px 22px -10px rgba(18, 17, 15, 0.35);
     }
   }
 
   .s__bento--service {
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 1.35rem;
   }
 
   .cat-intro-card {
     display: flex;
     align-items: center;
     gap: 1rem;
-    padding: 1.15rem 1.45rem;
-    border-radius: 20px;
-
-    .cat-intro-code {
-      font-family: font-family(fraktion);
-      font-weight: 700;
-      font-size: 12px;
-      color: #ff5a45;
-      padding: 0.45rem 0.65rem;
-      border-radius: 10px;
-      background: rgba(17, 17, 17, 0.06);
-    }
+    padding: 1.3rem 1.65rem;
+    border-radius: 18px;
 
     .cat-intro-title {
-      margin: 0 0 0.15rem;
+      margin: 0 0 0.22rem;
       font-family: font-family(detail);
       font-weight: 700;
       font-size: 1.35rem;
+      letter-spacing: -0.02em;
     }
 
     .cat-intro-sub {
       margin: 0;
       font-family: font-family(detail);
-      font-size: 0.94rem;
-      color: var(--ui-ink-dim, rgba(17, 17, 17, 0.72));
+      font-size: 0.95rem;
+      color: var(--ui-ink-dim);
     }
   }
 
@@ -503,15 +507,38 @@ import { SERVICE_CATEGORIES as categories } from '../data/portfolio'
   }
 
   .tier-card {
-    border-radius: 24px;
-    padding: 1.55rem;
+    position: relative;
+    border-radius: 22px;
+    padding: 1.75rem;
     display: flex;
     flex-direction: column;
-    gap: 1.15rem;
+    gap: 1.25rem;
     cursor: pointer;
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2.5px;
+      background: var(--ui-accent, #e03e2d);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.36s var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1));
+    }
+
+    &:hover::before,
+    &.is-popular::before {
+      transform: scaleX(1);
+    }
 
     &.is-popular {
-      border-color: rgba(255, 90, 69, 0.45);
+      border-color: rgba(var(--accent-rgb, 224, 62, 45), 0.42);
+      background:
+        radial-gradient(circle at 100% 0%, rgba(var(--accent-rgb, 224, 62, 45), 0.065), transparent 56%),
+        var(--glass-bg, rgba(255, 255, 255, 0.82));
     }
   }
 
@@ -519,25 +546,28 @@ import { SERVICE_CATEGORIES as categories } from '../data/portfolio'
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-bottom: 0.65rem;
-    border-bottom: 1px solid var(--glass-hairline, rgba(17, 17, 17, 0.08));
-    font-family: font-family(fraktion);
-    font-size: 11px;
+    padding-bottom: 0.72rem;
+    border-bottom: 1px solid var(--glass-hairline);
+    font-family: font-family(detail);
+    font-size: 0.9rem;
     font-weight: 700;
   }
 
   .s__tier-badge {
-    color: #ff5a45;
-    font-size: 9.5px;
-    letter-spacing: 0.1em;
+    color: var(--ui-accent, #e03e2d);
+    font-family: font-family(fraktion);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
   }
 
   .s__tier-price {
     font-family: font-family(detail);
     font-weight: 800;
-    font-size: 2.25rem;
+    font-size: 2.45rem;
     line-height: 1;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.035em;
+    font-variant-numeric: tabular-nums;
 
     .s__tier-period {
       font-size: 0.95rem;
@@ -553,24 +583,24 @@ import { SERVICE_CATEGORIES as categories } from '../data/portfolio'
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.52rem;
+    gap: 0.56rem;
     flex: 1;
 
     li {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.65rem;
       font-family: font-family(detail);
       font-size: 0.94rem;
       color: var(--ui-ink-dim, rgba(17, 17, 17, 0.78));
     }
 
     .spec-dot {
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
-      background: #111111;
-      opacity: 0.4;
+      background: var(--ui-accent, #e03e2d);
+      opacity: 0.72;
       flex-shrink: 0;
     }
   }
@@ -579,18 +609,29 @@ import { SERVICE_CATEGORIES as categories } from '../data/portfolio'
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0.75rem 1.15rem;
+    padding: 0.78rem 1.2rem;
     border-radius: 999px;
-    background: #111111;
-    color: #ffffff;
+    background: var(--ui-ink, #12110f);
+    color: var(--ui-bg, #f6f4ef);
     font-family: font-family(detail);
     font-size: 0.88rem;
     font-weight: 600;
-    transition: background 0.2s ease;
+    transition: background 0.22s ease, color 0.22s ease, transform 0.24s var(--ease-editorial);
+
+    span[aria-hidden='true'] {
+      display: inline-block;
+      transition: transform 0.24s var(--ease-editorial);
+    }
   }
 
   .tier-card:hover .s__tier-cta {
-    background: #ff5a45;
+    background: var(--ui-accent, #e03e2d);
+    color: #ffffff;
+    transform: translateY(-1px);
+
+    span[aria-hidden='true'] {
+      transform: translateX(4px);
+    }
   }
 
   /* Frosted 3D Glass Quote Modal */
@@ -608,20 +649,20 @@ import { SERVICE_CATEGORIES as categories } from '../data/portfolio'
     .modal-backdrop {
       position: absolute;
       inset: 0;
-      background: rgba(17, 17, 17, 0.45);
-      backdrop-filter: blur(8px);
+      background: rgba(12, 11, 10, 0.56);
+      backdrop-filter: blur(10px);
     }
 
     .modal-card {
       position: relative;
       z-index: 2;
       width: min(490px, 100%);
-      background: rgba(255, 255, 255, 0.9);
+      background: var(--glass-bg-strong, rgba(255, 255, 255, 0.94));
       backdrop-filter: blur(28px);
-      border: 1px solid rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--glass-border, rgba(18, 17, 15, 0.14));
       border-radius: 24px;
-      box-shadow: 0 30px 70px rgba(17, 17, 17, 0.25);
-      color: #111111;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.28);
+      color: var(--ui-ink, #12110f);
       overflow: hidden;
     }
 
@@ -630,14 +671,15 @@ import { SERVICE_CATEGORIES as categories } from '../data/portfolio'
       justify-content: space-between;
       align-items: center;
       padding: 1rem 1.35rem;
-      border-bottom: 1px solid rgba(17, 17, 17, 0.08);
+      border-bottom: 1px solid var(--glass-hairline, rgba(18, 17, 15, 0.1));
       font-family: font-family(fraktion);
       font-size: 11px;
       font-weight: 700;
     }
 
     .modal-close-btn {
-      background: rgba(17, 17, 17, 0.08);
+      background: var(--surface-muted, rgba(18, 17, 15, 0.08));
+      color: var(--ui-ink, #12110f);
       border: none;
       border-radius: 50%;
       width: 30px;
@@ -653,7 +695,7 @@ import { SERVICE_CATEGORIES as categories } from '../data/portfolio'
     }
 
     .modal-summary-box {
-      background: rgba(17, 17, 17, 0.04);
+      background: var(--surface-muted, rgba(18, 17, 15, 0.05));
       border-radius: 14px;
       padding: 0.85rem 1rem;
       display: flex;
@@ -683,9 +725,10 @@ import { SERVICE_CATEGORIES as categories } from '../data/portfolio'
 
         input, textarea {
           padding: 0.7rem 0.9rem;
-          border: 1px solid rgba(17, 17, 17, 0.14);
+          border: 1px solid var(--glass-hairline, rgba(18, 17, 15, 0.14));
           border-radius: 12px;
-          background: #ffffff;
+          background: var(--ui-bg, #f6f4ef);
+          color: var(--ui-ink, #12110f);
           font-family: font-family(detail);
           font-size: 0.94rem;
         }
@@ -703,17 +746,18 @@ import { SERVICE_CATEGORIES as categories } from '../data/portfolio'
       flex: 1 1 auto;
       padding: 0.75rem 1rem;
       border-radius: 999px;
-      border: 1px solid rgba(17, 17, 17, 0.14);
-      background: #ffffff;
+      border: 1px solid var(--glass-hairline, rgba(18, 17, 15, 0.14));
+      background: var(--ui-bg, #f6f4ef);
+      color: var(--ui-ink, #12110f);
       font-family: font-family(detail);
       font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
 
       &--primary {
-        background: #111111;
-        color: #ffffff;
-        border-color: #111111;
+        background: var(--ui-ink, #12110f);
+        color: var(--ui-bg, #f6f4ef);
+        border-color: var(--ui-ink, #12110f);
       }
     }
   }

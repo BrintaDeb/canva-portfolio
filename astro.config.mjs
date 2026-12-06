@@ -11,10 +11,22 @@ export default defineConfig({
   scopedStyleStrategy: 'class',
 
   server: {
-    host: true,
+    host: '0.0.0.0',
+    port: 3000,
   },
 
   vite: {
+    server: {
+      host: '0.0.0.0',
+      port: 3000,
+      allowedHosts: true,
+      hmr: process.env.DISABLE_HMR !== 'true',
+    },
+    preview: {
+      host: '0.0.0.0',
+      port: 3000,
+      allowedHosts: true,
+    },
     resolve: {
       alias: {
         '@/': `${path.resolve(__dirname, 'src')}/`

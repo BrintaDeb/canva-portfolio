@@ -1,88 +1,139 @@
 ---
-import AWaves from './AWaves.astro'
+import { HERO_MANTRAS, HERO_WORD_SLOTS } from '../utils/heroTypography'
 
-const wordTop = 'CREATIVE'
-const wordBottom = 'DEVELOPER'
+const initialMantra = HERO_MANTRAS[0]
+const rowOneSlots = HERO_WORD_SLOTS.slice(0, 3)
+const rowTwoSlots = HERO_WORD_SLOTS.slice(3, 6)
+
+const heroMetrics = [
+  { value: '5+ yrs', label: 'Independent craft & product engineering' },
+  { value: '37+', label: 'Websites, motion reels & brand systems' },
+  { value: '7 days', label: 'Focused flagship sprint turnaround' },
+  { value: 'Kolkata', label: 'Working with founders worldwide' },
+]
 ---
 
-<section id="hero" class="s-hero js-hero sketch-bg-canvas" data-intersect>
-  <!-- Fluid Ink Waves + Interactive Tech Node Mesh Canvas -->
-  <div class="hero-waves-wrap" aria-hidden="true">
-    <AWaves class="hero-waves" />
-  </div>
+<section
+  id="hero"
+  class="s-hero js-hero sketch-bg-canvas"
+  data-intersect
+  data-hover-section
+  data-scroll-section
+  data-type-mode="editorial"
+>
   <canvas class="hero-mesh-canvas js-hero-mesh" aria-hidden="true"></canvas>
 
-  <!-- Subtle Technical Corner Reticles -->
-  <div class="tech-corner tech-corner--tl" aria-hidden="true"></div>
-  <div class="tech-corner tech-corner--tr" aria-hidden="true"></div>
-  <div class="tech-corner tech-corner--bl" aria-hidden="true"></div>
-  <div class="tech-corner tech-corner--br" aria-hidden="true"></div>
-
   <div class="hero-stage">
-    <!-- Monumental Full-Width Interactive Typography -->
-    <div class="hero-typo-field">
-      <h1 class="s__title" aria-label="Creative Developer">
-        <span class="title-band title-band--top">
-          <span class="s__title__word js-word">
-            {
-              wordTop.split('').map((char, idx) => (
-                <span class="char js-char" data-idx={idx}>
-                  <span class="char-face">{char}</span>
-                  <span class="char-ghost" aria-hidden="true">{char}</span>
-                </span>
-              ))
-            }
-          </span>
+    <!-- Monumental Full-Width Interactive Kinetic Typography Sculpture -->
+    <div class="hero-typo-col">
+      <div class="hero-kicker js-hero-fade">
+        <span>Brinta Deb</span>
+        <span class="kicker-sep" aria-hidden="true">·</span>
+        <span>Creative Developer &amp; UI/UX Designer</span>
+        <span class="kicker-sep" aria-hidden="true">·</span>
+        <span>Kolkata, India</span>
+      </div>
+
+      <h1 class="s__title" aria-label="Design that Moves. Code that feels Alive.">
+        <span class="title-row title-row--one">
+          {
+            rowOneSlots.map((slot) => {
+              const initialWord = slot.options[initialMantra.indices[slot.id] ?? 0]
+              return (
+                <button
+                  type="button"
+                  class:list={['hero-word', `hero-word--${slot.role}`, 'js-hero-word']}
+                  data-slot-id={slot.id}
+                  data-option-idx={initialMantra.indices[slot.id] ?? 0}
+                  aria-label={`${initialWord} — click to morph word`}
+                  title="Click to morph word"
+                >
+                  <span class="word-chars js-word-chars">
+                    {initialWord.split('').map((ch) => (
+                      <span class="hero-glyph js-glyph">{ch === ' ' ? '\u00A0' : ch}</span>
+                    ))}
+                  </span>
+                  <span class="word-underline" aria-hidden="true"></span>
+                </button>
+              )
+            })
+          }
         </span>
 
-        <!-- Minimal Midline Geometric Divider (No Small Label Clutter) -->
-        <span class="typo-bridge js-hero-fade" aria-hidden="true">
-          <span class="bridge-line"></span>
-          <svg class="bridge-reticle js-reticle" width="28" height="28" viewBox="0 0 32 32" fill="none">
-            <circle cx="16" cy="16" r="12" stroke="#111111" stroke-width="1.5" stroke-dasharray="3 3" />
-            <path d="M16 2V30M2 16H30" stroke="#ff5a45" stroke-width="1.5" />
-            <circle cx="16" cy="16" r="3" fill="#ff5a45" />
-          </svg>
-          <span class="bridge-line"></span>
-        </span>
-
-        <span class="title-band title-band--bottom">
-          <span class="s__title__word s__title__word--tech js-word">
-            {
-              wordBottom.split('').map((char, idx) => (
-                <span class="char char--tech js-char" data-idx={idx + 10}>
-                  <span class="char-face">{char}</span>
-                  <span class="char-ghost" aria-hidden="true">{char}</span>
-                </span>
-              ))
-            }
-          </span>
+        <span class="title-row title-row--two">
+          {
+            rowTwoSlots.map((slot) => {
+              const initialWord = slot.options[initialMantra.indices[slot.id] ?? 0]
+              return (
+                <button
+                  type="button"
+                  class:list={['hero-word', `hero-word--${slot.role}`, 'js-hero-word']}
+                  data-slot-id={slot.id}
+                  data-option-idx={initialMantra.indices[slot.id] ?? 0}
+                  aria-label={`${initialWord} — click to morph word`}
+                  title="Click to morph word"
+                >
+                  <span class="word-chars js-word-chars">
+                    {initialWord.split('').map((ch) => (
+                      <span class="hero-glyph js-glyph">{ch === ' ' ? '\u00A0' : ch}</span>
+                    ))}
+                  </span>
+                  <span class="word-underline" aria-hidden="true"></span>
+                </button>
+              )
+            })
+          }
         </span>
       </h1>
+
+      <!-- Interactive Typography Controls (Clean Unboxed Editorial Strip) -->
+      <div class="hero-controls js-hero-fade">
+        <div class="control-group">
+          <button type="button" class="control-btn js-remix-mantra">
+            <span class="control-icon" aria-hidden="true">↻</span>
+            <span>Remix Statement</span>
+          </button>
+          <span class="control-divider" aria-hidden="true">/</span>
+          <button type="button" class="control-btn js-cycle-type-mode">
+            <span>Type Mode: <strong class="js-type-mode-label">Editorial Ink</strong></span>
+          </button>
+        </div>
+        <span class="control-hint">Click any headline word to morph · Hover to magnetize</span>
+      </div>
+
+      <!-- Balanced 2-Column Editorial Sub-Row: Statement + Focal Actions -->
+      <div class="hero-sub-row js-hero-fade">
+        <p class="hero-tagline js-hero-tagline">
+          {initialMantra.tagline}
+        </p>
+
+        <div class="hero-actions">
+          <a href="/work" class="hero-btn hero-btn--primary">
+            <span>Explore Selected Work</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a href="#work" class="hero-btn hero-btn--secondary js-menu-link">
+            <span>Scroll Showcase</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+          <a href="#contact" class="hero-btn hero-btn--ghost js-menu-link">
+            <span>Start a Project</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
     </div>
 
-    <!-- Bottom Frosted 3D Glass Action & Spec Dock -->
-    <div class="hero-dock js-hero-fade">
-      <p class="hero-tagline">
-        Engineering expressive websites, tactile design systems, and real-time motion interfaces.
-      </p>
-
-      <div class="hero-actions">
-        <a href="/work" class="glass-btn glass-btn--primary">
-          <span>Enter Work Shop</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-        <a href="#work" class="glass-btn glass-btn--frosted js-menu-link">
-          <span>Scroll Showcase</span>
-          <span aria-hidden="true">↓</span>
-        </a>
-        <a href="/about" class="glass-btn glass-btn--frosted">
-          <span>About Me</span>
-        </a>
-        <a href="#lab" class="glass-btn glass-btn--frosted js-menu-link">
-          <span>Book 1:1 Call</span>
-        </a>
-      </div>
+    <!-- Full-Width Editorial Metric Strip Below Hero -->
+    <div class="hero-metrics-strip js-hero-fade" aria-label="Studio highlights">
+      {
+        heroMetrics.map((item) => (
+          <div class="metric-cell">
+            <strong class="metric-val">{item.value}</strong>
+            <span class="metric-label">{item.label}</span>
+          </div>
+        ))
+      }
     </div>
   </div>
 </section>
@@ -91,18 +142,37 @@ const wordBottom = 'DEVELOPER'
   import gsap from 'gsap'
   import Emitter from '../utils/Emitter'
   import { audioEngine } from '../utils/AudioEngine.js'
-  import initGlass3DTilt from '../utils/Glass3DTilt.js'
+  import {
+    HERO_MANTRAS,
+    HERO_WORD_SLOTS,
+    computeGlyphMagnet,
+    cycleVisualMode,
+    cycleWordIndex,
+    type HeroVisualMode,
+  } from '../utils/heroTypography'
 
-  class TechHeroMatrix {
+  const MODE_LABELS: Record<HeroVisualMode, string> = {
+    editorial: 'Editorial Ink',
+    'kinetic-outline': 'Kinetic Outline',
+    'serif-contrast': 'Serif Contrast',
+  }
+
+  class EditorialKineticHero {
     el: HTMLElement | null
-    chars: NodeListOf<HTMLElement>
+    wordButtons: NodeListOf<HTMLButtonElement>
     fades: NodeListOf<HTMLElement>
-    reticle: HTMLElement | null
+    taglineEl: HTMLElement | null
+    remixBtn: HTMLButtonElement | null
+    modeBtn: HTMLButtonElement | null
+    modeLabelEl: HTMLElement | null
     canvas: HTMLCanvasElement | null
     ctx: CanvasRenderingContext2D | null = null
 
+    slotMap = new Map(HERO_WORD_SLOTS.map((s) => [s.id, s]))
+    mantraIndex = 0
+    visualMode: HeroVisualMode = 'editorial'
     mouse = { x: -1000, y: -1000, tx: -1000, ty: -1000 }
-    nodes: Array<{ bx: number; by: number; x: number; y: number }> = []
+    sparks: Array<{ x: number; y: number; r: number; maxR: number; alpha: number }> = []
     width = 0
     height = 0
     isPaused = true
@@ -111,23 +181,24 @@ const wordBottom = 'DEVELOPER'
       this.el = document.querySelector('.js-hero')
       if (!this.el) return
 
-      this.chars = this.el.querySelectorAll('.js-char')
+      this.wordButtons = this.el.querySelectorAll('.js-hero-word')
       this.fades = this.el.querySelectorAll('.js-hero-fade')
-      this.reticle = this.el.querySelector('.js-reticle')
+      this.taglineEl = this.el.querySelector('.js-hero-tagline')
+      this.remixBtn = this.el.querySelector('.js-remix-mantra')
+      this.modeBtn = this.el.querySelector('.js-cycle-type-mode')
+      this.modeLabelEl = this.el.querySelector('.js-type-mode-label')
       this.canvas = this.el.querySelector('.js-hero-mesh')
-
-      initGlass3DTilt('#hero .js-glass-3d', 4)
 
       if (this.canvas) {
         this.ctx = this.canvas.getContext('2d')
-        this.buildMesh()
-        window.addEventListener('resize', () => this.buildMesh(), { passive: true })
+        this.resizeCanvas()
+        window.addEventListener('resize', () => this.resizeCanvas(), { passive: true })
       }
 
       this.bindEvents()
     }
 
-    buildMesh() {
+    resizeCanvas() {
       if (!this.el || !this.canvas) return
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
       const rect = this.el.getBoundingClientRect()
@@ -136,14 +207,47 @@ const wordBottom = 'DEVELOPER'
       this.canvas.width = Math.round(this.width * dpr)
       this.canvas.height = Math.round(this.height * dpr)
       if (this.ctx) this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    }
 
-      this.nodes = []
-      const gap = window.innerWidth < 640 ? 96 : 112
-      for (let x = gap * 0.5; x < this.width; x += gap) {
-        for (let y = gap * 0.5; y < this.height; y += gap) {
-          this.nodes.push({ bx: x, by: y, x, y })
-        }
-      }
+    spawnRipple(clientX: number, clientY: number) {
+      if (!this.el) return
+      const rect = this.el.getBoundingClientRect()
+      this.sparks.push({
+        x: clientX - rect.left,
+        y: clientY - rect.top,
+        r: 8,
+        maxR: 135,
+        alpha: 0.52,
+      })
+    }
+
+    renderWordText(btn: HTMLButtonElement, nextWord: string, nextIdx: number) {
+      const container = btn.querySelector('.js-word-chars') as HTMLElement | null
+      if (!container) return
+
+      btn.dataset.optionIdx = String(nextIdx)
+      btn.setAttribute('aria-label', `${nextWord} — click to morph word`)
+
+      gsap.to(container, {
+        y: -18,
+        opacity: 0,
+        duration: 0.16,
+        ease: 'power2.in',
+        onComplete: () => {
+          container.innerHTML = ''
+          for (const ch of nextWord.split('')) {
+            const span = document.createElement('span')
+            span.className = 'hero-glyph js-glyph'
+            span.textContent = ch === ' ' ? '\u00A0' : ch
+            container.appendChild(span)
+          }
+          gsap.fromTo(
+            container,
+            { y: 20, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.36, ease: 'back.out(1.6)' }
+          )
+        },
+      })
     }
 
     bindEvents() {
@@ -155,52 +259,109 @@ const wordBottom = 'DEVELOPER'
         const rect = this.el.getBoundingClientRect()
         this.mouse.tx = cx - rect.left
         this.mouse.ty = cy - rect.top
-        if (this.reticle) {
-          const deg = ((this.mouse.tx / Math.max(this.width, 1)) - 0.5) * 180
-          this.reticle.style.transform = `rotate(${deg.toFixed(1)}deg)`
-        }
       }
 
-      this.el?.addEventListener('mousemove', (e: MouseEvent) => updatePointer(e.clientX, e.clientY), { passive: true })
       this.el?.addEventListener(
-        'touchmove',
-        (e: TouchEvent) => {
-          if (e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY)
-        },
+        'mousemove',
+        (e: MouseEvent) => updatePointer(e.clientX, e.clientY),
         { passive: true }
       )
       this.el?.addEventListener('mouseleave', () => {
         this.mouse.tx = -1000
         this.mouse.ty = -1000
-        this.chars.forEach((c) => {
-          c.style.transform = ''
-          c.classList.remove('is-lit')
+        this.el?.querySelectorAll<HTMLElement>('.js-glyph').forEach((g) => {
+          g.style.transform = ''
+          g.classList.remove('is-magnetized')
         })
       })
 
-      // Interactive tap/click ripple burst on individual glyphs (works smoothly on mobile & desktop!)
-      this.chars.forEach((char) => {
-        char.addEventListener('click', () => {
-          char.classList.add('is-pulse')
-          try { audioEngine.playTone(440 + Math.random() * 240, 0.08) } catch {}
-          setTimeout(() => char.classList.remove('is-pulse'), 450)
+      // Interactive click-to-morph on every headline word
+      this.wordButtons.forEach((btn) => {
+        btn.addEventListener('click', (e: MouseEvent) => {
+          const slotId = btn.dataset.slotId || ''
+          const slot = this.slotMap.get(slotId)
+          if (!slot) return
+
+          const curIdx = parseInt(btn.dataset.optionIdx || '0', 10)
+          const nextIdx = cycleWordIndex(curIdx, slot.options.length)
+          const nextWord = slot.options[nextIdx]
+
+          this.renderWordText(btn, nextWord, nextIdx)
+          const rect = btn.getBoundingClientRect()
+          this.spawnRipple(
+            e.clientX || rect.left + rect.width * 0.5,
+            e.clientY || rect.top + rect.height * 0.5
+          )
+          btn.classList.add('is-morphed')
+          setTimeout(() => btn.classList.remove('is-morphed'), 420)
+          try {
+            audioEngine.playTone(380 + nextIdx * 65, 0.08)
+          } catch {}
         })
+      })
+
+      // Remix Statement preset wave
+      this.remixBtn?.addEventListener('click', (e: MouseEvent) => {
+        this.mantraIndex = (this.mantraIndex + 1) % HERO_MANTRAS.length
+        const preset = HERO_MANTRAS[this.mantraIndex]
+
+        this.wordButtons.forEach((btn, i) => {
+          const slotId = btn.dataset.slotId || ''
+          const slot = this.slotMap.get(slotId)
+          if (!slot) return
+          const targetIdx = preset.indices[slotId] ?? 0
+          setTimeout(() => {
+            this.renderWordText(btn, slot.options[targetIdx], targetIdx)
+          }, i * 55)
+        })
+
+        if (this.taglineEl) {
+          gsap.to(this.taglineEl, {
+            opacity: 0,
+            y: 6,
+            duration: 0.18,
+            onComplete: () => {
+              if (this.taglineEl) this.taglineEl.textContent = preset.tagline
+              gsap.to(this.taglineEl, { opacity: 1, y: 0, duration: 0.34, ease: 'power2.out' })
+            },
+          })
+        }
+
+        this.spawnRipple(e.clientX || this.width * 0.35, e.clientY || this.height * 0.5)
+        try {
+          audioEngine.playThemeSwitch()
+        } catch {}
+      })
+
+      // Typography visual mode cycler
+      this.modeBtn?.addEventListener('click', () => {
+        this.visualMode = cycleVisualMode(this.visualMode)
+        this.el?.setAttribute('data-type-mode', this.visualMode)
+        if (this.modeLabelEl) {
+          this.modeLabelEl.textContent = MODE_LABELS[this.visualMode]
+        }
+        try {
+          audioEngine.playHoverBlip()
+        } catch {}
       })
     }
 
     onIntro() {
+      const glyphs = this.el?.querySelectorAll('.js-glyph')
       const tl = gsap.timeline()
-      tl.fromTo(
-        this.chars,
-        { y: (i) => (i % 2 === 0 ? 52 : -52), opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.78, stagger: 0.022, ease: 'power4.out' },
-        0.08
-      )
+      if (glyphs && glyphs.length) {
+        tl.fromTo(
+          glyphs,
+          { y: 38, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.72, stagger: 0.018, ease: 'power4.out' },
+          0.06
+        )
+      }
       tl.fromTo(
         this.fades,
-        { y: 16, opacity: 0 },
+        { y: 18, opacity: 0 },
         { y: 0, opacity: 1, duration: 0.68, stagger: 0.08, ease: 'power3.out' },
-        0.2
+        0.18
       )
     }
 
@@ -214,112 +375,80 @@ const wordBottom = 'DEVELOPER'
     }
 
     tick() {
-      if (this.isPaused) return
+      if (this.isPaused || !this.el) return
 
-      this.mouse.x += (this.mouse.tx - this.mouse.x) * 0.16
-      this.mouse.y += (this.mouse.ty - this.mouse.y) * 0.16
+      const dx = this.mouse.tx - this.mouse.x
+      const dy = this.mouse.ty - this.mouse.y
+      const pointerSettled = Math.abs(dx) < 0.25 && Math.abs(dy) < 0.25
 
-      // 1. Update magnetic glyph displacement + ghost layer parallax
-      let hit = false
-      const heroRect = this.el?.getBoundingClientRect()
-      if (heroRect && this.mouse.tx > -500) {
-        const pxAbs = heroRect.left + this.mouse.x
-        const pyAbs = heroRect.top + this.mouse.y
+      if (!pointerSettled) {
+        this.mouse.x += dx * 0.16
+        this.mouse.y += dy * 0.16
 
-        this.chars.forEach((char) => {
-          const rect = char.getBoundingClientRect()
-          const cx = rect.left + rect.width * 0.5
-          const cy = rect.top + rect.height * 0.5
-          const dx = pxAbs - cx
-          const dy = pyAbs - cy
-          const dist = Math.hypot(dx, dy)
+        if (this.mouse.tx > -500) {
+          const heroRect = this.el.getBoundingClientRect()
+          const pxAbs = heroRect.left + this.mouse.x
+          const pyAbs = heroRect.top + this.mouse.y
+          const glyphs = this.el.querySelectorAll<HTMLElement>('.js-glyph')
 
-          if (dist < 165) {
-            const p = 1 - dist / 165
-            const tx = (-dx * 0.09 * p).toFixed(1)
-            const ty = (-dy * 0.09 * p - p * 8).toFixed(1)
-            const tilt = (dx * 0.04 * p).toFixed(2)
-            char.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${(1 + p * 0.06).toFixed(3)}) rotate(${tilt}deg)`
-            char.classList.toggle('is-lit', dist < 95)
-            hit = true
-          } else if (char.style.transform) {
-            char.style.transform = ''
-            char.classList.remove('is-lit')
-          }
-        })
-      }
+          glyphs.forEach((glyph) => {
+            const rect = glyph.getBoundingClientRect()
+            const cx = rect.left + rect.width * 0.5
+            const cy = rect.top + rect.height * 0.5
+            const mag = computeGlyphMagnet(pxAbs, pyAbs, cx, cy, 155)
 
-      if (hit && Math.random() < 0.025) {
-        try { audioEngine.playKineticWhoosh() } catch {}
-      }
-
-      // 2. Render interactive tech node lattice & cursor vector links on canvas
-      if (this.ctx) {
-        const ctx = this.ctx
-        ctx.clearRect(0, 0, this.width, this.height)
-
-        for (let i = 0; i < this.nodes.length; i++) {
-          const n = this.nodes[i]
-          if (this.mouse.tx > -500) {
-            const dx = this.mouse.x - n.bx
-            const dy = this.mouse.y - n.by
-            const d = Math.hypot(dx, dy)
-            if (d < 160) {
-              const push = (1 - d / 160) * 14
-              n.x += (n.bx - (dx / (d || 1)) * push - n.x) * 0.18
-              n.y += (n.by - (dy / (d || 1)) * push - n.y) * 0.18
-
-              // Laser hairline vector to pointer
-              ctx.beginPath()
-              ctx.moveTo(n.x, n.y)
-              ctx.lineTo(this.mouse.x, this.mouse.y)
-              ctx.strokeStyle = `rgba(255, 90, 69, ${(1 - d / 160) * 0.34})`
-              ctx.lineWidth = 1
-              ctx.stroke()
-            } else {
-              n.x += (n.bx - n.x) * 0.12
-              n.y += (n.by - n.y) * 0.12
+            if (mag.intensity > 0) {
+              glyph.style.transform = `translate3d(${mag.tx}px, ${mag.ty}px, 0) scale(${mag.scale}) rotate(${mag.rotate}deg)`
+              glyph.classList.toggle('is-magnetized', mag.intensity > 0.42)
+            } else if (glyph.style.transform) {
+              glyph.style.transform = ''
+              glyph.classList.remove('is-magnetized')
             }
-          } else {
-            n.x += (n.bx - n.x) * 0.12
-            n.y += (n.by - n.y) * 0.12
-          }
+          })
+        }
+      }
 
-          ctx.fillStyle = 'rgba(17, 17, 17, 0.22)'
-          ctx.fillRect(n.x - 1.2, n.y - 1.2, 2.4, 2.4)
+      if (this.ctx && this.sparks.length > 0) {
+        this.ctx.clearRect(0, 0, this.width, this.height)
+        for (let i = this.sparks.length - 1; i >= 0; i--) {
+          const s = this.sparks[i]
+          s.r += (s.maxR - s.r) * 0.12
+          s.alpha *= 0.9
+          if (s.alpha < 0.015) {
+            this.sparks.splice(i, 1)
+            continue
+          }
+          this.ctx.beginPath()
+          this.ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2)
+          this.ctx.strokeStyle = `rgba(224, 62, 45, ${s.alpha.toFixed(3)})`
+          this.ctx.lineWidth = 1.25
+          this.ctx.stroke()
+        }
+        if (this.sparks.length === 0) {
+          this.ctx.clearRect(0, 0, this.width, this.height)
         }
       }
     }
   }
 
-  new TechHeroMatrix()
+  new EditorialKineticHero()
 </script>
 
 <style lang="scss">
   .s-hero {
     position: relative;
     z-index: 2;
-    min-height: 100dvh;
     min-height: 100svh;
     width: 100%;
     display: flex;
-    align-items: stretch;
-    padding: calc(5.2rem + env(safe-area-inset-top, 0px)) max(1.5rem, env(safe-area-inset-right, 1rem)) calc(5.2rem + env(safe-area-inset-bottom, 0px)) max(1.5rem, env(safe-area-inset-left, 1rem));
-    color: var(--ui-ink, #111111);
+    align-items: center;
+    padding: calc(5.75rem + env(safe-area-inset-top, 0px)) max(2rem, env(safe-area-inset-right, 1rem)) 6rem max(2rem, env(safe-area-inset-left, 1rem));
+    color: var(--ui-ink, #12110f);
     overflow: hidden;
 
     @include mq(phone) {
-      padding: calc(4.8rem + env(safe-area-inset-top, 0px)) 0.9rem calc(5.2rem + env(safe-area-inset-bottom, 0px));
-      min-height: 92dvh;
+      padding: calc(5.2rem + env(safe-area-inset-top, 0px)) 1rem 4.5rem;
     }
-  }
-
-  .hero-waves-wrap {
-    position: absolute;
-    inset: 0;
-    opacity: 0.05;
-    pointer-events: none;
-    z-index: 0;
   }
 
   .hero-mesh-canvas {
@@ -331,319 +460,433 @@ const wordBottom = 'DEVELOPER'
     z-index: 1;
   }
 
-  /* Tech Viewport Frame Brackets */
-  .tech-corner {
-    position: absolute;
-    width: 18px;
-    height: 18px;
-    border-color: rgba(17, 17, 17, 0.28);
-    border-style: solid;
-    pointer-events: none;
-    z-index: 2;
-
-    &--tl { top: 4.8rem; left: 1.1rem; border-width: 1.5px 0 0 1.5px; }
-    &--tr { top: 4.8rem; right: 1.1rem; border-width: 1.5px 1.5px 0 0; }
-    &--bl { bottom: 1rem; left: 1.1rem; border-width: 0 0 1.5px 1.5px; }
-    &--br { bottom: 1rem; right: 1.1rem; border-width: 0 1.5px 1.5px 0; }
-
-    @include mq(phone) {
-      display: none;
-    }
-  }
-
   .hero-stage {
     position: relative;
     z-index: 3;
     width: 100%;
-    max-width: 1460px;
+    max-width: 1380px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 1.25rem;
+    gap: 2.5rem;
   }
 
-  /* Top HUD Bar */
-  .hero-hud {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.65rem;
-  }
-
-  .hud-pill,
-  .hud-telemetry {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    padding: 0.42rem 0.9rem;
-    border-radius: 999px;
-    font-family: font-family(fraktion);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .hud-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #ff5a45;
-    box-shadow: 0 0 8px rgba(255, 90, 69, 0.65);
-  }
-
-  .tele-label {
-    color: #ff5a45;
-  }
-
-  .tele-sep,
-  .tele-city {
-    @include mq(phone) {
-      display: none;
-    }
-  }
-
-  /* Centerpiece Full-Screen Interactive Typography Field */
-  .hero-typo-field {
-    flex: 1;
+  .hero-typo-col {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center;
-    width: 100%;
-    padding: 0.75rem 0;
+    gap: 1.6rem;
   }
 
-  .typo-code-row {
-    width: 100%;
+  .hero-kicker {
     display: flex;
-    justify-content: space-between;
+    flex-wrap: wrap;
     align-items: center;
-    font-family: font-family(fraktion);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    color: var(--ui-ink-faint, rgba(17, 17, 17, 0.5));
-    margin-bottom: 0.85rem;
+    gap: 0.55rem;
+    font-family: font-family(detail);
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--ui-ink-dim, rgba(18, 17, 15, 0.72));
 
-    .code-mid {
-      @include mq(tablet-sm) {
-        display: none;
-      }
+    .kicker-sep {
+      color: var(--ui-accent, #e03e2d);
     }
   }
 
+  /* Monumental Interactive Editorial Headline */
   .s__title {
     margin: 0;
-    width: 100%;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: clamp(0.45rem, 1.4vw, 1rem);
+    gap: clamp(0.25rem, 1vw, 0.65rem);
+    text-wrap: balance;
     user-select: none;
   }
 
-  .title-band {
-    width: 100%;
+  .title-row {
     display: flex;
-    justify-content: center;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: clamp(0.85rem, 2.2vw, 1.85rem);
+    row-gap: 0.15rem;
   }
 
-  .s__title__word {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-family: font-family(detail);
-    font-weight: 800;
-    font-size: clamp(2.85rem, 13.8vw, 12.6rem);
-    line-height: 0.86;
-    letter-spacing: -0.05em;
-    color: var(--ui-ink, #111111);
-
-    @include mq(phone) {
-      font-size: clamp(2.25rem, 11.2vw, 3.6rem);
-      letter-spacing: -0.04em;
-    }
-
-    &--tech {
-      font-size: clamp(2.4rem, 11.9vw, 10.9rem);
-      color: #ff5a45;
-
-      @include mq(phone) {
-        font-size: clamp(1.95rem, 9.6vw, 3.1rem);
-      }
-    }
-  }
-
-  .char {
+  .hero-word {
     position: relative;
     display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    align-items: baseline;
+    padding: 0.04em 0.02em;
+    margin: 0;
+    border: none;
+    background: transparent;
+    color: var(--ui-ink, #12110f);
     cursor: pointer;
-    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    text-align: left;
+    line-height: 0.94;
+    font-size: clamp(3.1rem, 7.6vw, 7.1rem);
+    letter-spacing: -0.04em;
+    transition: color 0.22s ease;
+
+    &--sans {
+      font-family: font-family(detail);
+      font-weight: 800;
+    }
+
+    &--serif {
+      font-family: 'PP Editorial New', Georgia, serif;
+      font-weight: 200;
+      font-style: italic;
+      font-size: clamp(3.25rem, 8vw, 7.5rem);
+      letter-spacing: -0.02em;
+      color: var(--ui-ink, #12110f);
+    }
+
+    &--accent {
+      font-family: font-family(detail);
+      font-weight: 800;
+      color: var(--ui-accent, #e03e2d);
+    }
+
+    &--outline {
+      font-family: font-family(detail);
+      font-weight: 800;
+      color: var(--ui-bg, #f6f4ef);
+      -webkit-text-stroke: 2.6px var(--ui-ink, #12110f);
+      paint-order: stroke fill;
+      transition: color 0.25s ease, -webkit-text-stroke 0.25s ease;
+
+      &:hover,
+      &.is-morphed {
+        color: var(--ui-accent, #e03e2d);
+        -webkit-text-stroke: 0px transparent;
+      }
+    }
+
+    .word-chars {
+      display: inline-flex;
+      align-items: baseline;
+    }
+
+    .word-underline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0.02em;
+      height: 2.5px;
+      background: var(--ui-accent, #e03e2d);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.32s var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1));
+    }
+
+    &:hover .word-underline,
+    &:focus-visible .word-underline {
+      transform: scaleX(1);
+    }
+
+    &:hover {
+      color: var(--ui-accent, #e03e2d);
+    }
+
+    &--accent:hover {
+      color: var(--ui-ink, #12110f);
+    }
+  }
+
+  :global(.hero-glyph) {
+    display: inline-block;
+    transition:
+      transform 0.22s var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1)),
+      color 0.18s ease;
     will-change: transform;
 
-    .char-face {
-      position: relative;
-      z-index: 2;
-      transition: color 0.18s ease, -webkit-text-stroke 0.18s ease;
+    &.is-magnetized {
+      color: var(--ui-accent, #e03e2d);
     }
+  }
 
-    .char-ghost {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      color: transparent;
-      -webkit-text-stroke: 1.5px rgba(17, 17, 17, 0.18);
-      transform: translate3d(4px, 4px, 0);
-      opacity: 0;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      pointer-events: none;
-    }
+  /* Alternative Interactive Visual Typography Modes */
+  .s-hero[data-type-mode='kinetic-outline'] {
+    .hero-word--sans {
+      color: var(--ui-bg, #f6f4ef);
+      -webkit-text-stroke: 2.5px var(--ui-ink, #12110f);
+      paint-order: stroke fill;
 
-    &.is-lit,
-    &:hover {
-      .char-face {
-        color: #ff5a45;
-      }
-      .char-ghost {
-        opacity: 1;
-        transform: translate3d(7px, 7px, 0);
+      &:hover {
+        color: var(--ui-ink, #12110f);
+        -webkit-text-stroke: 0px transparent;
       }
     }
 
-    &.is-pulse {
-      animation: glyphPulse 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+    .hero-word--outline {
+      color: var(--ui-ink, #12110f);
+      -webkit-text-stroke: 0px transparent;
     }
   }
 
-  .char--tech {
-    &.is-lit,
-    &:hover {
-      .char-face {
-        color: #111111;
-      }
-      .char-ghost {
-        -webkit-text-stroke: 1.5px rgba(255, 90, 69, 0.35);
-      }
+  .s-hero[data-type-mode='serif-contrast'] {
+    .hero-word--sans,
+    .hero-word--accent,
+    .hero-word--outline {
+      font-family: 'PP Editorial New', Georgia, serif;
+      font-weight: 400;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-word--outline {
+      color: var(--ui-ink, #12110f);
+      -webkit-text-stroke: 0;
+      font-style: italic;
     }
   }
 
-  @keyframes glyphPulse {
-    0% { transform: scale(1); }
-    40% { transform: scale(1.16) rotate(-5deg); }
-    100% { transform: scale(1); }
-  }
-
-  /* Tech Spec Midline Bridge */
-  .typo-bridge {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.25rem 0;
-
-    @include mq(phone) {
-      gap: 0.35rem;
-
-      .bridge-line {
-        min-width: 8px;
-      }
-    }
-  }
-
-  .bridge-line {
-    flex: 1;
-    height: 1px;
-    background: rgba(17, 17, 17, 0.16);
-  }
-
-  .bridge-tag {
-    padding: 0.32rem 0.78rem;
-    border-radius: 999px;
-    font-family: font-family(fraktion);
-    font-size: 9.5px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    white-space: nowrap;
-
-    @include mq(phone) {
-      font-size: 8.5px;
-      padding: 0.26rem 0.55rem;
-    }
-  }
-
-  .bridge-reticle {
-    flex-shrink: 0;
-    transition: transform 0.15s ease-out;
-  }
-
-  /* Bottom Glass Action Dock */
-  .hero-dock {
+  /* Interactive Controls Strip */
+  .hero-controls {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
-    padding-top: 0.9rem;
-    border-top: 1px solid rgba(17, 17, 17, 0.1);
+    gap: 0.75rem 1.25rem;
+    padding: 0.85rem 0;
+    border-top: 1px solid var(--glass-hairline, rgba(18, 17, 15, 0.1));
+    border-bottom: 1px solid var(--glass-hairline, rgba(18, 17, 15, 0.1));
+  }
+
+  .control-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .control-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0;
+    border: none;
+    background: transparent;
+    color: var(--ui-ink, #12110f);
+    font-family: font-family(detail);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s ease;
+
+    .control-icon {
+      display: inline-block;
+      color: var(--ui-accent, #e03e2d);
+      transition: transform 0.35s var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1));
+    }
+
+    &:hover {
+      color: var(--ui-accent, #e03e2d);
+
+      .control-icon {
+        transform: rotate(180deg);
+      }
+    }
+
+    strong {
+      color: var(--ui-accent, #e03e2d);
+      font-weight: 600;
+    }
+  }
+
+  .control-divider {
+    color: var(--ui-ink-faint);
+    font-size: 0.82rem;
+  }
+
+  .control-hint {
+    font-family: font-family(detail);
+    font-size: 0.82rem;
+    color: var(--ui-ink-faint, rgba(18, 17, 15, 0.52));
+  }
+
+  /* Sub-row pairing statement + focal actions */
+  .hero-sub-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem 2.5rem;
+    padding-top: 0.2rem;
   }
 
   .hero-tagline {
     margin: 0;
-    max-width: 44ch;
+    max-width: 50ch;
     font-family: font-family(detail);
-    font-size: clamp(0.92rem, 1.15vw, 1.04rem);
-    line-height: 1.5;
-    color: var(--ui-ink-dim, rgba(17, 17, 17, 0.74));
+    font-size: clamp(1rem, 1.2vw, 1.12rem);
+    line-height: 1.65;
+    color: var(--ui-ink-dim, rgba(18, 17, 15, 0.72));
   }
 
+  /* Clear Focal Hierarchy Actions */
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.65rem;
+    align-items: center;
+    gap: 0.85rem;
   }
 
-  .glass-btn {
+  .hero-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    min-height: 44px;
-    padding: 0.78rem 1.35rem;
+    gap: 0.55rem;
+    min-height: 48px;
+    padding: 0.78rem 1.6rem;
     border-radius: 999px;
     text-decoration: none;
     font-family: font-family(detail);
-    font-size: 0.88rem;
+    font-size: 0.9rem;
     font-weight: 600;
-    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), background 0.22s ease;
+    white-space: nowrap;
+    transition:
+      transform 0.26s var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1)),
+      background-color 0.22s ease,
+      color 0.22s ease,
+      border-color 0.22s ease,
+      box-shadow 0.26s ease;
+
+    span[aria-hidden='true'] {
+      display: inline-block;
+      transition: transform 0.26s var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1));
+    }
 
     &--primary {
-      background: #111111;
-      color: #ffffff;
-      box-shadow: 0 12px 26px rgba(17, 17, 17, 0.18);
+      background: var(--ui-ink, #12110f);
+      color: var(--ui-bg, #f6f4ef);
+      box-shadow: 0 10px 24px -10px rgba(18, 17, 15, 0.38);
 
       &:hover {
-        background: #ff5a45;
+        background: var(--ui-accent, #e03e2d);
+        color: #ffffff;
         transform: translateY(-2px);
+        box-shadow: 0 14px 28px -10px rgba(var(--accent-rgb, 224, 62, 45), 0.45);
+
+        span[aria-hidden='true'] {
+          transform: translate(2px, -2px);
+        }
       }
     }
 
-    &--frosted {
-      background: var(--glass-bg, rgba(255, 255, 255, 0.6));
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.9));
-      color: var(--ui-ink, #111111);
+    &--secondary {
+      background: var(--glass-bg, rgba(255, 255, 255, 0.82));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--hairline-strong, rgba(18, 17, 15, 0.18));
+      color: var(--ui-ink, #12110f);
 
       &:hover {
-        background: rgba(255, 255, 255, 0.9);
+        border-color: var(--ui-ink, #12110f);
         transform: translateY(-2px);
+        box-shadow: 0 10px 22px -12px rgba(18, 17, 15, 0.22);
+
+        span[aria-hidden='true'] {
+          transform: translateY(2px);
+        }
       }
     }
+
+    &--ghost {
+      padding: 0.78rem 0.65rem;
+      color: var(--ui-ink-dim, rgba(18, 17, 15, 0.78));
+
+      &:hover {
+        color: var(--ui-accent, #e03e2d);
+
+        span[aria-hidden='true'] {
+          transform: translateX(4px);
+        }
+      }
+    }
+  }
+
+  /* Full-Width Editorial Metric Strip Below Hero */
+  .hero-metrics-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--glass-hairline, rgba(18, 17, 15, 0.1));
+    border-bottom: 1px solid var(--glass-hairline, rgba(18, 17, 15, 0.1));
+
+    @include mq(tablet) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include mq(phone) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .metric-cell {
+    position: relative;
+    padding: 1.45rem 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+    border-right: 1px solid var(--glass-hairline, rgba(18, 17, 15, 0.08));
+    transition: background-color 0.28s ease;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--ui-accent, #e03e2d);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.36s var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1));
+    }
+
+    &:first-child {
+      padding-left: 0;
+    }
+
+    &:last-child {
+      border-right: none;
+    }
+
+    &:hover {
+      background-color: var(--surface-muted, rgba(18, 17, 15, 0.03));
+
+      &::before {
+        transform: scaleX(1);
+      }
+
+      .metric-val {
+        color: var(--ui-accent, #e03e2d);
+        transform: translateX(3px);
+      }
+    }
+
+    @include mq(tablet) {
+      border-right: none;
+      border-bottom: 1px solid var(--glass-hairline, rgba(18, 17, 15, 0.08));
+      padding: 1rem 0.5rem;
+
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+  }
+
+  .metric-val {
+    font-family: font-family(detail);
+    font-size: clamp(1.4rem, 2.25vw, 1.9rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    transition: color 0.22s ease, transform 0.26s var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1));
+  }
+
+  .metric-label {
+    font-family: font-family(detail);
+    font-size: 0.84rem;
+    color: var(--ui-ink-dim, rgba(18, 17, 15, 0.68));
   }
 </style>

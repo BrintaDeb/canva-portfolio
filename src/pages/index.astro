@@ -7,7 +7,6 @@ import SHero from '../components/SHero.astro'
 import SAbout from '../components/SAbout.astro'
 import SWork from '../components/SWork.astro'
 import SSteps from '../components/SSteps.astro'
-import SLab from '../components/SLab.astro'
 import SServices from '../components/SServices.astro'
 import SCTA from '../components/SCTA.astro'
 import ASeparator from '../components/ASeparator.astro'
@@ -26,7 +25,7 @@ import '../styles/global.scss'
   <head>
     <SeoHead
       title="Brinta Deb — Creative Developer & UI/UX Portfolio"
-      description="Brinta Deb is a Creative Developer, UI/UX Specialist, and Fullstack Product Builder based in Kolkata, India. Explore interactive web flagships, motion reels, 7-day sprint pricing, and direct consultation booking."
+      description="Brinta Deb is a Creative Developer, UI/UX Specialist, and Fullstack Product Builder based in Kolkata, India. Explore interactive web flagships, motion reels, and 7-day sprint builds."
       path="/"
       pageType="home"
       preloadLoadingLogo={true}
@@ -51,10 +50,6 @@ import '../styles/global.scss'
         <ASeparator style="secondary" strings={['Process', '4 Steps', '7 Days']} />
 
         <SSteps />
-
-        <ASeparator style="secondary" strings={['Book a Call', 'Direct', '1-on-1']} />
-
-        <SLab />
 
         <ASeparator style="secondary" strings={['Services', 'Pricing', 'Scope']} />
 
@@ -128,6 +123,7 @@ import '../styles/global.scss'
     gsap.registerPlugin(ScrollTrigger)
 
     import { themeManager } from '../utils/ThemeManager.js'
+    import { initSectionChoreography } from '../utils/scrollEffects'
 
     declare global {
       interface Window {
@@ -186,6 +182,7 @@ import '../styles/global.scss'
        */
       init() {
         this.initLenis()
+        initSectionChoreography()
 
         Ticker.init()
 
@@ -518,13 +515,8 @@ import '../styles/global.scss'
   <style lang="scss">
     body {
       position: relative;
-
-      padding: 1rem;
+      padding: 0;
       min-height: 100vh;
-
-      @include mq(phone) {
-        padding: 0.5rem;
-      }
     }
 
     .site-contrast-mask {
@@ -733,28 +725,11 @@ import '../styles/global.scss'
     .site-wrapper {
       position: relative;
       z-index: 2;
-
       background: transparent;
-      clip-path: inset(0 -1rem);
-
-      @include mq(phone) {
-        clip-path: inset(0 -0.5rem);
-      }
     }
 
     .site-mount {
-      position: absolute;
-      top: 0;
-      left: 0;
-      z-index: 1;
-
-      width: 100%;
-      height: 100%;
-
-      border: 1rem solid color(secondary);
-      opacity: 0;
-      will-change: border-width;
-      pointer-events: none;
+      display: none;
     }
   </style>
 </html>

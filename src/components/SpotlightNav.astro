@@ -14,7 +14,7 @@ const playlistJson = JSON.stringify(
 
 <nav id="spotlightDock" class="spotlight-dock" aria-label="Featured Projects" data-playlist={playlistJson}>
   <div class="dock-container">
-    <span class="dock-live-dot" aria-hidden="true"></span>
+    <span class="dock-label" aria-hidden="true">Selected</span>
     <div class="dock-items">
       {
         SPOTLIGHT_WORKS.map((item) => (
@@ -131,14 +131,12 @@ const playlistJson = JSON.stringify(
     align-items: center;
     gap: 0.35rem;
     padding: 0.38rem 0.55rem 0.38rem 0.8rem;
-    background: rgba(255, 253, 250, 0.84);
+    background: var(--glass-bg-strong, rgba(255, 253, 250, 0.9));
     backdrop-filter: blur(22px) saturate(135%);
     -webkit-backdrop-filter: blur(22px) saturate(135%);
-    border: 1px solid rgba(17, 17, 17, 0.14);
+    border: 1px solid var(--glass-border, rgba(18, 17, 15, 0.14));
     border-radius: 999px;
-    box-shadow:
-      0 14px 36px rgba(17, 17, 17, 0.12),
-      0 1px 0 rgba(255, 255, 255, 0.85) inset;
+    box-shadow: var(--glass-shadow, 0 14px 36px rgba(17, 17, 17, 0.12));
     max-width: 100%;
     overflow-x: auto;
     scrollbar-width: none;
@@ -148,20 +146,23 @@ const playlistJson = JSON.stringify(
     }
   }
 
+  :global(html[data-theme='obsidian']) .dock-container,
   :global(html.contrast-mode) .dock-container {
-    background: rgba(20, 18, 16, 0.86);
+    background: rgba(20, 18, 16, 0.9);
     border-color: rgba(244, 242, 237, 0.18);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.52);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.56);
   }
 
-  .dock-live-dot {
-    width: 6px;
-    height: 6px;
-    background: #ff5a45;
-    border-radius: 50%;
+  .dock-label {
+    font-family: font-family(detail);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ui-accent, #e03e2d);
+    padding-right: 0.45rem;
+    margin-right: 0.15rem;
+    border-right: 1px solid var(--glass-hairline, rgba(18, 17, 15, 0.12));
     flex-shrink: 0;
-    margin-right: 0.25rem;
-    box-shadow: 0 0 0 3px rgba(255, 90, 69, 0.18);
   }
 
   .dock-items {
@@ -177,7 +178,7 @@ const playlistJson = JSON.stringify(
     background: transparent;
     border: 1px solid transparent;
     border-radius: 999px;
-    color: color(secondary);
+    color: var(--ui-ink, #12110f);
     cursor: pointer;
     transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     white-space: nowrap;
@@ -185,18 +186,19 @@ const playlistJson = JSON.stringify(
     &-name {
       font: 600 11px / 1 font-family(detail);
       letter-spacing: 0.02em;
-      opacity: 0.78;
+      opacity: 0.82;
     }
 
     &:hover {
-      background: rgba(17, 17, 17, 0.08);
-      border-color: rgba(17, 17, 17, 0.14);
+      background: var(--surface-muted, rgba(17, 17, 17, 0.08));
+      border-color: var(--glass-hairline, rgba(17, 17, 17, 0.14));
 
       .dock-item-name {
         opacity: 1;
       }
     }
 
+    :global(html[data-theme='obsidian']) &,
     :global(html.contrast-mode) & {
       color: #f4f2ed;
 

@@ -1,4 +1,5 @@
 ---
+import brintaPortrait from '../assets/images/brinta_real_portrait_1796517977621.jpg'
 import {
   STACK_ROW_ONE as stackRowOne,
   STACK_ROW_TWO as stackRowTwo,
@@ -7,58 +8,56 @@ import {
 const { isDedicatedPage = false } = Astro.props
 ---
 
-<section id="about" class:list={['s-about sketch-bg-canvas', { 'is-dedicated-about': isDedicatedPage }]} data-intersect>
+<section
+  id="about"
+  class:list={['s-about sketch-bg-canvas', { 'is-dedicated-about': isDedicatedPage }]}
+  data-intersect
+  data-hover-section
+  data-scroll-section
+>
   <div class="about-shell js-inner">
-    {!isDedicatedPage && (
-      <div class="about-top-bar">
-        <a href="/about" class="about-page-link glass-3d">
-          <span>Full About Page</span>
+    <div class="about-section-head" data-reveal>
+      <span class="section-index">01. About Brinta</span>
+      {!isDedicatedPage && (
+        <a href="/about" class="about-page-link">
+          <span>Full Profile</span>
           <span aria-hidden="true">↗</span>
         </a>
-      </div>
-    )}
+      )}
+    </div>
 
-    <!-- Main 2-Column Minimalist 3D Glass & Animated Likeness Character Spread -->
+    <!-- Main 2-Column Editorial Spread with Single Real-Life Portrait -->
     <div class="about-spread">
-      <div class="about-char-card glass-3d js-glass-3d js-award" data-pose="chill">
+      <div
+        class="about-char-card glass-3d js-glass-3d"
+        data-reveal
+        data-parallax="0.16"
+      >
         <div class="char-viewport">
-          <!-- Crisp monochrome inked craft icons framing the character -->
-          <svg class="char-spot-doodle char-spot-doodle--globe" width="52" height="52" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <circle cx="32" cy="32" r="24" stroke="#16120e" stroke-opacity="0.22" stroke-width="1.8" />
-            <ellipse cx="32" cy="32" rx="12" ry="24" stroke="#16120e" stroke-opacity="0.22" stroke-width="1.8" />
-            <line x1="8" y1="32" x2="56" y2="32" stroke="#16120e" stroke-opacity="0.22" stroke-width="1.8" />
-          </svg>
-
-          <svg class="char-spot-doodle char-spot-doodle--pen" width="48" height="48" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <path d="M46 12L52 18L22 48L12 50L14 40L46 12Z" stroke="#16120e" stroke-opacity="0.24" stroke-width="1.8" stroke-linejoin="round" />
-            <circle cx="48" cy="16" r="3" fill="#ff5a45" fill-opacity="0.35" />
-          </svg>
-
           <img
-            src="/images/chars/char-boy-center.png"
-            alt="Brinta Deb — realistic inked character likeness with glasses and black striped track jacket"
-            class="about-char-img js-about-char"
-            width="420"
-            height="540"
-            loading="lazy"
+            src={brintaPortrait.src}
+            alt="Brinta Deb — Creative Developer & UI/UX Designer in natural daylight studio"
+            class="about-char-img"
+            width="600"
+            height="800"
+            loading="eager"
+            referrerpolicy="no-referrer"
           />
+          <div class="photo-light-sheen" aria-hidden="true"></div>
         </div>
 
         <div class="char-stage-foot">
           <div>
             <strong>Brinta Deb</strong>
-            <small>Creative Dev &amp; UI/UX</small>
+            <small>Creative Dev · UI/UX · Kolkata</small>
           </div>
-          <div class="about-pose-pills" role="group" aria-label="About character stance">
-            <button type="button" class="about-pose-btn is-active js-about-pose" data-pose="chill">Chill</button>
-            <button type="button" class="about-pose-btn js-about-pose" data-pose="poised">Poised</button>
-          </div>
+          <span class="portrait-year">EST. 2021</span>
         </div>
       </div>
 
-      <!-- Editorial Bio & Experience 3D Glass Cards -->
+      <!-- Editorial Bio & Experience Cards -->
       <div class="about-content-col">
-        <div class="manifesto-glass glass-3d js-glass-3d js-award">
+        <div class="manifesto-glass glass-3d js-glass-3d" data-reveal data-reveal-delay="1">
           {isDedicatedPage ? (
             <h1 class="manifesto-title">
               Being in a Black &amp; White World,{' '}
@@ -88,50 +87,34 @@ const { isDedicatedPage = false } = Astro.props
           </div>
         </div>
 
-        <!-- 3 Minimalist Glass Experience Cards with Subtle Ink SVG Spot Icons -->
-        <div class="exp-glass-grid">
-          <article class="exp-glass-card glass-3d js-glass-3d js-award">
-            <div class="exp-head-row">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="12" rx="2" />
-                <line x1="2" y1="20" x2="22" y2="20" />
-              </svg>
-            </div>
-            <strong class="exp-val">5+ YRS EXP.</strong>
-            <span class="exp-sub">Freelancing Since 2021</span>
-            <small>Web &bull; UI/UX &bull; Video</small>
+        <!-- 3 Experience Cards with Sibling Hover Focus Choreography -->
+        <div class="exp-glass-grid editorial-focus-grid" data-reveal data-reveal-delay="2">
+          <article class="exp-glass-card glass-3d js-glass-3d">
+            <span class="exp-period">2021 — Present</span>
+            <strong class="exp-val">5+ Years</strong>
+            <span class="exp-sub">Independent Practice</span>
+            <small>Web · UI/UX · Motion</small>
           </article>
 
-          <article class="exp-glass-card glass-3d js-glass-3d js-award">
-            <div class="exp-head-row">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <polygon points="5 3 19 12 5 21 5 3" />
-              </svg>
-            </div>
+          <article class="exp-glass-card glass-3d js-glass-3d">
+            <span class="exp-period">2024</span>
             <strong class="exp-val">Minerva Infotech</strong>
-            <span class="exp-sub">Creative Dev &amp; Video</span>
-            <small>2024</small>
+            <span class="exp-sub">Sr. UI/UX &amp; Creative Dev</span>
+            <small>Interfaces · Video Craft</small>
           </article>
 
-          <article class="exp-glass-card glass-3d js-glass-3d js-award">
-            <div class="exp-head-row">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <rect x="3" y="3" width="7" height="7" />
-                <rect x="14" y="3" width="7" height="7" />
-                <rect x="3" y="14" width="7" height="7" />
-                <rect x="14" y="14" width="7" height="7" />
-              </svg>
-            </div>
+          <article class="exp-glass-card glass-3d js-glass-3d">
+            <span class="exp-period">2024 — 2026</span>
             <strong class="exp-val">AJIO</strong>
-            <span class="exp-sub">@Netscribes India</span>
-            <small>2024 &mdash; 2026</small>
+            <span class="exp-sub">Netscribes India</span>
+            <small>E-Commerce Experience</small>
           </article>
         </div>
       </div>
     </div>
 
-    <!-- Minimal Glass Toolkit Marquee -->
-    <div class="skills-glass-strip glass-3d js-award">
+    <!-- Clean Unboxed Toolkit Marquee Strip -->
+    <div class="skills-glass-strip glass-3d" data-reveal data-reveal-delay="3">
       <div class="strip-tracks">
         <div class="marquee-row">
           <div class="marquee-track">
@@ -150,165 +133,85 @@ const { isDedicatedPage = false } = Astro.props
       </div>
     </div>
   </div>
-
-  <canvas class="s__canvas js-canvas" aria-hidden="true"></canvas>
 </section>
 
 <script>
-  import SmileyBurst from '../utils/SmileyBurst.js'
   import initGlass3DTilt from '../utils/Glass3DTilt.js'
-  import { audioEngine } from '../utils/AudioEngine.js'
 
-  class AboutGlassSection {
-    el: HTMLElement | null
-    charCard: HTMLElement | null
-    charImg: HTMLElement | null
-    smileyBurst: SmileyBurst | null = null
-
-    constructor() {
-      this.el = document.getElementById('about')
-      if (!this.el) return
-
-      this.charCard = this.el.querySelector('.about-char-card')
-      this.charImg = this.el.querySelector('.js-about-char')
-      initGlass3DTilt('#about .js-glass-3d', 5)
-
-      const canvas = this.el.querySelector('.js-canvas') as HTMLCanvasElement | null
-      if (canvas) {
-        this.smileyBurst = new SmileyBurst(this.el, canvas, '.js-award', {
-          countRange: [5, 9],
-          throttleMs: 95,
-        })
-        this.smileyBurst.setSize()
-      }
-
-      this.el.querySelectorAll('.js-about-pose').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const pose = btn.getAttribute('data-pose') || 'chill'
-          this.charCard?.setAttribute('data-pose', pose)
-          this.el?.querySelectorAll('.js-about-pose').forEach((b) => b.classList.toggle('is-active', b === btn))
-          try { audioEngine.playHoverBlip() } catch {}
-        })
-      })
-
-      if (!window.matchMedia('(hover: none)').matches) {
-        this.el.addEventListener(
-          'mousemove',
-          (e: MouseEvent) => {
-            if (!this.charImg || !this.el) return
-            const rect = this.el.getBoundingClientRect()
-            const nx = (e.clientX - rect.left) / rect.width - 0.5
-            const ny = (e.clientY - rect.top) / rect.height - 0.5
-            this.charImg.style.transform = `translate3d(${(nx * 14).toFixed(1)}px, ${(ny * 8).toFixed(1)}px, 0) rotate(${(nx * 2.4).toFixed(2)}deg)`
-          },
-          { passive: true }
-        )
-
-        this.el.addEventListener('mouseleave', () => {
-          if (this.charImg) this.charImg.style.transform = ''
-        })
-      }
-
-      // Stylized scroll-linked posture shift
-      window.addEventListener(
-        'scroll',
-        () => {
-          if (!this.charImg || !this.el) return
-          const rect = this.el.getBoundingClientRect()
-          if (rect.bottom < 0 || rect.top > window.innerHeight) return
-          const p = (window.innerHeight - rect.top) / (window.innerHeight + rect.height)
-          const lean = (p - 0.5) * 4.5
-          this.charImg.style.setProperty('--about-lean', `${lean.toFixed(2)}deg`)
-        },
-        { passive: true }
-      )
-    }
+  if (document.getElementById('about')) {
+    initGlass3DTilt('#about .js-glass-3d', 4)
   }
-
-  new AboutGlassSection()
 </script>
 
 <style lang="scss">
   .s-about {
     position: relative;
     z-index: 3;
-    padding: 5.5rem 2rem 6rem;
-    color: var(--ui-ink, #111111);
+    padding: 6.5rem 2rem 6.5rem;
+    color: var(--ui-ink, #12110f);
     overflow: hidden;
 
     &.is-dedicated-about {
-      padding-top: calc(7rem + env(safe-area-inset-top, 0px));
+      padding-top: calc(7.5rem + env(safe-area-inset-top, 0px));
       min-height: 100dvh;
     }
 
     @include mq(phone) {
-      padding: 3.5rem 1rem 4rem;
+      padding: 4rem 1rem 4.5rem;
 
       &.is-dedicated-about {
-        padding-top: calc(5.5rem + env(safe-area-inset-top, 0px));
+        padding-top: calc(5.75rem + env(safe-area-inset-top, 0px));
       }
-    }
-
-    .s__canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 6;
     }
   }
 
   .about-shell {
     position: relative;
     z-index: 3;
-    max-width: 1320px;
+    max-width: 1380px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: 1.75rem;
   }
 
-  .about-top-bar {
+  .about-section-head {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    justify-content: flex-end;
-    gap: 0.75rem;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--glass-hairline, rgba(18, 17, 15, 0.1));
   }
 
-  .about-badge,
+  .section-index {
+    font-family: font-family(detail);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ui-ink-dim);
+  }
+
   .about-page-link {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    min-height: 40px;
-    padding: 0.42rem 0.95rem;
-    border-radius: 999px;
-    font-family: font-family(fraktion);
-    font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    color: var(--ui-ink, #111111);
+    gap: 0.4rem;
+    font-family: font-family(detail);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ui-ink);
     text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
 
-    .badge-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #ff5a45;
+    &:hover {
+      color: var(--ui-accent, #e03e2d);
+      transform: translateX(3px);
     }
-  }
-
-  .about-page-link:hover {
-    color: #ff5a45;
-    transform: translateY(-2px);
   }
 
   .about-spread {
     display: grid;
-    grid-template-columns: 360px 1fr;
-    gap: 1.5rem;
+    grid-template-columns: 390px 1fr;
+    gap: 1.75rem;
     align-items: stretch;
 
     @include mq(tablet) {
@@ -317,82 +220,51 @@ const { isDedicatedPage = false } = Astro.props
   }
 
   .about-char-card {
-    border-radius: 24px;
-    padding: 1.25rem 1.25rem 1.05rem;
+    border-radius: 20px;
+    padding: 1rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    gap: 1rem;
     overflow: hidden;
-  }
-
-  .char-stage-head {
-    display: flex;
-    justify-content: space-between;
-    font-family: font-family(fraktion);
-    font-size: 9.5px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    color: var(--ui-ink-faint, rgba(17, 17, 17, 0.52));
-
-    .hover-hint {
-      color: #ff5a45;
-    }
   }
 
   .char-viewport {
     position: relative;
-    height: 330px;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    margin: 0.5rem 0 0;
+    flex: 1;
+    min-height: 430px;
+    border-radius: 14px;
     overflow: hidden;
-  }
-
-  .char-spot-doodle {
-    position: absolute;
-    pointer-events: none;
-    z-index: 1;
-
-    &--globe {
-      top: 10%;
-      left: 6%;
-      animation: orbitSpin 20s linear infinite;
-    }
-
-    &--pen {
-      bottom: 24%;
-      right: 6%;
-    }
-  }
-
-  @keyframes orbitSpin {
-    to { transform: rotate(360deg); }
+    background: var(--ui-bg-subtle, #eeebe3);
+    border: 1px solid var(--glass-hairline, rgba(18, 17, 15, 0.1));
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
   }
 
   .about-char-img {
-    position: relative;
-    z-index: 2;
+    position: absolute;
+    inset: 0;
+    width: 100%;
     height: 100%;
-    width: auto;
-    object-fit: contain;
-    filter: drop-shadow(0 16px 22px rgba(17, 17, 17, 0.16));
-    animation: aboutCharFloat 4.2s ease-in-out infinite;
-    transition: transform 0.22s ease-out;
+    object-fit: cover;
+    object-position: center 15%;
+    transition: transform 0.72s var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1)), filter 0.45s ease;
   }
 
-  .about-char-card[data-pose='poised'] .about-char-img {
-    animation: aboutCharPoised 3s ease-in-out infinite;
+  .about-char-card:hover .about-char-img {
+    transform: scale(1.038);
+    filter: contrast(1.03) saturate(1.04);
   }
 
-  @keyframes aboutCharFloat {
-    0%, 100% { transform: translateY(0) rotate(var(--about-lean, 0deg)); }
-    50% { transform: translateY(-5px) rotate(calc(var(--about-lean, 0deg) + 0.8deg)); }
-  }
-
-  @keyframes aboutCharPoised {
-    0%, 100% { transform: translateY(-4px) rotate(-1.5deg) scale(1.035); }
-    50% { transform: translateY(-8px) rotate(1.5deg) scale(1.05); }
+  .photo-light-sheen {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      148deg,
+      rgba(255, 255, 255, 0.14) 0%,
+      transparent 44%,
+      rgba(12, 11, 10, 0.16) 100%
+    );
+    pointer-events: none;
   }
 
   .char-stage-foot {
@@ -400,101 +272,76 @@ const { isDedicatedPage = false } = Astro.props
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    padding-top: 0.8rem;
-    border-top: 1px solid var(--glass-hairline, rgba(17, 17, 17, 0.08));
+    padding: 0.25rem 0.25rem 0.1rem;
 
     strong {
       display: block;
       font-family: font-family(detail);
       font-weight: 700;
-      font-size: 1.05rem;
+      font-size: 1rem;
     }
 
     small {
-      font-family: font-family(fraktion);
-      font-size: 9.5px;
-      color: var(--ui-ink-dim, rgba(17, 17, 17, 0.65));
+      font-family: font-family(detail);
+      font-size: 0.8rem;
+      color: var(--ui-ink-dim);
     }
   }
 
-  .about-pose-pills {
-    display: inline-flex;
-    gap: 0.2rem;
-    padding: 0.18rem;
-    border-radius: 999px;
-    background: rgba(17, 17, 17, 0.06);
-  }
-
-  .about-pose-btn {
-    padding: 0.25rem 0.6rem;
-    border-radius: 999px;
-    border: none;
-    background: transparent;
-    color: var(--ui-ink, #111111);
+  .portrait-year {
     font-family: font-family(fraktion);
-    font-size: 9px;
-    font-weight: 700;
-    cursor: pointer;
-
-    &.is-active {
-      background: #111111;
-      color: #ffffff;
-    }
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--ui-ink-faint);
+    font-variant-numeric: tabular-nums;
   }
 
   .about-content-col {
     display: flex;
     flex-direction: column;
-    gap: 1.35rem;
+    gap: 1.5rem;
   }
 
   .manifesto-glass {
-    border-radius: 24px;
-    padding: 2rem;
+    border-radius: 20px;
+    padding: clamp(1.75rem, 3vw, 2.5rem);
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-
-    @include mq(phone) {
-      padding: 1.35rem;
-    }
-  }
-
-  .glass-eyebrow {
-    font-family: font-family(fraktion);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    color: #ff5a45;
+    gap: 1.15rem;
   }
 
   .manifesto-title {
     margin: 0;
     font-family: font-family(detail);
     font-weight: 800;
-    font-size: clamp(1.7rem, 3vw, 2.55rem);
+    font-size: clamp(1.85rem, 3.2vw, 2.75rem);
     letter-spacing: -0.03em;
-    line-height: 1.12;
+    line-height: 1.1;
+    text-wrap: balance;
 
     .title-coral {
-      color: #ff5a45;
+      font-family: 'PP Editorial New', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--ui-accent, #e03e2d);
     }
   }
 
   .manifesto-copy {
     margin: 0;
-    max-width: 58ch;
+    max-width: 60ch;
     font-family: font-family(detail);
-    font-size: 1rem;
-    line-height: 1.65;
-    color: var(--ui-ink-dim, rgba(17, 17, 17, 0.72));
+    font-size: 1.02rem;
+    line-height: 1.68;
+    color: var(--ui-ink-dim);
   }
 
   .manifesto-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
-    padding-top: 0.4rem;
+    gap: 0.85rem;
+    padding-top: 0.5rem;
   }
 
   .pill-btn {
@@ -502,8 +349,8 @@ const { isDedicatedPage = false } = Astro.props
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    min-height: 44px;
-    padding: 0.75rem 1.3rem;
+    min-height: 46px;
+    padding: 0.75rem 1.45rem;
     border-radius: 999px;
     font-family: font-family(detail);
     font-size: 0.88rem;
@@ -511,25 +358,27 @@ const { isDedicatedPage = false } = Astro.props
     text-decoration: none;
     cursor: pointer;
     border: none;
-    transition: transform 0.2s ease, background 0.2s ease;
+    white-space: nowrap;
+    transition: transform 0.22s var(--ease-editorial), background-color 0.22s ease, border-color 0.22s ease;
 
     &--dark {
-      background: #111111;
-      color: #ffffff;
+      background: var(--ui-ink, #12110f);
+      color: var(--ui-bg, #f6f4ef);
 
       &:hover {
-        background: #ff5a45;
+        background: var(--ui-accent, #e03e2d);
+        color: #ffffff;
         transform: translateY(-2px);
       }
     }
 
     &--glass {
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(17, 17, 17, 0.12);
-      color: #111111;
+      background: transparent;
+      border: 1px solid var(--hairline-strong, rgba(18, 17, 15, 0.18));
+      color: var(--ui-ink);
 
       &:hover {
-        background: #ffffff;
+        border-color: var(--ui-ink);
         transform: translateY(-2px);
       }
     }
@@ -538,7 +387,7 @@ const { isDedicatedPage = false } = Astro.props
   .exp-glass-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 1.15rem;
+    gap: 1.25rem;
     flex: 1;
 
     @include mq(tablet-sm) {
@@ -547,67 +396,73 @@ const { isDedicatedPage = false } = Astro.props
   }
 
   .exp-glass-card {
-    border-radius: 20px;
-    padding: 1.25rem;
+    position: relative;
+    border-radius: 18px;
+    padding: 1.45rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 0.3rem;
+    gap: 0.35rem;
+    overflow: hidden;
 
-    .exp-head-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: var(--ui-ink-faint, rgba(17, 17, 17, 0.45));
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--ui-accent, #e03e2d);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.35s var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1));
     }
 
-    .exp-code {
+    &:hover::before {
+      transform: scaleX(1);
+    }
+
+    .exp-period {
       font-family: font-family(fraktion);
-      font-size: 9.5px;
-      letter-spacing: 0.12em;
-      color: #ff5a45;
-      font-weight: 700;
+      font-size: 0.72rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ui-accent, #e03e2d);
+      margin-bottom: 0.5rem;
     }
 
     .exp-val {
       font-family: font-family(detail);
-      font-weight: 800;
+      font-weight: 700;
       font-size: 1.35rem;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
     }
 
     .exp-sub {
       font-family: font-family(detail);
       font-size: 0.9rem;
-      font-weight: 600;
+      font-weight: 500;
+      color: var(--ui-ink-dim);
     }
 
     small {
-      font-family: font-family(fraktion);
-      font-size: 10px;
-      color: var(--ui-ink-faint, rgba(17, 17, 17, 0.52));
+      font-family: font-family(detail);
+      font-size: 0.78rem;
+      color: var(--ui-ink-faint);
+      margin-top: 0.4rem;
     }
   }
 
   .skills-glass-strip {
-    border-radius: 18px;
-    padding: 0.85rem 0;
+    border-radius: 16px;
+    padding: 1rem 0;
     overflow: hidden;
-
-    .strip-label {
-      padding: 0 1.25rem 0.45rem;
-      font-family: font-family(fraktion);
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      color: var(--ui-ink-faint, rgba(17, 17, 17, 0.5));
-    }
   }
 
   .strip-tracks {
     display: flex;
     flex-direction: column;
-    gap: 0.35rem;
+    gap: 0.45rem;
   }
 
   .marquee-row {
@@ -616,13 +471,17 @@ const { isDedicatedPage = false } = Astro.props
 
     .marquee-track {
       display: inline-flex;
-      gap: 1.4rem;
-      animation: glassMarquee 28s linear infinite;
+      gap: 1.65rem;
+      animation: glassMarquee 32s linear infinite;
+    }
+
+    &:hover .marquee-track {
+      animation-play-state: paused;
     }
 
     &--rev .marquee-track {
       animation-direction: reverse;
-      animation-duration: 32s;
+      animation-duration: 36s;
     }
   }
 
@@ -630,12 +489,12 @@ const { isDedicatedPage = false } = Astro.props
     font-family: font-family(detail);
     font-weight: 600;
     font-size: 0.92rem;
-    color: var(--ui-ink, #111111);
+    color: var(--ui-ink);
 
     &::after {
       content: '·';
-      margin-left: 1.4rem;
-      color: #ff5a45;
+      margin-left: 1.65rem;
+      color: var(--ui-accent, #e03e2d);
     }
   }
 

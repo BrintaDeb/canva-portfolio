@@ -27,79 +27,132 @@ const playlistJson = JSON.stringify(
 >
   {isDedicatedPage && (
     <h1 class="visually-hidden">
-      Selected Work &amp; Interactive Studio Archive — Brinta Deb
+      Selected Work &amp; Interactive Studio Shop Archive — Brinta Deb
     </h1>
   )}
+
   <div class="shop-stage js-shop-stage">
-    <!-- Layer 0: Empty Shop Scene Interior -->
+    <!-- Layer 0: Cozy Vinyl & Book Shop Backdrop -->
     <div class="shop-backdrop js-shop-parallax">
       <img
         src="/images/work-shop-empty.jpg"
-        alt="Illustrated Record & Book Studio Interior"
+        alt="Illustrated vinyl and project showcase studio shop interior"
         class="shop-bg-img"
         loading="eager"
         draggable="false"
       />
       <div class="shop-lamp-glow shop-lamp-glow--1" aria-hidden="true"></div>
       <div class="shop-lamp-glow shop-lamp-glow--2" aria-hidden="true"></div>
+      <div class="shop-ambient-motes" aria-hidden="true">
+        <span class="mote mote--1"></span>
+        <span class="mote mote--2"></span>
+        <span class="mote mote--3"></span>
+        <span class="mote mote--4"></span>
+        <span class="mote mote--5"></span>
+        <span class="mote mote--6"></span>
+      </div>
     </div>
 
-    <!-- Layer 1: Background Guy Browsing Shelves (Animated Sway & Reach) -->
-    <div class="shop-char shop-char--guy js-char-layer" data-depth="0.45" aria-hidden="true">
-      <img src="/images/chars/char-guy-back.png" alt="" class="char-sprite char-sprite--guy" draggable="false" />
-    </div>
-
-    <!-- Layer 2: Girl with Red Headphones Grooving on Right Shelf (Animated Bounce) -->
-    <div class="shop-char shop-char--girl js-char-layer" data-depth="0.55" aria-hidden="true">
-      <img src="/images/chars/char-girl-right.png" alt="" class="char-sprite char-sprite--girl" draggable="false" />
-    </div>
-
-    <!-- Layer 3: Foreground Central Boy Character (Black Hair, No Tattoos, Animated & Interactive!) -->
-    <div class="shop-char shop-char--boy js-char-layer js-boy-center" data-depth="0.9" aria-hidden="true">
+    <!-- Layer 1: Shop Characters (User's Real Studio Cutout Centerpiece with Cool Vinyl Halo) -->
+    <div class="shop-chars js-shop-chars" aria-hidden="true">
       <img
-        src="/images/chars/char-boy-center.png"
-        alt="Brinta Deb — black-haired creative developer browsing projects"
-        class="char-sprite char-sprite--boy"
+        src="/images/chars/char-guy-back.png"
+        alt=""
+        class="shop-char shop-char--guy-back js-char-layer"
+        data-depth="0.6"
+        draggable="false"
+      />
+
+      <!-- Centerpiece: Real Brinta Deb Studio Host + Cool Vinyl Aura -->
+      <div class="shop-host-stage js-char-layer js-shop-host" data-depth="0.96">
+        <span class="host-spotlight" aria-hidden="true"></span>
+        <span class="host-vinyl-halo" aria-hidden="true">
+          <span class="host-vinyl-halo__ring"></span>
+          <span class="host-vinyl-halo__arc"></span>
+        </span>
+        <img
+          src="/images/chars/char-brinta-shop.png"
+          alt="Brinta Deb — Creative Director and Studio Host holding a vintage vinyl sleeve"
+          class="shop-char-host-img"
+          loading="eager"
+          draggable="false"
+        />
+      </div>
+
+      <img
+        src="/images/chars/char-girl-right.png"
+        alt=""
+        class="shop-char shop-char--girl-right js-char-layer"
+        data-depth="0.82"
+        draggable="false"
+      />
+      <img
+        src="/images/chars/char-owner-right.png"
+        alt=""
+        class="shop-char shop-char--owner-right js-char-layer"
+        data-depth="0.7"
         draggable="false"
       />
     </div>
 
-    <!-- Layer 4: Shop Owner Leaning on Right Counter with Coffee Mug -->
-    <div class="shop-char shop-char--owner js-char-layer" data-depth="1.15" aria-hidden="true">
-      <img src="/images/chars/char-owner-right.png" alt="" class="char-sprite char-sprite--owner" draggable="false" />
+    <!-- Floating Musical Notes when Playing Shop -->
+    <div class="shop-notes" aria-hidden="true">
+      <span class="note note--1">♪</span>
+      <span class="note note--2">♫</span>
+      <span class="note note--3">♪</span>
+      <span class="note note--4">♬</span>
     </div>
 
-    <!-- Minimal Glass 3D HUD (Top Left & Right) -->
+    <!-- Top Interactive Shop HUD -->
     <div class="shop-hud">
       <div class="shop-hud-left">
         <div class="shop-filters" role="tablist" aria-label="Filter projects">
-          <button type="button" class="shop-filter is-active js-shop-filter" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="shop-filter is-active js-shop-filter" data-filter="all" role="tab" aria-selected="true">All ({worksList.length})</button>
           <button type="button" class="shop-filter js-shop-filter" data-filter="web" role="tab" aria-selected="false">Websites</button>
           <button type="button" class="shop-filter js-shop-filter" data-filter="motion" role="tab" aria-selected="false">Motion</button>
           <button type="button" class="shop-filter js-shop-filter" data-filter="design" role="tab" aria-selected="false">Design</button>
         </div>
       </div>
 
-      <div class="shop-hud-right">
-        <!-- Interactive "Play the shop" Motion + Audio Toggle (matches paulfey.me/work) -->
-        <button type="button" class="play-shop-btn js-play-shop" aria-pressed="false">
-          <span class="play-triangle" aria-hidden="true">▶</span>
-          <span class="js-play-label">Play the shop</span>
-        </button>
+      <div class="shop-hud-right-stack">
+        <div class="shop-hud-right">
+          <button type="button" class="play-shop-btn js-play-shop" aria-pressed="false">
+            <span class="play-triangle" aria-hidden="true">▶</span>
+            <span class="js-play-label">Play Shop</span>
+          </button>
 
-        {!isDedicatedPage && (
-          <a href="/work" class="shop-expand-btn" title="Open dedicated Work Shop page">
-            <span>Open /work Page</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-        )}
+          {!isDedicatedPage && (
+            <a href="/work" class="shop-expand-btn" title="Open dedicated full-screen Work Shop">
+              <span>Full Shop</span>
+              <span class="expand-arrow" aria-hidden="true">↗</span>
+            </a>
+          )}
+        </div>
+
+        <!-- Creative Micro-Animation Deck right below Full Shop option -->
+        <div class="shop-micro-deck js-shop-micro-deck" aria-live="polite">
+          <span class="micro-vinyl" aria-hidden="true">
+            <span class="micro-vinyl__grooves"></span>
+            <span class="micro-vinyl__label"></span>
+            <span class="micro-vinyl__pin"></span>
+          </span>
+
+          <span class="micro-readout">
+            <span class="micro-kicker js-micro-kicker">STUDIO SHELF · {worksList.length} WORKS</span>
+            <span class="micro-track js-micro-track">Hover sleeve or drag shelf</span>
+          </span>
+
+          <span class="micro-eq" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i>
+          </span>
+        </div>
       </div>
     </div>
 
-    <!-- Foreground Wooden Counter & Interactive Works Carousel -->
+    <!-- Foreground Wooden Counter & Interactive Project Book Shelf -->
     <div class="shop-front">
       <button type="button" class="rack-arrow rack-arrow--prev js-rack-prev" aria-label="Scroll shelf left">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
           <polyline points="15 18 9 12 15 6"></polyline>
         </svg>
       </button>
@@ -129,14 +182,13 @@ const playlistJson = JSON.stringify(
       </div>
 
       <button type="button" class="rack-arrow rack-arrow--next js-rack-next" aria-label="Scroll shelf right">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
           <polyline points="9 18 15 12 9 6"></polyline>
         </svg>
       </button>
 
-      <!-- Warm Oak Counter Lip -->
       <div class="shop-counter-ledge" aria-hidden="true">
-        <div class="ledge-grain"></div>
+        <span class="ledge-progress js-ledge-progress"></span>
       </div>
     </div>
   </div>
@@ -145,11 +197,10 @@ const playlistJson = JSON.stringify(
 <script>
   import { audioEngine } from '../utils/AudioEngine.js'
 
-  class InteractiveCharacterShop {
+  class InteractiveWorkShop {
     el: HTMLElement | null
     parallaxEl: HTMLElement | null
     charLayers: NodeListOf<HTMLElement>
-    boyCenter: HTMLElement | null
     viewport: HTMLElement | null
     filters: NodeListOf<HTMLButtonElement>
     books: NodeListOf<HTMLElement>
@@ -157,6 +208,11 @@ const playlistJson = JSON.stringify(
     nextBtn: HTMLButtonElement | null
     playBtn: HTMLButtonElement | null
     playLabel: HTMLElement | null
+    microDeck: HTMLElement | null
+    microKicker: HTMLElement | null
+    microTrack: HTMLElement | null
+    ledgeProgress: HTMLElement | null
+    hostStage: HTMLElement | null
 
     targetX = 0
     targetY = 0
@@ -164,6 +220,8 @@ const playlistJson = JSON.stringify(
     currentY = 0
     isPlayingShop = false
     shopInterval: any = null
+    defaultKicker = ''
+    defaultTrack = 'Hover sleeve or drag shelf'
 
     constructor() {
       this.el = document.getElementById('work')
@@ -178,7 +236,6 @@ const playlistJson = JSON.stringify(
 
       this.parallaxEl = this.el.querySelector('.js-shop-parallax')
       this.charLayers = this.el.querySelectorAll('.js-char-layer')
-      this.boyCenter = this.el.querySelector('.js-boy-center')
       this.viewport = this.el.querySelector('.js-rack-viewport')
       this.filters = this.el.querySelectorAll('.js-shop-filter')
       this.books = this.el.querySelectorAll('a-work')
@@ -186,36 +243,54 @@ const playlistJson = JSON.stringify(
       this.nextBtn = this.el.querySelector('.js-rack-next')
       this.playBtn = this.el.querySelector('.js-play-shop')
       this.playLabel = this.el.querySelector('.js-play-label')
+      this.microDeck = this.el.querySelector('.js-shop-micro-deck')
+      this.microKicker = this.el.querySelector('.js-micro-kicker')
+      this.microTrack = this.el.querySelector('.js-micro-track')
+      this.ledgeProgress = this.el.querySelector('.js-ledge-progress')
+      this.hostStage = this.el.querySelector('.js-shop-host')
 
-      this.bindCharacterMotion()
+      this.defaultKicker = this.microKicker?.textContent || 'STUDIO SHELF'
+
+      this.bindDepthMotion()
       this.bindPlayShop()
       this.bindFilters()
       this.bindRackScroll()
+      this.bindMicroDeckHover()
     }
 
-    bindCharacterMotion() {
+    bindDepthMotion() {
       if (!this.el) return
+      let rafId: number | null = null
 
       const tick = () => {
-        this.currentX += (this.targetX - this.currentX) * 0.08
-        this.currentY += (this.targetY - this.currentY) * 0.08
+        this.currentX += (this.targetX - this.currentX) * 0.1
+        this.currentY += (this.targetY - this.currentY) * 0.1
 
         if (this.parallaxEl) {
-          this.parallaxEl.style.transform = `scale(1.045) translate3d(${(this.currentX * 0.45).toFixed(2)}px, ${(this.currentY * 0.45).toFixed(2)}px, 0)`
+          this.parallaxEl.style.transform = `scale(1.05) translate3d(${(this.currentX * 0.45).toFixed(2)}px, ${(this.currentY * 0.45).toFixed(2)}px, 0)`
         }
 
-        this.charLayers.forEach((layer) => {
-          const depth = parseFloat(layer.dataset.depth || '0.7')
-          const tx = this.currentX * depth
-          const ty = this.currentY * depth * 0.55
-          const lean = layer.classList.contains('js-boy-center') ? this.currentX * 0.14 : 0
-          layer.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) rotate(${lean.toFixed(2)}deg)`
+        this.charLayers.forEach((char) => {
+          const depth = parseFloat(char.dataset.depth || '0.8')
+          char.style.setProperty('--px', `${(this.currentX * depth).toFixed(2)}px`)
+          char.style.setProperty('--py', `${(this.currentY * depth * 0.5).toFixed(2)}px`)
         })
 
-        requestAnimationFrame(tick)
+        if (
+          Math.abs(this.targetX - this.currentX) > 0.05 ||
+          Math.abs(this.targetY - this.currentY) > 0.05
+        ) {
+          rafId = requestAnimationFrame(tick)
+        } else {
+          rafId = null
+        }
       }
 
-      requestAnimationFrame(tick)
+      const wake = () => {
+        if (rafId === null) {
+          rafId = requestAnimationFrame(tick)
+        }
+      }
 
       this.el.addEventListener(
         'mousemove',
@@ -224,7 +299,8 @@ const playlistJson = JSON.stringify(
           const nx = (e.clientX - rect.left) / Math.max(rect.width, 1) - 0.5
           const ny = (e.clientY - rect.top) / Math.max(rect.height, 1) - 0.5
           this.targetX = -nx * 24
-          this.targetY = -ny * 12
+          this.targetY = -ny * 14
+          wake()
         },
         { passive: true }
       )
@@ -232,20 +308,7 @@ const playlistJson = JSON.stringify(
       this.el.addEventListener('mouseleave', () => {
         this.targetX = 0
         this.targetY = 0
-      })
-
-      // When hovering any work cover, foreground boy subtly leans & looks toward that book
-      this.books.forEach((book) => {
-        book.addEventListener('mouseenter', () => {
-          const rect = book.getBoundingClientRect()
-          const stageRect = this.el!.getBoundingClientRect()
-          const relX = (rect.left + rect.width * 0.5 - stageRect.left) / stageRect.width - 0.5
-          this.targetX = -relX * 26
-          this.boyCenter?.classList.add('is-inspecting')
-        })
-        book.addEventListener('mouseleave', () => {
-          this.boyCenter?.classList.remove('is-inspecting')
-        })
+        wake()
       })
     }
 
@@ -255,7 +318,12 @@ const playlistJson = JSON.stringify(
         this.el?.classList.toggle('is-playing', this.isPlayingShop)
         this.playBtn?.setAttribute('aria-pressed', String(this.isPlayingShop))
         if (this.playLabel) {
-          this.playLabel.textContent = this.isPlayingShop ? 'Shop grooving' : 'Play the shop'
+          this.playLabel.textContent = this.isPlayingShop ? 'Shop Playing' : 'Play Shop'
+        }
+        if (this.microKicker) {
+          this.microKicker.textContent = this.isPlayingShop
+            ? 'NOW SPINNING · 33⅓ RPM'
+            : this.defaultKicker
         }
 
         if (this.isPlayingShop) {
@@ -286,14 +354,50 @@ const playlistJson = JSON.stringify(
             b.setAttribute('aria-selected', String(active))
           })
 
+          let visibleCount = 0
           this.books.forEach((book) => {
             const cat = book.getAttribute('data-category') || 'web'
             const show = filter === 'all' || cat === filter
             book.classList.toggle('is-filtered-out', !show)
+            if (show) visibleCount++
           })
+
+          if (this.microTrack) {
+            this.microTrack.textContent = `Showing ${visibleCount} ${filter === 'all' ? 'archived works' : filter + ' works'}`
+          }
 
           if (this.viewport) {
             this.viewport.scrollTo({ left: 0, behavior: 'smooth' })
+          }
+        })
+      })
+    }
+
+    bindMicroDeckHover() {
+      this.books.forEach((book) => {
+        book.addEventListener('mouseenter', () => {
+          const title = book.getAttribute('data-caption') || ''
+          const isLive = (book.getAttribute('data-site') || '').startsWith('http')
+          this.microDeck?.classList.add('is-excited')
+          this.hostStage?.classList.add('is-reactive')
+          if (this.microKicker) {
+            this.microKicker.textContent = isLive ? 'LIVE BUILD · CLICK TO OPEN' : 'STUDIO PIECE · PREVIEW'
+          }
+          if (this.microTrack && title) {
+            this.microTrack.textContent = title
+          }
+        })
+
+        book.addEventListener('mouseleave', () => {
+          this.microDeck?.classList.remove('is-excited')
+          this.hostStage?.classList.remove('is-reactive')
+          if (this.microKicker) {
+            this.microKicker.textContent = this.isPlayingShop
+              ? 'NOW SPINNING · 33⅓ RPM'
+              : this.defaultKicker
+          }
+          if (this.microTrack) {
+            this.microTrack.textContent = this.defaultTrack
           }
         })
       })
@@ -303,36 +407,71 @@ const playlistJson = JSON.stringify(
       if (!this.viewport) return
 
       this.prevBtn?.addEventListener('click', () => {
-        this.viewport?.scrollBy({ left: -340, behavior: 'smooth' })
+        this.viewport?.scrollBy({ left: -360, behavior: 'smooth' })
       })
 
       this.nextBtn?.addEventListener('click', () => {
-        this.viewport?.scrollBy({ left: 340, behavior: 'smooth' })
+        this.viewport?.scrollBy({ left: 360, behavior: 'smooth' })
       })
 
-      // Mobile & desktop rack scroll reaction: character subtly leans as projects scroll past
-      let lastLeft = this.viewport.scrollLeft
-      let settleTimer: any = null
+      // Update wooden counter progress bar
+      const updateProgress = () => {
+        if (!this.viewport || !this.ledgeProgress) return
+        const maxScroll = Math.max(this.viewport.scrollWidth - this.viewport.clientWidth, 1)
+        const ratio = Math.min(1, Math.max(0.08, this.viewport.scrollLeft / maxScroll))
+        this.ledgeProgress.style.transform = `scaleX(${ratio.toFixed(4)})`
+      }
+      this.viewport.addEventListener('scroll', updateProgress, { passive: true })
+      updateProgress()
+
+      // Smooth drag-to-scroll on desktop mouse without breaking book clicks
+      let isDown = false
+      let startX = 0
+      let scrollLeft = 0
+      let dragged = false
+
+      this.viewport.addEventListener('mousedown', (e: MouseEvent) => {
+        isDown = true
+        dragged = false
+        startX = e.pageX - this.viewport!.offsetLeft
+        scrollLeft = this.viewport!.scrollLeft
+        this.viewport!.classList.add('is-dragging')
+      })
+
+      window.addEventListener('mouseup', () => {
+        if (!isDown) return
+        isDown = false
+        this.viewport?.classList.remove('is-dragging')
+        if (dragged) {
+          setTimeout(() => { dragged = false }, 80)
+        }
+      })
+
+      this.viewport.addEventListener('mousemove', (e: MouseEvent) => {
+        if (!isDown) return
+        const x = e.pageX - this.viewport!.offsetLeft
+        const walk = (x - startX) * 1.25
+        if (Math.abs(walk) > 6) {
+          dragged = true
+          e.preventDefault()
+          this.viewport!.scrollLeft = scrollLeft - walk
+        }
+      })
+
       this.viewport.addEventListener(
-        'scroll',
-        () => {
-          const cur = this.viewport?.scrollLeft || 0
-          const delta = cur - lastLeft
-          lastLeft = cur
-          this.targetX = Math.max(-18, Math.min(18, -delta * 0.45))
-          this.boyCenter?.classList.add('is-inspecting')
-          clearTimeout(settleTimer)
-          settleTimer = setTimeout(() => {
-            this.targetX = 0
-            this.boyCenter?.classList.remove('is-inspecting')
-          }, 260)
+        'click',
+        (e: MouseEvent) => {
+          if (dragged) {
+            e.preventDefault()
+            e.stopPropagation()
+          }
         },
-        { passive: true }
+        true
       )
     }
   }
 
-  new InteractiveCharacterShop()
+  new InteractiveWorkShop()
 </script>
 
 <style lang="scss">
@@ -353,16 +492,16 @@ const playlistJson = JSON.stringify(
     z-index: 2;
     width: 100%;
     overflow: hidden;
-    background: #ece8df;
-    border-top: 1px solid rgba(17, 17, 17, 0.1);
-    border-bottom: 1px solid rgba(17, 17, 17, 0.1);
+    background: #efe6d5;
+    border-top: 2px solid #160000;
+    border-bottom: 2px solid #160000;
 
     &.is-dedicated-work {
-      min-height: 100svh;
+      min-height: 92svh;
 
       .shop-stage {
-        height: 100svh;
-        min-height: 680px;
+        height: min(92svh, 860px);
+        min-height: 660px;
       }
     }
   }
@@ -370,8 +509,8 @@ const playlistJson = JSON.stringify(
   .shop-stage {
     position: relative;
     width: 100%;
-    height: min(92svh, 760px);
-    min-height: 580px;
+    height: min(92svh, 780px);
+    min-height: 600px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -380,7 +519,7 @@ const playlistJson = JSON.stringify(
 
   .shop-backdrop {
     position: absolute;
-    inset: -2%;
+    inset: -2.5%;
     z-index: 1;
     pointer-events: none;
     will-change: transform;
@@ -389,180 +528,361 @@ const playlistJson = JSON.stringify(
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center center;
+      object-position: center bottom;
       display: block;
     }
   }
 
   .shop-lamp-glow {
     position: absolute;
-    width: 340px;
-    height: 340px;
+    width: 360px;
+    height: 360px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 224, 150, 0.18), transparent 70%);
+    background: radial-gradient(circle, rgba(255, 224, 150, 0.38), transparent 70%);
     pointer-events: none;
     mix-blend-mode: soft-light;
 
-    &--1 { top: 8%; left: 22%; }
+    &--1 { top: 8%; left: 20%; }
     &--2 { top: 8%; right: 20%; }
   }
 
-  /* Layered Animated Character Planes (paulfey.me/work spatial staging) */
+  /* Soft Warm Ambient Sun Motes Floating in Lamp Light */
+  .shop-ambient-motes {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+
+    .mote {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(255, 240, 196, 0.72);
+      box-shadow: 0 0 10px rgba(255, 220, 140, 0.65);
+      animation: moteDrift 9s ease-in-out infinite;
+
+      &--1 { top: 22%; left: 24%; animation-delay: 0s; animation-duration: 8.5s; }
+      &--2 { top: 34%; left: 48%; width: 4px; height: 4px; animation-delay: -2.1s; animation-duration: 10.5s; }
+      &--3 { top: 18%; left: 66%; animation-delay: -4.4s; animation-duration: 9.2s; }
+      &--4 { top: 44%; left: 32%; width: 3.5px; height: 3.5px; animation-delay: -1.6s; animation-duration: 11.4s; }
+      &--5 { top: 28%; left: 78%; width: 4px; height: 4px; animation-delay: -5.2s; animation-duration: 8.8s; }
+      &--6 { top: 38%; left: 57%; width: 3px; height: 3px; animation-delay: -3.3s; animation-duration: 10.1s; }
+    }
+  }
+
+  @keyframes moteDrift {
+    0%, 100% {
+      transform: translate3d(0, 0, 0) scale(0.85);
+      opacity: 0.2;
+    }
+    50% {
+      transform: translate3d(14px, -22px, 0) scale(1.25);
+      opacity: 0.85;
+    }
+  }
+
+  /* Layered Shop Characters — Real User Studio Host Centerpiece + Cool Vinyl Halo */
+  .shop-chars {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+  }
+
   .shop-char {
     position: absolute;
-    pointer-events: none;
+    bottom: 10%;
+    height: auto;
+    user-select: none;
+    transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
+    filter: drop-shadow(0 12px 18px rgba(22, 0, 0, 0.22));
     will-change: transform;
-    transition: transform 0.18s ease-out;
 
-    img {
-      display: block;
-      width: 100%;
-      height: auto;
-      filter: drop-shadow(0 14px 20px rgba(17, 17, 17, 0.22));
+    &--guy-back {
+      left: 20%;
+      bottom: 25%;
+      width: clamp(88px, 8.6vw, 134px);
+      z-index: 1;
+      opacity: 0.92;
     }
 
-    &--guy {
-      left: 17%;
-      bottom: 24%;
-      width: clamp(120px, 12.2vw, 188px);
+    &--girl-right {
+      right: 23%;
+      bottom: 18%;
+      width: clamp(108px, 10.5vw, 162px);
       z-index: 2;
+      opacity: 0.94;
+    }
 
-      @include mq(tablet-sm) {
-        left: 2%;
-        bottom: 26%;
+    &--owner-right {
+      right: 6.5%;
+      bottom: 25%;
+      width: clamp(110px, 11vw, 170px);
+      z-index: 2;
+    }
+
+    @include mq(tablet) {
+      &--guy-back { left: 10%; width: 90px; }
+      &--girl-right { right: 18%; width: 108px; }
+      &--owner-right { right: 3%; width: 112px; }
+    }
+
+    @include mq(phone) {
+      &--guy-back,
+      &--girl-right {
+        display: none;
+      }
+      &--owner-right {
+        right: 5%;
+        bottom: 24%;
         width: 108px;
       }
     }
+  }
 
-    &--girl {
-      left: 60%;
-      bottom: 29%;
-      width: clamp(115px, 11.2vw, 170px);
-      z-index: 2;
+  /* Centerpiece Real User Cutout Stage */
+  .shop-host-stage {
+    position: absolute;
+    left: 50%;
+    bottom: 21%;
+    width: clamp(218px, 21.8vw, 318px);
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: translate3d(calc(-50% + var(--px, 0px)), var(--py, 0px), 0);
+    will-change: transform;
 
-      @include mq(tablet-sm) {
-        display: none;
-      }
+    @include mq(tablet) {
+      width: clamp(192px, 28vw, 248px);
+      bottom: 19%;
     }
 
-    &--boy {
-      left: 49%;
-      bottom: 16%;
-      margin-left: calc(clamp(205px, 21vw, 315px) * -0.5);
-      width: clamp(205px, 21vw, 315px);
-      z-index: 4;
-      transform-origin: bottom center;
-
-      @include mq(phone) {
-        width: 195px;
-        margin-left: -97px;
-        bottom: 18%;
-      }
+    @include mq(phone) {
+      left: 38%;
+      bottom: 20%;
+      width: 196px;
     }
 
-    &--owner {
-      right: 2.5%;
-      bottom: 18%;
-      width: clamp(150px, 15.2vw, 235px);
-      z-index: 4;
+    &.is-reactive {
+      .host-spotlight {
+        opacity: 0.98;
+        transform: translateX(-50%) scale(1.09);
+      }
 
-      @include mq(tablet-sm) {
-        display: none;
+      .host-vinyl-halo {
+        opacity: 1;
+        animation-duration: 8s;
+      }
+
+      .shop-char-host-img {
+        filter:
+          drop-shadow(0 24px 32px rgba(18, 8, 2, 0.5))
+          drop-shadow(0 0 24px rgba(255, 198, 120, 0.36))
+          contrast(1.05)
+          saturate(1.07);
       }
     }
   }
 
-  /* Continuous Organic Character Keyframes */
-  .char-sprite--guy {
-    transform-origin: bottom center;
-    animation: guyBrowse 5.2s ease-in-out infinite;
+  /* Warm Golden Studio Spotlight Halo Behind User */
+  .host-spotlight {
+    position: absolute;
+    top: 3%;
+    left: 50%;
+    width: 118%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    transform: translateX(-50%);
+    background: radial-gradient(
+      circle,
+      rgba(255, 224, 158, 0.58) 0%,
+      rgba(224, 62, 45, 0.2) 44%,
+      transparent 72%
+    );
+    filter: blur(12px);
+    opacity: 0.78;
+    z-index: 1;
+    pointer-events: none;
+    transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .char-sprite--girl {
-    transform-origin: bottom center;
-    animation: girlGroove 2.4s ease-in-out infinite;
+  /* Cool Spinning Vinyl Groove Ring Halo Behind Shoulders */
+  .host-vinyl-halo {
+    position: absolute;
+    top: 7%;
+    left: 50%;
+    width: 92%;
+    aspect-ratio: 1 / 1;
+    margin-left: -46%;
+    border-radius: 50%;
+    z-index: 2;
+    opacity: 0.78;
+    background: repeating-radial-gradient(
+      circle at center,
+      transparent 0px,
+      transparent 7px,
+      rgba(22, 12, 8, 0.14) 7.8px,
+      transparent 8.8px
+    );
+    border: 1.5px solid rgba(22, 0, 0, 0.26);
+    box-shadow:
+      inset 0 0 0 10px rgba(255, 245, 225, 0.16),
+      0 0 32px rgba(255, 196, 112, 0.26);
+    animation: hostHaloSpin 20s linear infinite;
+    transition: opacity 0.35s ease;
+
+    &__ring {
+      position: absolute;
+      inset: 10px;
+      border-radius: 50%;
+      border: 1.25px dashed rgba(224, 62, 45, 0.52);
+    }
+
+    &__arc {
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      border: 2.5px solid transparent;
+      border-top-color: #e03e2d;
+      border-right-color: rgba(255, 210, 128, 0.85);
+    }
   }
 
-  .char-sprite--boy {
-    transform-origin: bottom center;
-    animation: boyIdle 3.8s ease-in-out infinite;
+  @keyframes hostHaloSpin {
+    to {
+      transform: rotate(360deg);
+    }
   }
 
-  .char-sprite--owner {
-    transform-origin: bottom center;
-    animation: ownerSip 6.4s ease-in-out infinite;
+  .shop-char-host-img {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    height: auto;
+    display: block;
+    user-select: none;
+    filter:
+      drop-shadow(0 22px 28px rgba(20, 8, 2, 0.46))
+      drop-shadow(0 0 16px rgba(255, 214, 148, 0.24))
+      contrast(1.03)
+      saturate(1.05);
+    animation: shopRealBreathe 4.8s ease-in-out infinite alternate;
+    transition: filter 0.35s ease;
   }
 
-  /* Faster Beat Motion when "Play the shop" is Active */
+  @keyframes shopRealBreathe {
+    from {
+      transform: translateY(0px) scale(1);
+    }
+    to {
+      transform: translateY(-4px) scale(1.008);
+    }
+  }
+
   .s-work-shop.is-playing {
-    .char-sprite--boy {
-      animation: boyGroove 0.68s ease-in-out infinite alternate;
+    .shop-char-host-img {
+      animation: shopHostGroove 0.68s ease-in-out infinite alternate;
     }
-    .char-sprite--girl {
-      animation: girlGrooveFast 0.68s ease-in-out infinite alternate;
+
+    .host-vinyl-halo {
+      opacity: 1;
+      animation-duration: 3.4s;
     }
-    .char-sprite--owner {
-      animation: ownerNod 1.36s ease-in-out infinite alternate;
+
+    .host-spotlight {
+      opacity: 1;
+      animation: lampPulse 1.36s ease-in-out infinite alternate;
     }
-    .char-sprite--guy {
-      animation: guyBrowse 2.6s ease-in-out infinite;
+
+    .shop-char--owner-right {
+      animation: shopSway 0.68s ease-in-out infinite alternate;
+    }
+
+    .shop-char--girl-right,
+    .shop-char--guy-back {
+      animation: shopSway 0.85s ease-in-out infinite alternate-reverse;
+    }
+
+    .shop-lamp-glow {
+      animation: lampPulse 1.36s ease-in-out infinite alternate;
+    }
+
+    .shop-notes .note {
+      opacity: 1;
+      animation: floatNote 2.4s ease-in-out infinite;
+    }
+
+    .micro-vinyl {
+      animation-duration: 2.2s;
+    }
+
+    .micro-eq i {
+      animation-duration: 0.48s;
+      background: #e03e2d;
     }
   }
 
-  .shop-char--boy.is-inspecting .char-sprite--boy {
-    transform: translateY(-4px) scale(1.025);
+  @keyframes shopHostGroove {
+    from { transform: translateY(0) rotate(-0.6deg); }
+    to { transform: translateY(-9px) rotate(0.6deg); }
   }
 
-  @keyframes guyBrowse {
-    0%, 100% { transform: translateY(0) rotate(0deg); }
-    50% { transform: translateY(-5px) rotate(1.8deg); }
+  @keyframes shopSway {
+    from { transform: translate3d(var(--px, 0px), var(--py, 0px), 0) rotate(-1.5deg); }
+    to { transform: translate3d(var(--px, 0px), var(--py, 0px), 0) rotate(1.5deg); }
   }
 
-  @keyframes girlGroove {
-    0%, 100% { transform: translateY(0) rotate(-1.2deg); }
-    50% { transform: translateY(-7px) rotate(2.2deg); }
+  @keyframes lampPulse {
+    from { opacity: 0.45; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1.08); }
   }
 
-  @keyframes girlGrooveFast {
-    from { transform: translateY(0) rotate(-2.5deg); }
-    to { transform: translateY(-9px) rotate(3deg); }
+  .shop-notes {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+
+    .note {
+      position: absolute;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #160000;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+
+      &--1 { right: 16%; top: 34%; animation-delay: 0s; }
+      &--2 { right: 12%; top: 28%; animation-delay: 0.6s; }
+      &--3 { left: 49%; top: 32%; animation-delay: 1.2s; }
+      &--4 { left: 53%; top: 25%; animation-delay: 1.8s; }
+    }
   }
 
-  @keyframes boyIdle {
-    0%, 100% { transform: translateY(0) scaleY(1); }
-    50% { transform: translateY(-4px) scaleY(1.012); }
+  @keyframes floatNote {
+    0% { transform: translateY(10px) rotate(-8deg); opacity: 0; }
+    30% { opacity: 0.9; }
+    100% { transform: translateY(-38px) rotate(12deg); opacity: 0; }
   }
 
-  @keyframes boyGroove {
-    from { transform: translateY(0) rotate(-1.5deg); }
-    to { transform: translateY(-9px) rotate(1.5deg); }
-  }
-
-  @keyframes ownerSip {
-    0%, 100% { transform: translateY(0) rotate(0deg); }
-    45% { transform: translateY(-3px) rotate(-1.5deg); }
-    75% { transform: translateY(1px) rotate(1deg); }
-  }
-
-  @keyframes ownerNod {
-    from { transform: translateY(0) rotate(-1.2deg); }
-    to { transform: translateY(-5px) rotate(1.2deg); }
-  }
-
-  /* Minimal Frosted 3D Glass HUD */
+  /* Top Shop HUD */
   .shop-hud {
     position: relative;
     z-index: 8;
+    max-width: 1380px;
+    width: 100%;
+    margin: 0 auto;
     padding: 5.5rem 2rem 0;
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
-    gap: 0.75rem;
+    gap: 1rem;
     pointer-events: none;
 
     @include mq(phone) {
-      padding: 4.8rem 0.9rem 0;
+      padding: 4.8rem 1rem 0;
     }
 
     > * {
@@ -570,66 +890,57 @@ const playlistJson = JSON.stringify(
     }
   }
 
-  .shop-hud-left,
+  .shop-hud-right-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.65rem;
+
+    @include mq(phone) {
+      align-items: flex-start;
+      width: 100%;
+    }
+  }
+
   .shop-hud-right {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.55rem;
-  }
-
-  .shop-glass-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.42rem 0.9rem;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.76);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(255, 255, 255, 0.92);
-    box-shadow: 0 8px 24px rgba(17, 17, 17, 0.08);
-    font-family: font-family(fraktion);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    color: #111111;
-
-    .shop-badge-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #ff5a45;
-    }
+    gap: 0.65rem;
   }
 
   .shop-filters {
     display: inline-flex;
     padding: 0.25rem;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.72);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(255, 255, 255, 0.9);
-    box-shadow: 0 8px 24px rgba(17, 17, 17, 0.08);
+    background: rgba(255, 252, 245, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 2px solid #160000;
+    box-shadow: 3px 4px 0 #160000;
     gap: 0.2rem;
   }
 
   .shop-filter {
-    padding: 0.34rem 0.85rem;
+    padding: 0.42rem 0.95rem;
     border-radius: 999px;
     border: none;
     background: transparent;
-    color: #111111;
+    color: #160000;
     font-family: font-family(detail);
-    font-size: 12px;
-    font-weight: 600;
+    font-size: 0.82rem;
+    font-weight: 700;
     cursor: pointer;
-    transition: background 0.2s ease, color 0.2s ease;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      background: rgba(22, 0, 0, 0.08);
+    }
 
     &.is-active {
-      background: #111111;
-      color: #ffffff;
+      background: #160000;
+      color: #fffcf5;
     }
   }
 
@@ -638,24 +949,34 @@ const playlistJson = JSON.stringify(
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.45rem 0.95rem;
+    min-height: 42px;
+    padding: 0.5rem 1.15rem;
     border-radius: 999px;
-    background: rgba(17, 17, 17, 0.86);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #ffffff;
+    background: #fffcf5;
+    border: 2px solid #160000;
+    box-shadow: 3px 4px 0 #160000;
+    color: #160000;
     text-decoration: none;
     font-family: font-family(detail);
-    font-size: 12px;
-    font-weight: 600;
-    box-shadow: 0 10px 24px rgba(17, 17, 17, 0.2);
+    font-size: 0.84rem;
+    font-weight: 700;
     cursor: pointer;
-    transition: transform 0.2s ease, background 0.2s ease;
+    white-space: nowrap;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 
     &:hover {
       transform: translateY(-2px);
-      background: #111111;
+      background: #160000;
+      color: #fffcf5;
+
+      .expand-arrow {
+        transform: translate(2px, -2px);
+      }
+    }
+
+    .expand-arrow {
+      display: inline-block;
+      transition: transform 0.22s ease;
     }
 
     .play-triangle {
@@ -673,7 +994,148 @@ const playlistJson = JSON.stringify(
     }
   }
 
-  /* Foreground Counter Ledge + Scrollable Crate Carousel */
+  /* Creative Vinyl Micro-Animation Deck Below Full Shop Pill */
+  .shop-micro-deck {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.72rem;
+    padding: 0.45rem 0.85rem 0.45rem 0.52rem;
+    border-radius: 14px;
+    background: rgba(255, 252, 245, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 2px solid #160000;
+    box-shadow: 3px 4px 0 #160000;
+    color: #160000;
+    max-width: 290px;
+    transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease;
+
+    &.is-excited {
+      transform: translateY(-2px);
+      background: #ffffff;
+
+      .micro-vinyl {
+        animation-duration: 1.8s;
+      }
+
+      .micro-eq i {
+        animation-duration: 0.45s;
+        background: #e03e2d;
+      }
+    }
+  }
+
+  .micro-vinyl {
+    position: relative;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: conic-gradient(
+      from 20deg,
+      #1a1817 0deg,
+      #342f2c 55deg,
+      #141211 120deg,
+      #2e2a27 205deg,
+      #141211 290deg,
+      #3a3531 335deg,
+      #1a1817 360deg
+    );
+    border: 1.5px solid #160000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: vinylSpin 5.5s linear infinite;
+
+    &__grooves {
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 245, 230, 0.24);
+    }
+
+    &__label {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #e03e2d;
+      border: 1px solid #160000;
+    }
+
+    &__pin {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: #fffcf5;
+    }
+  }
+
+  @keyframes vinylSpin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .micro-readout {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 0.08rem;
+  }
+
+  .micro-kicker {
+    font-family: font-family(fraktion);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #e03e2d;
+    white-space: nowrap;
+  }
+
+  .micro-track {
+    font-family: font-family(detail);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #160000;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 160px;
+  }
+
+  .micro-eq {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2.5px;
+    height: 16px;
+    padding-left: 0.15rem;
+
+    i {
+      display: block;
+      width: 3px;
+      height: 14px;
+      border-radius: 99px;
+      background: #160000;
+      transform-origin: bottom center;
+      animation: eqDance 1.05s ease-in-out infinite alternate;
+      transition: background-color 0.2s ease;
+
+      &:nth-child(1) { animation-delay: 0s; }
+      &:nth-child(2) { animation-delay: -0.22s; }
+      &:nth-child(3) { animation-delay: -0.45s; }
+      &:nth-child(4) { animation-delay: -0.15s; }
+      &:nth-child(5) { animation-delay: -0.62s; }
+    }
+  }
+
+  @keyframes eqDance {
+    0% { transform: scaleY(0.24); }
+    50% { transform: scaleY(0.95); }
+    100% { transform: scaleY(0.42); }
+  }
+
+  /* Foreground Wooden Counter + Scrollable Book Shelf */
   .shop-front {
     position: relative;
     z-index: 7;
@@ -690,22 +1152,29 @@ const playlistJson = JSON.stringify(
     overscroll-behavior-x: contain;
     touch-action: pan-x pan-y;
     scroll-snap-type: x proximity;
-    padding: 1.5rem 3.5rem 0.35rem;
+    padding: 1.8rem 3.5rem 0.5rem;
     scrollbar-width: none;
+    cursor: grab;
+
+    &.is-dragging {
+      cursor: grabbing;
+      scroll-snap-type: none;
+      user-select: none;
+    }
 
     &::-webkit-scrollbar {
       display: none;
     }
 
     @include mq(phone) {
-      padding: 1rem 1rem 0.35rem;
+      padding: 1.2rem 1rem 0.5rem;
     }
   }
 
   .rack {
     display: flex;
     align-items: flex-end;
-    gap: 1.15rem;
+    gap: 1.25rem;
     width: max-content;
   }
 
@@ -713,28 +1182,27 @@ const playlistJson = JSON.stringify(
     position: absolute;
     top: 52%;
     z-index: 9;
-    width: 38px;
-    height: 38px;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.85);
-    backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 255, 255, 0.95);
-    box-shadow: 0 8px 20px rgba(17, 17, 17, 0.16);
-    color: #111111;
+    background: #fffcf5;
+    border: 2px solid #160000;
+    box-shadow: 3px 4px 0 #160000;
+    color: #160000;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     transform: translateY(-50%);
-    transition: transform 0.2s ease, background 0.2s ease;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 
     &:hover {
-      background: #111111;
+      background: #ff5a45;
       color: #ffffff;
     }
 
-    &--prev { left: 1rem; }
-    &--next { right: 1rem; }
+    &--prev { left: 1.15rem; }
+    &--next { right: 1.15rem; }
 
     @include mq(phone) {
       display: none;
@@ -746,9 +1214,26 @@ const playlistJson = JSON.stringify(
     left: 0;
     right: 0;
     bottom: 0;
-    height: 22px;
+    height: 18px;
     z-index: 1;
-    background: linear-gradient(to bottom, #d18944, #a9672a);
-    border-top: 2px solid #16120e;
+    background: linear-gradient(to bottom, #d69348, #a86b2b);
+    border-top: 2.5px solid #160000;
+    overflow: hidden;
+
+    .ledge-progress {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, #e03e2d, #ff8a5b);
+      transform-origin: left center;
+      transform: scaleX(0.08);
+      transition: transform 0.12s ease-out;
+    }
+  }
+
+  :global(a-work.is-filtered-out) {
+    display: none !important;
   }
 </style>
