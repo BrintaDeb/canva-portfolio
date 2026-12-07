@@ -1,7 +1,19 @@
 ---
 import { WORK_PLAYLIST_CONFIG, WORK_PLAYLIST_TRACKS } from '../data/workPlaylist'
+import { getYouTubeWatchUrl } from '../utils/workMusicPlayer'
+
+const initialTrack = WORK_PLAYLIST_TRACKS[0] || null
+const totalBaked = WORK_PLAYLIST_TRACKS.length
+const initialPosition = totalBaked > 0
+  ? `01 / ${String(totalBaked).padStart(2, '0')}`
+  : `00 / ${String(WORK_PLAYLIST_CONFIG.maxTracks).padStart(2, '0')}`
+const initialWatchUrl = initialTrack
+  ? getYouTubeWatchUrl(initialTrack.videoId, WORK_PLAYLIST_CONFIG.publicPlaylistId)
+  : WORK_PLAYLIST_CONFIG.sourceUrl
 
 const initialConfigJson = JSON.stringify({
+  title: WORK_PLAYLIST_CONFIG.title,
+  curator: WORK_PLAYLIST_CONFIG.curator,
   sourceUrl: WORK_PLAYLIST_CONFIG.sourceUrl,
   publicPlaylistId: WORK_PLAYLIST_CONFIG.publicPlaylistId,
   maxTracks: WORK_PLAYLIST_CONFIG.maxTracks,
@@ -21,21 +33,44 @@ const initialConfigJson = JSON.stringify({
     role="dialog"
     aria-modal="true"
     aria-labelledby="yt-drawer-title"
+    data-lenis-prevent
   >
+    <!-- Mobile & Desktop Bottom Sheet Swipe Handle -->
+    <div class="yt-sheet-handle-bar js-yt-drag-handle" aria-hidden="true">
+      <span class="yt-sheet-handle"></span>
+    </div>
+
+    <!-- Bottom Drawer Header -->
     <header class="yt-drawer-head">
       <div class="yt-drawer-heading">
-        <h2 id="yt-drawer-title" class="yt-drawer-title">Work Shop Playlist</h2>
+        <div class="yt-drawer-title-row">
+          <h2 id="yt-drawer-title" class="yt-drawer-title">
+            Work Shop · {WORK_PLAYLIST_CONFIG.title}
+          </h2>
+          <a
+            href={WORK_PLAYLIST_CONFIG.sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="yt-ext-link js-yt-playlist-link"
+          >
+            YouTube ↗
+          </a>
+        </div>
         <span class="yt-drawer-meta">
-          <span class="js-yt-count" data-testid="yt-track-count">0 / 35 tracks</span>
+          <span class="js-yt-count" data-testid="yt-track-count">
+            {totalBaked} / {WORK_PLAYLIST_CONFIG.maxTracks} tracks
+          </span>
           <span aria-hidden="true">·</span>
-          <span class="js-yt-source-label">YouTube Liked Songs</span>
+          <span class="js-yt-source-label">
+            {WORK_PLAYLIST_CONFIG.title} by {WORK_PLAYLIST_CONFIG.curator}
+          </span>
         </span>
       </div>
 
       <button
         type="button"
         class="yt-close-btn js-yt-close"
-        aria-label="Close music playlist"
+        aria-label="Close music playlist drawer"
       >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
           <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -44,144 +79,228 @@ const initialConfigJson = JSON.stringify({
       </button>
     </header>
 
-    <!-- Now Playing Deck -->
-    <div class="yt-now-card">
-      <div class="yt-now-main">
-        <div class="yt-now-cover">
-          <img
-            alt=""
-            class="yt-now-cover-img js-yt-now-cover"
-            referrerpolicy="no-referrer"
-            hidden
+    <!-- Main 2-Column Desktop / Stacked Mobile Bottom Sheet Body -->
+    <div class="yt-drawer-body">
+      <!-- Left / Top Column: Now Playing Console & Embedded YouTube Player -->
+      <section class="yt-now-pane" aria-label="Now playing controls">
+        <div class="yt-now-main">
+          <div class="yt-now-cover">
+            <img
+              src={initialTrack?.coverUrl}
+              alt={initialTrack ? `${initialTrack.title} cover art` : ''}
+              class="yt-now-cover-img js-yt-now-cover"
+              referrerpolicy="no-referrer"
+              hidden={!initialTrack}
+            />
+            <span class="yt-now-cover-fallback js-yt-now-fallback" aria-hidden="true" hidden={Boolean(initialTrack)}>
+              <span class="yt-vinyl-ring"></span>
+              <span class="yt-vinyl-dot"></span>
+            </span>
+          </div>
+
+          <div class="yt-now-info">
+            <div class="yt-now-status-row">
+              <span class="yt-now-status js-yt-now-status">Queued · {initialPosition}</span>
+              <div class="yt-now-links">
+                <button
+                  type="button"
+                  class="yt-mini-chip js-yt-video-toggle"
+                  aria-label="Toggle YouTube video preview"
+                  aria-pressed="false"
+                >
+                  <span class="js-yt-video-label">Video</span>
+                </button>
+                <a
+                  href={initialWatchUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="yt-track-ext js-yt-track-link"
+                >
+                  Open ↗
+                </a>
+              </div>
+            </div>
+            <strong class="yt-now-title js-yt-now-title">
+              {initialTrack ? initialTrack.title : 'No YouTube playlist synced yet'}
+            </strong>
+            <span class="yt-now-artist js-yt-now-artist">
+              {initialTrack ? initialTrack.artist : 'Sync up to 35 songs below'}
+            </span>
+          </div>
+        </div>
+
+        <!-- Live Seekable Progress Scrubber -->
+        <div class="yt-progress-row">
+          <span class="yt-time js-yt-time-cur">0:00</span>
+          <input
+            type="range"
+            min="0"
+            max="100"
+            value="0"
+            step="1"
+            class="yt-scrubber js-yt-scrubber"
+            aria-label="Seek track position"
           />
-          <span class="yt-now-cover-fallback js-yt-now-fallback" aria-hidden="true">
-            <span class="yt-vinyl-ring"></span>
-            <span class="yt-vinyl-dot"></span>
-          </span>
+          <span class="yt-time js-yt-time-total">{initialTrack?.duration || '0:00'}</span>
         </div>
 
-        <div class="yt-now-info">
-          <span class="yt-now-status js-yt-now-status">Ready · 00 / 35</span>
-          <strong class="yt-now-title js-yt-now-title">No YouTube playlist synced yet</strong>
-          <span class="yt-now-artist js-yt-now-artist">Sync up to 35 liked songs below</span>
-        </div>
-      </div>
-
-      <div class="yt-now-controls">
-        <button
-          type="button"
-          class="yt-ctrl-btn js-yt-prev"
-          aria-label="Previous song"
-          disabled
-        >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"></path>
-          </svg>
-        </button>
-
-        <button
-          type="button"
-          class="yt-ctrl-btn yt-ctrl-btn--primary js-yt-play-toggle"
-          aria-label="Play or pause current song"
-          aria-pressed="false"
-        >
-          <span class="js-yt-play-icon" aria-hidden="true">▶</span>
-          <span class="js-yt-play-text">Play</span>
-        </button>
-
-        <button
-          type="button"
-          class="yt-ctrl-btn js-yt-next"
-          aria-label="Next song"
-          disabled
-        >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"></path>
-          </svg>
-        </button>
-
-        <button
-          type="button"
-          class="yt-ctrl-btn js-yt-mute"
-          aria-label="Mute or unmute player"
-          aria-pressed="false"
-        >
-          <span class="js-yt-mute-text">Sound On</span>
-        </button>
-      </div>
-
-      <!-- Persistent YouTube IFrame Stage (kept mounted with real dimensions so playback works cleanly) -->
-      <div class="yt-video-stage js-yt-video-stage" data-has-video="false">
-        <div id="js-yt-player-mount" class="yt-video-mount"></div>
-      </div>
-    </div>
-
-    <!-- Scrollable Track Queue (Up to 35 Tracks) -->
-    <div class="yt-queue-section">
-      <div class="yt-queue-bar">
-        <span class="yt-queue-label">Queue (Last 35 Liked)</span>
-        <button
-          type="button"
-          class="yt-text-action js-yt-clear"
-          hidden
-        >
-          Clear List
-        </button>
-      </div>
-
-      <div class="yt-empty-state js-yt-empty">
-        <p class="yt-empty-lead">
-          YouTube keeps <strong>playlist?list=LL</strong> private to your signed-in Google account, so the browser cannot read it anonymously.
-        </p>
-        <p class="yt-empty-sub">
-          Copy your last 35 liked songs into an <strong>Unlisted or Public</strong> YouTube playlist (<code>?list=PL...</code>), paste up to 35 YouTube song URLs, or upload Google Takeout&apos;s <code>Liked videos.csv</code> below to load exact song names and covers.
-        </p>
-      </div>
-
-      <ol class="yt-track-list js-yt-track-list" data-testid="yt-track-list" hidden></ol>
-    </div>
-
-    <!-- Sync YouTube Playlist Importer -->
-    <details class="yt-sync-details js-yt-sync-details" open>
-      <summary class="yt-sync-summary">
-        <span>Sync YouTube Playlist (Max 35 Tracks)</span>
-        <span class="yt-sync-chevron" aria-hidden="true">▾</span>
-      </summary>
-
-      <form class="yt-sync-form js-yt-sync-form" novalidate>
-        <label for="yt-sync-input" class="yt-sync-label">
-          Paste a Public/Unlisted playlist URL, up to 35 YouTube song links, or Takeout CSV
-        </label>
-        <textarea
-          id="yt-sync-input"
-          class="yt-sync-textarea js-yt-sync-input"
-          rows="3"
-          placeholder="https://www.youtube.com/playlist?list=PL... or paste song links (one per line)"
-        ></textarea>
-
-        <div class="yt-sync-actions">
-          <button type="submit" class="yt-sync-submit js-yt-sync-submit">
-            Sync up to 35 Tracks
+        <!-- Ergonomic 5-Control Transport Bar (44px+ Tap Targets, Zero Clipping) -->
+        <div class="yt-now-controls">
+          <button
+            type="button"
+            class="yt-ctrl-btn yt-ctrl-btn--icon js-yt-shuffle"
+            aria-label="Toggle shuffle"
+            aria-pressed="false"
+            title="Shuffle queue"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 3 21 3 21 8"></polyline>
+              <line x1="4" y1="20" x2="21" y2="3"></line>
+              <polyline points="21 16 21 21 16 21"></polyline>
+              <line x1="15" y1="15" x2="21" y2="21"></line>
+              <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
           </button>
 
-          <label class="yt-upload-btn">
-            <span>Upload CSV / JSON</span>
-            <input
-              type="file"
-              accept=".csv,.json,.txt"
-              class="yt-file-input js-yt-file-input"
-            />
-          </label>
+          <button
+            type="button"
+            class="yt-ctrl-btn yt-ctrl-btn--icon js-yt-prev"
+            aria-label="Previous song"
+            title="Previous song"
+            disabled={!initialTrack}
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"></path>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="yt-ctrl-btn yt-ctrl-btn--primary js-yt-play-toggle"
+            aria-label="Play or pause current song"
+            aria-pressed="false"
+          >
+            <span class="js-yt-play-icon" aria-hidden="true">▶</span>
+            <span class="js-yt-play-text">Play</span>
+          </button>
+
+          <button
+            type="button"
+            class="yt-ctrl-btn yt-ctrl-btn--icon js-yt-next"
+            aria-label="Next song"
+            title="Next song"
+            disabled={!initialTrack}
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"></path>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="yt-ctrl-btn yt-ctrl-btn--icon js-yt-mute"
+            aria-label="Mute or unmute player"
+            aria-pressed="false"
+            title="Mute or unmute"
+          >
+            <span class="js-yt-mute-text">On</span>
+          </button>
         </div>
 
+        <!-- Inline Playback Feedback Banner -->
         <p
-          class="yt-sync-feedback js-yt-sync-feedback"
+          class="yt-player-notice js-yt-player-notice"
           role="status"
           aria-live="polite"
           hidden
         ></p>
-      </form>
-    </details>
+
+        <!-- Persistent YouTube IFrame Stage (always non-zero dimensions so YouTube API executes reliably) -->
+        <div class="yt-video-stage js-yt-video-stage" data-stage-mode="mini">
+          <div id="js-yt-player-mount" class="yt-video-mount"></div>
+        </div>
+      </section>
+
+      <!-- Right / Bottom Column: Searchable 35-Track Queue -->
+      <section class="yt-queue-pane" aria-label="Playlist tracks">
+        <div class="yt-queue-toolbar">
+          <div class="yt-search-wrap">
+            <svg class="yt-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              class="yt-search-input js-yt-search"
+              placeholder="Search 35 tracks or artists…"
+              aria-label="Filter playlist tracks"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="yt-queue-actions">
+            <span class="yt-queue-showing js-yt-showing">35 tracks</span>
+            <button
+              type="button"
+              class="yt-text-action js-yt-restore"
+              hidden
+            >
+              Restore Default
+            </button>
+          </div>
+        </div>
+
+        <div class="yt-queue-scroll js-yt-queue-scroll" data-lenis-prevent>
+          <div class="yt-empty-state js-yt-empty" hidden={totalBaked > 0}>
+            <p class="yt-empty-lead">No tracks match your search.</p>
+          </div>
+
+          <ol class="yt-track-list js-yt-track-list" data-testid="yt-track-list"></ol>
+        </div>
+
+        <!-- Collapsible Replace / Sync Another Playlist Footer -->
+        <details class="yt-sync-details js-yt-sync-details">
+          <summary class="yt-sync-summary">
+            <span>Sync or Replace YouTube Playlist (Max 35 Tracks)</span>
+            <span class="yt-sync-chevron" aria-hidden="true">▾</span>
+          </summary>
+
+          <form class="yt-sync-form js-yt-sync-form" novalidate>
+            <label for="yt-sync-input" class="yt-sync-label">
+              Paste any Public/Unlisted playlist URL (<code>?list=PL...</code>), up to 35 song links, or Takeout CSV
+            </label>
+            <textarea
+              id="yt-sync-input"
+              class="yt-sync-textarea js-yt-sync-input"
+              rows="2"
+              placeholder="https://youtube.com/playlist?list=PL... or song links"
+            ></textarea>
+
+            <div class="yt-sync-actions">
+              <button type="submit" class="yt-sync-submit js-yt-sync-submit">
+                Sync Tracks
+              </button>
+
+              <label class="yt-upload-btn">
+                <span>Upload CSV / JSON</span>
+                <input
+                  type="file"
+                  accept=".csv,.json,.txt"
+                  class="yt-file-input js-yt-file-input"
+                />
+              </label>
+            </div>
+
+            <p
+              class="yt-sync-feedback js-yt-sync-feedback"
+              role="status"
+              aria-live="polite"
+              hidden
+            ></p>
+          </form>
+        </details>
+      </section>
+    </div>
   </aside>
 </div>
 
@@ -190,12 +309,15 @@ const initialConfigJson = JSON.stringify({
   import {
     MAX_WORK_TRACKS,
     WORK_PLAYLIST_STORAGE_KEY,
+    filterTracksByQuery,
+    formatDurationSeconds,
     formatTrackPosition,
     getYouTubeCoverUrl,
+    getYouTubeWatchUrl,
     normalizeTracks,
     parseImportedPlaylistPayload,
     parseStoredPlaylist,
-    stepTrackIndex,
+    pickNextTrackIndex,
     type StoredWorkPlaylist,
     type WorkMusicTrack,
   } from '../utils/workMusicPlayer'
@@ -209,14 +331,21 @@ const initialConfigJson = JSON.stringify({
     root: HTMLElement | null
     backdrop: HTMLElement | null
     drawer: HTMLElement | null
+    dragHandle: HTMLElement | null
     closeBtn: HTMLButtonElement | null
     countEl: HTMLElement | null
     sourceLabelEl: HTMLElement | null
+    playlistLinkEl: HTMLAnchorElement | null
     nowCoverImg: HTMLImageElement | null
     nowCoverFallback: HTMLElement | null
     nowStatusEl: HTMLElement | null
     nowTitleEl: HTMLElement | null
     nowArtistEl: HTMLElement | null
+    trackLinkEl: HTMLAnchorElement | null
+    timeCurEl: HTMLElement | null
+    timeTotalEl: HTMLElement | null
+    scrubberEl: HTMLInputElement | null
+    shuffleBtn: HTMLButtonElement | null
     prevBtn: HTMLButtonElement | null
     playToggleBtn: HTMLButtonElement | null
     playIconEl: HTMLElement | null
@@ -224,10 +353,16 @@ const initialConfigJson = JSON.stringify({
     nextBtn: HTMLButtonElement | null
     muteBtn: HTMLButtonElement | null
     muteTextEl: HTMLElement | null
+    videoToggleBtn: HTMLButtonElement | null
+    videoLabelEl: HTMLElement | null
+    playerNoticeEl: HTMLElement | null
     videoStageEl: HTMLElement | null
+    searchInput: HTMLInputElement | null
+    showingEl: HTMLElement | null
+    restoreBtn: HTMLButtonElement | null
+    queueScrollEl: HTMLElement | null
     emptyEl: HTMLElement | null
     trackListEl: HTMLOListElement | null
-    clearBtn: HTMLButtonElement | null
     syncDetails: HTMLDetailsElement | null
     syncForm: HTMLFormElement | null
     syncInput: HTMLTextAreaElement | null
@@ -235,20 +370,34 @@ const initialConfigJson = JSON.stringify({
     fileInput: HTMLInputElement | null
     feedbackEl: HTMLElement | null
 
+    defaultTracks: WorkMusicTrack[] = []
+    defaultSourceLabel = 'Website by Brinta Deb'
+    defaultPlaylistId = 'PLAZBcMMkgx1s'
+    defaultSourceUrl = 'https://youtube.com/playlist?list=PLAZBcMMkgx1s&si=Ra5MZKGA-wJfjAL4'
+
     tracks: WorkMusicTrack[] = []
-    sourceLabel = 'YouTube Liked Songs'
+    sourceLabel = 'Website by Brinta Deb'
+    activePlaylistId = 'PLAZBcMMkgx1s'
+    isCustomPlaylist = false
     currentIndex = 0
+    searchQuery = ''
     isPlaying = false
+    isBuffering = false
     isAmbientFallback = false
     isMuted = false
+    isShuffle = false
+    isVideoExpanded = false
     isDrawerOpen = false
     isSyncing = false
+    isScrubbing = false
 
     ytPlayer: any = null
     ytReady = false
+    ytInitPromise: Promise<boolean> | null = null
     pendingPlayVideoId: string | null = null
+    progressTimer: number | null = null
     ambientInterval: number | null = null
-    publicPlaylistId = ''
+    consecutiveErrors = 0
 
     constructor() {
       this.root = document.querySelector('.js-yt-drawer-root')
@@ -261,14 +410,21 @@ const initialConfigJson = JSON.stringify({
 
       this.backdrop = this.root.querySelector('.js-yt-backdrop')
       this.drawer = this.root.querySelector('.js-yt-drawer')
+      this.dragHandle = this.root.querySelector('.js-yt-drag-handle')
       this.closeBtn = this.root.querySelector('.js-yt-close')
       this.countEl = this.root.querySelector('.js-yt-count')
       this.sourceLabelEl = this.root.querySelector('.js-yt-source-label')
+      this.playlistLinkEl = this.root.querySelector('.js-yt-playlist-link')
       this.nowCoverImg = this.root.querySelector('.js-yt-now-cover')
       this.nowCoverFallback = this.root.querySelector('.js-yt-now-fallback')
       this.nowStatusEl = this.root.querySelector('.js-yt-now-status')
       this.nowTitleEl = this.root.querySelector('.js-yt-now-title')
       this.nowArtistEl = this.root.querySelector('.js-yt-now-artist')
+      this.trackLinkEl = this.root.querySelector('.js-yt-track-link')
+      this.timeCurEl = this.root.querySelector('.js-yt-time-cur')
+      this.timeTotalEl = this.root.querySelector('.js-yt-time-total')
+      this.scrubberEl = this.root.querySelector('.js-yt-scrubber')
+      this.shuffleBtn = this.root.querySelector('.js-yt-shuffle')
       this.prevBtn = this.root.querySelector('.js-yt-prev')
       this.playToggleBtn = this.root.querySelector('.js-yt-play-toggle')
       this.playIconEl = this.root.querySelector('.js-yt-play-icon')
@@ -276,10 +432,16 @@ const initialConfigJson = JSON.stringify({
       this.nextBtn = this.root.querySelector('.js-yt-next')
       this.muteBtn = this.root.querySelector('.js-yt-mute')
       this.muteTextEl = this.root.querySelector('.js-yt-mute-text')
+      this.videoToggleBtn = this.root.querySelector('.js-yt-video-toggle')
+      this.videoLabelEl = this.root.querySelector('.js-yt-video-label')
+      this.playerNoticeEl = this.root.querySelector('.js-yt-player-notice')
       this.videoStageEl = this.root.querySelector('.js-yt-video-stage')
+      this.searchInput = this.root.querySelector('.js-yt-search')
+      this.showingEl = this.root.querySelector('.js-yt-showing')
+      this.restoreBtn = this.root.querySelector('.js-yt-restore')
+      this.queueScrollEl = this.root.querySelector('.js-yt-queue-scroll')
       this.emptyEl = this.root.querySelector('.js-yt-empty')
       this.trackListEl = this.root.querySelector('.js-yt-track-list')
-      this.clearBtn = this.root.querySelector('.js-yt-clear')
       this.syncDetails = this.root.querySelector('.js-yt-sync-details')
       this.syncForm = this.root.querySelector('.js-yt-sync-form')
       this.syncInput = this.root.querySelector('.js-yt-sync-input')
@@ -287,28 +449,37 @@ const initialConfigJson = JSON.stringify({
       this.fileInput = this.root.querySelector('.js-yt-file-input')
       this.feedbackEl = this.root.querySelector('.js-yt-sync-feedback')
 
+      // Default expanded video on desktop, compact toggleable on mobile
+      this.isVideoExpanded = window.innerWidth > 860
+
       this.hydrateInitialTracks()
       this.bindEvents()
+      this.bindSwipeToDismiss()
       this.render()
     }
 
     hydrateInitialTracks() {
-      // 1. Load static config tracks if baked into workPlaylist.ts
       const rawConfig = this.root?.dataset.playlistConfig
-      let configTracks: WorkMusicTrack[] = []
       if (rawConfig) {
         try {
           const parsed = JSON.parse(rawConfig)
-          if (typeof parsed.publicPlaylistId === 'string') {
-            this.publicPlaylistId = parsed.publicPlaylistId.trim()
+          if (typeof parsed.publicPlaylistId === 'string' && parsed.publicPlaylistId.trim()) {
+            this.defaultPlaylistId = parsed.publicPlaylistId.trim()
+            this.activePlaylistId = this.defaultPlaylistId
+          }
+          if (typeof parsed.sourceUrl === 'string' && parsed.sourceUrl.trim()) {
+            this.defaultSourceUrl = parsed.sourceUrl.trim()
+          }
+          if (typeof parsed.title === 'string' && parsed.title.trim()) {
+            const curator = typeof parsed.curator === 'string' && parsed.curator.trim() ? ` by ${parsed.curator.trim()}` : ''
+            this.defaultSourceLabel = `${parsed.title.trim()}${curator}`
           }
           if (Array.isArray(parsed.tracks) && parsed.tracks.length > 0) {
-            configTracks = normalizeTracks(parsed.tracks, MAX_WORK_TRACKS)
+            this.defaultTracks = normalizeTracks(parsed.tracks, MAX_WORK_TRACKS)
           }
         } catch {}
       }
 
-      // 2. Check user-synced tracks in localStorage
       let stored: StoredWorkPlaylist | null = null
       try {
         stored = parseStoredPlaylist(window.localStorage.getItem(WORK_PLAYLIST_STORAGE_KEY))
@@ -317,18 +488,13 @@ const initialConfigJson = JSON.stringify({
       if (stored && stored.tracks.length > 0) {
         this.tracks = stored.tracks
         this.sourceLabel = stored.sourceLabel
-      } else if (configTracks.length > 0) {
-        this.tracks = configTracks
-        this.sourceLabel = 'Liked Songs Playlist'
-      }
-
-      if (this.tracks.length > 0 && this.syncDetails) {
-        this.syncDetails.open = false
-      }
-
-      // Auto-resolve publicPlaylistId if configured without baked tracks
-      if (this.tracks.length === 0 && this.publicPlaylistId) {
-        this.syncFromPublicPlaylistId(this.publicPlaylistId, false)
+        this.activePlaylistId = stored.playlistId || ''
+        this.isCustomPlaylist = true
+      } else if (this.defaultTracks.length > 0) {
+        this.tracks = [...this.defaultTracks]
+        this.sourceLabel = this.defaultSourceLabel
+        this.activePlaylistId = this.defaultPlaylistId
+        this.isCustomPlaylist = false
       }
     }
 
@@ -342,6 +508,23 @@ const initialConfigJson = JSON.stringify({
       try {
         window.localStorage.setItem(WORK_PLAYLIST_STORAGE_KEY, JSON.stringify(payload))
       } catch {}
+    }
+
+    restoreDefaultPlaylist() {
+      this.stopAllPlayback()
+      this.tracks = [...this.defaultTracks]
+      this.sourceLabel = this.defaultSourceLabel
+      this.activePlaylistId = this.defaultPlaylistId
+      this.isCustomPlaylist = false
+      this.currentIndex = 0
+      this.searchQuery = ''
+      if (this.searchInput) this.searchInput.value = ''
+      try {
+        window.localStorage.removeItem(WORK_PLAYLIST_STORAGE_KEY)
+      } catch {}
+      this.setPlayerNotice('')
+      this.setFeedback('', 'info')
+      this.render()
     }
 
     bindEvents() {
@@ -358,18 +541,36 @@ const initialConfigJson = JSON.stringify({
       this.prevBtn?.addEventListener('click', () => this.stepTrack(-1))
       this.nextBtn?.addEventListener('click', () => this.stepTrack(1))
       this.muteBtn?.addEventListener('click', () => this.toggleMute())
+      this.shuffleBtn?.addEventListener('click', () => {
+        this.isShuffle = !this.isShuffle
+        this.renderControls()
+      })
+      this.videoToggleBtn?.addEventListener('click', () => {
+        this.isVideoExpanded = !this.isVideoExpanded
+        this.syncVideoStage()
+      })
 
-      this.clearBtn?.addEventListener('click', () => {
-        this.stopAllPlayback()
-        this.tracks = []
-        this.currentIndex = 0
-        this.sourceLabel = 'YouTube Liked Songs'
-        try {
-          window.localStorage.removeItem(WORK_PLAYLIST_STORAGE_KEY)
-        } catch {}
-        if (this.syncDetails) this.syncDetails.open = true
-        this.setFeedback('Playlist cleared. Paste a public/unlisted YouTube playlist link or song links to sync up to 35 tracks.', 'info')
-        this.render()
+      this.restoreBtn?.addEventListener('click', () => this.restoreDefaultPlaylist())
+
+      this.searchInput?.addEventListener('input', () => {
+        this.searchQuery = this.searchInput?.value || ''
+        this.renderTrackList()
+      })
+
+      this.scrubberEl?.addEventListener('input', () => {
+        this.isScrubbing = true
+        const val = Number(this.scrubberEl?.value || 0)
+        if (this.timeCurEl) this.timeCurEl.textContent = formatDurationSeconds(val)
+      })
+
+      this.scrubberEl?.addEventListener('change', () => {
+        const targetSec = Number(this.scrubberEl?.value || 0)
+        this.isScrubbing = false
+        if (this.ytPlayer && this.ytReady && typeof this.ytPlayer.seekTo === 'function') {
+          try {
+            this.ytPlayer.seekTo(targetSec, true)
+          } catch {}
+        }
       })
 
       this.syncForm?.addEventListener('submit', (e: SubmitEvent) => {
@@ -388,7 +589,7 @@ const initialConfigJson = JSON.stringify({
           }
           await this.handleImportText(text, file.name)
         } catch {
-          this.setFeedback('Could not read the selected file. Try a CSV or JSON file from Google Takeout.', 'error')
+          this.setFeedback('Could not read the selected file. Try a CSV or JSON file.', 'error')
         } finally {
           if (this.fileInput) this.fileInput.value = ''
         }
@@ -413,6 +614,9 @@ const initialConfigJson = JSON.stringify({
           case 'close-drawer':
             this.setDrawerOpen(false)
             break
+          case 'toggle-drawer':
+            this.setDrawerOpen(!this.isDrawerOpen)
+            break
           case 'select':
             if (typeof detail.index === 'number') {
               this.playTrackAt(detail.index)
@@ -423,16 +627,86 @@ const initialConfigJson = JSON.stringify({
             break
         }
       })
+
+      window.addEventListener('beforeunload', () => {
+        this.stopProgressPolling()
+        this.stopAmbientFallback()
+      })
+    }
+
+    bindSwipeToDismiss() {
+      if (!this.drawer || !this.dragHandle) return
+      let startY = 0
+      let deltaY = 0
+      let dragging = false
+
+      const onStart = (e: TouchEvent) => {
+        if (!this.isDrawerOpen || e.touches.length !== 1) return
+        startY = e.touches[0].clientY
+        deltaY = 0
+        dragging = true
+        this.drawer!.style.transition = 'none'
+      }
+
+      const onMove = (e: TouchEvent) => {
+        if (!dragging || e.touches.length !== 1) return
+        const diff = e.touches[0].clientY - startY
+        if (diff > 0) {
+          deltaY = diff
+          this.drawer!.style.transform = `translate3d(0, ${diff}px, 0)`
+        }
+      }
+
+      const onEnd = () => {
+        if (!dragging) return
+        dragging = false
+        this.drawer!.style.transition = ''
+        this.drawer!.style.transform = ''
+        if (deltaY > 85) {
+          this.setDrawerOpen(false)
+        }
+        deltaY = 0
+      }
+
+      this.dragHandle.addEventListener('touchstart', onStart, { passive: true })
+      this.dragHandle.addEventListener('touchmove', onMove, { passive: true })
+      this.dragHandle.addEventListener('touchend', onEnd, { passive: true })
+      this.dragHandle.addEventListener('touchcancel', onEnd, { passive: true })
     }
 
     setDrawerOpen(open: boolean) {
       this.isDrawerOpen = open
       this.root?.classList.toggle('is-open', open)
       this.root?.setAttribute('aria-hidden', String(!open))
+      document.documentElement.classList.toggle('is-music-drawer-open', open)
+
       if (open) {
-        this.closeBtn?.focus({ preventScroll: true })
+        ;(window as any).lenis?.stop?.()
+        requestAnimationFrame(() => {
+          this.scrollActiveTrackIntoView()
+        })
+      } else {
+        ;(window as any).lenis?.start?.()
       }
+
+      this.syncVideoStage()
       this.emitState()
+    }
+
+    scrollActiveTrackIntoView() {
+      const activeBtn = this.trackListEl?.querySelector<HTMLElement>('.yt-track-btn.is-current')
+      activeBtn?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+    }
+
+    setPlayerNotice(message: string) {
+      if (!this.playerNoticeEl) return
+      if (!message) {
+        this.playerNoticeEl.hidden = true
+        this.playerNoticeEl.textContent = ''
+        return
+      }
+      this.playerNoticeEl.hidden = false
+      this.playerNoticeEl.textContent = message
     }
 
     setFeedback(message: string, tone: 'info' | 'success' | 'error' | 'warn') {
@@ -447,82 +721,162 @@ const initialConfigJson = JSON.stringify({
       this.feedbackEl.textContent = message
     }
 
+    startProgressPolling() {
+      this.stopProgressPolling()
+      this.progressTimer = window.setInterval(() => {
+        if (!this.ytPlayer || !this.ytReady || this.isScrubbing) return
+        try {
+          const cur = Number(this.ytPlayer.getCurrentTime?.() || 0)
+          const dur = Number(this.ytPlayer.getDuration?.() || 0)
+          if (dur > 0 && this.scrubberEl) {
+            this.scrubberEl.max = String(Math.floor(dur))
+            this.scrubberEl.value = String(Math.min(Math.floor(cur), Math.floor(dur)))
+            if (this.timeCurEl) this.timeCurEl.textContent = formatDurationSeconds(cur)
+            if (this.timeTotalEl) this.timeTotalEl.textContent = formatDurationSeconds(dur)
+          }
+        } catch {}
+      }, 500)
+    }
+
+    stopProgressPolling() {
+      if (this.progressTimer !== null) {
+        window.clearInterval(this.progressTimer)
+        this.progressTimer = null
+      }
+    }
+
+    syncVideoStage() {
+      if (!this.videoStageEl) return
+      const hasPlayer = this.tracks.length > 0 && (this.isPlaying || this.isBuffering || this.ytReady)
+      const showVisible = hasPlayer && this.isVideoExpanded
+      this.videoStageEl.dataset.stageMode = showVisible ? 'expanded' : 'mini'
+
+      if (this.videoToggleBtn) {
+        this.videoToggleBtn.setAttribute('aria-pressed', String(this.isVideoExpanded))
+      }
+      if (this.videoLabelEl) {
+        this.videoLabelEl.textContent = this.isVideoExpanded ? 'Video On' : 'Video'
+      }
+    }
+
     async ensureYouTubePlayer(initialVideoId: string): Promise<boolean> {
       if (this.ytPlayer && this.ytReady) return true
-      try {
-        const YT = await loadYouTubeIframeAPI()
-        const mount = document.getElementById('js-yt-player-mount')
-        if (!mount) return false
+      if (this.ytInitPromise) return this.ytInitPromise
 
-        return await new Promise<boolean>((resolve) => {
-          let resolved = false
-          const finish = (ok: boolean) => {
-            if (resolved) return
-            resolved = true
-            resolve(ok)
-          }
+      this.ytInitPromise = (async () => {
+        try {
+          const YT = await loadYouTubeIframeAPI()
+          const mount = document.getElementById('js-yt-player-mount')
+          if (!mount) return false
 
-          this.ytPlayer = new YT.Player(mount, {
-            width: '100%',
-            height: '180',
-            videoId: initialVideoId,
-            playerVars: {
-              autoplay: 1,
-              controls: 1,
-              rel: 0,
-              modestbranding: 1,
-              playsinline: 1,
-              origin: window.location.origin,
-            },
-            events: {
-              onReady: () => {
-                this.ytReady = true
-                if (this.isMuted) {
-                  try { this.ytPlayer.mute() } catch {}
-                }
-                if (this.pendingPlayVideoId) {
-                  const vid = this.pendingPlayVideoId
-                  this.pendingPlayVideoId = null
+          return await new Promise<boolean>((resolve) => {
+            let resolved = false
+            const finish = (ok: boolean) => {
+              if (resolved) return
+              resolved = true
+              resolve(ok)
+            }
+
+            this.ytPlayer = new YT.Player(mount, {
+              width: '100%',
+              height: '186',
+              videoId: initialVideoId,
+              playerVars: {
+                autoplay: 1,
+                controls: 1,
+                rel: 0,
+                modestbranding: 1,
+                playsinline: 1,
+                enablejsapi: 1,
+                origin: window.location.origin,
+              },
+              events: {
+                onReady: (event: any) => {
+                  this.ytReady = true
+                  const player = event?.target || this.ytPlayer
                   try {
-                    this.ytPlayer.loadVideoById(vid)
+                    if (this.isMuted) player.mute()
+                    else player.unMute()
                   } catch {}
-                }
-                finish(true)
-              },
-              onStateChange: (e: any) => {
-                const state = e?.data
-                if (state === YT.PlayerState.PLAYING) {
-                  this.isPlaying = true
-                  this.isAmbientFallback = false
-                  this.syncTitleFromPlayerData()
-                  this.render()
-                } else if (state === YT.PlayerState.PAUSED) {
-                  this.isPlaying = false
-                  this.render()
-                } else if (state === YT.PlayerState.ENDED) {
-                  this.stepTrack(1, true)
-                }
-              },
-              onError: () => {
-                // Skip unembeddable video gracefully to next playable track
-                if (this.tracks.length > 1 && this.isPlaying) {
-                  this.setFeedback('Skipped an embed-restricted YouTube video and advanced to the next song.', 'warn')
-                  this.stepTrack(1, true)
-                } else {
-                  this.isPlaying = false
-                  this.setFeedback('This YouTube video restricts embedded playback. Try another song in the queue.', 'warn')
-                  this.render()
-                }
-              },
-            },
-          })
 
-          window.setTimeout(() => finish(this.ytReady), 6000)
-        })
-      } catch {
-        this.setFeedback('YouTube Player could not initialize right now. Check your connection and try again.', 'error')
-        return false
-      }
+                  const vidToPlay = this.pendingPlayVideoId
+                  this.pendingPlayVideoId = null
+                  if (vidToPlay) {
+                    try {
+                      if (vidToPlay !== initialVideoId) {
+                        player.loadVideoById(vidToPlay)
+                      } else {
+                        player.playVideo()
+                      }
+                    } catch {}
+                  }
+                  this.syncVideoStage()
+                  finish(true)
+                },
+                onStateChange: (e: any) => {
+                  const state = e?.data
+                  if (state === YT.PlayerState.BUFFERING) {
+                    this.isBuffering = true
+                    this.renderNowHeader()
+                    this.emitState()
+                  } else if (state === YT.PlayerState.PLAYING) {
+                    this.isBuffering = false
+                    this.isPlaying = true
+                    this.isAmbientFallback = false
+                    this.consecutiveErrors = 0
+                    this.setPlayerNotice('')
+                    this.syncTitleFromPlayerData()
+                    this.startProgressPolling()
+                    this.render()
+                  } else if (state === YT.PlayerState.PAUSED) {
+                    this.isBuffering = false
+                    this.isPlaying = false
+                    this.stopProgressPolling()
+                    this.render()
+                  } else if (state === YT.PlayerState.ENDED) {
+                    this.isBuffering = false
+                    this.stopProgressPolling()
+                    this.stepTrack(1, true)
+                  }
+                },
+                onError: (e: any) => {
+                  this.isBuffering = false
+                  this.stopProgressPolling()
+                  this.consecutiveErrors += 1
+                  const code = Number(e?.data || 0)
+                  const restricted = code === 101 || code === 150
+
+                  if (restricted && this.tracks.length > 1 && this.isPlaying && this.consecutiveErrors <= 2) {
+                    this.setPlayerNotice('This track restricts embedding — advancing to next playable track.')
+                    window.setTimeout(() => {
+                      if (this.isPlaying) this.stepTrack(1, true)
+                    }, 900)
+                  } else {
+                    this.isPlaying = false
+                    this.setPlayerNotice(
+                      restricted
+                        ? 'This track restricts embedded playback. Tap "Open ↗" or pick another track.'
+                        : 'Playback paused — tap Play inside the video player or use "Open ↗" on YouTube.'
+                    )
+                    this.render()
+                  }
+                },
+              },
+            })
+
+            window.setTimeout(() => finish(this.ytReady), 7000)
+          })
+        } catch {
+          this.setPlayerNotice('YouTube Player could not load right now. Tap "Open Track ↗" to play on YouTube.')
+          return false
+        } finally {
+          if (!this.ytReady) {
+            this.ytInitPromise = null
+          }
+        }
+      })()
+
+      return this.ytInitPromise
     }
 
     syncTitleFromPlayerData() {
@@ -539,8 +893,8 @@ const initialConfigJson = JSON.stringify({
           current.artist = data.author
           changed = true
         }
-        if (changed) {
-          this.persistTracks(this.sourceLabel)
+        if (changed && this.isCustomPlaylist) {
+          this.persistTracks(this.sourceLabel, this.activePlaylistId || undefined)
         }
       } catch {}
     }
@@ -573,7 +927,9 @@ const initialConfigJson = JSON.stringify({
 
     stopAllPlayback() {
       this.stopAmbientFallback()
+      this.stopProgressPolling()
       this.isPlaying = false
+      this.isBuffering = false
       if (this.ytPlayer && this.ytReady) {
         try {
           this.ytPlayer.pauseVideo()
@@ -598,6 +954,23 @@ const initialConfigJson = JSON.stringify({
         return
       }
 
+      // Resume paused player on same track instead of restarting from 0:00
+      const current = this.tracks[this.currentIndex]
+      if (this.ytPlayer && this.ytReady && current) {
+        try {
+          const loadedId = this.ytPlayer.getVideoData?.()?.video_id
+          if (loadedId === current.videoId) {
+            this.isPlaying = true
+            this.ytPlayer.playVideo()
+            if (this.isMuted) this.ytPlayer.mute()
+            else this.ytPlayer.unMute()
+            this.startProgressPolling()
+            this.render()
+            return
+          }
+        } catch {}
+      }
+
       await this.playTrackAt(this.currentIndex)
     }
 
@@ -607,16 +980,19 @@ const initialConfigJson = JSON.stringify({
       this.currentIndex = Math.min(Math.max(index, 0), this.tracks.length - 1)
       const track = this.tracks[this.currentIndex]
       this.isPlaying = true
+      this.isBuffering = true
+      this.setPlayerNotice('')
+      if (this.scrubberEl) this.scrubberEl.value = '0'
+      if (this.timeCurEl) this.timeCurEl.textContent = '0:00'
+      if (this.timeTotalEl) this.timeTotalEl.textContent = track.duration || '0:00'
       this.render()
 
       if (this.ytPlayer && this.ytReady) {
         try {
           this.ytPlayer.loadVideoById(track.videoId)
-          if (this.isMuted) {
-            this.ytPlayer.mute()
-          } else {
-            this.ytPlayer.unMute()
-          }
+          if (this.isMuted) this.ytPlayer.mute()
+          else this.ytPlayer.unMute()
+          this.startProgressPolling()
           return
         } catch {}
       }
@@ -625,17 +1001,20 @@ const initialConfigJson = JSON.stringify({
       const ok = await this.ensureYouTubePlayer(track.videoId)
       if (!ok) {
         this.isPlaying = false
+        this.isBuffering = false
         this.render()
       }
     }
 
     stepTrack(delta: number, forcePlay = false) {
       if (this.tracks.length === 0) return
-      const nextIdx = stepTrackIndex(this.currentIndex, delta, this.tracks.length)
+      const nextIdx = pickNextTrackIndex(this.currentIndex, delta, this.tracks.length, this.isShuffle)
       this.currentIndex = nextIdx
       if (this.isPlaying || forcePlay) {
         this.playTrackAt(nextIdx)
       } else {
+        if (this.scrubberEl) this.scrubberEl.value = '0'
+        if (this.timeCurEl) this.timeCurEl.textContent = '0:00'
         this.render()
       }
     }
@@ -648,7 +1027,7 @@ const initialConfigJson = JSON.stringify({
           else this.ytPlayer.unMute()
         } catch {}
       }
-      this.render()
+      this.renderControls()
     }
 
     async syncFromPublicPlaylistId(playlistId: string, showFeedback = true) {
@@ -684,17 +1063,19 @@ const initialConfigJson = JSON.stringify({
         this.stopAllPlayback()
         this.tracks = hydrated
         this.currentIndex = 0
-        this.sourceLabel = 'Synced YouTube Playlist'
+        this.sourceLabel = 'Custom YouTube Playlist'
+        this.activePlaylistId = playlistId
+        this.isCustomPlaylist = true
         this.persistTracks(this.sourceLabel, playlistId)
         if (this.syncDetails) this.syncDetails.open = false
         if (showFeedback) {
-          this.setFeedback(`Synced ${hydrated.length} tracks with exact titles and cover art. Press Play Shop to listen.`, 'success')
+          this.setFeedback(`Synced ${hydrated.length} tracks with exact titles and covers.`, 'success')
         }
         this.render()
       } catch (err: any) {
         if (showFeedback) {
           this.setFeedback(
-            err?.message || 'Could not load tracks from that playlist. Confirm it is set to Public or Unlisted.',
+            err?.message || 'Could not load tracks from that playlist. Confirm it is Public or Unlisted.',
             'error'
           )
         }
@@ -715,7 +1096,7 @@ const initialConfigJson = JSON.stringify({
 
       if (parsed.kind === 'private-liked') {
         this.setFeedback(
-          'YouTube keeps playlist?list=LL private to your signed-in account. On YouTube, save your last 35 liked songs to an Unlisted or Public playlist (?list=PL...) and paste that link here, or upload Google Takeout’s Liked videos.csv.',
+          'YouTube keeps list=LL private. Share a Public/Unlisted playlist link (?list=PL...) or upload Takeout CSV.',
           'warn'
         )
         return
@@ -728,24 +1109,23 @@ const initialConfigJson = JSON.stringify({
 
       this.isSyncing = true
       if (this.syncSubmitBtn) this.syncSubmitBtn.disabled = true
-      this.setFeedback(`Fetching exact song names & covers for ${parsed.tracks.length} tracks…`, 'info')
+      this.setFeedback(`Fetching song titles & covers for ${parsed.tracks.length} tracks…`, 'info')
 
       try {
         const hydrated = await hydrateTracksMetadata(parsed.tracks, (done, total) => {
-          this.setFeedback(`Fetching exact song names & covers (${done}/${total})…`, 'info')
+          this.setFeedback(`Fetching song titles & covers (${done}/${total})…`, 'info')
         })
 
         this.stopAllPlayback()
         this.tracks = hydrated
         this.currentIndex = 0
-        this.sourceLabel = fileLabel ? `Imported (${fileLabel})` : 'Liked Songs Queue'
+        this.sourceLabel = fileLabel ? `Imported (${fileLabel})` : 'Custom Track Queue'
+        this.activePlaylistId = ''
+        this.isCustomPlaylist = true
         this.persistTracks(this.sourceLabel)
         if (this.syncDetails) this.syncDetails.open = false
         if (this.syncInput) this.syncInput.value = ''
-        this.setFeedback(
-          `Synced ${hydrated.length} ${hydrated.length === 1 ? 'track' : 'tracks'} with exact song names and covers.`,
-          'success'
-        )
+        this.setFeedback(`Synced ${hydrated.length} tracks.`, 'success')
         this.render()
       } catch {
         this.setFeedback('Could not finish syncing tracks. Please try again.', 'error')
@@ -755,41 +1135,122 @@ const initialConfigJson = JSON.stringify({
       }
     }
 
+    renderControls() {
+      const hasTracks = this.tracks.length > 0
+      if (this.prevBtn) this.prevBtn.disabled = !hasTracks
+      if (this.nextBtn) this.nextBtn.disabled = !hasTracks
+
+      if (this.playToggleBtn) {
+        this.playToggleBtn.setAttribute('aria-pressed', String(this.isPlaying))
+      }
+      if (this.playIconEl) {
+        this.playIconEl.textContent = this.isPlaying ? '❚❚' : '▶'
+      }
+      if (this.playTextEl) {
+        this.playTextEl.textContent = this.isPlaying ? 'Pause' : 'Play'
+      }
+      if (this.shuffleBtn) {
+        this.shuffleBtn.setAttribute('aria-pressed', String(this.isShuffle))
+        this.shuffleBtn.classList.toggle('is-active', this.isShuffle)
+      }
+      if (this.muteBtn) {
+        this.muteBtn.setAttribute('aria-pressed', String(this.isMuted))
+        this.muteBtn.classList.toggle('is-muted', this.isMuted)
+      }
+      if (this.muteTextEl) {
+        this.muteTextEl.textContent = this.isMuted ? 'Muted' : 'On'
+      }
+    }
+
+    renderNowHeader() {
+      const current = this.tracks[this.currentIndex] || null
+      const pos = formatTrackPosition(this.currentIndex, this.tracks.length)
+
+      if (current) {
+        if (this.nowCoverImg) {
+          this.nowCoverImg.src = current.coverUrl
+          this.nowCoverImg.alt = `${current.title} cover art`
+          this.nowCoverImg.hidden = false
+          this.nowCoverImg.onerror = () => {
+            if (this.nowCoverImg) this.nowCoverImg.hidden = true
+            if (this.nowCoverFallback) this.nowCoverFallback.hidden = false
+          }
+        }
+        if (this.nowCoverFallback) this.nowCoverFallback.hidden = true
+        if (this.nowStatusEl) {
+          const stateText = this.isBuffering
+            ? 'Loading'
+            : this.isPlaying
+              ? 'Now Playing'
+              : 'Queued'
+          this.nowStatusEl.textContent = `${stateText} · ${pos}`
+        }
+        if (this.nowTitleEl) this.nowTitleEl.textContent = current.title
+        if (this.nowArtistEl) this.nowArtistEl.textContent = current.artist
+        if (this.trackLinkEl) {
+          this.trackLinkEl.href = getYouTubeWatchUrl(current.videoId, this.activePlaylistId || undefined)
+          this.trackLinkEl.hidden = false
+        }
+        if (this.timeTotalEl && !this.isPlaying && current.duration) {
+          this.timeTotalEl.textContent = current.duration
+        }
+      } else {
+        if (this.nowCoverImg) {
+          this.nowCoverImg.hidden = true
+          this.nowCoverImg.removeAttribute('src')
+        }
+        if (this.nowCoverFallback) this.nowCoverFallback.hidden = false
+        if (this.nowStatusEl) this.nowStatusEl.textContent = `Ready · ${pos}`
+        if (this.nowTitleEl) this.nowTitleEl.textContent = 'No YouTube playlist synced yet'
+        if (this.nowArtistEl) this.nowArtistEl.textContent = 'Paste a YouTube playlist URL below'
+        if (this.trackLinkEl) this.trackLinkEl.hidden = true
+      }
+    }
+
     renderTrackList() {
       if (!this.trackListEl) return
-      const hasTracks = this.tracks.length > 0
+      const matches = filterTracksByQuery(this.tracks, this.searchQuery)
+      const hasMatches = matches.length > 0
 
-      if (this.emptyEl) this.emptyEl.hidden = hasTracks
-      this.trackListEl.hidden = !hasTracks
-      if (this.clearBtn) this.clearBtn.hidden = !hasTracks
+      if (this.emptyEl) this.emptyEl.hidden = hasMatches
+      this.trackListEl.hidden = !hasMatches
+      if (this.restoreBtn) this.restoreBtn.hidden = !this.isCustomPlaylist
 
-      if (!hasTracks) {
+      if (this.showingEl) {
+        this.showingEl.textContent = this.searchQuery.trim()
+          ? `${matches.length} of ${this.tracks.length}`
+          : `${this.tracks.length} tracks`
+      }
+
+      if (!hasMatches) {
         this.trackListEl.innerHTML = ''
         return
       }
 
       const frag = document.createDocumentFragment()
-      this.tracks.forEach((track, idx) => {
+      matches.forEach(({ track, index: origIndex }, renderPos) => {
         const li = document.createElement('li')
         li.className = 'yt-track-item'
 
         const btn = document.createElement('button')
         btn.type = 'button'
-        const isCurrent = idx === this.currentIndex
-        btn.className = `yt-track-btn${isCurrent ? ' is-current' : ''}`
+        const isCurrent = origIndex === this.currentIndex
+        btn.className = `yt-track-btn${isCurrent ? ' is-current' : ''}${isCurrent && this.isPlaying ? ' is-playing' : ''}`
+        btn.dataset.trackIndex = String(origIndex)
         btn.setAttribute('aria-current', isCurrent ? 'true' : 'false')
         btn.setAttribute('aria-label', `Play ${track.title} by ${track.artist}`)
 
         const num = document.createElement('span')
         num.className = 'yt-track-num'
-        num.textContent = String(idx + 1).padStart(2, '0')
+        num.textContent = String(origIndex + 1).padStart(2, '0')
 
         const thumbWrap = document.createElement('span')
         thumbWrap.className = 'yt-track-thumb'
         const img = document.createElement('img')
         img.src = track.coverUrl
-        img.alt = `${track.title} cover`
-        img.loading = 'lazy'
+        img.alt = ''
+        img.loading = renderPos < 12 ? 'eager' : 'lazy'
+        img.decoding = 'async'
         img.referrerPolicy = 'no-referrer'
         img.onerror = () => {
           img.style.display = 'none'
@@ -810,20 +1271,31 @@ const initialConfigJson = JSON.stringify({
         meta.appendChild(titleEl)
         meta.appendChild(artistEl)
 
-        const stateEl = document.createElement('span')
-        stateEl.className = 'yt-track-state'
-        stateEl.textContent = isCurrent ? (this.isPlaying ? 'Playing' : 'Selected') : ''
+        const rightCol = document.createElement('span')
+        rightCol.className = 'yt-track-right'
+
+        if (isCurrent) {
+          const badge = document.createElement('span')
+          badge.className = 'yt-track-state'
+          badge.textContent = this.isPlaying ? 'Playing' : 'Selected'
+          rightCol.appendChild(badge)
+        } else if (track.duration) {
+          const durEl = document.createElement('span')
+          durEl.className = 'yt-track-dur'
+          durEl.textContent = track.duration
+          rightCol.appendChild(durEl)
+        }
 
         btn.appendChild(num)
         btn.appendChild(thumbWrap)
         btn.appendChild(meta)
-        btn.appendChild(stateEl)
+        btn.appendChild(rightCol)
 
         btn.addEventListener('click', () => {
-          if (idx === this.currentIndex && this.isPlaying) {
+          if (origIndex === this.currentIndex && this.isPlaying) {
             this.togglePlay()
           } else {
-            this.playTrackAt(idx)
+            this.playTrackAt(origIndex)
           }
         })
 
@@ -836,77 +1308,21 @@ const initialConfigJson = JSON.stringify({
     }
 
     render() {
-      const hasTracks = this.tracks.length > 0
-      const current = hasTracks ? this.tracks[this.currentIndex] : null
-      const pos = formatTrackPosition(this.currentIndex, this.tracks.length)
-
       if (this.countEl) {
         this.countEl.textContent = `${this.tracks.length} / ${MAX_WORK_TRACKS} tracks`
       }
       if (this.sourceLabelEl) {
         this.sourceLabelEl.textContent = this.sourceLabel
       }
-
-      if (this.prevBtn) this.prevBtn.disabled = !hasTracks
-      if (this.nextBtn) this.nextBtn.disabled = !hasTracks
-
-      if (this.playToggleBtn) {
-        this.playToggleBtn.setAttribute('aria-pressed', String(this.isPlaying))
-      }
-      if (this.playIconEl) {
-        this.playIconEl.textContent = this.isPlaying ? '❚❚' : '▶'
-      }
-      if (this.playTextEl) {
-        this.playTextEl.textContent = this.isPlaying ? 'Pause' : 'Play'
-      }
-      if (this.muteBtn) {
-        this.muteBtn.setAttribute('aria-pressed', String(this.isMuted))
-      }
-      if (this.muteTextEl) {
-        this.muteTextEl.textContent = this.isMuted ? 'Muted' : 'Sound On'
+      if (this.playlistLinkEl) {
+        this.playlistLinkEl.href = this.activePlaylistId
+          ? `https://www.youtube.com/playlist?list=${encodeURIComponent(this.activePlaylistId)}`
+          : this.defaultSourceUrl
       }
 
-      if (this.videoStageEl) {
-        this.videoStageEl.dataset.hasVideo = String(hasTracks && (this.isPlaying || this.ytReady))
-      }
-
-      if (current) {
-        if (this.nowCoverImg) {
-          this.nowCoverImg.src = current.coverUrl
-          this.nowCoverImg.alt = `${current.title} cover art`
-          this.nowCoverImg.hidden = false
-          this.nowCoverImg.onerror = () => {
-            if (this.nowCoverImg) this.nowCoverImg.hidden = true
-            if (this.nowCoverFallback) this.nowCoverFallback.hidden = false
-          }
-        }
-        if (this.nowCoverFallback) this.nowCoverFallback.hidden = true
-        if (this.nowStatusEl) {
-          this.nowStatusEl.textContent = `${this.isPlaying ? 'Now Playing' : 'Queued'} · ${pos}`
-        }
-        if (this.nowTitleEl) this.nowTitleEl.textContent = current.title
-        if (this.nowArtistEl) this.nowArtistEl.textContent = current.artist
-      } else {
-        if (this.nowCoverImg) {
-          this.nowCoverImg.hidden = true
-          this.nowCoverImg.removeAttribute('src')
-        }
-        if (this.nowCoverFallback) this.nowCoverFallback.hidden = false
-        if (this.nowStatusEl) {
-          this.nowStatusEl.textContent = this.isPlaying
-            ? 'Studio Ambient Groove · 00 / 35'
-            : `Ready · ${pos}`
-        }
-        if (this.nowTitleEl) {
-          this.nowTitleEl.textContent = this.isPlaying
-            ? 'Studio Vinyl Ambient'
-            : 'No YouTube playlist synced yet'
-        }
-        if (this.nowArtistEl) {
-          this.nowArtistEl.textContent = 'Sync up to 35 liked songs below to play real YouTube tracks'
-        }
-      }
-
+      this.renderNowHeader()
+      this.renderControls()
+      this.syncVideoStage()
       this.renderTrackList()
       this.emitState()
     }
@@ -917,6 +1333,7 @@ const initialConfigJson = JSON.stringify({
         new CustomEvent('workshop-music-state', {
           detail: {
             isPlaying: this.isPlaying,
+            isBuffering: this.isBuffering,
             isAmbientFallback: this.isAmbientFallback,
             isDrawerOpen: this.isDrawerOpen,
             index: this.currentIndex,
@@ -961,58 +1378,91 @@ const initialConfigJson = JSON.stringify({
   .yt-drawer-backdrop {
     position: absolute;
     inset: 0;
-    background: rgba(18, 15, 12, 0.56);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
+    background: rgba(16, 13, 10, 0.58);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    touch-action: none;
   }
 
+  /* True Bottom Drawer on Both Desktop & Mobile */
   .yt-drawer {
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-    bottom: 1rem;
-    width: min(430px, calc(100vw - 2rem));
+    position: fixed;
+    left: 50%;
+    bottom: 0;
+    width: min(1020px, calc(100vw - 2rem));
+    height: min(76dvh, 660px);
+    max-height: 88dvh;
+    margin-left: calc(min(1020px, calc(100vw - 2rem)) / -2);
     background: #fffcf5;
     color: #160000;
     border: 2px solid #160000;
-    border-radius: 20px;
-    box-shadow: 6px 8px 0 #160000;
+    border-bottom: none;
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 -16px 48px rgba(16, 13, 10, 0.34);
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    transform: translate3d(108%, 0, 0);
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translate3d(0, 104%, 0);
+    transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
 
-    @include mq(tablet-sm) {
-      top: auto;
+    @media (max-width: 860px) {
       left: 0;
       right: 0;
-      bottom: 0;
+      margin-left: 0;
       width: 100%;
-      max-height: 86dvh;
-      border-radius: 20px 20px 0 0;
-      border-bottom: none;
-      box-shadow: 0 -8px 28px rgba(18, 15, 12, 0.28);
-      padding-bottom: env(safe-area-inset-bottom, 0px);
-      transform: translate3d(0, 105%, 0);
+      height: 88dvh;
+      max-height: 88dvh;
+      border-left: none;
+      border-right: none;
+      border-radius: 22px 22px 0 0;
+      box-shadow: 0 -12px 38px rgba(16, 13, 10, 0.38);
     }
+  }
+
+  .yt-sheet-handle-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.55rem 0 0.2rem;
+    flex-shrink: 0;
+    cursor: grab;
+    touch-action: pan-y;
+  }
+
+  .yt-sheet-handle {
+    width: 44px;
+    height: 4px;
+    border-radius: 99px;
+    background: rgba(22, 0, 0, 0.24);
   }
 
   .yt-drawer-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
-    padding: 1.05rem 1.2rem;
-    border-bottom: 1.5px solid rgba(22, 0, 0, 0.14);
+    gap: 0.75rem;
+    padding: 0.45rem 1.35rem 0.85rem;
+    border-bottom: 1.5px solid rgba(22, 0, 0, 0.13);
     flex-shrink: 0;
+
+    @media (max-width: 860px) {
+      padding: 0.3rem 1rem 0.7rem;
+    }
   }
 
   .yt-drawer-heading {
     display: flex;
     flex-direction: column;
-    gap: 0.18rem;
+    gap: 0.16rem;
     min-width: 0;
+  }
+
+  .yt-drawer-title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
   }
 
   .yt-drawer-title {
@@ -1022,6 +1472,23 @@ const initialConfigJson = JSON.stringify({
     font-weight: 800;
     letter-spacing: -0.02em;
     color: #160000;
+
+    @include mq(phone) {
+      font-size: 0.98rem;
+    }
+  }
+
+  .yt-ext-link {
+    font-family: font-family(fraktion);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #e03e2d;
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover {
+      text-decoration: underline;
+    }
   }
 
   .yt-drawer-meta {
@@ -1032,6 +1499,9 @@ const initialConfigJson = JSON.stringify({
     font-size: 0.72rem;
     color: rgba(22, 0, 0, 0.66);
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .yt-close-btn {
@@ -1046,7 +1516,8 @@ const initialConfigJson = JSON.stringify({
     justify-content: center;
     cursor: pointer;
     flex-shrink: 0;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    touch-action: manipulation;
+    transition: background-color 0.18s ease, color 0.18s ease;
 
     &:hover {
       background: #160000;
@@ -1054,14 +1525,39 @@ const initialConfigJson = JSON.stringify({
     }
   }
 
-  .yt-now-card {
-    padding: 1rem 1.2rem;
-    border-bottom: 1.5px solid rgba(22, 0, 0, 0.12);
+  /* 2-Column Split on Desktop, Stacked Sheet on Mobile */
+  .yt-drawer-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(350px, 395px) 1fr;
+    overflow: hidden;
+
+    @media (max-width: 860px) {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+
+  /* Now Playing Column */
+  .yt-now-pane {
+    padding: 1.05rem 1.25rem;
+    border-right: 1.5px solid rgba(22, 0, 0, 0.12);
     background: #f5efe3;
     display: flex;
     flex-direction: column;
-    gap: 0.85rem;
-    flex-shrink: 0;
+    gap: 0.78rem;
+    overflow-y: auto;
+    position: relative;
+
+    @media (max-width: 860px) {
+      border-right: none;
+      border-bottom: 1.5px solid rgba(22, 0, 0, 0.12);
+      padding: 0.78rem 1rem 0.82rem;
+      gap: 0.58rem;
+      flex-shrink: 0;
+      overflow: visible;
+    }
   }
 
   .yt-now-main {
@@ -1069,12 +1565,16 @@ const initialConfigJson = JSON.stringify({
     align-items: center;
     gap: 0.85rem;
     min-width: 0;
+
+    @media (max-width: 860px) {
+      gap: 0.7rem;
+    }
   }
 
   .yt-now-cover {
     position: relative;
-    width: 64px;
-    height: 64px;
+    width: 68px;
+    height: 68px;
     border-radius: 12px;
     overflow: hidden;
     border: 1.5px solid #160000;
@@ -1083,19 +1583,27 @@ const initialConfigJson = JSON.stringify({
     display: flex;
     align-items: center;
     justify-content: center;
+
+    @media (max-width: 860px) {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+    }
   }
 
   .yt-now-cover-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
+    transform: scale(1.36);
     display: block;
   }
 
   .yt-now-cover-fallback {
     position: relative;
-    width: 46px;
-    height: 46px;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
     background: conic-gradient(from 10deg, #161413, #35302c, #151312, #2e2a27, #161413);
     display: flex;
@@ -1110,8 +1618,8 @@ const initialConfigJson = JSON.stringify({
     }
 
     .yt-vinyl-dot {
-      width: 14px;
-      height: 14px;
+      width: 12px;
+      height: 12px;
       border-radius: 50%;
       background: #e03e2d;
       border: 1.5px solid #160000;
@@ -1121,68 +1629,163 @@ const initialConfigJson = JSON.stringify({
   .yt-now-info {
     display: flex;
     flex-direction: column;
-    gap: 0.16rem;
+    gap: 0.14rem;
     min-width: 0;
     flex: 1;
   }
 
+  .yt-now-status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.45rem;
+    min-width: 0;
+  }
+
   .yt-now-status {
     font-family: font-family(fraktion);
-    font-size: 0.7rem;
+    font-size: 0.69rem;
     font-weight: 700;
     color: #e03e2d;
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .yt-now-links {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-shrink: 0;
+  }
+
+  .yt-mini-chip {
+    border: 1px solid rgba(22, 0, 0, 0.28);
+    background: #fffcf5;
+    color: #160000;
+    border-radius: 6px;
+    padding: 0.14rem 0.45rem;
+    font-family: font-family(fraktion);
+    font-size: 0.66rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.16s ease, color 0.16s ease;
+
+    &[aria-pressed='true'],
+    &:hover {
+      background: #160000;
+      color: #fffcf5;
+      border-color: #160000;
+    }
+  }
+
+  .yt-track-ext {
+    font-family: font-family(fraktion);
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: rgba(22, 0, 0, 0.72);
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover {
+      color: #e03e2d;
+      text-decoration: underline;
+    }
   }
 
   .yt-now-title {
     font-family: font-family(detail);
-    font-size: 0.96rem;
+    font-size: 0.94rem;
     font-weight: 700;
     color: #160000;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+
+    @media (max-width: 860px) {
+      font-size: 0.88rem;
+    }
   }
 
   .yt-now-artist {
     font-family: font-family(detail);
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     color: rgba(22, 0, 0, 0.68);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
-  .yt-now-controls {
+  /* Seekable Progress Bar */
+  .yt-progress-row {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .yt-time {
+    font-family: font-family(fraktion);
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: rgba(22, 0, 0, 0.7);
+    font-variant-numeric: tabular-nums;
+    min-width: 34px;
+
+    &:last-child {
+      text-align: right;
+    }
+  }
+
+  .yt-scrubber {
+    flex: 1;
+    appearance: none;
+    -webkit-appearance: none;
+    height: 6px;
+    border-radius: 99px;
+    background: rgba(22, 0, 0, 0.18);
+    accent-color: #e03e2d;
+    cursor: pointer;
+
+    &::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #160000;
+      border: 2px solid #fffcf5;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+    }
+  }
+
+  /* 5-Column Ergonomic Transport Bar */
+  .yt-now-controls {
+    display: grid;
+    grid-template-columns: 44px 44px minmax(0, 1fr) 44px 44px;
+    align-items: center;
+    gap: 0.45rem;
+    width: 100%;
   }
 
   .yt-ctrl-btn {
-    min-height: 40px;
-    min-width: 40px;
-    padding: 0.45rem 0.75rem;
-    border-radius: 10px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.4rem 0.65rem;
+    border-radius: 11px;
     border: 1.5px solid #160000;
     background: #fffcf5;
     color: #160000;
     font-family: font-family(detail);
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 700;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.4rem;
+    gap: 0.35rem;
     cursor: pointer;
     white-space: nowrap;
-    transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
-
-    @include mq(phone) {
-      min-height: 44px;
-      min-width: 44px;
-    }
+    touch-action: manipulation;
+    transition: background-color 0.18s ease, color 0.18s ease, opacity 0.18s ease;
 
     &:hover:not(:disabled) {
       background: #160000;
@@ -1190,14 +1793,31 @@ const initialConfigJson = JSON.stringify({
     }
 
     &:disabled {
-      opacity: 0.42;
+      opacity: 0.4;
       cursor: not-allowed;
     }
 
-    &--primary {
+    &.is-active {
       background: #160000;
       color: #fffcf5;
-      padding: 0.45rem 1.05rem;
+    }
+
+    &.is-muted {
+      background: #fdeceb;
+      color: #c83324;
+      border-color: #c83324;
+    }
+
+    &--icon {
+      padding: 0;
+      flex: 0 0 44px;
+    }
+
+    &--primary {
+      flex: 1 1 auto;
+      background: #160000;
+      color: #fffcf5;
+      padding: 0.45rem 0.95rem;
 
       &:hover:not(:disabled) {
         background: #e03e2d;
@@ -1205,23 +1825,50 @@ const initialConfigJson = JSON.stringify({
         color: #ffffff;
       }
     }
+
+    &--video {
+      padding: 0 0.68rem;
+      font-family: font-family(fraktion);
+      font-size: 0.72rem;
+    }
   }
 
+  .yt-player-notice {
+    margin: 0;
+    padding: 0.48rem 0.68rem;
+    border-radius: 9px;
+    background: #fff3df;
+    border: 1px solid #b76e14;
+    color: #543106;
+    font-family: font-family(detail);
+    font-size: 0.74rem;
+    line-height: 1.4;
+  }
+
+  /* YouTube IFrame Stage — never display:none so playback never breaks */
   .yt-video-stage {
     position: relative;
     width: 100%;
-    height: 180px;
+    height: 186px;
     border-radius: 12px;
     overflow: hidden;
     border: 1.5px solid #160000;
     background: #12110f;
+    flex-shrink: 0;
 
-    &[data-has-video='false'] {
-      height: 1px;
-      opacity: 0;
+    @media (max-width: 860px) {
+      height: 152px;
+    }
+
+    &[data-stage-mode='mini'] {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 200px;
+      height: 112px;
+      opacity: 0.001;
       border-width: 0;
       pointer-events: none;
-      margin-top: -0.85rem;
     }
   }
 
@@ -1237,28 +1884,81 @@ const initialConfigJson = JSON.stringify({
     }
   }
 
-  .yt-queue-section {
-    flex: 1 1 auto;
-    min-height: 120px;
-    overflow-y: auto;
-    padding: 0.9rem 1.2rem;
+  /* Right / Bottom Queue Pane */
+  .yt-queue-pane {
     display: flex;
     flex-direction: column;
-    gap: 0.65rem;
+    min-height: 0;
+    flex: 1 1 auto;
+    background: #fffcf5;
   }
 
-  .yt-queue-bar {
+  .yt-queue-toolbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.5rem;
+    gap: 0.65rem;
+    padding: 0.75rem 1.2rem;
+    border-bottom: 1px solid rgba(22, 0, 0, 0.1);
+    flex-shrink: 0;
+
+    @media (max-width: 860px) {
+      padding: 0.58rem 1rem;
+    }
   }
 
-  .yt-queue-label {
+  .yt-search-wrap {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+  }
+
+  .yt-search-icon {
+    position: absolute;
+    left: 0.72rem;
+    color: rgba(22, 0, 0, 0.48);
+    pointer-events: none;
+  }
+
+  .yt-search-input {
+    width: 100%;
+    min-height: 40px;
+    padding: 0.42rem 0.75rem 0.42rem 2.1rem;
+    border-radius: 10px;
+    border: 1.5px solid rgba(22, 0, 0, 0.22);
+    background: #ffffff;
+    color: #160000;
+    font-family: font-family(detail);
+    font-size: 0.84rem;
+
+    @media (max-width: 860px) {
+      min-height: 44px;
+      font-size: 16px; // Prevents iOS auto-zoom on focus
+    }
+
+    &:focus {
+      outline: none;
+      border-color: #160000;
+      box-shadow: 0 0 0 2px rgba(224, 62, 45, 0.22);
+    }
+  }
+
+  .yt-queue-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .yt-queue-showing {
     font-family: font-family(fraktion);
     font-size: 0.72rem;
     font-weight: 700;
-    color: rgba(22, 0, 0, 0.68);
+    color: rgba(22, 0, 0, 0.62);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
 
   .yt-text-action {
@@ -1266,44 +1966,43 @@ const initialConfigJson = JSON.stringify({
     background: transparent;
     color: #e03e2d;
     font-family: font-family(detail);
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 700;
+    min-height: 36px;
     padding: 0.2rem 0.35rem;
     cursor: pointer;
+    white-space: nowrap;
 
     &:hover {
       text-decoration: underline;
     }
   }
 
+  .yt-queue-scroll {
+    flex: 1 1 auto;
+    min-height: 140px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 0.65rem 1.2rem 0.9rem;
+
+    @media (max-width: 860px) {
+      padding: 0.55rem 0.85rem 0.85rem;
+    }
+  }
+
   .yt-empty-state {
-    padding: 0.85rem 0.95rem;
+    padding: 1.1rem;
     border-radius: 12px;
     background: #f5efe3;
     border: 1px solid rgba(22, 0, 0, 0.14);
-    display: flex;
-    flex-direction: column;
-    gap: 0.45rem;
+    text-align: center;
 
     p {
       margin: 0;
       font-family: font-family(detail);
-      font-size: 0.82rem;
-      line-height: 1.5;
-      color: #160000;
-    }
-
-    .yt-empty-sub {
+      font-size: 0.84rem;
       color: rgba(22, 0, 0, 0.76);
-      font-size: 0.78rem;
-    }
-
-    code {
-      font-family: font-family(fraktion);
-      font-size: 0.74rem;
-      background: rgba(22, 0, 0, 0.08);
-      padding: 0.08rem 0.3rem;
-      border-radius: 4px;
     }
   }
 
@@ -1320,16 +2019,17 @@ const initialConfigJson = JSON.stringify({
     width: 100%;
     display: flex;
     align-items: center;
-    gap: 0.65rem;
-    padding: 0.48rem 0.6rem;
-    min-height: 54px;
+    gap: 0.68rem;
+    padding: 0.45rem 0.65rem;
+    min-height: 58px;
     border-radius: 11px;
-    border: 1px solid rgba(22, 0, 0, 0.12);
+    border: 1px solid rgba(22, 0, 0, 0.11);
     background: #ffffff;
     color: #160000;
     text-align: left;
     cursor: pointer;
-    transition: background-color 0.18s ease, border-color 0.18s ease;
+    touch-action: manipulation;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
 
     &:hover {
       background: #f5efe3;
@@ -1356,27 +2056,29 @@ const initialConfigJson = JSON.stringify({
     font-family: font-family(fraktion);
     font-size: 0.72rem;
     font-weight: 700;
-    color: rgba(22, 0, 0, 0.56);
+    color: rgba(22, 0, 0, 0.54);
     font-variant-numeric: tabular-nums;
     width: 22px;
     flex-shrink: 0;
   }
 
   :global(.yt-track-thumb) {
-    width: 40px;
-    height: 40px;
-    border-radius: 7px;
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
     overflow: hidden;
     background: #23201d;
     border: 1px solid rgba(22, 0, 0, 0.2);
     flex-shrink: 0;
+  }
 
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+  :global(.yt-track-thumb img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transform: scale(1.36);
+    display: block;
   }
 
   :global(.yt-track-meta) {
@@ -1384,12 +2086,12 @@ const initialConfigJson = JSON.stringify({
     flex-direction: column;
     min-width: 0;
     flex: 1;
-    gap: 0.08rem;
+    gap: 0.1rem;
   }
 
   :global(.yt-track-name) {
     font-family: font-family(detail);
-    font-size: 0.82rem;
+    font-size: 0.84rem;
     font-weight: 700;
     white-space: nowrap;
     overflow: hidden;
@@ -1398,25 +2100,39 @@ const initialConfigJson = JSON.stringify({
 
   :global(.yt-track-artist) {
     font-family: font-family(detail);
-    font-size: 0.72rem;
+    font-size: 0.73rem;
     color: rgba(22, 0, 0, 0.62);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
+  :global(.yt-track-right) {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    padding-left: 0.25rem;
+  }
+
+  :global(.yt-track-dur) {
+    font-family: font-family(fraktion);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: rgba(22, 0, 0, 0.58);
+    font-variant-numeric: tabular-nums;
+  }
+
   :global(.yt-track-state) {
     font-family: font-family(fraktion);
-    font-size: 0.68rem;
+    font-size: 0.69rem;
     font-weight: 700;
     color: #e03e2d;
     white-space: nowrap;
-    flex-shrink: 0;
   }
 
   .yt-sync-details {
-    border-top: 1.5px solid rgba(22, 0, 0, 0.14);
-    background: #fffcf5;
+    border-top: 1px solid rgba(22, 0, 0, 0.12);
+    background: #faf6ec;
     flex-shrink: 0;
   }
 
@@ -1425,12 +2141,17 @@ const initialConfigJson = JSON.stringify({
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0.85rem 1.2rem;
+    min-height: 44px;
+    padding: 0.6rem 1.2rem;
     font-family: font-family(detail);
-    font-size: 0.84rem;
+    font-size: 0.8rem;
     font-weight: 700;
-    color: #160000;
+    color: rgba(22, 0, 0, 0.82);
     cursor: pointer;
+
+    @media (max-width: 860px) {
+      padding: 0.55rem 1rem;
+    }
 
     &::-webkit-details-marker {
       display: none;
@@ -1438,85 +2159,77 @@ const initialConfigJson = JSON.stringify({
   }
 
   .yt-sync-form {
-    padding: 0 1.2rem 1.1rem;
+    padding: 0 1.2rem 0.95rem;
     display: flex;
     flex-direction: column;
-    gap: 0.6rem;
+    gap: 0.5rem;
+
+    @media (max-width: 860px) {
+      padding: 0 1rem 0.85rem;
+    }
   }
 
   .yt-sync-label {
     font-family: font-family(detail);
-    font-size: 0.76rem;
+    font-size: 0.75rem;
     line-height: 1.4;
     color: rgba(22, 0, 0, 0.72);
   }
 
   .yt-sync-textarea {
     width: 100%;
-    min-height: 68px;
-    padding: 0.6rem 0.75rem;
+    min-height: 54px;
+    padding: 0.55rem 0.7rem;
     border-radius: 10px;
-    border: 1.5px solid rgba(22, 0, 0, 0.34);
+    border: 1.5px solid rgba(22, 0, 0, 0.3);
     background: #ffffff;
     color: #160000;
     font-family: font-family(detail);
-    font-size: 0.82rem;
-    line-height: 1.45;
+    font-size: 0.84rem;
+    line-height: 1.4;
     resize: vertical;
 
-    &:focus {
-      outline: 2px solid #e03e2d;
-      outline-offset: 1px;
-      border-color: #160000;
+    @media (max-width: 860px) {
+      font-size: 16px;
     }
   }
 
   .yt-sync-actions {
     display: flex;
     align-items: center;
-    gap: 0.55rem;
+    gap: 0.5rem;
     flex-wrap: wrap;
   }
 
-  .yt-sync-submit {
-    min-height: 42px;
-    padding: 0.5rem 1rem;
+  .yt-sync-submit,
+  .yt-upload-btn {
+    min-height: 44px;
+    padding: 0.45rem 0.95rem;
     border-radius: 10px;
     border: 1.5px solid #160000;
-    background: #e03e2d;
-    color: #ffffff;
     font-family: font-family(detail);
     font-size: 0.8rem;
     font-weight: 700;
     cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     white-space: nowrap;
-    transition: background-color 0.2s ease, opacity 0.2s ease;
+  }
+
+  .yt-sync-submit {
+    background: #e03e2d;
+    color: #ffffff;
 
     &:hover:not(:disabled) {
       background: #160000;
-    }
-
-    &:disabled {
-      opacity: 0.55;
-      cursor: wait;
     }
   }
 
   .yt-upload-btn {
     position: relative;
-    min-height: 42px;
-    padding: 0.5rem 0.85rem;
-    border-radius: 10px;
-    border: 1.5px solid #160000;
     background: #f5efe3;
     color: #160000;
-    font-family: font-family(detail);
-    font-size: 0.78rem;
-    font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    cursor: pointer;
-    white-space: nowrap;
 
     &:hover {
       background: #160000;
@@ -1534,10 +2247,10 @@ const initialConfigJson = JSON.stringify({
 
   .yt-sync-feedback {
     margin: 0;
-    padding: 0.55rem 0.72rem;
+    padding: 0.5rem 0.68rem;
     border-radius: 9px;
     font-family: font-family(detail);
-    font-size: 0.76rem;
+    font-size: 0.75rem;
     line-height: 1.45;
     border: 1px solid rgba(22, 0, 0, 0.16);
     background: #f5efe3;

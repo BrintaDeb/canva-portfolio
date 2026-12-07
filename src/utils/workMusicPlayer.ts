@@ -1,11 +1,12 @@
 export const MAX_WORK_TRACKS = 35
-export const WORK_PLAYLIST_STORAGE_KEY = 'brinta_work_shop_yt_playlist_v1'
+export const WORK_PLAYLIST_STORAGE_KEY = 'brinta_work_shop_yt_playlist_v2'
 
 export interface WorkMusicTrack {
   videoId: string
   title: string
   artist: string
   coverUrl: string
+  duration?: string
 }
 
 export interface StoredWorkPlaylist {
@@ -13,6 +14,11 @@ export interface StoredWorkPlaylist {
   playlistId?: string
   updatedAt: string
   tracks: WorkMusicTrack[]
+}
+
+export interface FilteredTrackMatch {
+  track: WorkMusicTrack
+  index: number
 }
 
 export type ImportedPlaylistResult =
@@ -31,6 +37,12 @@ export function isValidYouTubeVideoId(value: string): boolean {
 export function getYouTubeCoverUrl(videoId: string): string {
   const clean = videoId.trim()
   return `https://i.ytimg.com/vi/${encodeURIComponent(clean)}/hqdefault.jpg`
+}
+
+export function getYouTubeWatchUrl(videoId: string, playlistId?: string): string {
+  const clean = videoId.trim()
+  const base = `https://www.youtube.com/watch?v=${encodeURIComponent(clean)}`
+  return playlistId ? `${base}&list=${encodeURIComponent(playlistId.trim())}` : base
 }
 
 export function extractYouTubePlaylistId(input: string): string | null {
@@ -120,12 +132,17 @@ export function normalizeTracks(
       item.coverUrl && /^https?:\/\//i.test(item.coverUrl.trim())
         ? item.coverUrl.trim()
         : getYouTubeCoverUrl(videoId)
+    const duration =
+      typeof item.duration === 'string' && item.duration.trim()
+        ? item.duration.trim()
+        : undefined
 
     normalized.push({
       videoId,
       title,
       artist,
       coverUrl,
+      ...(duration ? { duration } : {}),
     })
   }
 
@@ -180,6 +197,7 @@ export function parseImportedPlaylistPayload(
                   : typeof entry.thumbnail === 'string'
                     ? entry.thumbnail
                     : undefined,
+                duration: typeof entry.duration === 'string' ? entry.duration : undefined,
               }
             }
             return null
@@ -245,10 +263,60 @@ export function stepTrackIndex(currentIndex: number, delta: number, total: numbe
   return normalized
 }
 
+export function pickNextTrackIndex(
+  currentIndex: number,
+  delta: number,
+  total: number,
+  shuffle: boolean,
+  randomVal = Math.random()
+): number {
+  if (total <= 0) return 0
+  if (total === 1) return 0
+  if (!shuffle) {
+    return stepTrackIndex(currentIndex, delta, total)
+  }
+  const safeRand = Number.isFinite(randomVal) ? Math.min(Math.max(randomVal, 0), 0.999999) : 0
+  const offset = 1 + Math.floor(safeRand * (total - 1))
+  return (currentIndex + offset) % total
+}
+
 export function formatTrackPosition(index: number, total: number): string {
   if (total <= 0) return `00 / ${String(MAX_WORK_TRACKS).padStart(2, '0')}`
   const clamped = Math.min(Math.max(index, 0), total - 1)
   return `${String(clamped + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`
+}
+
+export function formatDurationSeconds(seconds: number): string {
+  if (!Number.isFinite(seconds) || seconds <= 0) return '0:00'
+  const whole = Math.floor(seconds)
+  const hrs = Math.floor(whole / 3600)
+  const mins = Math.floor((whole % 3600) / 60)
+  const secs = whole % 60
+  if (hrs > 0) {
+    return `${hrs}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`
+  }
+  return `${mins}:${String(secs).padStart(2, '0')}`
+}
+
+export function filterTracksByQuery(
+  tracks: WorkMusicTrack[],
+  query: string
+): FilteredTrackMatch[] {
+  const needle = query.trim().toLowerCase()
+  if (!needle) {
+    return tracks.map((track, index) => ({ track, index }))
+  }
+  const matches: FilteredTrackMatch[] = []
+  for (let i = 0; i < tracks.length; i++) {
+    const track = tracks[i]
+    if (
+      track.title.toLowerCase().includes(needle) ||
+      track.artist.toLowerCase().includes(needle)
+    ) {
+      matches.push({ track, index: i })
+    }
+  }
+  return matches
 }
 
 export function parseStoredPlaylist(raw: string | null): StoredWorkPlaylist | null {

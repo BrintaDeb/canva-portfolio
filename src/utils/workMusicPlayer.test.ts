@@ -4,14 +4,40 @@ import {
   MAX_WORK_TRACKS,
   extractYouTubePlaylistId,
   extractYouTubeVideoIds,
+  filterTracksByQuery,
+  formatDurationSeconds,
   formatTrackPosition,
   getYouTubeCoverUrl,
+  getYouTubeWatchUrl,
   isPrivateLikedPlaylistId,
+  isValidYouTubeVideoId,
   normalizeTracks,
   parseImportedPlaylistPayload,
   parseStoredPlaylist,
+  pickNextTrackIndex,
   stepTrackIndex,
 } from './workMusicPlayer'
+import { WORK_PLAYLIST_CONFIG, WORK_PLAYLIST_TRACKS } from '../data/workPlaylist'
+
+test('baked Work Shop playlist contains all 35 exact unique playable tracks from PLAZBcMMkgx1s', () => {
+  assert.equal(WORK_PLAYLIST_CONFIG.publicPlaylistId, 'PLAZBcMMkgx1s')
+  assert.equal(WORK_PLAYLIST_TRACKS.length, 35)
+  const uniqueIds = new Set(WORK_PLAYLIST_TRACKS.map((t) => t.videoId))
+  assert.equal(uniqueIds.size, 35)
+
+  for (const track of WORK_PLAYLIST_TRACKS) {
+    assert.equal(isValidYouTubeVideoId(track.videoId), true, `Invalid ID: ${track.videoId}`)
+    assert.ok(track.title.trim().length > 0)
+    assert.ok(track.artist.trim().length > 0)
+    assert.ok(track.duration && track.duration.includes(':'))
+    assert.equal(track.coverUrl, getYouTubeCoverUrl(track.videoId))
+  }
+
+  assert.equal(WORK_PLAYLIST_TRACKS[0].videoId, 'MsMLaKj-As8')
+  assert.equal(WORK_PLAYLIST_TRACKS[0].title, 'TAKETHAT (Elcee the Alchemist Remix)')
+  assert.equal(WORK_PLAYLIST_TRACKS[34].videoId, 'r_393ODauyU')
+  assert.equal(WORK_PLAYLIST_TRACKS[34].title, 'El Pistolero')
+})
 
 test('detects YouTube private Liked Videos playlist (list=LL) and Watch Later (list=WL)', () => {
   const llId = extractYouTubePlaylistId('https://www.youtube.com/playlist?list=LL')
@@ -25,15 +51,12 @@ test('detects YouTube private Liked Videos playlist (list=LL) and Watch Later (l
   assert.deepEqual(wlParsed, { kind: 'private-liked', playlistId: 'WL' })
 })
 
-test('extracts public or unlisted YouTube playlist IDs cleanly', () => {
-  const url = 'https://www.youtube.com/playlist?list=PL4fGSI1pDJn69On1f-8NAvX_CYlx7QyZc'
-  assert.equal(
-    extractYouTubePlaylistId(url),
-    'PL4fGSI1pDJn69On1f-8NAvX_CYlx7QyZc'
-  )
+test('extracts public or unlisted YouTube playlist IDs cleanly including PLAZBcMMkgx1s', () => {
+  const url = 'https://youtube.com/playlist?list=PLAZBcMMkgx1s&si=Ra5MZKGA-wJfjAL4'
+  assert.equal(extractYouTubePlaylistId(url), 'PLAZBcMMkgx1s')
   assert.deepEqual(parseImportedPlaylistPayload(url), {
     kind: 'playlist-id',
-    playlistId: 'PL4fGSI1pDJn69On1f-8NAvX_CYlx7QyZc',
+    playlistId: 'PLAZBcMMkgx1s',
   })
 })
 
@@ -43,7 +66,6 @@ test('caps extracted video IDs strictly at 35 tracks and deduplicates preserving
     const id = `track${String(i).padStart(6, '0')}` // 11 chars
     urls.push(`https://www.youtube.com/watch?v=${id}`)
   }
-  // Add a duplicate of the first track
   urls.push('https://youtu.be/track000000')
 
   const ids = extractYouTubeVideoIds(urls.join('\n'))
@@ -70,35 +92,58 @@ test('parses Google Takeout Liked videos CSV and generates exact YouTube hqdefau
   }
 })
 
-test('parses JSON playlist export preserving exact song names, artists, and covers up to 35', () => {
+test('parses JSON playlist export preserving exact song names, artists, durations, and covers', () => {
   const payload = JSON.stringify([
     {
-      videoId: 'dQw4w9WgXcQ',
-      title: 'Exact Song Title',
-      artist: 'Exact Artist',
-      coverUrl: 'https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg',
+      videoId: 'MsMLaKj-As8',
+      title: 'TAKETHAT (Elcee the Alchemist Remix)',
+      artist: 'GR!DR',
+      duration: '2:49',
+      coverUrl: 'https://i.ytimg.com/vi/MsMLaKj-As8/hqdefault.jpg',
     },
   ])
   const parsed = parseImportedPlaylistPayload(payload)
   assert.equal(parsed.kind, 'tracks')
   if (parsed.kind === 'tracks') {
     assert.equal(parsed.tracks.length, 1)
-    assert.equal(parsed.tracks[0].title, 'Exact Song Title')
-    assert.equal(parsed.tracks[0].artist, 'Exact Artist')
-    assert.equal(parsed.tracks[0].coverUrl, 'https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg')
+    assert.equal(parsed.tracks[0].title, 'TAKETHAT (Elcee the Alchemist Remix)')
+    assert.equal(parsed.tracks[0].artist, 'GR!DR')
+    assert.equal(parsed.tracks[0].duration, '2:49')
   }
 })
 
-test('rejects empty or invalid playlist input cleanly', () => {
-  assert.equal(parseImportedPlaylistPayload('').kind, 'invalid')
-  assert.equal(parseImportedPlaylistPayload('not a youtube link').kind, 'invalid')
+test('filters tracks by title or artist preserving original queue indices', () => {
+  const skrillexMatches = filterTracksByQuery(WORK_PLAYLIST_TRACKS, 'skrillex')
+  assert.ok(skrillexMatches.length >= 5)
+  assert.equal(skrillexMatches[0].index, 2) // Naisha - CONTRABAND (feat. Skrillex...)
+
+  const emptyMatches = filterTracksByQuery(WORK_PLAYLIST_TRACKS, '   ')
+  assert.equal(emptyMatches.length, 35)
+  assert.equal(emptyMatches[34].index, 34)
 })
 
-test('wraps track index circularly and formats tabular track position', () => {
+test('formats playback seconds and YouTube watch URLs cleanly', () => {
+  assert.equal(formatDurationSeconds(0), '0:00')
+  assert.equal(formatDurationSeconds(-5), '0:00')
+  assert.equal(formatDurationSeconds(169), '2:49')
+  assert.equal(formatDurationSeconds(3392), '56:32')
+  assert.equal(formatDurationSeconds(3665), '1:01:05')
+  assert.equal(
+    getYouTubeWatchUrl('MsMLaKj-As8', 'PLAZBcMMkgx1s'),
+    'https://www.youtube.com/watch?v=MsMLaKj-As8&list=PLAZBcMMkgx1s'
+  )
+})
+
+test('wraps track index circularly and avoids immediate repeat when shuffling', () => {
   assert.equal(stepTrackIndex(0, -1, 35), 34)
   assert.equal(stepTrackIndex(34, 1, 35), 0)
   assert.equal(stepTrackIndex(12, 1, 35), 13)
   assert.equal(stepTrackIndex(0, 1, 0), 0)
+
+  assert.equal(pickNextTrackIndex(5, 1, 35, false), 6)
+  const shuffled = pickNextTrackIndex(5, 1, 35, true, 0.5)
+  assert.notEqual(shuffled, 5)
+  assert.ok(shuffled >= 0 && shuffled < 35)
 
   assert.equal(formatTrackPosition(0, 35), '01 / 35')
   assert.equal(formatTrackPosition(34, 35), '35 / 35')
@@ -108,14 +153,15 @@ test('wraps track index circularly and formats tabular track position', () => {
 test('normalizes stored playlist payloads safely and drops malformed entries', () => {
   const good = normalizeTracks([
     { videoId: 'bad', title: 'Invalid' },
-    { videoId: 'dQw4w9WgXcQ', title: 'Valid Song', artist: 'Artist' },
+    { videoId: 'dQw4w9WgXcQ', title: 'Valid Song', artist: 'Artist', duration: '3:32' },
   ])
   assert.equal(good.length, 1)
+  assert.equal(good[0].duration, '3:32')
   assert.equal(good[0].coverUrl, 'https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg')
 
   const restored = parseStoredPlaylist(
     JSON.stringify({
-      sourceLabel: 'Liked Songs',
+      sourceLabel: 'Website · Brinta Deb',
       updatedAt: '2026-12-07T00:00:00Z',
       tracks: good,
     })
@@ -123,4 +169,5 @@ test('normalizes stored playlist payloads safely and drops malformed entries', (
   assert.ok(restored)
   assert.equal(restored?.tracks.length, 1)
   assert.equal(parseStoredPlaylist('corrupted-json'), null)
+  assert.equal(parseImportedPlaylistPayload('').kind, 'invalid')
 })

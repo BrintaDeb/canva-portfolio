@@ -1,22 +1,262 @@
-import { MAX_WORK_TRACKS, type WorkMusicTrack } from '../utils/workMusicPlayer'
+import { MAX_WORK_TRACKS, getYouTubeCoverUrl, type WorkMusicTrack } from '../utils/workMusicPlayer'
 
 /**
- * Work Shop YouTube Playlist Configuration
- *
- * YouTube's `list=LL` ("Liked videos") playlist is strictly private to the
- * signed-in Google account and cannot be read anonymously.
- *
- * To embed your exact last 35 liked songs for every portfolio visitor:
- * 1. Open https://www.youtube.com/playlist?list=LL while signed into YouTube.
- * 2. Copy your last 35 liked songs into a Public or Unlisted playlist (`list=PL...`)
- *    or export them via Google Takeout ("Liked videos.csv").
- * 3. Paste that playlist link (or CSV/links) into the Work Shop player's Sync drawer,
- *    or share the Public/Unlisted `list=PL...` URL to bake all 35 exact tracks here.
+ * Work Shop YouTube Playlist ("Website" by Brinta Deb)
+ * Source: https://youtube.com/playlist?list=PLAZBcMMkgx1s&si=Ra5MZKGA-wJfjAL4
+ * All 35 exact playable tracks baked in with exact song titles, artists, durations, and YouTube cover art.
  */
 export const WORK_PLAYLIST_CONFIG = {
-  sourceUrl: 'https://www.youtube.com/playlist?list=LL',
-  publicPlaylistId: '',
+  title: 'Website',
+  curator: 'Brinta Deb',
+  sourceUrl: 'https://youtube.com/playlist?list=PLAZBcMMkgx1s&si=Ra5MZKGA-wJfjAL4',
+  publicPlaylistId: 'PLAZBcMMkgx1s',
   maxTracks: MAX_WORK_TRACKS,
 } as const
 
-export const WORK_PLAYLIST_TRACKS: WorkMusicTrack[] = []
+export const WORK_PLAYLIST_TRACKS: WorkMusicTrack[] = [
+  {
+    videoId: 'MsMLaKj-As8',
+    title: 'TAKETHAT (Elcee the Alchemist Remix)',
+    artist: 'GR!DR',
+    duration: '2:49',
+    coverUrl: getYouTubeCoverUrl('MsMLaKj-As8'),
+  },
+  {
+    videoId: 'C8t4c_X3uGA',
+    title: 'MPH - Raw (UrBoiN8 Bootleg)',
+    artist: 'UrBoiN8',
+    duration: '2:27',
+    coverUrl: getYouTubeCoverUrl('C8t4c_X3uGA'),
+  },
+  {
+    videoId: 'Yz3LqZin66Y',
+    title: 'Naisha - CONTRABAND (feat. Skrillex, BEAM & Dilip) [Official Music Video]',
+    artist: 'Naisha Bhargabi and Skrillex',
+    duration: '2:30',
+    coverUrl: getYouTubeCoverUrl('Yz3LqZin66Y'),
+  },
+  {
+    videoId: '8UOaWPR-vWU',
+    title: 'Diwali',
+    artist: 'Skrillex',
+    duration: '3:07',
+    coverUrl: getYouTubeCoverUrl('8UOaWPR-vWU'),
+  },
+  {
+    videoId: 'dh7IDM6Ncuo',
+    title: 'Cheeni',
+    artist: 'Skrillex',
+    duration: '3:06',
+    coverUrl: getYouTubeCoverUrl('dh7IDM6Ncuo'),
+  },
+  {
+    videoId: 'Mmd8j33LnE8',
+    title: 'Start No Sleep',
+    artist: 'OYO Music Studio',
+    duration: '1:29',
+    coverUrl: getYouTubeCoverUrl('Mmd8j33LnE8'),
+  },
+  {
+    videoId: '0GzAJrz9T4s',
+    title: 'Skrillex & Young Miko – Duro (Official Visualizer)',
+    artist: 'Skrillex',
+    duration: '3:06',
+    coverUrl: getYouTubeCoverUrl('0GzAJrz9T4s'),
+  },
+  {
+    videoId: 's_TUESTU7_4',
+    title: 'Lil Uzi Vert - What You Saying - [Official Music Video]',
+    artist: 'LIL UZI VERT',
+    duration: '3:03',
+    coverUrl: getYouTubeCoverUrl('s_TUESTU7_4'),
+  },
+  {
+    videoId: 'bnFa4Mq5PAM',
+    title: 'Lil Uzi Vert - 20 Min',
+    artist: 'LIL UZI VERT',
+    duration: '3:41',
+    coverUrl: getYouTubeCoverUrl('bnFa4Mq5PAM'),
+  },
+  {
+    videoId: 'Bt-brUAx3Uo',
+    title: 'Lil Uzi Vert - Myron [Official Audio]',
+    artist: 'LIL UZI VERT',
+    duration: '3:46',
+    coverUrl: getYouTubeCoverUrl('Bt-brUAx3Uo'),
+  },
+  {
+    videoId: 'VcyFfcJbyeM',
+    title: 'Lil Uzi Vert - XO Tour Llif3 (Official Lyric Video)',
+    artist: 'LIL UZI VERT',
+    duration: '3:01',
+    coverUrl: getYouTubeCoverUrl('VcyFfcJbyeM'),
+  },
+  {
+    videoId: '6n4wt6gj7pA',
+    title: 'Juice WRLD ft. Lil Uzi Vert - Wasted (Official Visualizer)',
+    artist: 'Juice WRLD',
+    duration: '4:22',
+    coverUrl: getYouTubeCoverUrl('6n4wt6gj7pA'),
+  },
+  {
+    videoId: 'iI34LYmJ1Fs',
+    title: 'Juice WRLD - Robbery (Official Music Video)',
+    artist: 'Lyrical Lemonade',
+    duration: '3:38',
+    coverUrl: getYouTubeCoverUrl('iI34LYmJ1Fs'),
+  },
+  {
+    videoId: 'IetcXhv83gQ',
+    title: "Juice WRLD ft. Halsey - Life's A Mess (Official Visualizer)",
+    artist: 'Juice WRLD',
+    duration: '3:26',
+    coverUrl: getYouTubeCoverUrl('IetcXhv83gQ'),
+  },
+  {
+    videoId: 'RRl_C73vFtQ',
+    title: 'Juice WRLD - Black & White',
+    artist: 'Juice WRLD',
+    duration: '3:09',
+    coverUrl: getYouTubeCoverUrl('RRl_C73vFtQ'),
+  },
+  {
+    videoId: '5SejM_hBvMM',
+    title: 'Juice WRLD - Lean Wit Me (Official Music Video)',
+    artist: 'Juice WRLD',
+    duration: '4:02',
+    coverUrl: getYouTubeCoverUrl('5SejM_hBvMM'),
+  },
+  {
+    videoId: 'lCZEbedzevQ',
+    title: 'Juice WRLD - Floor It (Official Audio)',
+    artist: 'Juice WRLD',
+    duration: '3:13',
+    coverUrl: getYouTubeCoverUrl('lCZEbedzevQ'),
+  },
+  {
+    videoId: 'cr82wSBZeeQ',
+    title: 'Juice WRLD - Armed & Dangerous (Official Music Video)',
+    artist: 'Lyrical Lemonade',
+    duration: '3:14',
+    coverUrl: getYouTubeCoverUrl('cr82wSBZeeQ'),
+  },
+  {
+    videoId: '_EyZUTDAH0U',
+    title: 'Travis Scott - BUTTERFLY EFFECT (Official Video)',
+    artist: 'Travis Scott',
+    duration: '3:33',
+    coverUrl: getYouTubeCoverUrl('_EyZUTDAH0U'),
+  },
+  {
+    videoId: 'xWggTb45brM',
+    title: 'Drake - Toosie Slide (Official Music Video)',
+    artist: 'Drake',
+    duration: '5:12',
+    coverUrl: getYouTubeCoverUrl('xWggTb45brM'),
+  },
+  {
+    videoId: 'nfVcDJ584RA',
+    title: 'Yellow Claw x Weird Genius - HUSH feat. Reikko (Official Music Video)',
+    artist: 'Weird Genius',
+    duration: '3:59',
+    coverUrl: getYouTubeCoverUrl('nfVcDJ584RA'),
+  },
+  {
+    videoId: 'V-e1u11zRhs',
+    title: 'Mills - WALK UP (Official Lyric Video)',
+    artist: 'Mills',
+    duration: '2:17',
+    coverUrl: getYouTubeCoverUrl('V-e1u11zRhs'),
+  },
+  {
+    videoId: 'jB-zsM6aPPo',
+    title: 'Skrillex - Kliptown Empyrean [Official Audio]',
+    artist: 'Skrillex',
+    duration: '3:47',
+    coverUrl: getYouTubeCoverUrl('jB-zsM6aPPo'),
+  },
+  {
+    videoId: 'nWAGLkyxQG0',
+    title: 'Wiz Khalifa - Black And Yellow [G-Mix] ft. Snoop Dogg, Juicy J & T-Pain',
+    artist: 'Wiz Khalifa',
+    duration: '4:49',
+    coverUrl: getYouTubeCoverUrl('nWAGLkyxQG0'),
+  },
+  {
+    videoId: 'rNv8K8AYGi8',
+    title: 'Fred again.. & Baby Keem - leavemealone',
+    artist: 'Fred again . .',
+    duration: '3:43',
+    coverUrl: getYouTubeCoverUrl('rNv8K8AYGi8'),
+  },
+  {
+    videoId: 'uXNEN-hGkZU',
+    title: 'Hanumankind - Go To Sleep ft. Parimal Shais (Official Music Video) | DefJam India',
+    artist: 'Hanumankind',
+    duration: '4:23',
+    coverUrl: getYouTubeCoverUrl('uXNEN-hGkZU'),
+  },
+  {
+    videoId: 'V0gKh8OA0E0',
+    title: 'Fred again.., CA7RIEL & Paco Amoroso - Beto’s Horns (Paris, 27th October 2025)',
+    artist: 'Fred again . . and CA7RIEL & PACO AMOROSO',
+    duration: '4:56',
+    coverUrl: getYouTubeCoverUrl('V0gKh8OA0E0'),
+  },
+  {
+    videoId: 'f_3rKC4mBYI',
+    title: 'Winny',
+    artist: 'Fred again . .',
+    duration: '4:25',
+    coverUrl: getYouTubeCoverUrl('f_3rKC4mBYI'),
+  },
+  {
+    videoId: 'dTsVUXXmvxM',
+    title: 'Lemon Tree',
+    artist: 'Post Malone',
+    duration: '4:04',
+    coverUrl: getYouTubeCoverUrl('dTsVUXXmvxM'),
+  },
+  {
+    videoId: 'o_N5JQYHJXk',
+    title: 'Fred again.. - Green Room Set (Maka’s Birthday, Rome)',
+    artist: 'Fred again . .',
+    duration: '56:32',
+    coverUrl: getYouTubeCoverUrl('o_N5JQYHJXk'),
+  },
+  {
+    videoId: 'w-D7f-rvBLI',
+    title: '88GLAM - It’s A Flex ft. NAV',
+    artist: 'Glamboy',
+    duration: '3:22',
+    coverUrl: getYouTubeCoverUrl('w-D7f-rvBLI'),
+  },
+  {
+    videoId: 'eZGilAqGF5U',
+    title: 'BADDERS',
+    artist: 'PEEKABOO',
+    duration: '2:48',
+    coverUrl: getYouTubeCoverUrl('eZGilAqGF5U'),
+  },
+  {
+    videoId: '7z25ZZ3DHds',
+    title: 'Skrillex, Fred again.. & Flowdan - Rumble [Official Audio]',
+    artist: 'Skrillex',
+    duration: '2:27',
+    coverUrl: getYouTubeCoverUrl('7z25ZZ3DHds'),
+  },
+  {
+    videoId: 'c-nEjZJVjvM',
+    title: 'Krewella - Alibi (Official Music Video)',
+    artist: 'Krewella',
+    duration: '4:03',
+    coverUrl: getYouTubeCoverUrl('c-nEjZJVjvM'),
+  },
+  {
+    videoId: 'r_393ODauyU',
+    title: 'El Pistolero',
+    artist: 'mgk',
+    duration: '2:39',
+    coverUrl: getYouTubeCoverUrl('r_393ODauyU'),
+  },
+]

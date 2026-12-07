@@ -787,6 +787,10 @@ const heroMetrics = [
     cursor: pointer;
     transition: color 0.2s ease;
 
+    @include mq(tablet-sm) {
+      min-height: 44px;
+    }
+
     @include mq(phone) {
       font-size: 0.82rem;
     }

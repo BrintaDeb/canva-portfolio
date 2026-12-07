@@ -38,6 +38,17 @@ body {
   color: var(--ui-ink, #12110f);
 }
 
+html.is-nav-open,
+html.is-music-drawer-open {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+a,
+button {
+  touch-action: manipulation;
+}
+
 ::selection {
   background: var(--ui-accent, #e03e2d);
   color: #ffffff;

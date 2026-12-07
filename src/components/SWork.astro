@@ -6,8 +6,14 @@ import {
   WORK_PALETTE as palette,
   WORK_TILTS as tilts,
 } from '../data/portfolio'
+import { WORK_PLAYLIST_CONFIG, WORK_PLAYLIST_TRACKS } from '../data/workPlaylist'
 
 const { isDedicatedPage = false } = Astro.props
+const firstTrack = WORK_PLAYLIST_TRACKS[0] || null
+const totalTracks = WORK_PLAYLIST_TRACKS.length
+const initialTrackPos = totalTracks > 0
+  ? `01 / ${String(totalTracks).padStart(2, '0')}`
+  : `00 / ${String(WORK_PLAYLIST_CONFIG.maxTracks).padStart(2, '0')}`
 
 const playlistJson = JSON.stringify(
   worksList.map((w) => ({
@@ -132,25 +138,40 @@ const playlistJson = JSON.stringify(
         </div>
 
         <!-- Work Shop Vinyl & YouTube Music Player Deck -->
-        <div class="shop-micro-deck js-shop-micro-deck" aria-live="polite">
-          <div class="micro-art-slot">
-            <img
-              alt=""
-              class="micro-cover-img js-micro-cover"
-              referrerpolicy="no-referrer"
-              hidden
-            />
-            <span class="micro-vinyl js-micro-vinyl" aria-hidden="true">
-              <span class="micro-vinyl__grooves"></span>
-              <span class="micro-vinyl__label"></span>
-              <span class="micro-vinyl__pin"></span>
+        <div
+          class:list={['shop-micro-deck', 'js-shop-micro-deck', { 'has-cover': Boolean(firstTrack) }]}
+          aria-live="polite"
+        >
+          <button
+            type="button"
+            class="micro-open-area js-open-music-drawer"
+            aria-label="Open 35-track playlist bottom drawer"
+            title="Open 35-track playlist drawer"
+          >
+            <span class="micro-art-slot">
+              <img
+                src={firstTrack?.coverUrl}
+                alt={firstTrack ? `${firstTrack.title} cover` : ''}
+                class="micro-cover-img js-micro-cover"
+                referrerpolicy="no-referrer"
+                hidden={!firstTrack}
+              />
+              <span class="micro-vinyl js-micro-vinyl" aria-hidden="true">
+                <span class="micro-vinyl__grooves"></span>
+                <span class="micro-vinyl__label"></span>
+                <span class="micro-vinyl__pin"></span>
+              </span>
             </span>
-          </div>
 
-          <span class="micro-readout">
-            <span class="micro-kicker js-micro-kicker">STUDIO SHELF · {worksList.length} WORKS</span>
-            <span class="micro-track js-micro-track">Sync YouTube Playlist (0/35)</span>
-          </span>
+            <span class="micro-readout">
+              <span class="micro-kicker js-micro-kicker">
+                {firstTrack ? `PLAYLIST · ${initialTrackPos}` : `STUDIO SHELF · ${worksList.length} WORKS`}
+              </span>
+              <span class="micro-track js-micro-track">
+                {firstTrack ? firstTrack.title : 'Open YouTube Playlist (0/35)'}
+              </span>
+            </span>
+          </button>
 
           <div class="micro-transport">
             <button
@@ -158,7 +179,7 @@ const playlistJson = JSON.stringify(
               class="micro-icon-btn js-deck-prev"
               aria-label="Previous track"
               title="Previous track"
-              disabled
+              disabled={!firstTrack}
             >
               ‹
             </button>
@@ -167,17 +188,18 @@ const playlistJson = JSON.stringify(
               class="micro-icon-btn js-deck-next"
               aria-label="Next track"
               title="Next track"
-              disabled
+              disabled={!firstTrack}
             >
               ›
             </button>
             <button
               type="button"
               class="micro-playlist-btn js-open-music-drawer"
-              aria-label="Open Work Shop music playlist"
-              title="Open 35-track YouTube playlist"
+              aria-label="Open Work Shop music bottom drawer"
+              title="Open 35-track playlist drawer"
             >
-              <span class="js-deck-count">0/35</span>
+              <span class="js-deck-count">{totalTracks}/{WORK_PLAYLIST_CONFIG.maxTracks}</span>
+              <span class="micro-up-arrow" aria-hidden="true">↑</span>
             </button>
           </div>
 
@@ -226,8 +248,18 @@ const playlistJson = JSON.stringify(
         </svg>
       </button>
 
-      <div class="shop-counter-ledge" aria-hidden="true">
-        <span class="ledge-progress js-ledge-progress"></span>
+      <div class="shop-counter-ledge">
+        <span class="ledge-progress js-ledge-progress" aria-hidden="true"></span>
+        <button
+          type="button"
+          class="shop-drawer-pull js-open-music-drawer"
+          aria-label="Open Work Shop 35-track playlist bottom drawer"
+        >
+          <span class="shop-drawer-pull__grip" aria-hidden="true"></span>
+          <span class="shop-drawer-pull__label js-pull-label">
+            Playlist Drawer · {totalTracks} Tracks ↑
+          </span>
+        </button>
       </div>
     </div>
   </div>
@@ -257,7 +289,8 @@ const playlistJson = JSON.stringify(
     deckPrevBtn: HTMLButtonElement | null
     deckNextBtn: HTMLButtonElement | null
     deckCountEl: HTMLElement | null
-    openDrawerBtn: HTMLButtonElement | null
+    openDrawerBtns: NodeListOf<HTMLButtonElement>
+    pullLabelEl: HTMLElement | null
     ledgeProgress: HTMLElement | null
     hostStage: HTMLElement | null
 
@@ -313,7 +346,8 @@ const playlistJson = JSON.stringify(
       this.deckPrevBtn = this.el.querySelector('.js-deck-prev')
       this.deckNextBtn = this.el.querySelector('.js-deck-next')
       this.deckCountEl = this.el.querySelector('.js-deck-count')
-      this.openDrawerBtn = this.el.querySelector('.js-open-music-drawer')
+      this.openDrawerBtns = this.el.querySelectorAll('.js-open-music-drawer')
+      this.pullLabelEl = this.el.querySelector('.js-pull-label')
       this.ledgeProgress = this.el.querySelector('.js-ledge-progress')
       this.hostStage = this.el.querySelector('.js-shop-host')
 
@@ -395,6 +429,11 @@ const playlistJson = JSON.stringify(
       if (this.deckCountEl) {
         this.deckCountEl.textContent = `${total}/${maxTracks}`
       }
+      if (this.pullLabelEl) {
+        this.pullLabelEl.textContent = isPlaying && track
+          ? `Playing · ${track.title} ↑`
+          : `Playlist Drawer · ${total} Tracks ↑`
+      }
 
       if (this.microCover) {
         if (track?.coverUrl) {
@@ -414,7 +453,7 @@ const playlistJson = JSON.stringify(
           if (track) {
             this.microKicker.textContent = isPlaying
               ? `PLAYING · ${position}`
-              : `LIKED QUEUE · ${position}`
+              : `PLAYLIST · ${position}`
           } else if (isPlaying && isAmbientFallback) {
             this.microKicker.textContent = 'AMBIENT · 33⅓ RPM'
           } else {
@@ -445,7 +484,9 @@ const playlistJson = JSON.stringify(
       this.playBtn?.addEventListener('click', () => dispatchMusic('toggle'))
       this.deckPrevBtn?.addEventListener('click', () => dispatchMusic('prev'))
       this.deckNextBtn?.addEventListener('click', () => dispatchMusic('next'))
-      this.openDrawerBtn?.addEventListener('click', () => dispatchMusic('open-drawer'))
+      this.openDrawerBtns.forEach((btn) => {
+        btn.addEventListener('click', () => dispatchMusic('open-drawer'))
+      })
 
       window.addEventListener('workshop-music-state', (e: Event) => {
         const detail = (e as CustomEvent)?.detail
@@ -622,13 +663,13 @@ const playlistJson = JSON.stringify(
         min-height: 660px;
 
         @include mq(tablet-sm) {
-          height: min(92svh, 780px);
-          min-height: 640px;
+          height: auto;
+          min-height: min(92svh, 760px);
         }
 
         @include mq(phone) {
-          height: min(94svh, 740px);
-          min-height: 620px;
+          height: auto;
+          min-height: 660px;
         }
       }
     }
@@ -645,13 +686,13 @@ const playlistJson = JSON.stringify(
     justify-content: space-between;
 
     @include mq(tablet-sm) {
-      height: min(92svh, 760px);
-      min-height: 630px;
+      height: auto;
+      min-height: 680px;
     }
 
     @include mq(phone) {
-      height: min(94svh, 720px);
-      min-height: 620px;
+      height: auto;
+      min-height: 650px;
     }
 
     @include mq(sm-height) {
@@ -1142,13 +1183,13 @@ const playlistJson = JSON.stringify(
     transition: background-color 0.2s ease, color 0.2s ease;
 
     @include mq(tablet-sm) {
-      min-height: 38px;
+      min-height: 42px;
       padding: 0.42rem 0.82rem;
       font-size: 0.78rem;
     }
 
     @include mq(phone-sm) {
-      min-height: 38px;
+      min-height: 42px;
       padding: 0.38rem 0.7rem;
       font-size: 0.76rem;
     }
@@ -1169,7 +1210,7 @@ const playlistJson = JSON.stringify(
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    min-height: 42px;
+    min-height: 44px;
     padding: 0.5rem 1.15rem;
     border-radius: 999px;
     background: #fffcf5;
@@ -1185,9 +1226,10 @@ const playlistJson = JSON.stringify(
     transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 
     @include mq(phone) {
-      min-height: 38px;
-      padding: 0.42rem 0.9rem;
-      font-size: 0.78rem;
+      min-height: 44px;
+      padding: 0.44rem 0.95rem;
+      font-size: 0.8rem;
+      flex: 1 1 auto;
     }
 
     &:hover {
@@ -1272,10 +1314,25 @@ const playlistJson = JSON.stringify(
     }
   }
 
+  .micro-open-area {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.62rem;
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
   .micro-art-slot {
     position: relative;
     width: 34px;
     height: 34px;
+    border-radius: 7px;
     flex-shrink: 0;
     display: flex;
     align-items: center;
@@ -1289,6 +1346,7 @@ const playlistJson = JSON.stringify(
     height: 34px;
     border-radius: 7px;
     object-fit: cover;
+    object-position: center;
     border: 1.5px solid #160000;
     background: #1c1a18;
     display: block;
@@ -1392,7 +1450,7 @@ const playlistJson = JSON.stringify(
 
   .micro-icon-btn,
   .micro-playlist-btn {
-    height: 30px;
+    height: 32px;
     border-radius: 8px;
     border: 1.5px solid #160000;
     background: #fffcf5;
@@ -1403,13 +1461,14 @@ const playlistJson = JSON.stringify(
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 0.22rem;
     cursor: pointer;
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
     transition: background-color 0.18s ease, color 0.18s ease, opacity 0.18s ease;
 
-    @include mq(phone) {
-      height: 34px;
+    @include mq(tablet-sm) {
+      height: 40px;
     }
 
     &:hover:not(:disabled) {
@@ -1424,18 +1483,23 @@ const playlistJson = JSON.stringify(
   }
 
   .micro-icon-btn {
-    width: 28px;
+    width: 30px;
     font-size: 0.95rem;
     line-height: 1;
 
-    @include mq(phone) {
-      width: 32px;
+    @include mq(tablet-sm) {
+      width: 38px;
     }
   }
 
   .micro-playlist-btn {
-    padding: 0 0.5rem;
+    padding: 0 0.55rem;
     background: #f5efe3;
+  }
+
+  .micro-up-arrow {
+    color: #e03e2d;
+    font-size: 0.78rem;
   }
 
   .micro-eq {
@@ -1479,7 +1543,7 @@ const playlistJson = JSON.stringify(
     position: relative;
     z-index: 7;
     margin-top: auto;
-    padding-bottom: 18px;
+    padding-bottom: 46px;
   }
 
   .rack-viewport {
@@ -1527,7 +1591,7 @@ const playlistJson = JSON.stringify(
 
   .rack-arrow {
     position: absolute;
-    top: 52%;
+    top: 48%;
     z-index: 9;
     width: 42px;
     height: 42px;
@@ -1561,11 +1625,14 @@ const playlistJson = JSON.stringify(
     left: 0;
     right: 0;
     bottom: 0;
-    height: 18px;
-    z-index: 1;
-    background: linear-gradient(to bottom, #d69348, #a86b2b);
+    height: 46px;
+    z-index: 8;
+    background: linear-gradient(to bottom, #d69348, #9c6122);
     border-top: 2.5px solid #160000;
-    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.75rem;
 
     .ledge-progress {
       position: absolute;
@@ -1577,6 +1644,54 @@ const playlistJson = JSON.stringify(
       transform-origin: left center;
       transform: scaleX(0.08);
       transition: transform 0.12s ease-out;
+      pointer-events: none;
+    }
+  }
+
+  .shop-drawer-pull {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 36px;
+    max-width: min(440px, 94vw);
+    padding: 0.35rem 1.05rem;
+    border-radius: 999px;
+    border: 1.5px solid #160000;
+    background: #fffcf5;
+    color: #160000;
+    font-family: font-family(fraktion);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    box-shadow: 2px 2px 0 #160000;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+
+    &:hover {
+      background: #160000;
+      color: #fffcf5;
+      transform: translateY(-1px);
+
+      .shop-drawer-pull__grip {
+        background: #ff6b57;
+      }
+    }
+
+    &__grip {
+      width: 20px;
+      height: 3px;
+      border-radius: 99px;
+      background: #e03e2d;
+      flex-shrink: 0;
+      transition: background-color 0.18s ease;
+    }
+
+    &__label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
   }
 

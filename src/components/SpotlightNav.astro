@@ -48,7 +48,7 @@ const playlistJson = JSON.stringify(
       this.syncVisibility()
     }
 
-    syncVisibility(explicitMobileNavOpen?: boolean) {
+    syncVisibility(explicitMobileNavOpen?: boolean, explicitMusicDrawerOpen?: boolean) {
       if (!this.dock) return
 
       const mobileNavEl = document.querySelector('.js-mobile-nav')
@@ -56,6 +56,11 @@ const playlistJson = JSON.stringify(
         typeof explicitMobileNavOpen === 'boolean'
           ? explicitMobileNavOpen
           : Boolean(mobileNavEl?.classList.contains('is-open'))
+      const musicDrawerEl = document.querySelector('.js-yt-drawer-root')
+      const musicDrawerOpen =
+        typeof explicitMusicDrawerOpen === 'boolean'
+          ? explicitMusicDrawerOpen
+          : Boolean(musicDrawerEl?.classList.contains('is-open'))
       const lightboxOpen = Boolean(document.getElementById('projectLightbox')?.classList.contains('is-open'))
       const resumeEl = document.getElementById('resumeModal')
       const resumeOpen = Boolean(resumeEl && !resumeEl.classList.contains('hidden'))
@@ -70,6 +75,7 @@ const playlistJson = JSON.stringify(
         resumeOpen,
         proposalOpen,
         quoteOpen,
+        musicDrawerOpen,
       })
 
       this.dock.classList.toggle('is-hidden', hide)
@@ -116,12 +122,17 @@ const playlistJson = JSON.stringify(
         this.syncVisibility(e.detail?.open)
       }) as EventListener)
 
+      window.addEventListener('workshop-music-state', ((e: CustomEvent<{ isDrawerOpen?: boolean }>) => {
+        this.syncVisibility(undefined, Boolean(e.detail?.isDrawerOpen))
+      }) as EventListener)
+
       const overlayObserver = new MutationObserver(() => {
         this.syncVisibility()
       })
 
       const observedNodes: Array<Element | null> = [
         document.querySelector('.js-mobile-nav'),
+        document.querySelector('.js-yt-drawer-root'),
         document.getElementById('projectLightbox'),
         document.getElementById('resumeModal'),
         document.getElementById('scopeProposalModal'),

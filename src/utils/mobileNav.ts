@@ -22,6 +22,7 @@ export interface OverlayVisibilityState {
   resumeOpen: boolean
   proposalOpen: boolean
   quoteOpen: boolean
+  musicDrawerOpen?: boolean
 }
 
 export type AnchorAction =
@@ -142,7 +143,8 @@ export function shouldHideSpotlightDock(state: OverlayVisibilityState): boolean 
       state.lightboxOpen ||
       state.resumeOpen ||
       state.proposalOpen ||
-      state.quoteOpen
+      state.quoteOpen ||
+      state.musicDrawerOpen
   )
 }
 

@@ -72,6 +72,17 @@ test('shouldHideSpotlightDock hides dock when mobile drawer or any modal is open
     }),
     true
   )
+  assert.equal(
+    shouldHideSpotlightDock({
+      mobileNavOpen: false,
+      lightboxOpen: false,
+      resumeOpen: false,
+      proposalOpen: false,
+      quoteOpen: false,
+      musicDrawerOpen: true,
+    }),
+    true
+  )
 })
 
 test('shouldCloseDrawerOnViewport closes drawer at or above tablet-sm breakpoint', () => {

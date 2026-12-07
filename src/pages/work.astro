@@ -85,8 +85,13 @@ const craftTicker = [
               </div>
 
               <div class="turntable-foot">
-                <span class="turntable-now js-deck-now">Now Highlighted: {WORKS[0]?.caption || 'Fish Bar'}</span>
-                <span class="turntable-hint">Click turntable to toggle shop music</span>
+                <span class="turntable-now js-deck-now">Now Queued: TAKETHAT (Elcee the Alchemist Remix)</span>
+                <div class="turntable-foot-row">
+                  <span class="turntable-hint">Click turntable to play/pause</span>
+                  <button type="button" class="turntable-drawer-btn js-open-bottom-drawer">
+                    35 Tracks ↑
+                  </button>
+                </div>
               </div>
             </div>
           </MotionReveal>
@@ -226,12 +231,21 @@ const craftTicker = [
         }
       })
 
-      turntable?.addEventListener('click', toggleSpin)
+      turntable?.addEventListener('click', (e: MouseEvent) => {
+        if ((e.target as HTMLElement)?.closest('.js-open-bottom-drawer')) return
+        toggleSpin()
+      })
       turntable?.addEventListener('keydown', (e: KeyboardEvent) => {
+        if ((e.target as HTMLElement)?.closest('.js-open-bottom-drawer')) return
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault()
           toggleSpin()
         }
+      })
+
+      document.querySelector('.js-open-bottom-drawer')?.addEventListener('click', (e) => {
+        e.stopPropagation()
+        window.dispatchEvent(new CustomEvent('workshop-music-command', { detail: { action: 'open-drawer' } }))
       })
 
       launchChips.forEach((chip) => {
@@ -547,9 +561,17 @@ const craftTicker = [
       .turntable-foot {
         display: flex;
         flex-direction: column;
-        gap: 0.2rem;
+        gap: 0.42rem;
         border-top: 1px solid rgba(255, 255, 255, 0.08);
         padding-top: 0.85rem;
+      }
+
+      .turntable-foot-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        flex-wrap: wrap;
       }
 
       .turntable-now {
@@ -557,12 +579,40 @@ const craftTicker = [
         font-size: 0.9rem;
         font-weight: 700;
         color: #fffcf5;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
 
       .turntable-hint {
         font-family: font-family(fraktion);
         font-size: 10px;
-        color: rgba(244, 242, 237, 0.52);
+        color: rgba(244, 242, 237, 0.56);
+      }
+
+      .turntable-drawer-btn {
+        min-height: 36px;
+        padding: 0.35rem 0.75rem;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 107, 87, 0.55);
+        background: rgba(224, 62, 45, 0.16);
+        color: #fffcf5;
+        font-family: font-family(fraktion);
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 0.2s ease, border-color 0.2s ease;
+
+        @include mq(tablet-sm) {
+          min-height: 44px;
+          padding: 0.45rem 0.9rem;
+        }
+
+        &:hover {
+          background: #e03e2d;
+          border-color: #e03e2d;
+        }
       }
 
       /* Right Archive Console & Live Launches Grid */
@@ -841,7 +891,10 @@ const craftTicker = [
         button {
           background: none;
           border: none;
-          padding: 0;
+          min-height: 44px;
+          padding: 0.35rem 0.2rem;
+          display: inline-flex;
+          align-items: center;
           color: inherit;
           font: inherit;
           text-decoration: none;
