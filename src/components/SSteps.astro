@@ -1,78 +1,92 @@
 ---
+import MotionReveal from './MotionReveal'
+import { computeStaggerDelay } from '../utils/motionPresets'
 import { PROCESS_STEPS as steps } from '../data/portfolio'
 ---
 
 <section id="process" class="s-steps sketch-bg-canvas" data-intersect data-hover-section data-scroll-section>
   <div class="steps-shell js-inner">
-    <div class="steps-section-bar" data-reveal>
-      <span class="section-index">03. Process</span>
-      <span class="section-meta">Discovery · Prototyping · Engineering · Launch</span>
-    </div>
+    <MotionReveal client:load variant="fadeIn" duration={0.55}>
+      <div class="steps-section-bar">
+        <span class="section-index">03. Process</span>
+        <span class="section-meta">Discovery · Prototyping · Engineering · Launch</span>
+      </div>
+    </MotionReveal>
 
-    <div class="steps-head" data-reveal data-reveal-delay="1">
-      <h2 class="steps-title">
-        Four Steps. <span class="steps-title--accent">7 Days.</span>
-      </h2>
-      <p class="steps-lead">
-        From initial alignment to live launch in one focused week.
-      </p>
-    </div>
+    <MotionReveal client:load variant="fadeUp" distance={16} delay={0.06}>
+      <div class="steps-head">
+        <h2 class="steps-title">
+          Four Steps. <span class="steps-title--accent">7 Days.</span>
+        </h2>
+        <p class="steps-lead">
+          From initial alignment to live launch in one focused week.
+        </p>
+      </div>
+    </MotionReveal>
 
     <div class="steps-grid editorial-focus-grid">
       {
         steps.map((step, i) => (
-          <article class="step-card glass-3d js-glass-3d js-step-cell" data-reveal data-reveal-delay={String((i % 4) + 1)}>
-            <div class="step-card__head">
-              <span class="step-num">{step.code}</span>
-              <span class="step-day">{step.day}</span>
-            </div>
-
-            <div class="step-card__body">
-              <!-- Minimalist Monochrome Inked Spot Illustration -->
-              <div class="step-doodle" aria-hidden="true">
-                {step.doodle === 'coffee' && (
-                  <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
-                    <rect x="8" y="18" width="22" height="19" rx="3" stroke="currentColor" stroke-width="1.8" />
-                    <path d="M30 22H35C38 22 38 30 35 30H30" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-                    <path d="M15 13C15 10 18 10 18 7M23 13C23 10 26 10 26 7" stroke="var(--ui-accent, #e03e2d)" stroke-width="1.6" stroke-linecap="round" />
-                    <line x1="6" y1="39" x2="38" y2="39" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-                  </svg>
-                )}
-                {step.doodle === 'wireframe' && (
-                  <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
-                    <rect x="6" y="10" width="36" height="24" rx="3" stroke="currentColor" stroke-width="1.8" />
-                    <line x1="6" y1="16" x2="42" y2="16" stroke="currentColor" stroke-width="1.6" />
-                    <rect x="11" y="21" width="11" height="8" rx="1.5" stroke="var(--ui-accent, #e03e2d)" stroke-width="1.6" />
-                    <path d="M26 22H37M26 26H35M26 30H37" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-                  </svg>
-                )}
-                {step.doodle === 'stylus' && (
-                  <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
-                    <path d="M34 9L39 14L17 36L9 38L11 30L34 9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
-                    <path d="M29 14L34 19" stroke="var(--ui-accent, #e03e2d)" stroke-width="1.8" />
-                  </svg>
-                )}
-                {step.doodle === 'launch' && (
-                  <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
-                    <path d="M8 25L40 10L29 39L23 28L8 25Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
-                    <path d="M23 28L40 10" stroke="var(--ui-accent, #e03e2d)" stroke-width="1.6" />
-                  </svg>
-                )}
+          <MotionReveal
+            client:load
+            variant="fadeUp"
+            distance={18}
+            delay={computeStaggerDelay(i, 0.08, 0.06)}
+            fill={true}
+          >
+            <article class="step-card glass-3d js-glass-3d js-step-cell">
+              <div class="step-card__head">
+                <span class="step-num">{step.code}</span>
+                <span class="step-day">{step.day}</span>
               </div>
 
-              <h3 class="step-card__title">{step.title}</h3>
-              <p class="step-card__desc">{step.desc}</p>
-
-              {step.code === '01' && (
-                <div class="step-card__cta">
-                  <a href="#contact" class="step-glass-btn js-menu-link">
-                    <span>Start a Conversation</span>
-                    <span aria-hidden="true">→</span>
-                  </a>
+              <div class="step-card__body">
+                <!-- Minimalist Monochrome Inked Spot Illustration -->
+                <div class="step-doodle" aria-hidden="true">
+                  {step.doodle === 'coffee' && (
+                    <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
+                      <rect x="8" y="18" width="22" height="19" rx="3" stroke="currentColor" stroke-width="1.8" />
+                      <path d="M30 22H35C38 22 38 30 35 30H30" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                      <path d="M15 13C15 10 18 10 18 7M23 13C23 10 26 10 26 7" stroke="var(--ui-accent, #e03e2d)" stroke-width="1.6" stroke-linecap="round" />
+                      <line x1="6" y1="39" x2="38" y2="39" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                    </svg>
+                  )}
+                  {step.doodle === 'wireframe' && (
+                    <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
+                      <rect x="6" y="10" width="36" height="24" rx="3" stroke="currentColor" stroke-width="1.8" />
+                      <line x1="6" y1="16" x2="42" y2="16" stroke="currentColor" stroke-width="1.6" />
+                      <rect x="11" y="21" width="11" height="8" rx="1.5" stroke="var(--ui-accent, #e03e2d)" stroke-width="1.6" />
+                      <path d="M26 22H37M26 26H35M26 30H37" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                    </svg>
+                  )}
+                  {step.doodle === 'stylus' && (
+                    <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
+                      <path d="M34 9L39 14L17 36L9 38L11 30L34 9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                      <path d="M29 14L34 19" stroke="var(--ui-accent, #e03e2d)" stroke-width="1.8" />
+                    </svg>
+                  )}
+                  {step.doodle === 'launch' && (
+                    <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
+                      <path d="M8 25L40 10L29 39L23 28L8 25Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                      <path d="M23 28L40 10" stroke="var(--ui-accent, #e03e2d)" stroke-width="1.6" />
+                    </svg>
+                  )}
                 </div>
-              )}
-            </div>
-          </article>
+
+                <h3 class="step-card__title">{step.title}</h3>
+                <p class="step-card__desc">{step.desc}</p>
+
+                {step.code === '01' && (
+                  <div class="step-card__cta">
+                    <a href="#contact" class="step-glass-btn js-menu-link">
+                      <span>Start a Conversation</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                )}
+              </div>
+            </article>
+          </MotionReveal>
         ))
       }
     </div>
@@ -105,8 +119,16 @@ import { PROCESS_STEPS as steps } from '../data/portfolio'
     color: var(--ui-ink, #111111);
     overflow: hidden;
 
+    @include mq(tablet) {
+      padding: 4.5rem 1.5rem 5rem;
+    }
+
+    @include mq(tablet-sm) {
+      padding: 4rem 1.25rem 4.25rem;
+    }
+
     @include mq(phone) {
-      padding: 3.5rem 1rem 4rem;
+      padding: 3.5rem 1rem 3.75rem;
     }
 
     .s__canvas {
@@ -127,6 +149,10 @@ import { PROCESS_STEPS as steps } from '../data/portfolio'
     display: flex;
     flex-direction: column;
     gap: 2rem;
+
+    @include mq(phone) {
+      gap: 1.35rem;
+    }
   }
 
   .steps-section-bar {
@@ -134,7 +160,7 @@ import { PROCESS_STEPS as steps } from '../data/portfolio'
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
+    gap: 0.5rem 0.75rem;
     padding-bottom: 0.85rem;
     border-bottom: 1px solid var(--glass-hairline, rgba(18, 17, 15, 0.1));
     font-family: font-family(detail);
@@ -149,6 +175,10 @@ import { PROCESS_STEPS as steps } from '../data/portfolio'
   .section-meta {
     color: var(--ui-ink-faint);
     font-size: 0.84rem;
+
+    @include mq(phone) {
+      font-size: 0.76rem;
+    }
   }
 
   .steps-head {
@@ -180,6 +210,10 @@ import { PROCESS_STEPS as steps } from '../data/portfolio'
     font-family: font-family(detail);
     font-size: 1.05rem;
     color: var(--ui-ink-dim);
+
+    @include mq(phone) {
+      font-size: 0.95rem;
+    }
   }
 
   .steps-grid {
@@ -189,10 +223,12 @@ import { PROCESS_STEPS as steps } from '../data/portfolio'
 
     @include mq(tablet) {
       grid-template-columns: repeat(2, 1fr);
+      gap: 1.15rem;
     }
 
-    @include mq(phone) {
+    @include mq(tablet-sm) {
       grid-template-columns: 1fr;
+      gap: 1rem;
     }
   }
 
@@ -204,6 +240,12 @@ import { PROCESS_STEPS as steps } from '../data/portfolio'
     flex-direction: column;
     gap: 1rem;
     overflow: hidden;
+
+    @include mq(phone) {
+      padding: 1.25rem;
+      border-radius: 16px;
+      gap: 0.85rem;
+    }
 
     &::before {
       content: '';

@@ -1,95 +1,104 @@
 ---
+import MotionReveal from './MotionReveal'
 import { SERVICE_CATEGORIES as categories } from '../data/portfolio'
 ---
 
 <section id="services" class="s-services sketch-bg-canvas" data-intersect data-hover-section data-scroll-section>
   <div class="services-shell js-inner">
-    <div class="services-section-bar" data-reveal>
-      <span class="section-index">04. Services &amp; Rates</span>
-      <span class="section-meta">Transparent Scopes · Fixed Sprints</span>
-    </div>
+    <MotionReveal client:load variant="fadeIn" duration={0.55}>
+      <div class="services-section-bar">
+        <span class="section-index">04. Services &amp; Rates</span>
+        <span class="section-meta">Transparent Scopes · Fixed Sprints</span>
+      </div>
+    </MotionReveal>
 
-    <div class="services-head" data-reveal data-reveal-delay="1">
-      <h2 class="services-title">
-        Crafted Scopes. <span class="services-title--accent">Clear Rates.</span>
-      </h2>
-    </div>
+    <MotionReveal client:load variant="fadeUp" distance={16} delay={0.05}>
+      <div class="services-head">
+        <h2 class="services-title">
+          Crafted Scopes. <span class="services-title--accent">Clear Rates.</span>
+        </h2>
+      </div>
+    </MotionReveal>
 
     <!-- Editorial Segmented Tab Switcher -->
-    <div class="s__tabs-bar" role="tablist" data-reveal data-reveal-delay="1">
-      {
-        categories.map((cat, idx) => (
-          <button
-            class:list={['s__tab-cell glass-3d js-service-tab', { 'is-active': idx === 0 }]}
-            data-target={cat.id}
-            role="tab"
-            aria-selected={idx === 0 ? 'true' : 'false'}
-          >
-            <span class="s__tab-name">{cat.navTitle}</span>
-          </button>
-        ))
-      }
-    </div>
+    <MotionReveal client:load variant="fadeUp" distance={14} delay={0.1}>
+      <div class="s__tabs-bar" role="tablist">
+        {
+          categories.map((cat, idx) => (
+            <button
+              class:list={['s__tab-cell glass-3d js-service-tab', { 'is-active': idx === 0 }]}
+              data-target={cat.id}
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+            >
+              <span class="s__tab-name">{cat.navTitle}</span>
+            </button>
+          ))
+        }
+      </div>
+    </MotionReveal>
 
     <!-- Category Views -->
-    <div class="s__bento-container" data-reveal data-reveal-delay="2">
-      {
-        categories.map((cat, idx) => (
-          <div
-            class:list={['s__bento s__bento--service js-service-bento', { 'is-active': idx === 0 }]}
-            id={`bento-${cat.id}`}
-            data-category={cat.id}
-            style={idx === 0 ? 'display: flex;' : 'display: none;'}
-          >
-            <div class="cat-intro-card glass-3d js-glass-3d js-service-hover">
-              <div>
-                <h3 class="cat-intro-title">{cat.title}</h3>
-                <p class="cat-intro-sub">{cat.tagline}</p>
+    <MotionReveal client:load variant="fadeUp" distance={18} delay={0.14}>
+      <div class="s__bento-container">
+        {
+          categories.map((cat, idx) => (
+            <div
+              class:list={['s__bento s__bento--service js-service-bento', { 'is-active': idx === 0 }]}
+              id={`bento-${cat.id}`}
+              data-category={cat.id}
+              style={idx === 0 ? 'display: flex;' : 'display: none;'}
+            >
+              <div class="cat-intro-card glass-3d js-glass-3d js-service-hover">
+                <div>
+                  <h3 class="cat-intro-title">{cat.title}</h3>
+                  <p class="cat-intro-sub">{cat.tagline}</p>
+                </div>
+              </div>
+
+              <div class="s__tiers-grid editorial-focus-grid">
+                {cat.tiers.map((tier) => (
+                  <div
+                    class:list={['tier-card glass-3d js-glass-3d js-open-quote js-service-hover', { 'is-popular': tier.isPopular }]}
+                    data-package={cat.title}
+                    data-tier={tier.name}
+                    data-price={tier.price + tier.period}
+                    data-specs={tier.specs.join(' • ')}
+                    data-revisions={tier.revisions}
+                    role="button"
+                    tabindex="0"
+                    title={`Inquire about ${tier.name}`}
+                  >
+                    <div class="tier-top">
+                      <span class="s__tier-name">{tier.name}</span>
+                      {tier.isPopular && <span class="s__tier-badge">POPULAR</span>}
+                    </div>
+
+                    <div class="s__tier-price">
+                      {tier.price}<span class="s__tier-period">{tier.period}</span>
+                    </div>
+
+                    <ul class="s__tier-specs">
+                      {tier.specs.map((spec) => (
+                        <li>
+                          <span class="spec-dot" aria-hidden="true"></span>
+                          <span>{spec}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div class="s__tier-cta">
+                      <span>Request Quote</span>
+                      <span aria-hidden="true">→</span>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
-
-            <div class="s__tiers-grid editorial-focus-grid">
-              {cat.tiers.map((tier) => (
-                <div
-                  class:list={['tier-card glass-3d js-glass-3d js-open-quote js-service-hover', { 'is-popular': tier.isPopular }]}
-                  data-package={cat.title}
-                  data-tier={tier.name}
-                  data-price={tier.price + tier.period}
-                  data-specs={tier.specs.join(' • ')}
-                  data-revisions={tier.revisions}
-                  role="button"
-                  tabindex="0"
-                  title={`Inquire about ${tier.name}`}
-                >
-                  <div class="tier-top">
-                    <span class="s__tier-name">{tier.name}</span>
-                    {tier.isPopular && <span class="s__tier-badge">POPULAR</span>}
-                  </div>
-
-                  <div class="s__tier-price">
-                    {tier.price}<span class="s__tier-period">{tier.period}</span>
-                  </div>
-
-                  <ul class="s__tier-specs">
-                    {tier.specs.map((spec) => (
-                      <li>
-                        <span class="spec-dot" aria-hidden="true"></span>
-                        <span>{spec}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div class="s__tier-cta">
-                    <span>Request Quote</span>
-                    <span aria-hidden="true">→</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        ))
-      }
-    </div>
+          ))
+        }
+      </div>
+    </MotionReveal>
   </div>
 
   <!-- Interactive Smiley Canvas Overlay -->
@@ -378,8 +387,16 @@ import { SERVICE_CATEGORIES as categories } from '../data/portfolio'
     color: var(--ui-ink, #111111);
     overflow: hidden;
 
+    @include mq(tablet) {
+      padding: 4.5rem 1.5rem 5rem;
+    }
+
+    @include mq(tablet-sm) {
+      padding: 4rem 1.25rem 4.25rem;
+    }
+
     @include mq(phone) {
-      padding: 3.5rem 1rem 4rem;
+      padding: 3.5rem 1rem 3.75rem;
     }
 
     .s__canvas {
@@ -400,6 +417,10 @@ import { SERVICE_CATEGORIES as categories } from '../data/portfolio'
     display: flex;
     flex-direction: column;
     gap: 1.75rem;
+
+    @include mq(phone) {
+      gap: 1.25rem;
+    }
   }
 
   .services-section-bar {
@@ -407,7 +428,7 @@ import { SERVICE_CATEGORIES as categories } from '../data/portfolio'
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
+    gap: 0.5rem 0.75rem;
     padding-bottom: 0.85rem;
     border-bottom: 1px solid var(--glass-hairline, rgba(18, 17, 15, 0.1));
     font-family: font-family(detail);
@@ -422,6 +443,10 @@ import { SERVICE_CATEGORIES as categories } from '../data/portfolio'
   .section-meta {
     color: var(--ui-ink-faint);
     font-size: 0.84rem;
+
+    @include mq(phone) {
+      font-size: 0.76rem;
+    }
   }
 
   .services-title {
@@ -444,6 +469,21 @@ import { SERVICE_CATEGORIES as categories } from '../data/portfolio'
     display: flex;
     flex-wrap: wrap;
     gap: 0.55rem;
+
+    @include mq(tablet-sm) {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x;
+      scrollbar-width: none;
+      padding-bottom: 0.25rem;
+      margin-right: -1rem;
+      padding-right: 1rem;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
   }
 
   .s__tab-cell {
@@ -459,6 +499,13 @@ import { SERVICE_CATEGORIES as categories } from '../data/portfolio'
     letter-spacing: 0.03em;
     color: var(--ui-ink);
     cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+
+    @include mq(phone) {
+      padding: 0.5rem 1.05rem;
+      font-size: 0.8rem;
+    }
 
     &.is-active {
       background: var(--ui-ink, #12110f);
@@ -471,6 +518,10 @@ import { SERVICE_CATEGORIES as categories } from '../data/portfolio'
   .s__bento--service {
     flex-direction: column;
     gap: 1.35rem;
+
+    @include mq(phone) {
+      gap: 1rem;
+    }
   }
 
   .cat-intro-card {
@@ -480,12 +531,21 @@ import { SERVICE_CATEGORIES as categories } from '../data/portfolio'
     padding: 1.3rem 1.65rem;
     border-radius: 18px;
 
+    @include mq(phone) {
+      padding: 1.1rem 1.2rem;
+      border-radius: 16px;
+    }
+
     .cat-intro-title {
       margin: 0 0 0.22rem;
       font-family: font-family(detail);
       font-weight: 700;
       font-size: 1.35rem;
       letter-spacing: -0.02em;
+
+      @include mq(phone) {
+        font-size: 1.18rem;
+      }
     }
 
     .cat-intro-sub {
@@ -493,6 +553,10 @@ import { SERVICE_CATEGORIES as categories } from '../data/portfolio'
       font-family: font-family(detail);
       font-size: 0.95rem;
       color: var(--ui-ink-dim);
+
+      @include mq(phone) {
+        font-size: 0.88rem;
+      }
     }
   }
 
@@ -503,6 +567,7 @@ import { SERVICE_CATEGORIES as categories } from '../data/portfolio'
 
     @include mq(tablet) {
       grid-template-columns: 1fr;
+      gap: 1rem;
     }
   }
 
@@ -515,6 +580,12 @@ import { SERVICE_CATEGORIES as categories } from '../data/portfolio'
     gap: 1.25rem;
     cursor: pointer;
     overflow: hidden;
+
+    @include mq(phone) {
+      padding: 1.3rem;
+      border-radius: 18px;
+      gap: 1rem;
+    }
 
     &::before {
       content: '';
@@ -569,6 +640,10 @@ import { SERVICE_CATEGORIES as categories } from '../data/portfolio'
     letter-spacing: -0.035em;
     font-variant-numeric: tabular-nums;
 
+    @include mq(phone) {
+      font-size: 2rem;
+    }
+
     .s__tier-period {
       font-size: 0.95rem;
       font-weight: 500;
@@ -593,6 +668,10 @@ import { SERVICE_CATEGORIES as categories } from '../data/portfolio'
       font-family: font-family(detail);
       font-size: 0.94rem;
       color: var(--ui-ink-dim, rgba(17, 17, 17, 0.78));
+
+      @include mq(phone) {
+        font-size: 0.88rem;
+      }
     }
 
     .spec-dot {
@@ -609,6 +688,7 @@ import { SERVICE_CATEGORIES as categories } from '../data/portfolio'
     display: flex;
     align-items: center;
     justify-content: space-between;
+    min-height: 44px;
     padding: 0.78rem 1.2rem;
     border-radius: 999px;
     background: var(--ui-ink, #12110f);
@@ -644,6 +724,10 @@ import { SERVICE_CATEGORIES as categories } from '../data/portfolio'
     justify-content: center;
     padding: 1rem;
 
+    @include mq(phone) {
+      padding: 0.65rem;
+    }
+
     &.hidden { display: none !important; }
 
     .modal-backdrop {
@@ -657,13 +741,19 @@ import { SERVICE_CATEGORIES as categories } from '../data/portfolio'
       position: relative;
       z-index: 2;
       width: min(490px, 100%);
+      max-height: 92dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       background: var(--glass-bg-strong, rgba(255, 255, 255, 0.94));
       backdrop-filter: blur(28px);
       border: 1px solid var(--glass-border, rgba(18, 17, 15, 0.14));
       border-radius: 24px;
       box-shadow: 0 30px 70px rgba(0, 0, 0, 0.28);
       color: var(--ui-ink, #12110f);
-      overflow: hidden;
+
+      @include mq(phone) {
+        border-radius: 18px;
+      }
     }
 
     .modal-header {
@@ -675,6 +765,10 @@ import { SERVICE_CATEGORIES as categories } from '../data/portfolio'
       font-family: font-family(fraktion);
       font-size: 11px;
       font-weight: 700;
+
+      @include mq(phone) {
+        padding: 0.85rem 1rem;
+      }
     }
 
     .modal-close-btn {
@@ -682,8 +776,8 @@ import { SERVICE_CATEGORIES as categories } from '../data/portfolio'
       color: var(--ui-ink, #12110f);
       border: none;
       border-radius: 50%;
-      width: 30px;
-      height: 30px;
+      width: 36px;
+      height: 36px;
       cursor: pointer;
     }
 
@@ -692,6 +786,11 @@ import { SERVICE_CATEGORIES as categories } from '../data/portfolio'
       display: flex;
       flex-direction: column;
       gap: 1rem;
+
+      @include mq(phone) {
+        padding: 1rem;
+        gap: 0.85rem;
+      }
     }
 
     .modal-summary-box {
@@ -704,7 +803,11 @@ import { SERVICE_CATEGORIES as categories } from '../data/portfolio'
       font-family: font-family(fraktion);
       font-size: 11px;
 
-      .summary-line { display: flex; justify-content: space-between; }
+      .summary-line {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
     }
 
     .modal-form {
@@ -730,7 +833,7 @@ import { SERVICE_CATEGORIES as categories } from '../data/portfolio'
           background: var(--ui-bg, #f6f4ef);
           color: var(--ui-ink, #12110f);
           font-family: font-family(detail);
-          font-size: 0.94rem;
+          font-size: 1rem;
         }
       }
     }
@@ -740,10 +843,19 @@ import { SERVICE_CATEGORIES as categories } from '../data/portfolio'
       flex-wrap: wrap;
       gap: 0.55rem;
       padding-top: 0.25rem;
+
+      @include mq(phone) {
+        flex-direction: column;
+      }
     }
 
     .modal-action-btn {
       flex: 1 1 auto;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
       padding: 0.75rem 1rem;
       border-radius: 999px;
       border: 1px solid var(--glass-hairline, rgba(18, 17, 15, 0.14));

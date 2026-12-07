@@ -1,5 +1,6 @@
 ---
 import { HERO_MANTRAS, HERO_WORD_SLOTS } from '../utils/heroTypography'
+import { WORKS } from '../data/portfolio'
 
 const initialMantra = HERO_MANTRAS[0]
 const rowOneSlots = HERO_WORD_SLOTS.slice(0, 3)
@@ -7,7 +8,7 @@ const rowTwoSlots = HERO_WORD_SLOTS.slice(3, 6)
 
 const heroMetrics = [
   { value: '5+ yrs', label: 'Independent craft & product engineering' },
-  { value: '37+', label: 'Websites, motion reels & brand systems' },
+  { value: `${WORKS.length}+`, label: 'Websites, motion reels & brand systems' },
   { value: '7 days', label: 'Focused flagship sprint turnaround' },
   { value: 'Kolkata', label: 'Working with founders worldwide' },
 ]
@@ -446,8 +447,21 @@ const heroMetrics = [
     color: var(--ui-ink, #12110f);
     overflow: hidden;
 
+    @include mq(tablet) {
+      min-height: auto;
+      padding: calc(5.75rem + env(safe-area-inset-top, 0px)) 1.5rem 5rem;
+    }
+
+    @include mq(tablet-sm) {
+      padding: calc(5.4rem + env(safe-area-inset-top, 0px)) 1.25rem 4.5rem;
+    }
+
     @include mq(phone) {
-      padding: calc(5.2rem + env(safe-area-inset-top, 0px)) 1rem 4.5rem;
+      padding: calc(5.15rem + env(safe-area-inset-top, 0px)) 1rem 4rem;
+    }
+
+    @include mq(phone-sm) {
+      padding: calc(4.85rem + env(safe-area-inset-top, 0px)) 0.85rem 3.5rem;
     }
   }
 
@@ -469,6 +483,14 @@ const heroMetrics = [
     display: flex;
     flex-direction: column;
     gap: 2.5rem;
+
+    @include mq(tablet) {
+      gap: 2rem;
+    }
+
+    @include mq(phone) {
+      gap: 1.5rem;
+    }
   }
 
   .hero-typo-col {
@@ -476,17 +498,30 @@ const heroMetrics = [
     flex-direction: column;
     justify-content: center;
     gap: 1.6rem;
+
+    @include mq(tablet-sm) {
+      gap: 1.3rem;
+    }
+
+    @include mq(phone) {
+      gap: 1.1rem;
+    }
   }
 
   .hero-kicker {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.55rem;
+    gap: 0.35rem 0.55rem;
     font-family: font-family(detail);
     font-size: 0.88rem;
     font-weight: 500;
     color: var(--ui-ink-dim, rgba(18, 17, 15, 0.72));
+
+    @include mq(phone) {
+      font-size: 0.78rem;
+      gap: 0.25rem 0.45rem;
+    }
 
     .kicker-sep {
       color: var(--ui-accent, #e03e2d);
@@ -501,6 +536,10 @@ const heroMetrics = [
     gap: clamp(0.25rem, 1vw, 0.65rem);
     text-wrap: balance;
     user-select: none;
+
+    @include mq(phone) {
+      gap: 0.18rem;
+    }
   }
 
   .title-row {
@@ -509,6 +548,15 @@ const heroMetrics = [
     align-items: baseline;
     column-gap: clamp(0.85rem, 2.2vw, 1.85rem);
     row-gap: 0.15rem;
+
+    @include mq(tablet-sm) {
+      column-gap: 0.7rem;
+    }
+
+    @include mq(phone) {
+      column-gap: 0.5rem;
+      row-gap: 0.08rem;
+    }
   }
 
   .hero-word {
@@ -526,6 +574,30 @@ const heroMetrics = [
     font-size: clamp(3.1rem, 7.6vw, 7.1rem);
     letter-spacing: -0.04em;
     transition: color 0.22s ease;
+    max-width: 100%;
+
+    @include mq(tablet) {
+      font-size: clamp(2.8rem, 7.4vw, 5.2rem);
+    }
+
+    @include mq(tablet-sm) {
+      font-size: clamp(2.45rem, 9vw, 3.8rem);
+      line-height: 0.98;
+    }
+
+    @include mq(phone) {
+      font-size: clamp(2.2rem, 10.6vw, 3rem);
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+    }
+
+    @include mq(phone-sm) {
+      font-size: clamp(1.92rem, 10.2vw, 2.45rem);
+    }
+
+    @include mq(phone-xs) {
+      font-size: 1.82rem;
+    }
 
     &--sans {
       font-family: font-family(detail);
@@ -539,6 +611,26 @@ const heroMetrics = [
       font-size: clamp(3.25rem, 8vw, 7.5rem);
       letter-spacing: -0.02em;
       color: var(--ui-ink, #12110f);
+
+      @include mq(tablet) {
+        font-size: clamp(2.95rem, 7.8vw, 5.5rem);
+      }
+
+      @include mq(tablet-sm) {
+        font-size: clamp(2.55rem, 9.4vw, 4rem);
+      }
+
+      @include mq(phone) {
+        font-size: clamp(2.32rem, 11vw, 3.15rem);
+      }
+
+      @include mq(phone-sm) {
+        font-size: clamp(2.02rem, 10.6vw, 2.6rem);
+      }
+
+      @include mq(phone-xs) {
+        font-size: 1.92rem;
+      }
     }
 
     &--accent {
@@ -554,6 +646,14 @@ const heroMetrics = [
       -webkit-text-stroke: 2.6px var(--ui-ink, #12110f);
       paint-order: stroke fill;
       transition: color 0.25s ease, -webkit-text-stroke 0.25s ease;
+
+      @include mq(tablet-sm) {
+        -webkit-text-stroke: 1.8px var(--ui-ink, #12110f);
+      }
+
+      @include mq(phone) {
+        -webkit-text-stroke: 1.4px var(--ui-ink, #12110f);
+      }
 
       &:hover,
       &.is-morphed {
@@ -612,6 +712,10 @@ const heroMetrics = [
       -webkit-text-stroke: 2.5px var(--ui-ink, #12110f);
       paint-order: stroke fill;
 
+      @include mq(phone) {
+        -webkit-text-stroke: 1.4px var(--ui-ink, #12110f);
+      }
+
       &:hover {
         color: var(--ui-ink, #12110f);
         -webkit-text-stroke: 0px transparent;
@@ -650,6 +754,11 @@ const heroMetrics = [
     padding: 0.85rem 0;
     border-top: 1px solid var(--glass-hairline, rgba(18, 17, 15, 0.1));
     border-bottom: 1px solid var(--glass-hairline, rgba(18, 17, 15, 0.1));
+
+    @include mq(phone) {
+      padding: 0.7rem 0;
+      gap: 0.45rem 0.85rem;
+    }
   }
 
   .control-group {
@@ -657,12 +766,17 @@ const heroMetrics = [
     align-items: center;
     gap: 0.75rem;
     flex-wrap: wrap;
+
+    @include mq(phone) {
+      gap: 0.5rem;
+    }
   }
 
   .control-btn {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
+    min-height: 36px;
     padding: 0.25rem 0;
     border: none;
     background: transparent;
@@ -672,6 +786,10 @@ const heroMetrics = [
     font-weight: 600;
     cursor: pointer;
     transition: color 0.2s ease;
+
+    @include mq(phone) {
+      font-size: 0.82rem;
+    }
 
     .control-icon {
       display: inline-block;
@@ -702,6 +820,10 @@ const heroMetrics = [
     font-family: font-family(detail);
     font-size: 0.82rem;
     color: var(--ui-ink-faint, rgba(18, 17, 15, 0.52));
+
+    @include mq(phone) {
+      font-size: 0.75rem;
+    }
   }
 
   /* Sub-row pairing statement + focal actions */
@@ -712,6 +834,16 @@ const heroMetrics = [
     justify-content: space-between;
     gap: 1.5rem 2.5rem;
     padding-top: 0.2rem;
+
+    @include mq(tablet) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.25rem;
+    }
+
+    @include mq(phone) {
+      gap: 1rem;
+    }
   }
 
   .hero-tagline {
@@ -721,6 +853,11 @@ const heroMetrics = [
     font-size: clamp(1rem, 1.2vw, 1.12rem);
     line-height: 1.65;
     color: var(--ui-ink-dim, rgba(18, 17, 15, 0.72));
+
+    @include mq(phone) {
+      font-size: 0.96rem;
+      line-height: 1.58;
+    }
   }
 
   /* Clear Focal Hierarchy Actions */
@@ -729,6 +866,11 @@ const heroMetrics = [
     flex-wrap: wrap;
     align-items: center;
     gap: 0.85rem;
+
+    @include mq(phone) {
+      width: 100%;
+      gap: 0.6rem;
+    }
   }
 
   .hero-btn {
@@ -751,6 +893,16 @@ const heroMetrics = [
       border-color 0.22s ease,
       box-shadow 0.26s ease;
 
+    @include mq(phone) {
+      min-height: 46px;
+      padding: 0.72rem 1.15rem;
+      font-size: 0.85rem;
+    }
+
+    @include mq(phone-sm) {
+      width: 100%;
+    }
+
     span[aria-hidden='true'] {
       display: inline-block;
       transition: transform 0.26s var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1));
@@ -760,6 +912,10 @@ const heroMetrics = [
       background: var(--ui-ink, #12110f);
       color: var(--ui-bg, #f6f4ef);
       box-shadow: 0 10px 24px -10px rgba(18, 17, 15, 0.38);
+
+      @include mq(phone) {
+        flex: 1 1 auto;
+      }
 
       &:hover {
         background: var(--ui-accent, #e03e2d);
@@ -780,6 +936,10 @@ const heroMetrics = [
       border: 1px solid var(--hairline-strong, rgba(18, 17, 15, 0.18));
       color: var(--ui-ink, #12110f);
 
+      @include mq(phone) {
+        flex: 1 1 auto;
+      }
+
       &:hover {
         border-color: var(--ui-ink, #12110f);
         transform: translateY(-2px);
@@ -794,6 +954,10 @@ const heroMetrics = [
     &--ghost {
       padding: 0.78rem 0.65rem;
       color: var(--ui-ink-dim, rgba(18, 17, 15, 0.78));
+
+      @include mq(phone) {
+        padding: 0.55rem 0.4rem;
+      }
 
       &:hover {
         color: var(--ui-accent, #e03e2d);
@@ -816,7 +980,7 @@ const heroMetrics = [
       grid-template-columns: repeat(2, 1fr);
     }
 
-    @include mq(phone) {
+    @include mq(phone-xs) {
       grid-template-columns: 1fr;
     }
   }
@@ -865,9 +1029,36 @@ const heroMetrics = [
     }
 
     @include mq(tablet) {
+      padding: 1.05rem 1rem;
       border-right: none;
       border-bottom: 1px solid var(--glass-hairline, rgba(18, 17, 15, 0.08));
-      padding: 1rem 0.5rem;
+
+      &:first-child {
+        padding-left: 1rem;
+      }
+
+      &:nth-child(odd) {
+        padding-left: 0;
+        border-right: 1px solid var(--glass-hairline, rgba(18, 17, 15, 0.08));
+      }
+
+      &:nth-last-child(-n + 2) {
+        border-bottom: none;
+      }
+    }
+
+    @include mq(phone) {
+      padding: 0.9rem 0.75rem;
+
+      &:nth-child(odd) {
+        padding-left: 0;
+      }
+    }
+
+    @include mq(phone-xs) {
+      padding: 0.85rem 0;
+      border-right: none !important;
+      border-bottom: 1px solid var(--glass-hairline, rgba(18, 17, 15, 0.08));
 
       &:last-child {
         border-bottom: none;
@@ -877,7 +1068,7 @@ const heroMetrics = [
 
   .metric-val {
     font-family: font-family(detail);
-    font-size: clamp(1.4rem, 2.25vw, 1.9rem);
+    font-size: clamp(1.3rem, 2.25vw, 1.9rem);
     font-weight: 700;
     letter-spacing: -0.03em;
     font-variant-numeric: tabular-nums;
@@ -887,6 +1078,11 @@ const heroMetrics = [
   .metric-label {
     font-family: font-family(detail);
     font-size: 0.84rem;
+    line-height: 1.4;
     color: var(--ui-ink-dim, rgba(18, 17, 15, 0.68));
+
+    @include mq(phone) {
+      font-size: 0.78rem;
+    }
   }
 </style>

@@ -193,7 +193,15 @@ const isLive = Boolean(site && site !== '#' && site.startsWith('http'))
     }
 
     @include mq(phone) {
-      width: 146px;
+      width: 142px;
+    }
+
+    @include mq(phone-sm) {
+      width: 130px;
+    }
+
+    @include mq(phone-xs) {
+      width: 122px;
     }
 
     &:hover,
@@ -486,6 +494,16 @@ const isLive = Boolean(site && site !== '#' && site.startsWith('http'))
       opacity: 0.75;
       text-transform: uppercase;
       letter-spacing: 0.08em;
+    }
+  }
+
+  @media (hover: none) and (pointer: coarse) {
+    .book-tag {
+      display: none;
+    }
+
+    .book-btn:hover {
+      transform: rotate(var(--r, 0deg));
     }
   }
 </style>

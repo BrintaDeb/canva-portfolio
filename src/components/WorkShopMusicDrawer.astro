@@ -1,0 +1,1564 @@
+---
+import { WORK_PLAYLIST_CONFIG, WORK_PLAYLIST_TRACKS } from '../data/workPlaylist'
+
+const initialConfigJson = JSON.stringify({
+  sourceUrl: WORK_PLAYLIST_CONFIG.sourceUrl,
+  publicPlaylistId: WORK_PLAYLIST_CONFIG.publicPlaylistId,
+  maxTracks: WORK_PLAYLIST_CONFIG.maxTracks,
+  tracks: WORK_PLAYLIST_TRACKS,
+})
+---
+
+<div
+  class="yt-drawer-root js-yt-drawer-root"
+  data-playlist-config={initialConfigJson}
+  aria-hidden="true"
+>
+  <div class="yt-drawer-backdrop js-yt-backdrop"></div>
+
+  <aside
+    class="yt-drawer js-yt-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="yt-drawer-title"
+  >
+    <header class="yt-drawer-head">
+      <div class="yt-drawer-heading">
+        <h2 id="yt-drawer-title" class="yt-drawer-title">Work Shop Playlist</h2>
+        <span class="yt-drawer-meta">
+          <span class="js-yt-count" data-testid="yt-track-count">0 / 35 tracks</span>
+          <span aria-hidden="true">·</span>
+          <span class="js-yt-source-label">YouTube Liked Songs</span>
+        </span>
+      </div>
+
+      <button
+        type="button"
+        class="yt-close-btn js-yt-close"
+        aria-label="Close music playlist"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Now Playing Deck -->
+    <div class="yt-now-card">
+      <div class="yt-now-main">
+        <div class="yt-now-cover">
+          <img
+            alt=""
+            class="yt-now-cover-img js-yt-now-cover"
+            referrerpolicy="no-referrer"
+            hidden
+          />
+          <span class="yt-now-cover-fallback js-yt-now-fallback" aria-hidden="true">
+            <span class="yt-vinyl-ring"></span>
+            <span class="yt-vinyl-dot"></span>
+          </span>
+        </div>
+
+        <div class="yt-now-info">
+          <span class="yt-now-status js-yt-now-status">Ready · 00 / 35</span>
+          <strong class="yt-now-title js-yt-now-title">No YouTube playlist synced yet</strong>
+          <span class="yt-now-artist js-yt-now-artist">Sync up to 35 liked songs below</span>
+        </div>
+      </div>
+
+      <div class="yt-now-controls">
+        <button
+          type="button"
+          class="yt-ctrl-btn js-yt-prev"
+          aria-label="Previous song"
+          disabled
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="yt-ctrl-btn yt-ctrl-btn--primary js-yt-play-toggle"
+          aria-label="Play or pause current song"
+          aria-pressed="false"
+        >
+          <span class="js-yt-play-icon" aria-hidden="true">▶</span>
+          <span class="js-yt-play-text">Play</span>
+        </button>
+
+        <button
+          type="button"
+          class="yt-ctrl-btn js-yt-next"
+          aria-label="Next song"
+          disabled
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="yt-ctrl-btn js-yt-mute"
+          aria-label="Mute or unmute player"
+          aria-pressed="false"
+        >
+          <span class="js-yt-mute-text">Sound On</span>
+        </button>
+      </div>
+
+      <!-- Persistent YouTube IFrame Stage (kept mounted with real dimensions so playback works cleanly) -->
+      <div class="yt-video-stage js-yt-video-stage" data-has-video="false">
+        <div id="js-yt-player-mount" class="yt-video-mount"></div>
+      </div>
+    </div>
+
+    <!-- Scrollable Track Queue (Up to 35 Tracks) -->
+    <div class="yt-queue-section">
+      <div class="yt-queue-bar">
+        <span class="yt-queue-label">Queue (Last 35 Liked)</span>
+        <button
+          type="button"
+          class="yt-text-action js-yt-clear"
+          hidden
+        >
+          Clear List
+        </button>
+      </div>
+
+      <div class="yt-empty-state js-yt-empty">
+        <p class="yt-empty-lead">
+          YouTube keeps <strong>playlist?list=LL</strong> private to your signed-in Google account, so the browser cannot read it anonymously.
+        </p>
+        <p class="yt-empty-sub">
+          Copy your last 35 liked songs into an <strong>Unlisted or Public</strong> YouTube playlist (<code>?list=PL...</code>), paste up to 35 YouTube song URLs, or upload Google Takeout&apos;s <code>Liked videos.csv</code> below to load exact song names and covers.
+        </p>
+      </div>
+
+      <ol class="yt-track-list js-yt-track-list" data-testid="yt-track-list" hidden></ol>
+    </div>
+
+    <!-- Sync YouTube Playlist Importer -->
+    <details class="yt-sync-details js-yt-sync-details" open>
+      <summary class="yt-sync-summary">
+        <span>Sync YouTube Playlist (Max 35 Tracks)</span>
+        <span class="yt-sync-chevron" aria-hidden="true">▾</span>
+      </summary>
+
+      <form class="yt-sync-form js-yt-sync-form" novalidate>
+        <label for="yt-sync-input" class="yt-sync-label">
+          Paste a Public/Unlisted playlist URL, up to 35 YouTube song links, or Takeout CSV
+        </label>
+        <textarea
+          id="yt-sync-input"
+          class="yt-sync-textarea js-yt-sync-input"
+          rows="3"
+          placeholder="https://www.youtube.com/playlist?list=PL... or paste song links (one per line)"
+        ></textarea>
+
+        <div class="yt-sync-actions">
+          <button type="submit" class="yt-sync-submit js-yt-sync-submit">
+            Sync up to 35 Tracks
+          </button>
+
+          <label class="yt-upload-btn">
+            <span>Upload CSV / JSON</span>
+            <input
+              type="file"
+              accept=".csv,.json,.txt"
+              class="yt-file-input js-yt-file-input"
+            />
+          </label>
+        </div>
+
+        <p
+          class="yt-sync-feedback js-yt-sync-feedback"
+          role="status"
+          aria-live="polite"
+          hidden
+        ></p>
+      </form>
+    </details>
+  </aside>
+</div>
+
+<script>
+  import { audioEngine } from '../utils/AudioEngine.js'
+  import {
+    MAX_WORK_TRACKS,
+    WORK_PLAYLIST_STORAGE_KEY,
+    formatTrackPosition,
+    getYouTubeCoverUrl,
+    normalizeTracks,
+    parseImportedPlaylistPayload,
+    parseStoredPlaylist,
+    stepTrackIndex,
+    type StoredWorkPlaylist,
+    type WorkMusicTrack,
+  } from '../utils/workMusicPlayer'
+  import {
+    hydrateTracksMetadata,
+    loadYouTubeIframeAPI,
+    resolvePublicYouTubePlaylistIds,
+  } from '../utils/youtubePlayerClient'
+
+  class WorkShopMusicController {
+    root: HTMLElement | null
+    backdrop: HTMLElement | null
+    drawer: HTMLElement | null
+    closeBtn: HTMLButtonElement | null
+    countEl: HTMLElement | null
+    sourceLabelEl: HTMLElement | null
+    nowCoverImg: HTMLImageElement | null
+    nowCoverFallback: HTMLElement | null
+    nowStatusEl: HTMLElement | null
+    nowTitleEl: HTMLElement | null
+    nowArtistEl: HTMLElement | null
+    prevBtn: HTMLButtonElement | null
+    playToggleBtn: HTMLButtonElement | null
+    playIconEl: HTMLElement | null
+    playTextEl: HTMLElement | null
+    nextBtn: HTMLButtonElement | null
+    muteBtn: HTMLButtonElement | null
+    muteTextEl: HTMLElement | null
+    videoStageEl: HTMLElement | null
+    emptyEl: HTMLElement | null
+    trackListEl: HTMLOListElement | null
+    clearBtn: HTMLButtonElement | null
+    syncDetails: HTMLDetailsElement | null
+    syncForm: HTMLFormElement | null
+    syncInput: HTMLTextAreaElement | null
+    syncSubmitBtn: HTMLButtonElement | null
+    fileInput: HTMLInputElement | null
+    feedbackEl: HTMLElement | null
+
+    tracks: WorkMusicTrack[] = []
+    sourceLabel = 'YouTube Liked Songs'
+    currentIndex = 0
+    isPlaying = false
+    isAmbientFallback = false
+    isMuted = false
+    isDrawerOpen = false
+    isSyncing = false
+
+    ytPlayer: any = null
+    ytReady = false
+    pendingPlayVideoId: string | null = null
+    ambientInterval: number | null = null
+    publicPlaylistId = ''
+
+    constructor() {
+      this.root = document.querySelector('.js-yt-drawer-root')
+      if (!this.root) return
+
+      // Portal drawer to document.body so it escapes .s-work-shop stacking context
+      if (this.root.parentElement !== document.body) {
+        document.body.appendChild(this.root)
+      }
+
+      this.backdrop = this.root.querySelector('.js-yt-backdrop')
+      this.drawer = this.root.querySelector('.js-yt-drawer')
+      this.closeBtn = this.root.querySelector('.js-yt-close')
+      this.countEl = this.root.querySelector('.js-yt-count')
+      this.sourceLabelEl = this.root.querySelector('.js-yt-source-label')
+      this.nowCoverImg = this.root.querySelector('.js-yt-now-cover')
+      this.nowCoverFallback = this.root.querySelector('.js-yt-now-fallback')
+      this.nowStatusEl = this.root.querySelector('.js-yt-now-status')
+      this.nowTitleEl = this.root.querySelector('.js-yt-now-title')
+      this.nowArtistEl = this.root.querySelector('.js-yt-now-artist')
+      this.prevBtn = this.root.querySelector('.js-yt-prev')
+      this.playToggleBtn = this.root.querySelector('.js-yt-play-toggle')
+      this.playIconEl = this.root.querySelector('.js-yt-play-icon')
+      this.playTextEl = this.root.querySelector('.js-yt-play-text')
+      this.nextBtn = this.root.querySelector('.js-yt-next')
+      this.muteBtn = this.root.querySelector('.js-yt-mute')
+      this.muteTextEl = this.root.querySelector('.js-yt-mute-text')
+      this.videoStageEl = this.root.querySelector('.js-yt-video-stage')
+      this.emptyEl = this.root.querySelector('.js-yt-empty')
+      this.trackListEl = this.root.querySelector('.js-yt-track-list')
+      this.clearBtn = this.root.querySelector('.js-yt-clear')
+      this.syncDetails = this.root.querySelector('.js-yt-sync-details')
+      this.syncForm = this.root.querySelector('.js-yt-sync-form')
+      this.syncInput = this.root.querySelector('.js-yt-sync-input')
+      this.syncSubmitBtn = this.root.querySelector('.js-yt-sync-submit')
+      this.fileInput = this.root.querySelector('.js-yt-file-input')
+      this.feedbackEl = this.root.querySelector('.js-yt-sync-feedback')
+
+      this.hydrateInitialTracks()
+      this.bindEvents()
+      this.render()
+    }
+
+    hydrateInitialTracks() {
+      // 1. Load static config tracks if baked into workPlaylist.ts
+      const rawConfig = this.root?.dataset.playlistConfig
+      let configTracks: WorkMusicTrack[] = []
+      if (rawConfig) {
+        try {
+          const parsed = JSON.parse(rawConfig)
+          if (typeof parsed.publicPlaylistId === 'string') {
+            this.publicPlaylistId = parsed.publicPlaylistId.trim()
+          }
+          if (Array.isArray(parsed.tracks) && parsed.tracks.length > 0) {
+            configTracks = normalizeTracks(parsed.tracks, MAX_WORK_TRACKS)
+          }
+        } catch {}
+      }
+
+      // 2. Check user-synced tracks in localStorage
+      let stored: StoredWorkPlaylist | null = null
+      try {
+        stored = parseStoredPlaylist(window.localStorage.getItem(WORK_PLAYLIST_STORAGE_KEY))
+      } catch {}
+
+      if (stored && stored.tracks.length > 0) {
+        this.tracks = stored.tracks
+        this.sourceLabel = stored.sourceLabel
+      } else if (configTracks.length > 0) {
+        this.tracks = configTracks
+        this.sourceLabel = 'Liked Songs Playlist'
+      }
+
+      if (this.tracks.length > 0 && this.syncDetails) {
+        this.syncDetails.open = false
+      }
+
+      // Auto-resolve publicPlaylistId if configured without baked tracks
+      if (this.tracks.length === 0 && this.publicPlaylistId) {
+        this.syncFromPublicPlaylistId(this.publicPlaylistId, false)
+      }
+    }
+
+    persistTracks(label: string, playlistId?: string) {
+      const payload: StoredWorkPlaylist = {
+        sourceLabel: label,
+        playlistId,
+        updatedAt: new Date().toISOString(),
+        tracks: this.tracks,
+      }
+      try {
+        window.localStorage.setItem(WORK_PLAYLIST_STORAGE_KEY, JSON.stringify(payload))
+      } catch {}
+    }
+
+    bindEvents() {
+      this.closeBtn?.addEventListener('click', () => this.setDrawerOpen(false))
+      this.backdrop?.addEventListener('click', () => this.setDrawerOpen(false))
+
+      window.addEventListener('keydown', (e: KeyboardEvent) => {
+        if (e.key === 'Escape' && this.isDrawerOpen) {
+          this.setDrawerOpen(false)
+        }
+      })
+
+      this.playToggleBtn?.addEventListener('click', () => this.togglePlay())
+      this.prevBtn?.addEventListener('click', () => this.stepTrack(-1))
+      this.nextBtn?.addEventListener('click', () => this.stepTrack(1))
+      this.muteBtn?.addEventListener('click', () => this.toggleMute())
+
+      this.clearBtn?.addEventListener('click', () => {
+        this.stopAllPlayback()
+        this.tracks = []
+        this.currentIndex = 0
+        this.sourceLabel = 'YouTube Liked Songs'
+        try {
+          window.localStorage.removeItem(WORK_PLAYLIST_STORAGE_KEY)
+        } catch {}
+        if (this.syncDetails) this.syncDetails.open = true
+        this.setFeedback('Playlist cleared. Paste a public/unlisted YouTube playlist link or song links to sync up to 35 tracks.', 'info')
+        this.render()
+      })
+
+      this.syncForm?.addEventListener('submit', (e: SubmitEvent) => {
+        e.preventDefault()
+        const raw = this.syncInput?.value || ''
+        this.handleImportText(raw)
+      })
+
+      this.fileInput?.addEventListener('change', async () => {
+        const file = this.fileInput?.files?.[0]
+        if (!file) return
+        try {
+          const text = await file.text()
+          if (this.syncInput) {
+            this.syncInput.value = text.slice(0, 12000)
+          }
+          await this.handleImportText(text, file.name)
+        } catch {
+          this.setFeedback('Could not read the selected file. Try a CSV or JSON file from Google Takeout.', 'error')
+        } finally {
+          if (this.fileInput) this.fileInput.value = ''
+        }
+      })
+
+      // Listen for commands from SWork.astro HUD buttons & /work turntable
+      window.addEventListener('workshop-music-command', (event: Event) => {
+        const detail = (event as CustomEvent)?.detail || {}
+        switch (detail.action) {
+          case 'toggle':
+            this.togglePlay()
+            break
+          case 'prev':
+            this.stepTrack(-1)
+            break
+          case 'next':
+            this.stepTrack(1)
+            break
+          case 'open-drawer':
+            this.setDrawerOpen(true)
+            break
+          case 'close-drawer':
+            this.setDrawerOpen(false)
+            break
+          case 'select':
+            if (typeof detail.index === 'number') {
+              this.playTrackAt(detail.index)
+            }
+            break
+          case 'sync-state':
+            this.emitState()
+            break
+        }
+      })
+    }
+
+    setDrawerOpen(open: boolean) {
+      this.isDrawerOpen = open
+      this.root?.classList.toggle('is-open', open)
+      this.root?.setAttribute('aria-hidden', String(!open))
+      if (open) {
+        this.closeBtn?.focus({ preventScroll: true })
+      }
+      this.emitState()
+    }
+
+    setFeedback(message: string, tone: 'info' | 'success' | 'error' | 'warn') {
+      if (!this.feedbackEl) return
+      if (!message) {
+        this.feedbackEl.hidden = true
+        this.feedbackEl.textContent = ''
+        return
+      }
+      this.feedbackEl.hidden = false
+      this.feedbackEl.dataset.tone = tone
+      this.feedbackEl.textContent = message
+    }
+
+    async ensureYouTubePlayer(initialVideoId: string): Promise<boolean> {
+      if (this.ytPlayer && this.ytReady) return true
+      try {
+        const YT = await loadYouTubeIframeAPI()
+        const mount = document.getElementById('js-yt-player-mount')
+        if (!mount) return false
+
+        return await new Promise<boolean>((resolve) => {
+          let resolved = false
+          const finish = (ok: boolean) => {
+            if (resolved) return
+            resolved = true
+            resolve(ok)
+          }
+
+          this.ytPlayer = new YT.Player(mount, {
+            width: '100%',
+            height: '180',
+            videoId: initialVideoId,
+            playerVars: {
+              autoplay: 1,
+              controls: 1,
+              rel: 0,
+              modestbranding: 1,
+              playsinline: 1,
+              origin: window.location.origin,
+            },
+            events: {
+              onReady: () => {
+                this.ytReady = true
+                if (this.isMuted) {
+                  try { this.ytPlayer.mute() } catch {}
+                }
+                if (this.pendingPlayVideoId) {
+                  const vid = this.pendingPlayVideoId
+                  this.pendingPlayVideoId = null
+                  try {
+                    this.ytPlayer.loadVideoById(vid)
+                  } catch {}
+                }
+                finish(true)
+              },
+              onStateChange: (e: any) => {
+                const state = e?.data
+                if (state === YT.PlayerState.PLAYING) {
+                  this.isPlaying = true
+                  this.isAmbientFallback = false
+                  this.syncTitleFromPlayerData()
+                  this.render()
+                } else if (state === YT.PlayerState.PAUSED) {
+                  this.isPlaying = false
+                  this.render()
+                } else if (state === YT.PlayerState.ENDED) {
+                  this.stepTrack(1, true)
+                }
+              },
+              onError: () => {
+                // Skip unembeddable video gracefully to next playable track
+                if (this.tracks.length > 1 && this.isPlaying) {
+                  this.setFeedback('Skipped an embed-restricted YouTube video and advanced to the next song.', 'warn')
+                  this.stepTrack(1, true)
+                } else {
+                  this.isPlaying = false
+                  this.setFeedback('This YouTube video restricts embedded playback. Try another song in the queue.', 'warn')
+                  this.render()
+                }
+              },
+            },
+          })
+
+          window.setTimeout(() => finish(this.ytReady), 6000)
+        })
+      } catch {
+        this.setFeedback('YouTube Player could not initialize right now. Check your connection and try again.', 'error')
+        return false
+      }
+    }
+
+    syncTitleFromPlayerData() {
+      try {
+        const data = this.ytPlayer?.getVideoData?.()
+        const current = this.tracks[this.currentIndex]
+        if (!data || !current || data.video_id !== current.videoId) return
+        let changed = false
+        if (data.title && current.title.startsWith('YouTube Track (')) {
+          current.title = data.title
+          changed = true
+        }
+        if (data.author && current.artist === 'YouTube') {
+          current.artist = data.author
+          changed = true
+        }
+        if (changed) {
+          this.persistTracks(this.sourceLabel)
+        }
+      } catch {}
+    }
+
+    startAmbientFallback() {
+      this.stopAmbientFallback()
+      this.isAmbientFallback = true
+      this.isPlaying = true
+      let beat = 0
+      try {
+        audioEngine?.playTone?.(330, 0.08)
+      } catch {}
+      this.ambientInterval = window.setInterval(() => {
+        if (this.isMuted) return
+        beat = (beat + 1) % 4
+        try {
+          audioEngine?.playTone?.(beat === 0 ? 220 : beat === 2 ? 277 : 330, 0.05)
+        } catch {}
+      }, 680)
+      this.render()
+    }
+
+    stopAmbientFallback() {
+      if (this.ambientInterval !== null) {
+        window.clearInterval(this.ambientInterval)
+        this.ambientInterval = null
+      }
+      this.isAmbientFallback = false
+    }
+
+    stopAllPlayback() {
+      this.stopAmbientFallback()
+      this.isPlaying = false
+      if (this.ytPlayer && this.ytReady) {
+        try {
+          this.ytPlayer.pauseVideo()
+        } catch {}
+      }
+    }
+
+    async togglePlay() {
+      if (this.tracks.length === 0) {
+        if (this.isPlaying) {
+          this.stopAllPlayback()
+          this.render()
+        } else {
+          this.startAmbientFallback()
+        }
+        return
+      }
+
+      if (this.isPlaying) {
+        this.stopAllPlayback()
+        this.render()
+        return
+      }
+
+      await this.playTrackAt(this.currentIndex)
+    }
+
+    async playTrackAt(index: number) {
+      if (this.tracks.length === 0) return
+      this.stopAmbientFallback()
+      this.currentIndex = Math.min(Math.max(index, 0), this.tracks.length - 1)
+      const track = this.tracks[this.currentIndex]
+      this.isPlaying = true
+      this.render()
+
+      if (this.ytPlayer && this.ytReady) {
+        try {
+          this.ytPlayer.loadVideoById(track.videoId)
+          if (this.isMuted) {
+            this.ytPlayer.mute()
+          } else {
+            this.ytPlayer.unMute()
+          }
+          return
+        } catch {}
+      }
+
+      this.pendingPlayVideoId = track.videoId
+      const ok = await this.ensureYouTubePlayer(track.videoId)
+      if (!ok) {
+        this.isPlaying = false
+        this.render()
+      }
+    }
+
+    stepTrack(delta: number, forcePlay = false) {
+      if (this.tracks.length === 0) return
+      const nextIdx = stepTrackIndex(this.currentIndex, delta, this.tracks.length)
+      this.currentIndex = nextIdx
+      if (this.isPlaying || forcePlay) {
+        this.playTrackAt(nextIdx)
+      } else {
+        this.render()
+      }
+    }
+
+    toggleMute() {
+      this.isMuted = !this.isMuted
+      if (this.ytPlayer && this.ytReady) {
+        try {
+          if (this.isMuted) this.ytPlayer.mute()
+          else this.ytPlayer.unMute()
+        } catch {}
+      }
+      this.render()
+    }
+
+    async syncFromPublicPlaylistId(playlistId: string, showFeedback = true) {
+      if (this.isSyncing) return
+      this.isSyncing = true
+      if (this.syncSubmitBtn) this.syncSubmitBtn.disabled = true
+      if (showFeedback) {
+        this.setFeedback('Reading up to 35 tracks from YouTube playlist…', 'info')
+      }
+
+      try {
+        const ids = await resolvePublicYouTubePlaylistIds(playlistId, MAX_WORK_TRACKS)
+        if (ids.length === 0) {
+          if (showFeedback) {
+            this.setFeedback('No playable tracks found in this playlist. Confirm it is Public or Unlisted.', 'warn')
+          }
+          return
+        }
+
+        const stubs = ids.map((videoId) => ({
+          videoId,
+          title: `YouTube Track (${videoId})`,
+          artist: 'YouTube',
+          coverUrl: getYouTubeCoverUrl(videoId),
+        }))
+
+        const hydrated = await hydrateTracksMetadata(stubs, (done, total) => {
+          if (showFeedback) {
+            this.setFeedback(`Loading exact song titles & covers (${done}/${total})…`, 'info')
+          }
+        })
+
+        this.stopAllPlayback()
+        this.tracks = hydrated
+        this.currentIndex = 0
+        this.sourceLabel = 'Synced YouTube Playlist'
+        this.persistTracks(this.sourceLabel, playlistId)
+        if (this.syncDetails) this.syncDetails.open = false
+        if (showFeedback) {
+          this.setFeedback(`Synced ${hydrated.length} tracks with exact titles and cover art. Press Play Shop to listen.`, 'success')
+        }
+        this.render()
+      } catch (err: any) {
+        if (showFeedback) {
+          this.setFeedback(
+            err?.message || 'Could not load tracks from that playlist. Confirm it is set to Public or Unlisted.',
+            'error'
+          )
+        }
+      } finally {
+        this.isSyncing = false
+        if (this.syncSubmitBtn) this.syncSubmitBtn.disabled = false
+      }
+    }
+
+    async handleImportText(raw: string, fileLabel?: string) {
+      if (this.isSyncing) return
+      const parsed = parseImportedPlaylistPayload(raw, MAX_WORK_TRACKS)
+
+      if (parsed.kind === 'invalid') {
+        this.setFeedback(parsed.message, 'error')
+        return
+      }
+
+      if (parsed.kind === 'private-liked') {
+        this.setFeedback(
+          'YouTube keeps playlist?list=LL private to your signed-in account. On YouTube, save your last 35 liked songs to an Unlisted or Public playlist (?list=PL...) and paste that link here, or upload Google Takeout’s Liked videos.csv.',
+          'warn'
+        )
+        return
+      }
+
+      if (parsed.kind === 'playlist-id') {
+        await this.syncFromPublicPlaylistId(parsed.playlistId, true)
+        return
+      }
+
+      this.isSyncing = true
+      if (this.syncSubmitBtn) this.syncSubmitBtn.disabled = true
+      this.setFeedback(`Fetching exact song names & covers for ${parsed.tracks.length} tracks…`, 'info')
+
+      try {
+        const hydrated = await hydrateTracksMetadata(parsed.tracks, (done, total) => {
+          this.setFeedback(`Fetching exact song names & covers (${done}/${total})…`, 'info')
+        })
+
+        this.stopAllPlayback()
+        this.tracks = hydrated
+        this.currentIndex = 0
+        this.sourceLabel = fileLabel ? `Imported (${fileLabel})` : 'Liked Songs Queue'
+        this.persistTracks(this.sourceLabel)
+        if (this.syncDetails) this.syncDetails.open = false
+        if (this.syncInput) this.syncInput.value = ''
+        this.setFeedback(
+          `Synced ${hydrated.length} ${hydrated.length === 1 ? 'track' : 'tracks'} with exact song names and covers.`,
+          'success'
+        )
+        this.render()
+      } catch {
+        this.setFeedback('Could not finish syncing tracks. Please try again.', 'error')
+      } finally {
+        this.isSyncing = false
+        if (this.syncSubmitBtn) this.syncSubmitBtn.disabled = false
+      }
+    }
+
+    renderTrackList() {
+      if (!this.trackListEl) return
+      const hasTracks = this.tracks.length > 0
+
+      if (this.emptyEl) this.emptyEl.hidden = hasTracks
+      this.trackListEl.hidden = !hasTracks
+      if (this.clearBtn) this.clearBtn.hidden = !hasTracks
+
+      if (!hasTracks) {
+        this.trackListEl.innerHTML = ''
+        return
+      }
+
+      const frag = document.createDocumentFragment()
+      this.tracks.forEach((track, idx) => {
+        const li = document.createElement('li')
+        li.className = 'yt-track-item'
+
+        const btn = document.createElement('button')
+        btn.type = 'button'
+        const isCurrent = idx === this.currentIndex
+        btn.className = `yt-track-btn${isCurrent ? ' is-current' : ''}`
+        btn.setAttribute('aria-current', isCurrent ? 'true' : 'false')
+        btn.setAttribute('aria-label', `Play ${track.title} by ${track.artist}`)
+
+        const num = document.createElement('span')
+        num.className = 'yt-track-num'
+        num.textContent = String(idx + 1).padStart(2, '0')
+
+        const thumbWrap = document.createElement('span')
+        thumbWrap.className = 'yt-track-thumb'
+        const img = document.createElement('img')
+        img.src = track.coverUrl
+        img.alt = `${track.title} cover`
+        img.loading = 'lazy'
+        img.referrerPolicy = 'no-referrer'
+        img.onerror = () => {
+          img.style.display = 'none'
+        }
+        thumbWrap.appendChild(img)
+
+        const meta = document.createElement('span')
+        meta.className = 'yt-track-meta'
+
+        const titleEl = document.createElement('span')
+        titleEl.className = 'yt-track-name'
+        titleEl.textContent = track.title
+
+        const artistEl = document.createElement('span')
+        artistEl.className = 'yt-track-artist'
+        artistEl.textContent = track.artist
+
+        meta.appendChild(titleEl)
+        meta.appendChild(artistEl)
+
+        const stateEl = document.createElement('span')
+        stateEl.className = 'yt-track-state'
+        stateEl.textContent = isCurrent ? (this.isPlaying ? 'Playing' : 'Selected') : ''
+
+        btn.appendChild(num)
+        btn.appendChild(thumbWrap)
+        btn.appendChild(meta)
+        btn.appendChild(stateEl)
+
+        btn.addEventListener('click', () => {
+          if (idx === this.currentIndex && this.isPlaying) {
+            this.togglePlay()
+          } else {
+            this.playTrackAt(idx)
+          }
+        })
+
+        li.appendChild(btn)
+        frag.appendChild(li)
+      })
+
+      this.trackListEl.innerHTML = ''
+      this.trackListEl.appendChild(frag)
+    }
+
+    render() {
+      const hasTracks = this.tracks.length > 0
+      const current = hasTracks ? this.tracks[this.currentIndex] : null
+      const pos = formatTrackPosition(this.currentIndex, this.tracks.length)
+
+      if (this.countEl) {
+        this.countEl.textContent = `${this.tracks.length} / ${MAX_WORK_TRACKS} tracks`
+      }
+      if (this.sourceLabelEl) {
+        this.sourceLabelEl.textContent = this.sourceLabel
+      }
+
+      if (this.prevBtn) this.prevBtn.disabled = !hasTracks
+      if (this.nextBtn) this.nextBtn.disabled = !hasTracks
+
+      if (this.playToggleBtn) {
+        this.playToggleBtn.setAttribute('aria-pressed', String(this.isPlaying))
+      }
+      if (this.playIconEl) {
+        this.playIconEl.textContent = this.isPlaying ? '❚❚' : '▶'
+      }
+      if (this.playTextEl) {
+        this.playTextEl.textContent = this.isPlaying ? 'Pause' : 'Play'
+      }
+      if (this.muteBtn) {
+        this.muteBtn.setAttribute('aria-pressed', String(this.isMuted))
+      }
+      if (this.muteTextEl) {
+        this.muteTextEl.textContent = this.isMuted ? 'Muted' : 'Sound On'
+      }
+
+      if (this.videoStageEl) {
+        this.videoStageEl.dataset.hasVideo = String(hasTracks && (this.isPlaying || this.ytReady))
+      }
+
+      if (current) {
+        if (this.nowCoverImg) {
+          this.nowCoverImg.src = current.coverUrl
+          this.nowCoverImg.alt = `${current.title} cover art`
+          this.nowCoverImg.hidden = false
+          this.nowCoverImg.onerror = () => {
+            if (this.nowCoverImg) this.nowCoverImg.hidden = true
+            if (this.nowCoverFallback) this.nowCoverFallback.hidden = false
+          }
+        }
+        if (this.nowCoverFallback) this.nowCoverFallback.hidden = true
+        if (this.nowStatusEl) {
+          this.nowStatusEl.textContent = `${this.isPlaying ? 'Now Playing' : 'Queued'} · ${pos}`
+        }
+        if (this.nowTitleEl) this.nowTitleEl.textContent = current.title
+        if (this.nowArtistEl) this.nowArtistEl.textContent = current.artist
+      } else {
+        if (this.nowCoverImg) {
+          this.nowCoverImg.hidden = true
+          this.nowCoverImg.removeAttribute('src')
+        }
+        if (this.nowCoverFallback) this.nowCoverFallback.hidden = false
+        if (this.nowStatusEl) {
+          this.nowStatusEl.textContent = this.isPlaying
+            ? 'Studio Ambient Groove · 00 / 35'
+            : `Ready · ${pos}`
+        }
+        if (this.nowTitleEl) {
+          this.nowTitleEl.textContent = this.isPlaying
+            ? 'Studio Vinyl Ambient'
+            : 'No YouTube playlist synced yet'
+        }
+        if (this.nowArtistEl) {
+          this.nowArtistEl.textContent = 'Sync up to 35 liked songs below to play real YouTube tracks'
+        }
+      }
+
+      this.renderTrackList()
+      this.emitState()
+    }
+
+    emitState() {
+      const current = this.tracks[this.currentIndex] || null
+      window.dispatchEvent(
+        new CustomEvent('workshop-music-state', {
+          detail: {
+            isPlaying: this.isPlaying,
+            isAmbientFallback: this.isAmbientFallback,
+            isDrawerOpen: this.isDrawerOpen,
+            index: this.currentIndex,
+            total: this.tracks.length,
+            maxTracks: MAX_WORK_TRACKS,
+            position: formatTrackPosition(this.currentIndex, this.tracks.length),
+            track: current,
+          },
+        })
+      )
+    }
+  }
+
+  new WorkShopMusicController()
+</script>
+
+<style lang="scss">
+  .yt-drawer-root {
+    position: fixed;
+    inset: 0;
+    z-index: 9500;
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.24s ease, visibility 0.24s ease;
+
+    [hidden] {
+      display: none !important;
+    }
+
+    &.is-open {
+      pointer-events: auto;
+      visibility: visible;
+      opacity: 1;
+
+      .yt-drawer {
+        transform: translate3d(0, 0, 0);
+      }
+    }
+  }
+
+  .yt-drawer-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(18, 15, 12, 0.56);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  .yt-drawer {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    width: min(430px, calc(100vw - 2rem));
+    background: #fffcf5;
+    color: #160000;
+    border: 2px solid #160000;
+    border-radius: 20px;
+    box-shadow: 6px 8px 0 #160000;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: translate3d(108%, 0, 0);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+
+    @include mq(tablet-sm) {
+      top: auto;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-height: 86dvh;
+      border-radius: 20px 20px 0 0;
+      border-bottom: none;
+      box-shadow: 0 -8px 28px rgba(18, 15, 12, 0.28);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      transform: translate3d(0, 105%, 0);
+    }
+  }
+
+  .yt-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.05rem 1.2rem;
+    border-bottom: 1.5px solid rgba(22, 0, 0, 0.14);
+    flex-shrink: 0;
+  }
+
+  .yt-drawer-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+    min-width: 0;
+  }
+
+  .yt-drawer-title {
+    margin: 0;
+    font-family: font-family(detail);
+    font-size: 1.08rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #160000;
+  }
+
+  .yt-drawer-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: font-family(fraktion);
+    font-size: 0.72rem;
+    color: rgba(22, 0, 0, 0.66);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .yt-close-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid #160000;
+    background: #fffcf5;
+    color: #160000;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      background: #160000;
+      color: #fffcf5;
+    }
+  }
+
+  .yt-now-card {
+    padding: 1rem 1.2rem;
+    border-bottom: 1.5px solid rgba(22, 0, 0, 0.12);
+    background: #f5efe3;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    flex-shrink: 0;
+  }
+
+  .yt-now-main {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-width: 0;
+  }
+
+  .yt-now-cover {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1.5px solid #160000;
+    background: #1c1a18;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .yt-now-cover-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .yt-now-cover-fallback {
+    position: relative;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: conic-gradient(from 10deg, #161413, #35302c, #151312, #2e2a27, #161413);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .yt-vinyl-ring {
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 245, 230, 0.32);
+    }
+
+    .yt-vinyl-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #e03e2d;
+      border: 1.5px solid #160000;
+    }
+  }
+
+  .yt-now-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.16rem;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .yt-now-status {
+    font-family: font-family(fraktion);
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #e03e2d;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .yt-now-title {
+    font-family: font-family(detail);
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: #160000;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .yt-now-artist {
+    font-family: font-family(detail);
+    font-size: 0.78rem;
+    color: rgba(22, 0, 0, 0.68);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .yt-now-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .yt-ctrl-btn {
+    min-height: 40px;
+    min-width: 40px;
+    padding: 0.45rem 0.75rem;
+    border-radius: 10px;
+    border: 1.5px solid #160000;
+    background: #fffcf5;
+    color: #160000;
+    font-family: font-family(detail);
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+
+    @include mq(phone) {
+      min-height: 44px;
+      min-width: 44px;
+    }
+
+    &:hover:not(:disabled) {
+      background: #160000;
+      color: #fffcf5;
+    }
+
+    &:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    &--primary {
+      background: #160000;
+      color: #fffcf5;
+      padding: 0.45rem 1.05rem;
+
+      &:hover:not(:disabled) {
+        background: #e03e2d;
+        border-color: #160000;
+        color: #ffffff;
+      }
+    }
+  }
+
+  .yt-video-stage {
+    position: relative;
+    width: 100%;
+    height: 180px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1.5px solid #160000;
+    background: #12110f;
+
+    &[data-has-video='false'] {
+      height: 1px;
+      opacity: 0;
+      border-width: 0;
+      pointer-events: none;
+      margin-top: -0.85rem;
+    }
+  }
+
+  .yt-video-mount {
+    width: 100%;
+    height: 100%;
+
+    :global(iframe) {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border: 0;
+    }
+  }
+
+  .yt-queue-section {
+    flex: 1 1 auto;
+    min-height: 120px;
+    overflow-y: auto;
+    padding: 0.9rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .yt-queue-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .yt-queue-label {
+    font-family: font-family(fraktion);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: rgba(22, 0, 0, 0.68);
+  }
+
+  .yt-text-action {
+    border: none;
+    background: transparent;
+    color: #e03e2d;
+    font-family: font-family(detail);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.2rem 0.35rem;
+    cursor: pointer;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .yt-empty-state {
+    padding: 0.85rem 0.95rem;
+    border-radius: 12px;
+    background: #f5efe3;
+    border: 1px solid rgba(22, 0, 0, 0.14);
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+
+    p {
+      margin: 0;
+      font-family: font-family(detail);
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: #160000;
+    }
+
+    .yt-empty-sub {
+      color: rgba(22, 0, 0, 0.76);
+      font-size: 0.78rem;
+    }
+
+    code {
+      font-family: font-family(fraktion);
+      font-size: 0.74rem;
+      background: rgba(22, 0, 0, 0.08);
+      padding: 0.08rem 0.3rem;
+      border-radius: 4px;
+    }
+  }
+
+  .yt-track-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.38rem;
+  }
+
+  :global(.yt-track-btn) {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.48rem 0.6rem;
+    min-height: 54px;
+    border-radius: 11px;
+    border: 1px solid rgba(22, 0, 0, 0.12);
+    background: #ffffff;
+    color: #160000;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+
+    &:hover {
+      background: #f5efe3;
+      border-color: #160000;
+    }
+
+    &.is-current {
+      background: #160000;
+      color: #fffcf5;
+      border-color: #160000;
+
+      :global(.yt-track-num),
+      :global(.yt-track-state) {
+        color: #ff6b57;
+      }
+
+      :global(.yt-track-artist) {
+        color: rgba(255, 252, 245, 0.72);
+      }
+    }
+  }
+
+  :global(.yt-track-num) {
+    font-family: font-family(fraktion);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: rgba(22, 0, 0, 0.56);
+    font-variant-numeric: tabular-nums;
+    width: 22px;
+    flex-shrink: 0;
+  }
+
+  :global(.yt-track-thumb) {
+    width: 40px;
+    height: 40px;
+    border-radius: 7px;
+    overflow: hidden;
+    background: #23201d;
+    border: 1px solid rgba(22, 0, 0, 0.2);
+    flex-shrink: 0;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  }
+
+  :global(.yt-track-meta) {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+    gap: 0.08rem;
+  }
+
+  :global(.yt-track-name) {
+    font-family: font-family(detail);
+    font-size: 0.82rem;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  :global(.yt-track-artist) {
+    font-family: font-family(detail);
+    font-size: 0.72rem;
+    color: rgba(22, 0, 0, 0.62);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  :global(.yt-track-state) {
+    font-family: font-family(fraktion);
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #e03e2d;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .yt-sync-details {
+    border-top: 1.5px solid rgba(22, 0, 0, 0.14);
+    background: #fffcf5;
+    flex-shrink: 0;
+  }
+
+  .yt-sync-summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.85rem 1.2rem;
+    font-family: font-family(detail);
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #160000;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  .yt-sync-form {
+    padding: 0 1.2rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .yt-sync-label {
+    font-family: font-family(detail);
+    font-size: 0.76rem;
+    line-height: 1.4;
+    color: rgba(22, 0, 0, 0.72);
+  }
+
+  .yt-sync-textarea {
+    width: 100%;
+    min-height: 68px;
+    padding: 0.6rem 0.75rem;
+    border-radius: 10px;
+    border: 1.5px solid rgba(22, 0, 0, 0.34);
+    background: #ffffff;
+    color: #160000;
+    font-family: font-family(detail);
+    font-size: 0.82rem;
+    line-height: 1.45;
+    resize: vertical;
+
+    &:focus {
+      outline: 2px solid #e03e2d;
+      outline-offset: 1px;
+      border-color: #160000;
+    }
+  }
+
+  .yt-sync-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    flex-wrap: wrap;
+  }
+
+  .yt-sync-submit {
+    min-height: 42px;
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    border: 1.5px solid #160000;
+    background: #e03e2d;
+    color: #ffffff;
+    font-family: font-family(detail);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, opacity 0.2s ease;
+
+    &:hover:not(:disabled) {
+      background: #160000;
+    }
+
+    &:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+  }
+
+  .yt-upload-btn {
+    position: relative;
+    min-height: 42px;
+    padding: 0.5rem 0.85rem;
+    border-radius: 10px;
+    border: 1.5px solid #160000;
+    background: #f5efe3;
+    color: #160000;
+    font-family: font-family(detail);
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    white-space: nowrap;
+
+    &:hover {
+      background: #160000;
+      color: #fffcf5;
+    }
+  }
+
+  .yt-file-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    overflow: hidden;
+  }
+
+  .yt-sync-feedback {
+    margin: 0;
+    padding: 0.55rem 0.72rem;
+    border-radius: 9px;
+    font-family: font-family(detail);
+    font-size: 0.76rem;
+    line-height: 1.45;
+    border: 1px solid rgba(22, 0, 0, 0.16);
+    background: #f5efe3;
+    color: #160000;
+
+    &[data-tone='success'] {
+      background: #e9f5ec;
+      border-color: #2f7d44;
+      color: #153c20;
+    }
+
+    &[data-tone='warn'] {
+      background: #fff3df;
+      border-color: #b76e14;
+      color: #543106;
+    }
+
+    &[data-tone='error'] {
+      background: #fdeceb;
+      border-color: #c83324;
+      color: #6b140b;
+    }
+  }
+</style>

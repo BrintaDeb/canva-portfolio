@@ -173,8 +173,12 @@
 
     will-change: scale;
 
-    @include mq(phone) {
-      --border-width: 0.5rem;
+    @include mq(tablet-sm) {
+      display: none;
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      display: none;
     }
 
     &__track {

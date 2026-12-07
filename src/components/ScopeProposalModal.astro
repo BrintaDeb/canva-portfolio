@@ -552,6 +552,10 @@
     padding: 1.25rem;
     box-sizing: border-box;
 
+    @include mq(phone) {
+      padding: 0.5rem;
+    }
+
     &.hidden {
       display: none;
     }
@@ -572,8 +576,9 @@
       z-index: 2;
       width: 100%;
       max-width: 960px;
-      max-height: 94vh;
+      max-height: 94dvh;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       background: color(primary);
       border: 1px solid color(secondary);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
@@ -581,8 +586,10 @@
 
     .proposal-header-bar {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      gap: 0.6rem;
       padding: 0.85rem 1.5rem;
       border-bottom: 1px solid color(secondary);
       background: color(primary);
@@ -590,17 +597,32 @@
       top: 0;
       z-index: 10;
 
+      @include mq(tablet-sm) {
+        padding: 0.7rem 1rem;
+      }
+
+      .header-bar-left {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.45rem;
+      }
+
       .header-badge {
         font: 700 0.6875rem / 1 font-family(fraktion);
         letter-spacing: 0.16em;
         text-transform: uppercase;
         color: color(secondary);
-        margin-right: 0.75rem;
+        margin-right: 0.35rem;
+
+        @include mq(phone) {
+          display: none;
+        }
       }
 
       .header-ref {
         font: 400 0.6875rem / 1 font-family(fraktion);
-        padding: 0.2rem 0.45rem;
+        padding: 0.25rem 0.45rem;
         border: 1px solid color(secondary);
         color: color(secondary);
         background: rgba(255, 242, 237, 0.08);
@@ -608,22 +630,36 @@
 
       .header-bar-actions {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
-        gap: 0.65rem;
+        gap: 0.45rem;
+
+        @include mq(phone-sm) {
+          width: 100%;
+          justify-content: space-between;
+        }
       }
 
       .proposal-btn {
         display: inline-flex;
         align-items: center;
+        justify-content: center;
         gap: 0.4rem;
+        min-height: 36px;
         background: transparent;
         border: 1px solid color(secondary);
         color: color(secondary);
         font: 700 0.6875rem / 1 font-family(fraktion);
         letter-spacing: 0.08em;
         padding: 0.4rem 0.65rem;
+        white-space: nowrap;
         cursor: pointer;
         transition: all 0.2s ease;
+
+        @include mq(tablet-sm) {
+          min-height: 42px;
+          padding: 0.48rem 0.7rem;
+        }
 
         &:hover {
           background: color(secondary);
@@ -635,10 +671,17 @@
         background: transparent;
         border: 1px solid color(secondary);
         color: color(secondary);
-        font: 700 0.8125rem / 1 font-family(fraktion);
+        font: 700 0.875rem / 1 font-family(fraktion);
+        min-width: 36px;
+        min-height: 36px;
         padding: 0.35rem 0.55rem;
         cursor: pointer;
         transition: all 0.2s ease;
+
+        @include mq(tablet-sm) {
+          min-width: 42px;
+          min-height: 42px;
+        }
 
         &:hover {
           background: color(secondary);
@@ -722,6 +765,12 @@
         padding: 0.85rem 1.15rem;
         min-width: 260px;
         background: rgba(255, 242, 237, 0.04);
+
+        @include mq(tablet) {
+          min-width: 0;
+          width: 100%;
+          box-sizing: border-box;
+        }
 
         .meta-row {
           display: flex;
@@ -1090,15 +1139,22 @@
       .banner-action-btn {
         display: inline-flex;
         align-items: center;
+        justify-content: center;
         gap: 0.45rem;
+        min-height: 44px;
         padding: 0.6rem 1.15rem;
         background: color(primary);
         color: color(secondary);
         border: 1px solid color(secondary);
-        font: 700 0.71875rem / 1 font-family(fraktion);
+        font: 700 0.71875rem / 1.3 font-family(fraktion);
         letter-spacing: 0.08em;
         text-decoration: none;
         transition: all 0.2s ease;
+
+        @include mq(phone) {
+          width: 100%;
+          text-align: center;
+        }
 
         &:hover {
           opacity: 0.85;

@@ -24,12 +24,14 @@ html {
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior-y: none;
+  overflow-x: clip;
   background-color: var(--ui-bg, #f6f4ef);
   color: var(--ui-ink, #12110f);
 }
 
 body {
   touch-action: pan-y;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background-color: var(--ui-bg, #f6f4ef);
@@ -106,6 +108,27 @@ body {
   }
 }
 
+/* Framer Motion scroll-reveal wrappers */
+.motion-reveal {
+  min-width: 0;
+  will-change: transform, opacity;
+}
+
+.motion-reveal--fill {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+
+  > astro-slot {
+    display: contents;
+  }
+
+  > astro-slot > *,
+  > * {
+    flex: 1;
+  }
+}
+
 /* Single-Elevation Architectural Glass Cards */
 .glass-3d {
   position: relative;
@@ -168,6 +191,18 @@ body {
 :focus-visible {
   outline: 2px solid var(--ui-accent, #e03e2d);
   outline-offset: 3px;
+}
+
+/* Touch & Coarse-Pointer Optimization */
+@media (hover: none) and (pointer: coarse) {
+  [data-hover-section]::before,
+  .glass-3d::after {
+    display: none;
+  }
+
+  [data-parallax] {
+    transform: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

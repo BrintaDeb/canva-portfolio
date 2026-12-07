@@ -9,6 +9,7 @@ import SpotlightNav from '../components/SpotlightNav.astro'
 import ResumeModal from '../components/ResumeModal.astro'
 import ScopeProposalModal from '../components/ScopeProposalModal.astro'
 import CustomCursor from '../components/CustomCursor.astro'
+import MotionReveal from '../components/MotionReveal'
 import { WORKS } from '../data/portfolio'
 import '../styles/global.scss'
 
@@ -51,121 +52,129 @@ const craftTicker = [
       <section class="work-micro-studio" aria-label="Interactive vinyl studio deck and live launch index">
         <div class="micro-studio-grid">
           <!-- Left: Interactive Tactile Vinyl Turntable -->
-          <div class="turntable-card js-turntable is-spinning" role="button" tabindex="0" aria-pressed="true" aria-label="Toggle vinyl turntable rotation">
-            <div class="turntable-head">
-              <span class="turntable-tag">STUDIO LISTENING DECK</span>
-              <span class="turntable-rpm js-turntable-rpm">33⅓ RPM · SPINNING</span>
-            </div>
+          <MotionReveal client:load variant="fadeUp" distance={18} delay={0.04} fill={true}>
+            <div class="turntable-card js-turntable is-spinning" role="button" tabindex="0" aria-pressed="true" aria-label="Toggle vinyl turntable rotation">
+              <div class="turntable-head">
+                <span class="turntable-tag">STUDIO LISTENING DECK</span>
+                <span class="turntable-rpm js-turntable-rpm">33⅓ RPM · SPINNING</span>
+              </div>
 
-            <div class="turntable-platter-wrap">
-              <!-- Animated Vinyl Disc -->
-              <div class="vinyl-disc">
-                <div class="vinyl-grooves"></div>
-                <div class="vinyl-sheen"></div>
-                <div class="vinyl-center-label">
-                  <span class="label-top">BRINTA</span>
-                  <span class="label-mid">VOL.{WORKS.length}</span>
-                  <span class="label-hole"></span>
+              <div class="turntable-platter-wrap">
+                <!-- Animated Vinyl Disc -->
+                <div class="vinyl-disc">
+                  <div class="vinyl-grooves"></div>
+                  <div class="vinyl-sheen"></div>
+                  <div class="vinyl-center-label">
+                    <span class="label-top">BRINTA</span>
+                    <span class="label-mid">VOL.{WORKS.length}</span>
+                    <span class="label-hole"></span>
+                  </div>
+                </div>
+
+                <!-- Pivoting Tonearm -->
+                <div class="tonearm" aria-hidden="true">
+                  <span class="tonearm-base"></span>
+                  <span class="tonearm-rod"></span>
+                  <span class="tonearm-head"></span>
+                </div>
+
+                <!-- Strobe Dots -->
+                <div class="strobe-dots" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
                 </div>
               </div>
 
-              <!-- Pivoting Tonearm -->
-              <div class="tonearm" aria-hidden="true">
-                <span class="tonearm-base"></span>
-                <span class="tonearm-rod"></span>
-                <span class="tonearm-head"></span>
-              </div>
-
-              <!-- Strobe Dots -->
-              <div class="strobe-dots" aria-hidden="true">
-                <span></span><span></span><span></span><span></span>
+              <div class="turntable-foot">
+                <span class="turntable-now js-deck-now">Now Highlighted: {WORKS[0]?.caption || 'Fish Bar'}</span>
+                <span class="turntable-hint">Click turntable to toggle shop music</span>
               </div>
             </div>
-
-            <div class="turntable-foot">
-              <span class="turntable-now js-deck-now">Now Highlighted: NORTH 6</span>
-              <span class="turntable-hint">Click turntable to pause/spin</span>
-            </div>
-          </div>
+          </MotionReveal>
 
           <!-- Right: Kinetic Spectrum Visualizer & Live Launch Quick-Jump Rack -->
-          <div class="archive-console-card">
-            <div class="console-top">
-              <div>
-                <span class="console-kicker">LIVE PRODUCTION LAUNCHES · QUICK INSPECT</span>
-                <h2 class="console-title">
-                  Spin Any Build. <span class="console-title--accent">Inspect Live.</span>
-                </h2>
+          <MotionReveal client:load variant="fadeUp" distance={18} delay={0.12} fill={true}>
+            <div class="archive-console-card">
+              <div class="console-top">
+                <div>
+                  <span class="console-kicker">LIVE PRODUCTION LAUNCHES · QUICK INSPECT</span>
+                  <h2 class="console-title">
+                    Spin Any Build. <span class="console-title--accent">Inspect Live.</span>
+                  </h2>
+                </div>
+
+                <!-- Live 16-bar Kinetic Spectrum -->
+                <div class="console-spectrum js-console-spectrum is-spinning" aria-hidden="true">
+                  {Array.from({ length: 16 }).map((_, idx) => (
+                    <span style={`--i: ${idx};`}></span>
+                  ))}
+                </div>
               </div>
 
-              <!-- Live 16-bar Kinetic Spectrum -->
-              <div class="console-spectrum js-console-spectrum is-spinning" aria-hidden="true">
-                {Array.from({ length: 16 }).map((_, idx) => (
-                  <span style={`--i: ${idx};`}></span>
-                ))}
+              <div class="live-launches-grid">
+                {
+                  liveLaunches.map((item) => {
+                    let domain = ''
+                    try {
+                      domain = new URL(item.site).hostname.replace(/^www\./, '')
+                    } catch {}
+                    return (
+                      <button
+                        type="button"
+                        class="launch-chip js-launch-chip"
+                        data-caption={item.caption}
+                        data-site={item.site}
+                        data-src={item.modalSrc || item.src}
+                        data-type={item.type}
+                        data-index={item.playlistIndex}
+                        data-domain={domain}
+                      >
+                        <span class="launch-chip__num">
+                          {String(item.playlistIndex + 1).padStart(2, '0')}
+                        </span>
+                        <span class="launch-chip__body">
+                          <strong class="launch-chip__name">{item.caption}</strong>
+                          <span class="launch-chip__domain">{domain}</span>
+                        </span>
+                        <span class="launch-chip__arrow" aria-hidden="true">↗</span>
+                      </button>
+                    )
+                  })
+                }
               </div>
             </div>
-
-            <div class="live-launches-grid">
-              {
-                liveLaunches.map((item) => {
-                  let domain = ''
-                  try {
-                    domain = new URL(item.site).hostname.replace(/^www\./, '')
-                  } catch {}
-                  return (
-                    <button
-                      type="button"
-                      class="launch-chip js-launch-chip"
-                      data-caption={item.caption}
-                      data-site={item.site}
-                      data-src={item.modalSrc || item.src}
-                      data-type={item.type}
-                      data-index={item.playlistIndex}
-                      data-domain={domain}
-                    >
-                      <span class="launch-chip__num">
-                        {String(item.playlistIndex + 1).padStart(2, '0')}
-                      </span>
-                      <span class="launch-chip__body">
-                        <strong class="launch-chip__name">{item.caption}</strong>
-                        <span class="launch-chip__domain">{domain}</span>
-                      </span>
-                      <span class="launch-chip__arrow" aria-hidden="true">↗</span>
-                    </button>
-                  )
-                })
-              }
-            </div>
-          </div>
+          </MotionReveal>
         </div>
 
         <!-- Seamless Kinetic Studio Craft Marquee -->
-        <div class="studio-craft-marquee" aria-hidden="true">
-          <div class="marquee-track">
-            {[...craftTicker, ...craftTicker, ...craftTicker].map((label) => (
-              <span class="marquee-item">
-                <span>{label}</span>
-                <span class="marquee-dot">◆</span>
-              </span>
-            ))}
+        <MotionReveal client:load variant="fadeIn" delay={0.14} duration={0.6}>
+          <div class="studio-craft-marquee" aria-hidden="true">
+            <div class="marquee-track">
+              {[...craftTicker, ...craftTicker, ...craftTicker].map((label) => (
+                <span class="marquee-item">
+                  <span>{label}</span>
+                  <span class="marquee-dot">◆</span>
+                </span>
+              ))}
+            </div>
           </div>
-        </div>
+        </MotionReveal>
       </section>
 
       <!-- Editorial Dark Footer Email Strip -->
       <footer class="work-page-footer">
-        <a href="mailto:brintadeb15@gmail.com" class="work-email-cta">
-          <span>brintadeb15@gmail.com</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-        <div class="work-footer-sub">
-          <a href="/">Home Overview</a>
-          <span>·</span>
-          <a href="/about">About Me</a>
-          <span>·</span>
-          <button type="button" class="js-open-resume">Curriculum Vitae ↗</button>
-        </div>
+        <MotionReveal client:load variant="fadeUp" distance={14} delay={0.05}>
+          <a href="mailto:brintadeb15@gmail.com" class="work-email-cta">
+            <span>brintadeb15@gmail.com</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <div class="work-footer-sub">
+            <a href="/">Home Overview</a>
+            <span>·</span>
+            <a href="/about">About Me</a>
+            <span>·</span>
+            <button type="button" class="js-open-resume">Curriculum Vitae ↗</button>
+          </div>
+        </MotionReveal>
       </footer>
     </main>
 
@@ -194,18 +203,28 @@ const craftTicker = [
       const launchChips = document.querySelectorAll<HTMLButtonElement>('.js-launch-chip')
 
       let spinning = true
-      const toggleSpin = () => {
-        spinning = !spinning
+      const applySpinUI = (isSpinning: boolean) => {
+        spinning = isSpinning
         turntable?.classList.toggle('is-spinning', spinning)
         turntable?.setAttribute('aria-pressed', String(spinning))
         spectrum?.classList.toggle('is-spinning', spinning)
         if (rpmLabel) {
           rpmLabel.textContent = spinning ? '33⅓ RPM · SPINNING' : '00 RPM · PAUSED'
         }
-        try {
-          audioEngine?.playTone?.(spinning ? 440 : 240, 0.07)
-        } catch {}
       }
+
+      const toggleSpin = () => {
+        window.dispatchEvent(new CustomEvent('workshop-music-command', { detail: { action: 'toggle' } }))
+      }
+
+      window.addEventListener('workshop-music-state', (e: Event) => {
+        const detail = (e as CustomEvent)?.detail
+        if (!detail) return
+        applySpinUI(Boolean(detail.isPlaying))
+        if (deckNow && detail.track?.title) {
+          deckNow.textContent = `Now Playing: ${detail.track.title}`
+        }
+      })
 
       turntable?.addEventListener('click', toggleSpin)
       turntable?.addEventListener('keydown', (e: KeyboardEvent) => {
@@ -256,8 +275,12 @@ const craftTicker = [
         border-top: 1px solid rgba(255, 255, 255, 0.08);
         overflow: hidden;
 
+        @include mq(tablet-sm) {
+          padding: 2.75rem 1.25rem 0;
+        }
+
         @include mq(phone) {
-          padding: 2.5rem 1rem 0;
+          padding: 2.25rem 1rem 0;
         }
       }
 
@@ -271,6 +294,11 @@ const craftTicker = [
 
         @include mq(tablet) {
           grid-template-columns: 1fr;
+        }
+
+        @include mq(phone) {
+          margin-bottom: 2rem;
+          gap: 1.1rem;
         }
       }
 
@@ -291,6 +319,12 @@ const craftTicker = [
           0 24px 48px rgba(0, 0, 0, 0.42);
         transition: border-color 0.25s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 
+        @include mq(phone) {
+          padding: 1.15rem 1.15rem;
+          border-radius: 18px;
+          gap: 0.9rem;
+        }
+
         &:hover {
           border-color: rgba(255, 107, 87, 0.58);
           transform: translateY(-3px);
@@ -299,9 +333,10 @@ const craftTicker = [
 
       .turntable-head {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 0.5rem;
+        gap: 0.35rem 0.5rem;
         font-family: font-family(fraktion);
         font-size: 10px;
         font-weight: 700;
@@ -322,12 +357,21 @@ const craftTicker = [
         display: flex;
         align-items: center;
         justify-content: center;
+
+        @include mq(phone-sm) {
+          height: 186px;
+        }
       }
 
       .vinyl-disc {
         position: relative;
         width: 188px;
         height: 188px;
+
+        @include mq(phone-sm) {
+          width: 160px;
+          height: 160px;
+        }
         border-radius: 50%;
         background:
           radial-gradient(circle at center, #121110 26%, transparent 27%),
@@ -428,6 +472,12 @@ const craftTicker = [
         transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
         pointer-events: none;
 
+        @include mq(phone-sm) {
+          right: 6px;
+          top: 12px;
+          scale: 0.88;
+        }
+
         .tonearm-base {
           position: absolute;
           top: 6px;
@@ -524,6 +574,12 @@ const craftTicker = [
         display: flex;
         flex-direction: column;
         gap: 1.35rem;
+
+        @include mq(phone) {
+          padding: 1.15rem;
+          border-radius: 18px;
+          gap: 1rem;
+        }
       }
 
       .console-top {
@@ -569,6 +625,13 @@ const craftTicker = [
         border-radius: 12px;
         background: rgba(0, 0, 0, 0.32);
         border: 1px solid rgba(255, 255, 255, 0.08);
+        max-width: 100%;
+
+        @include mq(phone) {
+          gap: 3px;
+          height: 30px;
+          padding: 0.25rem 0.5rem;
+        }
 
         span {
           display: block;
@@ -581,6 +644,11 @@ const craftTicker = [
           animation: spectrumWave 1.15s ease-in-out infinite alternate;
           animation-delay: calc(var(--i) * -0.09s);
           animation-play-state: paused;
+
+          @include mq(phone) {
+            width: 3px;
+            height: 20px;
+          }
         }
 
         &.is-spinning span {
@@ -602,6 +670,11 @@ const craftTicker = [
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
         gap: 0.7rem;
+
+        @include mq(phone) {
+          grid-template-columns: 1fr;
+          gap: 0.55rem;
+        }
       }
 
       .launch-chip {
@@ -713,27 +786,40 @@ const craftTicker = [
       .work-page-footer {
         background: #141311;
         color: #f4f2ed;
-        padding: 3.5rem 1.5rem 5rem;
+        padding: 3.5rem 1.5rem calc(5.75rem + env(safe-area-inset-bottom, 0px));
         display: flex;
         flex-direction: column;
         align-items: center;
         gap: 1.5rem;
         text-align: center;
+
+        @include mq(phone) {
+          padding: 2.75rem 1rem calc(5.5rem + env(safe-area-inset-bottom, 0px));
+          gap: 1.15rem;
+        }
       }
 
       .work-email-cta {
         display: inline-flex;
         align-items: center;
-        gap: 0.65rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.45rem 0.65rem;
+        max-width: 100%;
         font-family: font-family(detail);
         font-weight: 700;
-        font-size: clamp(1.75rem, 5vw, 3.6rem);
+        font-size: clamp(1.2rem, 5vw, 3.6rem);
         letter-spacing: -0.03em;
         color: #ffffff;
         text-decoration: none;
         padding-bottom: 0.35rem;
         border-bottom: 2px solid rgba(255, 255, 255, 0.8);
+        word-break: break-word;
         transition: color 0.25s ease, border-color 0.25s ease;
+
+        @include mq(phone-sm) {
+          font-size: clamp(1.08rem, 5.4vw, 1.45rem);
+        }
 
         &:hover {
           color: #ff5a45;
@@ -744,8 +830,9 @@ const craftTicker = [
       .work-footer-sub {
         display: inline-flex;
         align-items: center;
+        justify-content: center;
         flex-wrap: wrap;
-        gap: 0.85rem;
+        gap: 0.6rem 0.85rem;
         font-family: font-family(detail);
         font-size: 0.9rem;
         color: rgba(255, 255, 255, 0.65);

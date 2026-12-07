@@ -1,11 +1,33 @@
 ---
-import brintaPortrait from '../assets/images/brinta_real_portrait_1796517977621.jpg'
+import MotionReveal from './MotionReveal'
+import { computeStaggerDelay } from '../utils/motionPresets'
 import {
   STACK_ROW_ONE as stackRowOne,
   STACK_ROW_TWO as stackRowTwo,
 } from '../data/portfolio'
 
 const { isDedicatedPage = false } = Astro.props
+
+const experienceHighlights = [
+  {
+    period: '2021 — Present',
+    val: '5+ Years',
+    sub: 'Independent Practice',
+    detail: 'Web · UI/UX · Motion',
+  },
+  {
+    period: '2024',
+    val: 'Minerva Infotech',
+    sub: 'Sr. UI/UX & Creative Dev',
+    detail: 'Interfaces · Video Craft',
+  },
+  {
+    period: '2024 — 2026',
+    val: 'AJIO',
+    sub: 'Netscribes India',
+    detail: 'E-Commerce Experience',
+  },
+]
 ---
 
 <section
@@ -16,122 +38,98 @@ const { isDedicatedPage = false } = Astro.props
   data-scroll-section
 >
   <div class="about-shell js-inner">
-    <div class="about-section-head" data-reveal>
-      <span class="section-index">01. About Brinta</span>
-      {!isDedicatedPage && (
-        <a href="/about" class="about-page-link">
-          <span>Full Profile</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-      )}
-    </div>
-
-    <!-- Main 2-Column Editorial Spread with Single Real-Life Portrait -->
-    <div class="about-spread">
-      <div
-        class="about-char-card glass-3d js-glass-3d"
-        data-reveal
-        data-parallax="0.16"
-      >
-        <div class="char-viewport">
-          <img
-            src={brintaPortrait.src}
-            alt="Brinta Deb — Creative Developer & UI/UX Designer in natural daylight studio"
-            class="about-char-img"
-            width="600"
-            height="800"
-            loading="eager"
-            referrerpolicy="no-referrer"
-          />
-          <div class="photo-light-sheen" aria-hidden="true"></div>
-        </div>
-
-        <div class="char-stage-foot">
-          <div>
-            <strong>Brinta Deb</strong>
-            <small>Creative Dev · UI/UX · Kolkata</small>
-          </div>
-          <span class="portrait-year">EST. 2021</span>
-        </div>
+    <MotionReveal client:load variant="fadeIn" duration={0.55}>
+      <div class="about-section-head">
+        <span class="section-index">01. About Brinta</span>
+        {!isDedicatedPage && (
+          <a href="/about" class="about-page-link">
+            <span>Full Profile</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        )}
       </div>
+    </MotionReveal>
 
-      <!-- Editorial Bio & Experience Cards -->
+    <!-- Editorial Manifesto & Experience Highlights -->
+    <div class="about-spread">
       <div class="about-content-col">
-        <div class="manifesto-glass glass-3d js-glass-3d" data-reveal data-reveal-delay="1">
-          {isDedicatedPage ? (
-            <h1 class="manifesto-title">
-              Being in a Black &amp; White World,{' '}
-              <span class="title-coral">Making Things Colorful.</span>
-            </h1>
-          ) : (
-            <h2 class="manifesto-title">
-              Being in a Black &amp; White World,{' '}
-              <span class="title-coral">Making Things Colorful.</span>
-            </h2>
-          )}
-          <p class="manifesto-copy">
-            I design and engineer expressive web experiences where subtle craftsmanship meets fluid
-            interactivity &mdash; building minimal, fast, high-craft websites and products from
-            Kolkata for founders and studios worldwide.
-          </p>
+        <MotionReveal client:load variant="fadeUp" distance={18} delay={0.1}>
+          <div class="manifesto-glass glass-3d js-glass-3d">
+            {isDedicatedPage ? (
+              <h1 class="manifesto-title">
+                Being in a Black &amp; White World,{' '}
+                <span class="title-coral">Making Things Colorful.</span>
+              </h1>
+            ) : (
+              <h2 class="manifesto-title">
+                Being in a Black &amp; White World,{' '}
+                <span class="title-coral">Making Things Colorful.</span>
+              </h2>
+            )}
+            <p class="manifesto-copy">
+              I design and engineer expressive web experiences where subtle craftsmanship meets fluid
+              interactivity &mdash; building minimal, fast, high-craft websites and products from
+              Kolkata for founders and studios worldwide.
+            </p>
 
-          <div class="manifesto-actions">
-            <button type="button" class="pill-btn pill-btn--dark js-open-resume">
-              <span>View Curriculum Vitae</span>
-              <span aria-hidden="true">↗</span>
-            </button>
-            <a href="/work" class="pill-btn pill-btn--glass">
-              <span>Explore Work Shop</span>
-              <span aria-hidden="true">→</span>
-            </a>
+            <div class="manifesto-actions">
+              <button type="button" class="pill-btn pill-btn--dark js-open-resume">
+                <span>View Curriculum Vitae</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+              <a href="/work" class="pill-btn pill-btn--glass">
+                <span>Explore Work Shop</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
           </div>
-        </div>
+        </MotionReveal>
 
-        <!-- 3 Experience Cards with Sibling Hover Focus Choreography -->
-        <div class="exp-glass-grid editorial-focus-grid" data-reveal data-reveal-delay="2">
-          <article class="exp-glass-card glass-3d js-glass-3d">
-            <span class="exp-period">2021 — Present</span>
-            <strong class="exp-val">5+ Years</strong>
-            <span class="exp-sub">Independent Practice</span>
-            <small>Web · UI/UX · Motion</small>
-          </article>
-
-          <article class="exp-glass-card glass-3d js-glass-3d">
-            <span class="exp-period">2024</span>
-            <strong class="exp-val">Minerva Infotech</strong>
-            <span class="exp-sub">Sr. UI/UX &amp; Creative Dev</span>
-            <small>Interfaces · Video Craft</small>
-          </article>
-
-          <article class="exp-glass-card glass-3d js-glass-3d">
-            <span class="exp-period">2024 — 2026</span>
-            <strong class="exp-val">AJIO</strong>
-            <span class="exp-sub">Netscribes India</span>
-            <small>E-Commerce Experience</small>
-          </article>
+        <!-- 3 Experience Cards with Staggered Framer Motion Reveal & Sibling Hover Focus -->
+        <div class="exp-glass-grid editorial-focus-grid">
+          {
+            experienceHighlights.map((item, idx) => (
+              <MotionReveal
+                client:load
+                variant="fadeUp"
+                distance={16}
+                delay={computeStaggerDelay(idx, 0.08, 0.12)}
+                fill={true}
+              >
+                <article class="exp-glass-card glass-3d js-glass-3d">
+                  <span class="exp-period">{item.period}</span>
+                  <strong class="exp-val">{item.val}</strong>
+                  <span class="exp-sub">{item.sub}</span>
+                  <small>{item.detail}</small>
+                </article>
+              </MotionReveal>
+            ))
+          }
         </div>
       </div>
     </div>
 
     <!-- Clean Unboxed Toolkit Marquee Strip -->
-    <div class="skills-glass-strip glass-3d" data-reveal data-reveal-delay="3">
-      <div class="strip-tracks">
-        <div class="marquee-row">
-          <div class="marquee-track">
-            {[...stackRowOne, ...stackRowOne].map((item) => (
-              <span class="marquee-chip">{item}</span>
-            ))}
+    <MotionReveal client:load variant="fadeIn" delay={0.16} duration={0.6}>
+      <div class="skills-glass-strip glass-3d">
+        <div class="strip-tracks">
+          <div class="marquee-row">
+            <div class="marquee-track">
+              {[...stackRowOne, ...stackRowOne].map((item) => (
+                <span class="marquee-chip">{item}</span>
+              ))}
+            </div>
           </div>
-        </div>
-        <div class="marquee-row marquee-row--rev">
-          <div class="marquee-track">
-            {[...stackRowTwo, ...stackRowTwo].map((item) => (
-              <span class="marquee-chip">{item}</span>
-            ))}
+          <div class="marquee-row marquee-row--rev">
+            <div class="marquee-track">
+              {[...stackRowTwo, ...stackRowTwo].map((item) => (
+                <span class="marquee-chip">{item}</span>
+              ))}
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </MotionReveal>
   </div>
 </section>
 
@@ -156,11 +154,19 @@ const { isDedicatedPage = false } = Astro.props
       min-height: 100dvh;
     }
 
+    @include mq(tablet) {
+      padding: 5rem 1.5rem 5rem;
+    }
+
+    @include mq(tablet-sm) {
+      padding: 4.25rem 1.25rem 4.25rem;
+    }
+
     @include mq(phone) {
-      padding: 4rem 1rem 4.5rem;
+      padding: 3.5rem 1rem 4rem;
 
       &.is-dedicated-about {
-        padding-top: calc(5.75rem + env(safe-area-inset-top, 0px));
+        padding-top: calc(5.5rem + env(safe-area-inset-top, 0px));
       }
     }
   }
@@ -173,6 +179,10 @@ const { isDedicatedPage = false } = Astro.props
     display: flex;
     flex-direction: column;
     gap: 1.75rem;
+
+    @include mq(phone) {
+      gap: 1.25rem;
+    }
   }
 
   .about-section-head {
@@ -209,106 +219,37 @@ const { isDedicatedPage = false } = Astro.props
   }
 
   .about-spread {
-    display: grid;
-    grid-template-columns: 390px 1fr;
-    gap: 1.75rem;
-    align-items: stretch;
-
-    @include mq(tablet) {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .about-char-card {
-    border-radius: 20px;
-    padding: 1rem;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 1rem;
-    overflow: hidden;
-  }
+    gap: 1.5rem;
 
-  .char-viewport {
-    position: relative;
-    flex: 1;
-    min-height: 430px;
-    border-radius: 14px;
-    overflow: hidden;
-    background: var(--ui-bg-subtle, #eeebe3);
-    border: 1px solid var(--glass-hairline, rgba(18, 17, 15, 0.1));
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
-  }
-
-  .about-char-img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 15%;
-    transition: transform 0.72s var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1)), filter 0.45s ease;
-  }
-
-  .about-char-card:hover .about-char-img {
-    transform: scale(1.038);
-    filter: contrast(1.03) saturate(1.04);
-  }
-
-  .photo-light-sheen {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      148deg,
-      rgba(255, 255, 255, 0.14) 0%,
-      transparent 44%,
-      rgba(12, 11, 10, 0.16) 100%
-    );
-    pointer-events: none;
-  }
-
-  .char-stage-foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    padding: 0.25rem 0.25rem 0.1rem;
-
-    strong {
-      display: block;
-      font-family: font-family(detail);
-      font-weight: 700;
-      font-size: 1rem;
+    @include mq(phone) {
+      gap: 1.15rem;
     }
-
-    small {
-      font-family: font-family(detail);
-      font-size: 0.8rem;
-      color: var(--ui-ink-dim);
-    }
-  }
-
-  .portrait-year {
-    font-family: font-family(fraktion);
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    color: var(--ui-ink-faint);
-    font-variant-numeric: tabular-nums;
   }
 
   .about-content-col {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
+
+    @include mq(phone) {
+      gap: 1.1rem;
+    }
   }
 
   .manifesto-glass {
     border-radius: 20px;
-    padding: clamp(1.75rem, 3vw, 2.5rem);
+    padding: clamp(2rem, 3.6vw, 3rem);
     display: flex;
     flex-direction: column;
-    gap: 1.15rem;
+    gap: 1.2rem;
+
+    @include mq(phone) {
+      padding: 1.3rem;
+      border-radius: 18px;
+      gap: 0.9rem;
+    }
   }
 
   .manifesto-title {
@@ -319,6 +260,10 @@ const { isDedicatedPage = false } = Astro.props
     letter-spacing: -0.03em;
     line-height: 1.1;
     text-wrap: balance;
+
+    @include mq(phone) {
+      font-size: clamp(1.6rem, 7vw, 2.05rem);
+    }
 
     .title-coral {
       font-family: 'PP Editorial New', Georgia, serif;
@@ -335,6 +280,11 @@ const { isDedicatedPage = false } = Astro.props
     font-size: 1.02rem;
     line-height: 1.68;
     color: var(--ui-ink-dim);
+
+    @include mq(phone) {
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
   }
 
   .manifesto-actions {
@@ -342,6 +292,14 @@ const { isDedicatedPage = false } = Astro.props
     flex-wrap: wrap;
     gap: 0.85rem;
     padding-top: 0.5rem;
+
+    @include mq(phone) {
+      gap: 0.65rem;
+    }
+
+    @include mq(phone-sm) {
+      flex-direction: column;
+    }
   }
 
   .pill-btn {
@@ -360,6 +318,16 @@ const { isDedicatedPage = false } = Astro.props
     border: none;
     white-space: nowrap;
     transition: transform 0.22s var(--ease-editorial), background-color 0.22s ease, border-color 0.22s ease;
+
+    @include mq(phone) {
+      flex: 1 1 auto;
+      padding: 0.7rem 1.15rem;
+      font-size: 0.84rem;
+    }
+
+    @include mq(phone-sm) {
+      width: 100%;
+    }
 
     &--dark {
       background: var(--ui-ink, #12110f);
@@ -392,6 +360,7 @@ const { isDedicatedPage = false } = Astro.props
 
     @include mq(tablet-sm) {
       grid-template-columns: 1fr;
+      gap: 0.9rem;
     }
   }
 
@@ -404,6 +373,11 @@ const { isDedicatedPage = false } = Astro.props
     justify-content: space-between;
     gap: 0.35rem;
     overflow: hidden;
+
+    @include mq(phone) {
+      padding: 1.2rem;
+      border-radius: 16px;
+    }
 
     &::before {
       content: '';
@@ -436,6 +410,10 @@ const { isDedicatedPage = false } = Astro.props
       font-weight: 700;
       font-size: 1.35rem;
       letter-spacing: -0.025em;
+
+      @include mq(phone) {
+        font-size: 1.2rem;
+      }
     }
 
     .exp-sub {
@@ -457,6 +435,11 @@ const { isDedicatedPage = false } = Astro.props
     border-radius: 16px;
     padding: 1rem 0;
     overflow: hidden;
+
+    @include mq(phone) {
+      padding: 0.85rem 0;
+      border-radius: 14px;
+    }
   }
 
   .strip-tracks {
@@ -473,6 +456,10 @@ const { isDedicatedPage = false } = Astro.props
       display: inline-flex;
       gap: 1.65rem;
       animation: glassMarquee 32s linear infinite;
+
+      @include mq(phone) {
+        gap: 1.15rem;
+      }
     }
 
     &:hover .marquee-track {
@@ -491,10 +478,18 @@ const { isDedicatedPage = false } = Astro.props
     font-size: 0.92rem;
     color: var(--ui-ink);
 
+    @include mq(phone) {
+      font-size: 0.84rem;
+    }
+
     &::after {
       content: '·';
       margin-left: 1.65rem;
       color: var(--ui-accent, #e03e2d);
+
+      @include mq(phone) {
+        margin-left: 1.15rem;
+      }
     }
   }
 

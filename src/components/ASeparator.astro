@@ -34,6 +34,10 @@ const repeated = [...strings, ...strings, ...strings, ...strings]
     -webkit-backdrop-filter: blur(12px);
     transition: background-color 0.3s ease;
 
+    @include mq(phone) {
+      padding: 0.65rem 0;
+    }
+
     &:hover {
       .ribbon-track {
         animation-play-state: paused;
@@ -65,11 +69,21 @@ const repeated = [...strings, ...strings, ...strings, ...strings]
     letter-spacing: 0.01em;
     color: var(--ui-ink-dim, rgba(18, 17, 15, 0.72));
 
+    @include mq(phone) {
+      gap: 1rem;
+      padding-right: 1rem;
+      font-size: 0.8rem;
+    }
+
     &.is-serif {
       font-family: 'PP Editorial New', Georgia, serif;
       font-style: italic;
       font-weight: 400;
       font-size: 1.05rem;
+
+      @include mq(phone) {
+        font-size: 0.94rem;
+      }
     }
   }
 

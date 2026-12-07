@@ -1,13 +1,17 @@
 ---
+import { buildMobileNavLinks } from '../utils/mobileNav'
+
 const { activePage = 'home' } = Astro.props
 
 const navLinks = [
-  { id: 'home', label: 'Overview', href: '/' },
+  { id: 'home', label: 'Overview', href: activePage === 'home' ? '#hero' : '/' },
   { id: 'about', label: 'About', href: activePage === 'home' ? '#about' : '/about' },
   { id: 'work', label: 'Work', href: '/work' },
   { id: 'services', label: 'Services', href: activePage === 'home' ? '#services' : '/#services' },
   { id: 'contact', label: 'Contact', href: activePage === 'home' ? '#contact' : '/#contact' },
 ]
+
+const mobileNavLinks = buildMobileNavLinks(activePage)
 ---
 
 <header class="site-head js-head" role="banner">
@@ -18,7 +22,7 @@ const navLinks = [
       <span class="brand-name">Brinta Deb</span>
     </a>
 
-    <!-- Zone 2: Clean Single-Line Typographic Navigation Links -->
+    <!-- Zone 2: Clean Single-Line Typographic Navigation Links (Desktop) -->
     <nav class="bar-links" aria-label="Primary navigation">
       {
         navLinks.map((item) => (
@@ -27,7 +31,8 @@ const navLinks = [
             aria-current={activePage === item.id ? 'page' : undefined}
             class:list={[
               'bar-link',
-              { 'js-menu-link': item.href.startsWith('#') },
+              'js-nav-link',
+              { 'js-menu-link': item.href.includes('#') },
               { 'is-current': activePage === item.id },
             ]}
           >
@@ -44,6 +49,7 @@ const navLinks = [
         class="bar-icon-btn js-sound"
         title="Toggle sound"
         aria-label="Toggle sound"
+        aria-pressed="true"
       >
         <span class="bar-eq" aria-hidden="true">
           <i></i><i></i><i></i><i></i>
@@ -72,10 +78,15 @@ const navLinks = [
       <button
         type="button"
         class="bar-menu-btn js-hamburger"
-        aria-label="Toggle menu"
+        aria-label="Open navigation menu"
+        aria-controls="mobileNavDrawer"
         aria-expanded="false"
       >
-        <span>Menu</span>
+        <span class="menu-bars" aria-hidden="true">
+          <i></i>
+          <i></i>
+        </span>
+        <span class="menu-label js-menu-label">Menu</span>
       </button>
     </div>
   </div>
@@ -88,32 +99,107 @@ const navLinks = [
   </div>
 </header>
 
-<!-- Minimal Frosted Glass Mobile Overlay Drawer -->
-<div class="mobile-nav js-mobile-nav" aria-hidden="true">
+<!-- Responsive Mobile Navigation Drawer (Elevated Above All Page Chrome) -->
+<div
+  id="mobileNavDrawer"
+  class="mobile-nav js-mobile-nav"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Mobile navigation"
+  aria-hidden="true"
+>
   <div class="mobile-nav__backdrop js-mobile-close"></div>
-  <div class="mobile-nav__sheet">
+
+  <div class="mobile-nav__sheet" data-lenis-prevent>
     <div class="mobile-nav__header">
-      <span class="mobile-nav__label">Navigation</span>
-      <button type="button" class="mobile-nav__close js-mobile-close" aria-label="Close navigation">
-        Close ×
+      <a href="/" class="mobile-nav__brand js-nav-link" aria-label="Brinta Deb — Home">
+        <span class="me-ring me-ring--sm" aria-hidden="true">BD</span>
+        <span class="mobile-nav__brand-name">Brinta Deb</span>
+      </a>
+      <button
+        type="button"
+        class="mobile-nav__close js-mobile-close"
+        aria-label="Close navigation menu"
+      >
+        <span>Close</span>
+        <span aria-hidden="true">×</span>
       </button>
     </div>
 
-    <ul class="mobile-nav__list">
-      <li><a href="/" class="mobile-nav__link"><span>Overview</span><span>↗</span></a></li>
-      <li><a href="/about" class="mobile-nav__link"><span>About</span><span>↗</span></a></li>
-      <li><a href="/work" class="mobile-nav__link"><span>Work Archive</span><span>↗</span></a></li>
-      <li><a href="/#process" class="mobile-nav__link js-menu-link"><span>7-Day Process</span><span>→</span></a></li>
-      <li><a href="/#services" class="mobile-nav__link js-menu-link"><span>Services</span><span>→</span></a></li>
-      <li><a href="/#contact" class="mobile-nav__link js-menu-link"><span>Contact</span><span>→</span></a></li>
-    </ul>
+    <div class="mobile-nav__body">
+      <nav aria-label="Mobile sections">
+        <ul class="mobile-nav__list">
+          {
+            mobileNavLinks.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  aria-current={item.isCurrent ? 'page' : undefined}
+                  class:list={[
+                    'mobile-nav__link',
+                    'js-nav-link',
+                    { 'js-menu-link': item.isAnchor },
+                    { 'is-current': item.isCurrent },
+                  ]}
+                >
+                  <span class="mobile-nav__link-left">
+                    <span class="mobile-nav__idx" aria-hidden="true">{item.index}</span>
+                    <span class="mobile-nav__text">{item.label}</span>
+                  </span>
+                  <span class="mobile-nav__arrow" aria-hidden="true">{item.glyph}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <!-- Quick Studio Preferences Inside Drawer -->
+      <div class="mobile-nav__prefs" aria-label="Display and audio preferences">
+        <button type="button" class="mobile-pref-btn js-contrast">
+          <span class="glass-dot" aria-hidden="true"></span>
+          <span class="mobile-pref-label">Theme</span>
+          <span class="mobile-pref-val js-drawer-theme">Paper</span>
+        </button>
+
+        <button type="button" class="mobile-pref-btn js-sound" aria-pressed="true">
+          <span class="bar-eq" aria-hidden="true">
+            <i></i><i></i><i></i><i></i>
+          </span>
+          <span class="mobile-pref-label">Sound</span>
+          <span class="mobile-pref-val js-drawer-sound">On</span>
+        </button>
+      </div>
+    </div>
 
     <div class="mobile-nav__footer">
-      <div class="mobile-nav__actions">
-        <a href="https://instagram.com/http.shreyam.adhd" target="_blank" rel="noopener noreferrer" class="mobile-pill">Instagram ↗</a>
-        <a href="https://www.linkedin.com/in/brinta-deb-413656220" target="_blank" rel="noopener noreferrer" class="mobile-pill">LinkedIn ↗</a>
-        <button type="button" class="mobile-pill mobile-pill--accent js-open-resume">View CV ↗</button>
+      <button
+        type="button"
+        class="mobile-primary-cta js-open-resume js-mobile-close-before-modal"
+      >
+        <span>View Curriculum Vitae</span>
+        <span aria-hidden="true">↗</span>
+      </button>
+
+      <div class="mobile-nav__socials">
+        <a
+          href="https://instagram.com/http.shreyam.adhd"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mobile-social-btn"
+        >
+          Instagram ↗
+        </a>
+        <a
+          href="https://www.linkedin.com/in/brinta-deb-413656220"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mobile-social-btn"
+        >
+          LinkedIn ↗
+        </a>
       </div>
+
       <div class="mobile-nav__meta">Kolkata, India · brintadeb15@gmail.com</div>
     </div>
   </div>
@@ -123,94 +209,186 @@ const navLinks = [
   import gsap from 'gsap'
   import { audioEngine } from '../utils/AudioEngine.js'
   import { themeManager } from '../utils/ThemeManager.js'
+  import { resolveNavAction, shouldCloseDrawerOnViewport } from '../utils/mobileNav'
 
   class EditorialHeader {
     el: HTMLElement | null
-    links: NodeListOf<HTMLAnchorElement>
-    contrastToggle: HTMLElement | null
-    soundToggle: HTMLElement | null
-    hamburger: HTMLElement | null
+    navLinks: NodeListOf<HTMLAnchorElement>
+    contrastToggles: NodeListOf<HTMLElement>
+    soundToggles: NodeListOf<HTMLElement>
+    hamburger: HTMLButtonElement | null
+    menuLabel: HTMLElement | null
     mobileNav: HTMLElement | null
     mobileClosers: NodeListOf<HTMLElement>
+    mobileModalTriggers: NodeListOf<HTMLElement>
     themeToast: HTMLElement | null
     themeNameEl: HTMLElement | null
     themeBadgeEl: HTMLElement | null
-    toastTimeout: any = null
+    drawerThemeEl: HTMLElement | null
+    drawerSoundEl: HTMLElement | null
+    toastTimeout: ReturnType<typeof setTimeout> | null = null
+    isOpen: boolean = false
 
     constructor() {
       this.el = document.querySelector('.js-head')
       if (!this.el) return
 
-      this.links = document.querySelectorAll('.js-menu-link')
-      this.contrastToggle = this.el.querySelector('.js-contrast')
-      this.soundToggle = this.el.querySelector('.js-sound')
+      this.navLinks = document.querySelectorAll('.js-nav-link, .js-menu-link')
+      this.contrastToggles = document.querySelectorAll('.js-contrast')
+      this.soundToggles = document.querySelectorAll('.js-sound')
       this.hamburger = this.el.querySelector('.js-hamburger')
+      this.menuLabel = this.el.querySelector('.js-menu-label')
       this.mobileNav = document.querySelector('.js-mobile-nav')
       this.mobileClosers = document.querySelectorAll('.js-mobile-close')
+      this.mobileModalTriggers = document.querySelectorAll('.js-mobile-close-before-modal')
       this.themeToast = this.el.querySelector('.js-theme-toast')
       this.themeNameEl = this.el.querySelector('.js-theme-name')
       this.themeBadgeEl = this.el.querySelector('.js-theme-badge')
+      this.drawerThemeEl = document.querySelector('.js-drawer-theme')
+      this.drawerSoundEl = document.querySelector('.js-drawer-sound')
 
+      this.syncPreferenceLabels()
       this.bindEvents()
+    }
+
+    syncPreferenceLabels() {
+      const activeTheme = document.documentElement.getAttribute('data-theme') || 'minimalglass'
+      if (this.drawerThemeEl) {
+        const shortNames: Record<string, string> = {
+          minimalglass: 'Paper',
+          obsidian: 'Obsidian',
+          monochrome: 'Mono',
+        }
+        this.drawerThemeEl.textContent = shortNames[activeTheme] || 'Paper'
+      }
+
+      const isMuted = this.el?.classList.contains('is-muted') || false
+      if (this.drawerSoundEl) {
+        this.drawerSoundEl.textContent = isMuted ? 'Muted' : 'On'
+      }
+      this.soundToggles.forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(!isMuted))
+      })
+    }
+
+    scrollToHash(hash: string) {
+      const target = document.querySelector(hash)
+      if (!target) return false
+      if ((window as any).lenis) {
+        ;(window as any).lenis.scrollTo(target, { offset: -74, duration: 1.05 })
+      } else {
+        const y = target.getBoundingClientRect().top + window.scrollY - 74
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' })
+      }
+      return true
+    }
+
+    scrollToTop() {
+      if ((window as any).lenis) {
+        ;(window as any).lenis.scrollTo(0, { duration: 1.0 })
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      }
     }
 
     bindEvents() {
       document.addEventListener('intro', this.onIntro.bind(this), { once: true })
 
-      window.addEventListener(
-        'scroll',
-        () => {
-          this.el?.classList.toggle('is-scrolled', (window.scrollY || 0) > 24)
-        },
-        { passive: true }
-      )
+      const syncScrolled = () => {
+        this.el?.classList.toggle('is-scrolled', (window.scrollY || 0) > 16)
+      }
+      window.addEventListener('scroll', syncScrolled, { passive: true })
+      syncScrolled()
 
-      this.links.forEach((link) => {
+      this.navLinks.forEach((link) => {
         link.addEventListener('click', (e) => {
           const href = link.getAttribute('href') || ''
-          const hash = href.includes('#') ? '#' + href.split('#')[1] : ''
-          if (!hash) return
-          const target = document.querySelector(hash)
-          if (target) {
+          const action = resolveNavAction(href, window.location.pathname)
+
+          if (action.type === 'scroll-top') {
             e.preventDefault()
-            if (this.mobileNav?.classList.contains('is-open')) this.toggleMobileNav(false)
-            if ((window as any).lenis) {
-              ;(window as any).lenis.scrollTo(target, { offset: -76, duration: 1.1 })
-            } else {
-              target.scrollIntoView({ behavior: 'smooth' })
+            if (this.isOpen) this.toggleMobileNav(false)
+            requestAnimationFrame(() => this.scrollToTop())
+            return
+          }
+
+          if (action.type === 'scroll-hash') {
+            const targetExists = Boolean(document.querySelector(action.hash))
+            if (targetExists) {
+              e.preventDefault()
+              if (this.isOpen) this.toggleMobileNav(false)
+              requestAnimationFrame(() => this.scrollToHash(action.hash))
+            } else if (this.isOpen) {
+              this.toggleMobileNav(false)
             }
+            return
+          }
+
+          if (this.isOpen) {
+            this.toggleMobileNav(false)
           }
         })
       })
 
       this.hamburger?.addEventListener('click', () => {
-        const isOpen = this.mobileNav?.classList.contains('is-open')
-        this.toggleMobileNav(!isOpen)
+        this.toggleMobileNav(!this.isOpen)
       })
 
       this.mobileClosers.forEach((btn) => {
         btn.addEventListener('click', () => this.toggleMobileNav(false))
       })
 
-      this.contrastToggle?.addEventListener('click', (e) => {
-        e.preventDefault()
-        const nextTheme = themeManager.cycleTheme()
-        if (this.themeNameEl && this.themeBadgeEl && this.themeToast) {
-          this.themeNameEl.textContent = nextTheme.name
-          this.themeBadgeEl.textContent = nextTheme.badge
-          this.themeToast.classList.add('is-visible')
-          clearTimeout(this.toastTimeout)
-          this.toastTimeout = setTimeout(() => {
-            this.themeToast?.classList.remove('is-visible')
-          }, 2000)
-        }
-        try { audioEngine.playThemeSwitch() } catch {}
+      this.mobileModalTriggers.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (this.isOpen) this.toggleMobileNav(false, false)
+        })
       })
 
-      this.soundToggle?.addEventListener('click', (e) => {
-        e.preventDefault()
-        const muted = audioEngine.toggle()
-        this.el?.classList.toggle('is-muted', muted)
+      window.addEventListener('keydown', (e: KeyboardEvent) => {
+        if (e.key === 'Escape' && this.isOpen) {
+          this.toggleMobileNav(false)
+          this.hamburger?.focus()
+        }
+      })
+
+      window.addEventListener(
+        'resize',
+        () => {
+          if (this.isOpen && shouldCloseDrawerOnViewport(window.innerWidth)) {
+            this.toggleMobileNav(false)
+          }
+        },
+        { passive: true }
+      )
+
+      this.contrastToggles.forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault()
+          const nextTheme = themeManager.cycleTheme()
+          this.syncPreferenceLabels()
+          if (this.themeNameEl && this.themeBadgeEl && this.themeToast) {
+            this.themeNameEl.textContent = nextTheme.name
+            this.themeBadgeEl.textContent = nextTheme.badge
+            this.themeToast.classList.add('is-visible')
+            if (this.toastTimeout) clearTimeout(this.toastTimeout)
+            this.toastTimeout = setTimeout(() => {
+              this.themeToast?.classList.remove('is-visible')
+            }, 2000)
+          }
+          try {
+            audioEngine.playThemeSwitch()
+          } catch {}
+        })
+      })
+
+      this.soundToggles.forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault()
+          const muted = audioEngine.toggle()
+          this.el?.classList.toggle('is-muted', muted)
+          this.mobileNav?.classList.toggle('is-muted', muted)
+          this.syncPreferenceLabels()
+        })
       })
     }
 
@@ -223,19 +401,35 @@ const navLinks = [
       )
     }
 
-    toggleMobileNav(open: boolean) {
+    toggleMobileNav(open: boolean, resumeLenisOnClose: boolean = true) {
       if (!this.mobileNav || !this.hamburger) return
+      this.isOpen = open
+
       if (open) {
         this.mobileNav.classList.add('is-open')
         this.mobileNav.setAttribute('aria-hidden', 'false')
+        this.hamburger.classList.add('is-active')
         this.hamburger.setAttribute('aria-expanded', 'true')
-        document.documentElement.classList.add('is-scroll-blocked')
-        try { audioEngine.playHoverBlip() } catch {}
+        this.hamburger.setAttribute('aria-label', 'Close navigation menu')
+        if (this.menuLabel) this.menuLabel.textContent = 'Close'
+        document.documentElement.classList.add('is-nav-open')
+        ;(window as any).lenis?.stop?.()
+        window.dispatchEvent(new CustomEvent('mobile-nav-change', { detail: { open: true } }))
+        try {
+          audioEngine.playHoverBlip()
+        } catch {}
       } else {
         this.mobileNav.classList.remove('is-open')
         this.mobileNav.setAttribute('aria-hidden', 'true')
+        this.hamburger.classList.remove('is-active')
         this.hamburger.setAttribute('aria-expanded', 'false')
-        document.documentElement.classList.remove('is-scroll-blocked')
+        this.hamburger.setAttribute('aria-label', 'Open navigation menu')
+        if (this.menuLabel) this.menuLabel.textContent = 'Menu'
+        document.documentElement.classList.remove('is-nav-open')
+        if (resumeLenisOnClose) {
+          ;(window as any).lenis?.start?.()
+        }
+        window.dispatchEvent(new CustomEvent('mobile-nav-change', { detail: { open: false } }))
       }
     }
   }
@@ -249,20 +443,37 @@ const navLinks = [
     top: 0;
     left: 0;
     width: 100%;
-    z-index: 40;
+    z-index: 60;
     padding: calc(0.85rem + env(safe-area-inset-top, 0px)) max(2rem, env(safe-area-inset-right, 1rem)) 0.85rem max(2rem, env(safe-area-inset-left, 1rem));
-    transition: background-color 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease;
+    transition: background-color 0.28s ease, border-color 0.28s ease, backdrop-filter 0.28s ease, box-shadow 0.28s ease;
     border-bottom: 1px solid transparent;
 
     &.is-scrolled {
-      background: var(--glass-bg, rgba(246, 244, 239, 0.82));
+      background: var(--glass-bg, rgba(246, 244, 239, 0.86));
       backdrop-filter: blur(22px) saturate(140%);
       -webkit-backdrop-filter: blur(22px) saturate(140%);
-      border-bottom-color: var(--glass-hairline, rgba(18, 17, 15, 0.08));
+      border-bottom-color: var(--glass-hairline, rgba(18, 17, 15, 0.09));
     }
 
-    @include mq(phone) {
-      padding: calc(0.65rem + env(safe-area-inset-top, 0px)) 1rem 0.65rem;
+    @include mq(tablet) {
+      padding: calc(0.7rem + env(safe-area-inset-top, 0px)) 1.25rem 0.7rem;
+    }
+
+    @include mq(tablet-sm) {
+      padding: calc(0.5rem + env(safe-area-inset-top, 0px)) max(0.85rem, env(safe-area-inset-right, 0.85rem)) 0.5rem max(0.85rem, env(safe-area-inset-left, 0.85rem));
+      background: var(--glass-bg, rgba(246, 244, 239, 0.84));
+      backdrop-filter: blur(18px) saturate(135%);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
+      border-bottom-color: var(--glass-hairline, rgba(18, 17, 15, 0.08));
+
+      &.is-scrolled {
+        background: var(--glass-bg-strong, rgba(255, 255, 255, 0.94));
+        box-shadow: 0 6px 20px -14px rgba(18, 17, 15, 0.22);
+      }
+    }
+
+    @include mq(phone-xs) {
+      padding: calc(0.45rem + env(safe-area-inset-top, 0px)) 0.65rem 0.45rem;
     }
   }
 
@@ -273,18 +484,36 @@ const navLinks = [
     align-items: center;
     justify-content: space-between;
     gap: 2rem;
+    min-height: 44px;
+
+    @include mq(tablet) {
+      gap: 1.1rem;
+    }
+
+    @include mq(tablet-sm) {
+      gap: 0.65rem;
+    }
+
+    @include mq(phone-sm) {
+      gap: 0.45rem;
+    }
   }
 
   /* Zone 1: Brand Avatar + Editorial Wordmark */
   .brand-link {
     display: inline-flex;
     align-items: center;
-    gap: 0.7rem;
+    gap: 0.65rem;
+    min-height: 44px;
     text-decoration: none;
     color: var(--ui-ink, #12110f);
     white-space: nowrap;
     flex-shrink: 0;
     transition: opacity 0.2s ease;
+
+    @include mq(phone-sm) {
+      gap: 0.48rem;
+    }
 
     &:hover .me-ring {
       background: var(--ui-accent, #e03e2d);
@@ -309,6 +538,24 @@ const navLinks = [
     letter-spacing: -0.03em;
     flex-shrink: 0;
     transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+
+    &--sm {
+      width: 34px;
+      height: 34px;
+      font-size: 0.72rem;
+    }
+
+    @include mq(phone-sm) {
+      width: 36px;
+      height: 36px;
+      font-size: 0.74rem;
+    }
+
+    @include mq(phone-xs) {
+      width: 32px;
+      height: 32px;
+      font-size: 0.7rem;
+    }
   }
 
   .brand-name {
@@ -317,6 +564,14 @@ const navLinks = [
     font-weight: 700;
     letter-spacing: -0.02em;
     white-space: nowrap;
+
+    @include mq(phone-sm) {
+      font-size: 0.92rem;
+    }
+
+    @include mq(phone-xs) {
+      font-size: 0.86rem;
+    }
   }
 
   /* Zone 2: Clean Typographic Nav Links */
@@ -324,6 +579,10 @@ const navLinks = [
     display: flex;
     align-items: center;
     gap: 2rem;
+
+    @include mq(tablet) {
+      gap: 1.25rem;
+    }
 
     @include mq(tablet-sm) {
       display: none;
@@ -375,24 +634,52 @@ const navLinks = [
     align-items: center;
     gap: 0.55rem;
     flex-shrink: 0;
+
+    @include mq(tablet-sm) {
+      gap: 0.45rem;
+    }
+
+    @include mq(phone-sm) {
+      gap: 0.38rem;
+    }
   }
 
   .bar-icon-btn {
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    border: 1px solid var(--glass-hairline, rgba(18, 17, 15, 0.12));
-    background: var(--glass-bg, rgba(255, 255, 255, 0.75));
+    border: 1px solid var(--hairline-strong, rgba(18, 17, 15, 0.16));
+    background: var(--glass-bg-strong, rgba(255, 255, 255, 0.88));
     color: var(--ui-ink, #12110f);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+    flex-shrink: 0;
+    transition: border-color 0.2s ease, transform 0.18s ease, background-color 0.2s ease;
+
+    @include mq(tablet-sm) {
+      width: 44px;
+      height: 44px;
+    }
+
+    @include mq(phone-sm) {
+      width: 42px;
+      height: 42px;
+    }
+
+    @include mq(phone-xs) {
+      width: 38px;
+      height: 38px;
+    }
 
     &:hover {
-      border-color: var(--hairline-strong, rgba(18, 17, 15, 0.28));
+      border-color: var(--ui-ink, #12110f);
       transform: translateY(-1px);
+    }
+
+    &:active {
+      transform: scale(0.95);
     }
   }
 
@@ -414,6 +701,10 @@ const navLinks = [
     cursor: pointer;
     transition: background-color 0.22s ease, transform 0.22s var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1));
 
+    @include mq(tablet-sm) {
+      display: none;
+    }
+
     &:hover {
       background: var(--ui-accent, #e03e2d);
       color: #ffffff;
@@ -425,28 +716,88 @@ const navLinks = [
     display: none;
     align-items: center;
     justify-content: center;
-    min-height: 40px;
-    padding: 0.5rem 0.95rem;
+    gap: 0.48rem;
+    min-height: 44px;
+    padding: 0 0.95rem;
     border-radius: 999px;
-    border: 1px solid var(--hairline-strong, rgba(18, 17, 15, 0.18));
-    background: var(--glass-bg-strong, rgba(255, 255, 255, 0.9));
-    color: var(--ui-ink, #12110f);
+    border: 1px solid var(--ui-ink, #12110f);
+    background: var(--ui-ink, #12110f);
+    color: var(--ui-bg, #f6f4ef);
     font-family: font-family(detail);
     font-size: 0.84rem;
     font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    flex-shrink: 0;
     cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease,
+      transform 0.18s ease;
 
     @include mq(tablet-sm) {
       display: inline-flex;
     }
+
+    @include mq(phone-sm) {
+      min-height: 44px;
+      padding: 0 0.85rem;
+      font-size: 0.82rem;
+    }
+
+    @include mq(phone-xs) {
+      min-height: 42px;
+      padding: 0 0.72rem;
+      gap: 0.38rem;
+      font-size: 0.78rem;
+    }
+
+    &:active {
+      transform: scale(0.96);
+    }
+
+    &.is-active {
+      background: var(--ui-accent, #e03e2d);
+      border-color: var(--ui-accent, #e03e2d);
+      color: #ffffff;
+
+      .menu-bars i:first-child {
+        transform: translateY(3px) rotate(45deg);
+      }
+
+      .menu-bars i:last-child {
+        transform: translateY(-3px) rotate(-45deg);
+      }
+    }
+  }
+
+  .menu-bars {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4.5px;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+
+    i {
+      display: block;
+      width: 100%;
+      height: 1.75px;
+      border-radius: 99px;
+      background: currentColor;
+      transition: transform 0.24s var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1));
+    }
   }
 
   .glass-dot {
-    width: 10px;
-    height: 10px;
+    width: 11px;
+    height: 11px;
     border-radius: 50%;
     background: linear-gradient(135deg, var(--ui-ink, #12110f) 50%, var(--ui-accent, #e03e2d) 50%);
     display: block;
+    flex-shrink: 0;
   }
 
   .bar-eq {
@@ -454,6 +805,7 @@ const navLinks = [
     align-items: flex-end;
     gap: 2px;
     height: 11px;
+    flex-shrink: 0;
 
     i {
       display: block;
@@ -467,7 +819,8 @@ const navLinks = [
     }
   }
 
-  .site-head.is-muted .bar-eq i {
+  .site-head.is-muted .bar-eq i,
+  .mobile-nav.is-muted .bar-eq i {
     animation: none;
     height: 2px !important;
     opacity: 0.35;
@@ -482,11 +835,11 @@ const navLinks = [
     position: fixed;
     top: 4.75rem;
     right: 2rem;
-    z-index: 60;
+    z-index: 95;
     display: flex;
     align-items: center;
     gap: 0.45rem;
-    padding: 0.5rem 1rem;
+    padding: 0.55rem 1rem;
     border-radius: 12px;
     background: var(--ui-ink, #12110f);
     color: var(--ui-bg, #f6f4ef);
@@ -497,6 +850,13 @@ const navLinks = [
     transform: translateY(-6px);
     pointer-events: none;
     transition: opacity 0.25s ease, transform 0.25s ease;
+
+    @include mq(tablet-sm) {
+      top: calc(4.15rem + env(safe-area-inset-top, 0px));
+      left: 1rem;
+      right: 1rem;
+      justify-content: center;
+    }
 
     &.is-visible {
       opacity: 1;
@@ -513,72 +873,127 @@ const navLinks = [
     }
   }
 
-  /* Mobile Drawer */
+  /* Mobile Drawer (Strictly Elevated Above Header & Spotlight Dock) */
   .mobile-nav {
     position: fixed;
     inset: 0;
-    z-index: 45;
+    z-index: 90;
     pointer-events: none;
     opacity: 0;
-    transition: opacity 0.3s ease;
+    visibility: hidden;
+    transition:
+      opacity 0.28s ease,
+      visibility 0.28s ease;
 
     &.is-open {
       pointer-events: auto;
       opacity: 1;
+      visibility: visible;
+
       .mobile-nav__sheet {
-        transform: translateX(0);
+        transform: translate3d(0, 0, 0);
       }
     }
 
     &__backdrop {
       position: absolute;
       inset: 0;
-      background: rgba(18, 17, 15, 0.46);
+      background: rgba(12, 11, 10, 0.52);
       backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      touch-action: none;
     }
 
     &__sheet {
       position: relative;
+      z-index: 2;
       margin-left: auto;
       width: min(390px, 100%);
-      height: 100%;
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
       background: var(--ui-bg, #f6f4ef);
-      border-left: 1px solid var(--glass-hairline, rgba(18, 17, 15, 0.1));
-      padding: 1.75rem;
+      border-left: 1px solid var(--glass-hairline, rgba(18, 17, 15, 0.12));
+      box-shadow: -20px 0 60px rgba(0, 0, 0, 0.24);
+      padding: calc(1rem + env(safe-area-inset-top, 0px)) 1.25rem calc(1.35rem + env(safe-area-inset-bottom, 0px));
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      gap: 1.25rem;
       color: var(--ui-ink, #12110f);
-      transform: translateX(40px);
-      transition: transform 0.35s var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1));
+      transform: translate3d(100%, 0, 0);
+      transition: transform 0.34s var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1));
+
+      @include mq(phone-sm) {
+        padding: calc(0.85rem + env(safe-area-inset-top, 0px)) 1.05rem calc(1.2rem + env(safe-area-inset-bottom, 0px));
+        gap: 1rem;
+      }
+
+      @include mq(sm-height) {
+        padding: 0.85rem 1.1rem;
+        gap: 0.75rem;
+      }
     }
 
     &__header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 1rem;
+      gap: 0.75rem;
+      padding-bottom: 0.9rem;
       border-bottom: 1px solid var(--glass-hairline, rgba(18, 17, 15, 0.12));
+      flex-shrink: 0;
     }
 
-    &__label {
+    &__brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-height: 44px;
+      text-decoration: none;
+      color: var(--ui-ink, #12110f);
+    }
+
+    &__brand-name {
       font-family: font-family(detail);
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--ui-ink-dim);
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
     }
 
     &__close {
-      min-height: 40px;
-      padding: 0.35rem 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.38rem;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0.45rem 1rem;
       border-radius: 999px;
-      border: 1px solid var(--hairline-strong);
-      background: transparent;
-      color: var(--ui-ink);
+      border: 1px solid var(--hairline-strong, rgba(18, 17, 15, 0.22));
+      background: var(--glass-bg-strong, rgba(255, 255, 255, 0.9));
+      color: var(--ui-ink, #12110f);
       font-family: font-family(detail);
       font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+
+      &:hover {
+        border-color: var(--ui-ink, #12110f);
+      }
+
+      &:active {
+        transform: scale(0.96);
+      }
+    }
+
+    &__body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
     }
 
     &__list {
@@ -587,67 +1002,180 @@ const navLinks = [
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 0.25rem;
     }
 
     &__link {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0.9rem 0.25rem;
-      border-bottom: 1px solid var(--glass-hairline);
+      min-height: 54px;
+      padding: 0.85rem 0.4rem;
+      border-bottom: 1px solid var(--glass-hairline, rgba(18, 17, 15, 0.1));
       text-decoration: none;
-      color: var(--ui-ink);
+      color: var(--ui-ink, #12110f);
       font-family: font-family(detail);
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 600;
-      transition: color 0.2s ease, padding-left 0.2s ease;
+      letter-spacing: -0.015em;
+      transition: color 0.2s ease, padding-left 0.2s ease, background-color 0.2s ease;
+      border-radius: 8px;
 
-      &:hover {
-        color: var(--ui-accent);
-        padding-left: 0.45rem;
+      @include mq(sm-height) {
+        min-height: 44px;
+        padding: 0.55rem 0.35rem;
+        font-size: 1rem;
       }
+
+      &:hover,
+      &:active {
+        color: var(--ui-accent, #e03e2d);
+        padding-left: 0.7rem;
+      }
+
+      &.is-current {
+        color: var(--ui-accent, #e03e2d);
+        font-weight: 700;
+
+        .mobile-nav__idx {
+          color: var(--ui-accent, #e03e2d);
+          opacity: 1;
+        }
+      }
+    }
+
+    &__link-left {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+
+    &__idx {
+      font-family: font-family(fraktion);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--ui-ink-faint, rgba(18, 17, 15, 0.48));
+      font-variant-numeric: tabular-nums;
+    }
+
+    &__arrow {
+      font-size: 1rem;
+      opacity: 0.65;
+    }
+
+    &__prefs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+    }
+
+    .mobile-pref-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      min-height: 46px;
+      padding: 0.55rem 0.85rem;
+      border-radius: 12px;
+      border: 1px solid var(--glass-hairline, rgba(18, 17, 15, 0.14));
+      background: var(--surface-elevated, rgba(255, 255, 255, 0.82));
+      color: var(--ui-ink, #12110f);
+      font-family: font-family(detail);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.18s ease;
+
+      &:active {
+        transform: scale(0.97);
+      }
+    }
+
+    .mobile-pref-label {
+      flex: 1;
+      text-align: left;
+    }
+
+    .mobile-pref-val {
+      font-family: font-family(fraktion);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ui-accent, #e03e2d);
     }
 
     &__footer {
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
+      gap: 0.65rem;
       padding-top: 1rem;
+      border-top: 1px solid var(--glass-hairline, rgba(18, 17, 15, 0.12));
+      flex-shrink: 0;
     }
 
-    &__actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .mobile-pill {
-      min-height: 40px;
+    .mobile-primary-cta {
+      width: 100%;
+      min-height: 48px;
       display: inline-flex;
       align-items: center;
-      padding: 0.45rem 0.95rem;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.2rem;
       border-radius: 999px;
-      border: 1px solid var(--hairline-strong);
+      border: none;
+      background: var(--ui-ink, #12110f);
+      color: var(--ui-bg, #f6f4ef);
+      font-family: font-family(detail);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.18s ease;
+
+      &:hover {
+        background: var(--ui-accent, #e03e2d);
+        color: #ffffff;
+      }
+
+      &:active {
+        transform: scale(0.98);
+      }
+    }
+
+    &__socials {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+    }
+
+    .mobile-social-btn {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-strong, rgba(18, 17, 15, 0.2));
       background: transparent;
       text-decoration: none;
-      color: var(--ui-ink);
+      color: var(--ui-ink, #12110f);
       font-family: font-family(detail);
       font-size: 0.84rem;
       font-weight: 600;
-      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
 
-      &--accent {
-        background: var(--ui-ink);
-        color: var(--ui-bg);
-        border-color: var(--ui-ink);
+      &:hover {
+        border-color: var(--ui-ink, #12110f);
+        background: var(--surface-muted, rgba(18, 17, 15, 0.04));
       }
     }
 
     &__meta {
       font-family: font-family(detail);
-      font-size: 0.8rem;
-      color: var(--ui-ink-faint);
+      font-size: 0.78rem;
+      color: var(--ui-ink-dim, rgba(18, 17, 15, 0.65));
+      text-align: center;
+      padding-top: 0.2rem;
+      word-break: break-word;
     }
   }
 </style>
