@@ -1,379 +1,624 @@
 ---
 /**
  * ResumeModal.astro
- * Digital Resume / Curriculum Vitae One-Pager Modal
- * Brutalist editorial design tailored for prospective Clients and HR hiring teams.
- * 100% direct contact (zero pay-to-contact), comprehensive studies & work experience.
- * Features Creative Scannable QR Portal linking directly to live website experience.
- * 1-click Print/PDF export and 2x Retina PNG download.
+ * Editorial Curriculum Vitae Dossier Modal
+ * Clean Swiss-editorial hierarchy tailored for hiring managers, founders, and design directors.
+ * Features interactive discipline focus lens, 1-click contact copy, 2x Retina PNG export,
+ * and dedicated single-document A4 Print/PDF stylesheet.
  */
+import {
+  CV_CERTIFICATIONS,
+  CV_EDUCATION,
+  CV_EXPERIENCE,
+  CV_FOCUS_LENSES,
+  CV_METRICS,
+  CV_PRINCIPLES,
+  CV_SELECTED_WORK,
+  CV_SKILLS,
+  CV_SKILL_CATEGORIES,
+  getSkillProficiencyLabel,
+} from '../utils/resumeData'
+
+const currentYear = new Date().getFullYear()
 ---
 
-<div id="resumeModal" class="resume-modal hidden" aria-hidden="true" role="dialog" aria-labelledby="resumeModalTitle">
+<div
+  id="resumeModal"
+  class="resume-modal hidden"
+  aria-hidden="true"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="resumeModalTitle"
+  data-testid="resume-modal"
+>
   <div class="modal-backdrop js-close-resume"></div>
 
   <div class="modal-card">
-    <!-- Modal Control Header -->
+    <!-- Sticky Modal Control Bar -->
     <div class="modal-header">
       <div class="modal-header-left">
-        <span class="modal-header-tag">[ CURRICULUM VITAE &bull; EXECUTIVE ONE-PAGER ]</span>
+        <span class="modal-header-doc">Curriculum Vitae</span>
+        <span class="modal-header-sep" aria-hidden="true">·</span>
+        <span class="modal-header-owner">Brinta Deb</span>
       </div>
+
+      <!-- Interactive Discipline Focus Lens -->
+      <div class="cv-lens-bar" role="tablist" aria-label="Highlight CV focus area">
+        {
+          CV_FOCUS_LENSES.map((lens, idx) => (
+            <button
+              type="button"
+              role="tab"
+              class:list={['cv-lens-btn', 'js-cv-lens-btn', { 'is-active': idx === 0 }]}
+              data-cv-lens={lens.id}
+              aria-selected={idx === 0 ? 'true' : 'false'}
+            >
+              {lens.label}
+            </button>
+          ))
+        }
+      </div>
+
       <div class="modal-header-actions">
-        <button type="button" class="resume-header-btn js-download-png" title="Download clean One-Pager Image (PNG) directly">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+        <button
+          type="button"
+          class="resume-header-btn js-download-png"
+          title="Download high-resolution PNG of this CV"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="7 10 12 15 17 10"></polyline>
             <line x1="12" y1="15" x2="12" y2="3"></line>
           </svg>
-          <span class="btn-text">DOWNLOAD PNG</span>
+          <span class="btn-text">Save PNG</span>
         </button>
-        <button type="button" class="resume-header-btn js-print-resume" title="Print or Save CV as 1-Page PDF">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <button
+          type="button"
+          class="resume-header-btn resume-header-btn--ink js-print-resume"
+          title="Print or save CV as PDF"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="6 9 6 2 18 2 18 9"></polyline>
             <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
             <rect x="6" y="14" width="12" height="8"></rect>
           </svg>
-          <span class="btn-text">PRINT / PDF</span>
+          <span class="btn-text">Print / PDF</span>
         </button>
-        <button type="button" class="modal-close-btn js-close-resume" aria-label="Close CV modal">✕</button>
+        <button
+          type="button"
+          class="modal-close-btn js-close-resume"
+          aria-label="Close Curriculum Vitae"
+        >
+          ✕
+        </button>
       </div>
     </div>
 
-    <!-- Printable & Exportable Resume Sheet -->
-    <div class="resume-sheet">
-      <!-- Header Banner with Creative QR Portal -->
-      <header class="resume-top">
-        <div class="resume-top-left">
-          <div class="resume-identity">
-            <h2 id="resumeModalTitle" class="resume-name">BRINTA DEB</h2>
-            <div class="resume-title-row">
-              <span class="resume-role">CREATIVE FRONTEND DEVELOPER &bull; UI/UX ARCHITECT</span>
-              <span class="resume-loc">KOLKATA, INDIA &bull; REMOTE / HYBRID / CONTRACT / FULL-TIME READY</span>
+    <!-- Printable & Exportable Archival Editorial CV Sheet -->
+    <article class="resume-sheet js-resume-sheet" data-active-lens="all">
+      <div class="cv-editorial-rule" aria-hidden="true">
+        <span class="cv-rule-accent"></span>
+        <span class="cv-rule-ink"></span>
+      </div>
+
+      <!-- Editorial Masthead (Clean Architectural Identity + Direct Contact Ledger) -->
+      <header class="cv-masthead">
+        <div class="cv-identity">
+          <div class="cv-monogram-line">
+            <span class="cv-monogram" aria-hidden="true">BD</span>
+            <span class="cv-edition-meta">Curriculum Vitae · {currentYear} Edition</span>
+          </div>
+
+          <h2 id="resumeModalTitle" class="cv-name">Brinta Deb</h2>
+
+          <p class="cv-role">Creative Frontend Developer &amp; UI/UX Designer</p>
+
+          <p class="cv-availability">
+            <span>Kolkata, India</span>
+            <span class="cv-avail-sep" aria-hidden="true">·</span>
+            <span>Open to Full-Time, Contract &amp; Remote</span>
+          </p>
+        </div>
+
+        <aside class="cv-contact-ledger" aria-label="Direct contact details">
+          <div class="cv-contact-row">
+            <span class="cv-contact-key">Email</span>
+            <div class="cv-contact-val-group">
+              <a href="mailto:brintadeb15@gmail.com" class="cv-contact-link">
+                brintadeb15@gmail.com
+              </a>
+              <button
+                type="button"
+                class="cv-copy-inline js-cv-copy-email"
+                aria-label="Copy email address"
+              >
+                <span class="js-cv-copy-label">Copy</span>
+              </button>
             </div>
           </div>
 
-          <!-- Professional Direct Contact Details for HR & Hiring Teams -->
-          <div class="resume-contact-pills">
-            <a href="mailto:brintadeb15@gmail.com" class="contact-pill" title="Send Direct Email">
-              <span class="pill-k">EMAIL</span>
-              <span class="pill-v">brintadeb15@gmail.com</span>
-            </a>
-            <a href="tel:+917005581453" class="contact-pill" title="Direct Phone Call">
-              <span class="pill-k">PHONE</span>
-              <span class="pill-v">+91 70055 81453</span>
-            </a>
-            <a
-              href="https://wa.me/917005581453?text=Hi%20Brinta,%20I%20reviewed%20your%20CV%20and%20would%20like%20to%20discuss%20a%20role%20/%20opportunity."
-              target="_blank"
-              rel="noopener noreferrer"
-              class="contact-pill contact-pill--highlight"
-              title="Direct WhatsApp Message"
-            >
-              <span class="pill-k">WHATSAPP</span>
-              <span class="pill-v">+91 70055 81453</span>
-            </a>
+          <div class="cv-contact-row">
+            <span class="cv-contact-key">Phone</span>
+            <a href="tel:+917005581453" class="cv-contact-link">+91 70055 81453</a>
+          </div>
+
+          <div class="cv-contact-row">
+            <span class="cv-contact-key">LinkedIn</span>
             <a
               href="https://www.linkedin.com/in/brinta-deb-413656220"
               target="_blank"
               rel="noopener noreferrer"
-              class="contact-pill"
-              title="View LinkedIn Profile"
+              class="cv-contact-link"
             >
-              <span class="pill-k">LINKEDIN</span>
-              <span class="pill-v">in/brinta-deb-413656220 ↗</span>
+              in/brinta-deb-413656220 ↗
             </a>
+          </div>
+
+          <div class="cv-contact-row">
+            <span class="cv-contact-key">Portfolio</span>
             <a
               href="https://brinta-deb-portfolio.onrender.com"
               target="_blank"
               rel="noopener noreferrer"
-              class="contact-pill"
-              title="Live Flagship Web Applications"
+              class="cv-contact-link"
             >
-              <span class="pill-k">PORTFOLIO</span>
-              <span class="pill-v">brinta.dev &bull; Live Work ↗</span>
+              brinta.dev ↗
             </a>
           </div>
-        </div>
 
-        <!-- Creative Scannable QR Portal Badge directing to live website -->
-        <div class="resume-top-right">
-          <a
-            href="https://brinta-deb-portfolio.onrender.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="resume-qr-badge"
-            title="Scan with phone or click to launch Brinta Deb's Live Web Experience directly"
-            aria-label="Scan or Click to Launch Live Web Portfolio directly"
-          >
-            <span class="resume-qr-corner resume-qr-corner--tl" aria-hidden="true">+</span>
-            <span class="resume-qr-corner resume-qr-corner--tr" aria-hidden="true">+</span>
-            <span class="resume-qr-corner resume-qr-corner--bl" aria-hidden="true">+</span>
-            <span class="resume-qr-corner resume-qr-corner--br" aria-hidden="true">+</span>
-
-            <div class="resume-qr-header">
-              <span class="resume-qr-pulse" aria-hidden="true"></span>
-              <span class="resume-qr-tag">SCAN / LAUNCH</span>
-            </div>
-
-            <div class="resume-qr-frame">
-              <!-- Pixel-Crisp Vector QR Code pointing to https://brinta-deb-portfolio.onrender.com -->
-              <svg class="resume-qr-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 31 31" shape-rendering="crispEdges" aria-hidden="true">
-                <path stroke="currentColor" d="M1 1.5h7m7 0h1m1 0h1m2 0h2m1 0h7M1 2.5h1m5 0h1m5 0h2m1 0h2m5 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m1 0h1m2 0h1m3 0h2m1 0h2m2 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h2m2 0h2m1 0h1m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h2m3 0h3m1 0h1m2 0h1m1 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h2m5 0h2m1 0h3M1 9.5h1m1 0h5m2 0h2m2 0h3m1 0h1m1 0h1m2 0h5M3 10.5h1m1 0h1m3 0h2m2 0h1m3 0h5m1 0h3m3 0h1M1 11.5h1m1 0h1m2 0h2m1 0h3m2 0h1m1 0h1m1 0h1M1 12.5h3m1 0h1m3 0h1m2 0h1m2 0h1m1 0h1m4 0h1m1 0h1m1 0h1m1 0h1M2 13.5h1m3 0h2m1 0h2m1 0h1m1 0h2m2 0h1m2 0h1m4 0h2M2 14.5h2m1 0h1m2 0h3m1 0h3m2 0h9m3 0h1M4 15.5h1m2 0h1m1 0h2m1 0h1m1 0h4m3 0h2m1 0h4M1 16.5h1m3 0h1m3 0h1m1 0h3m1 0h3m1 0h1m1 0h1m6 0h1M1 17.5h4m2 0h1m1 0h2m3 0h3m1 0h1m1 0h1m1 0h1m3 0h2M1 18.5h1m1 0h1m1 0h1m5 0h1m1 0h2m2 0h4m1 0h4m1 0h1m1 0h1M1 19.5h1m3 0h1m1 0h1m2 0h2m1 0h1m1 0h2m2 0h1m3 0h1m3 0h1M1 20.5h1m1 0h3m2 0h2m1 0h1m1 0h1m1 0h1m4 0h1m4 0h1m2 0h1M1 21.5h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m3 0h3m2 0h5m1 0h3M9 22.5h2m2 0h2m2 0h3m1 0h1m3 0h5M1 23.5h7m2 0h2m2 0h3m1 0h1m1 0h2m1 0h1m1 0h3M1 24.5h1m5 0h1m1 0h1m1 0h1m1 0h2m2 0h1m2 0h2m3 0h1M1 25.5h1m1 0h3m1 0h1m1 0h1m5 0h1m2 0h2m1 0h5m1 0h3M1 26.5h1m1 0h3m1 0h1m1 0h1m1 0h2m4 0h4m3 0h1m1 0h4M1 27.5h1m1 0h3m1 0h1m1 0h2m3 0h1m1 0h3m1 0h1m1 0h7M1 28.5h1m5 0h1m3 0h3m1 0h1m1 0h1m1 0h1m1 0h1m4 0h1m1 0h1M1 29.5h7m1 0h1m2 0h2m4 0h1m1 0h1m1 0h1m2 0h1m1 0h1"/>
-              </svg>
-              <!-- Center Architectural Monogram Mark -->
-              <div class="resume-qr-center-mark" aria-hidden="true">
-                <span>BD</span>
-              </div>
-            </div>
-
-            <div class="resume-qr-footer">
-              <span class="resume-qr-label">LIVE PORTFOLIO</span>
-              <span class="resume-qr-url">brinta.dev ↗</span>
-            </div>
-          </a>
-        </div>
+          <div class="cv-contact-row">
+            <span class="cv-contact-key">WhatsApp</span>
+            <a
+              href="https://wa.me/917005581453?text=Hi%20Brinta,%20I%20reviewed%20your%20CV%20and%20would%20like%20to%20connect."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cv-contact-link"
+            >
+              Direct Message ↗
+            </a>
+          </div>
+        </aside>
       </header>
 
-      <!-- Executive Profile -->
-      <section class="resume-section resume-overview">
-        <div class="section-label">[ EXECUTIVE PROFILE &bull; SUMMARY FOR HR &amp; HIRING MANAGERS ]</div>
-        <p class="overview-text">
-          Multi-disciplinary <strong>Frontend Engineer, UI/UX Architect &amp; Creative Media Specialist</strong> with <strong>5+ years of commercial experience</strong> (actively <strong>freelancing since 2021 and continuously active today</strong>). Comprehensive expertise bridging scalable web engineering (<strong>React 19, Next.js 15, Astro 5, TypeScript</strong>), production design systems (<strong>Figma, WCAG 2.1 AA</strong>), high-conversion <strong>ad creatives &amp; graphic design</strong>, and commercial <strong>4K video editing &amp; motion systems</strong> (Premiere Pro, DaVinci Resolve, After Effects). Commercial track record spanning enterprise retail (<strong>Netscribes / AJIO</strong>), non-profits (<strong>World Mark Foundation</strong>), digital agencies (<strong>Minerva Infotech</strong>), industrial solutions (<strong>Angel Engineering Solutions</strong>), and 30+ freelance deployments worldwide with 99.4% client satisfaction.
+      <!-- Profile Summary & Proof Ledger -->
+      <section class="cv-summary-band" aria-label="Professional profile">
+        <p class="cv-summary-prose">
+          Multidisciplinary Creative Frontend Developer and UI/UX Designer with <strong>5+ years of commercial practice</strong> crafting tactile web applications, scalable design systems, and motion-led digital experiences. Bridges clean production engineering in <strong>React, Next.js, Astro, and TypeScript</strong> with brand art direction, graphic design, and 4K post-production across enterprise retail, non-profits, digital agencies, and 30+ independent client launches worldwide.
         </p>
+
+        <dl class="cv-metrics-ledger">
+          {
+            CV_METRICS.map((metric) => (
+              <div class="cv-metric-cell">
+                <dt class="cv-metric-val">{metric.value}</dt>
+                <dd class="cv-metric-label">{metric.label}</dd>
+              </div>
+            ))
+          }
+        </dl>
       </section>
 
-      <!-- Two-Column Grid: Left (Competencies, Education, Standards) | Right (Experience, Deliverables) -->
-      <div class="resume-body-grid">
-        <!-- Column 1: Core Competencies, Education & Standards -->
-        <div class="resume-col resume-col--left">
-          <!-- Core Competencies -->
-          <section class="resume-section">
-            <div class="section-label">[ CORE TECHNICAL COMPETENCIES ]</div>
+      <!-- Rearranged Primary Editorial Grid: Experience & Shipped Work (Left 1.52fr) | Craft & Credentials (Right 1fr) -->
+      <div class="cv-main-grid">
+        <!-- Primary Narrative Column -->
+        <div class="cv-col cv-col--primary">
+          <section class="cv-section" aria-labelledby="cv-exp-heading">
+            <header class="cv-sec-head">
+              <h3 id="cv-exp-heading" class="cv-sec-title">01. Experience</h3>
+              <span class="cv-sec-note">2020 — Present</span>
+            </header>
 
-            <div class="skill-group">
-              <div class="skill-heading">LANGUAGES &amp; FRONTEND ARCHITECTURE</div>
-              <p class="skill-items">TypeScript, JavaScript (ESNext), React 19, Next.js 15 (App Router), Astro 5, Semantic HTML5, Modular SCSS/CSS3, Tailwind CSS, RESTful APIs, Node.js.</p>
-            </div>
+            <div class="cv-timeline">
+              {
+                CV_EXPERIENCE.map((item) => (
+                  <article
+                    class="cv-exp-entry js-cv-focusable"
+                    data-domains={item.domains.join(',')}
+                    data-skill-tags={item.skillTags.join(',')}
+                  >
+                    <span class="cv-timeline-node" aria-hidden="true"></span>
+                    <div class="cv-exp-top">
+                      <div class="cv-exp-org-block">
+                        <h4 class="cv-exp-org">{item.organization}</h4>
+                        {item.clientNote && (
+                          <span class="cv-exp-client">{item.clientNote}</span>
+                        )}
+                      </div>
+                      <span class="cv-exp-period">{item.period}</span>
+                    </div>
 
-            <div class="skill-group">
-              <div class="skill-heading">UI/UX &amp; DESIGN SYSTEM ARCHITECTURE</div>
-              <p class="skill-items">Figma, Design Tokens &amp; Component Systems, Mobile-First Ergonomics, Rapid Wireframing, User Journey Flows, WCAG 2.1 AA Accessibility, Micro-Interactions.</p>
-            </div>
+                    <div class="cv-exp-sub">
+                      <span class="cv-exp-role">{item.role}</span>
+                      <span class="cv-exp-loc">{item.location}</span>
+                    </div>
 
-            <div class="skill-group">
-              <div class="skill-heading">MOTION &amp; CREATIVE MEDIA</div>
-              <p class="skill-items">GSAP 3 (ScrollTrigger), HTML5 Canvas 2D API, Web Audio API, DaVinci Resolve Studio, Adobe Premiere Pro, After Effects, Photoshop, Illustrator.</p>
-            </div>
-
-            <div class="skill-group">
-              <div class="skill-heading">TOOLING, CLOUD &amp; CMS</div>
-              <p class="skill-items">Git, GitHub, Vercel Edge, Render Cloud, Webflow CMS, Wix Studio (Velo Code), Google Lighthouse Audits, Responsive Cross-Browser Testing.</p>
-            </div>
-          </section>
-
-          <!-- Education & Academic Foundation -->
-          <section class="resume-section">
-            <div class="section-label">[ EDUCATION &amp; ACADEMIC FOUNDATION ]</div>
-
-            <div class="edu-item">
-              <div class="edu-header">
-                <span class="edu-degree">B.TECH IN COMPUTER SCIENCE &amp; ENGINEERING (CSE)</span>
-                <span class="edu-date">2020 — 2024</span>
-              </div>
-              <div class="edu-inst">University Affiliated Institute &bull; Kolkata, India</div>
-              <p class="edu-desc">
-                Rigorous 4-year CS curriculum: Data Structures &amp; Algorithms, Distributed Systems, Computer Architecture, Database Management (SQL/NoSQL), and Human-Computer Interaction (HCI).
-              </p>
-              <div class="edu-highlight">
-                <strong>Academic Capstone &amp; Leadership (2023):</strong> Architected and deployed the official <em>College Engineering Portal &amp; Safety Platform</em>, reaching 50,000+ students across 40+ institutions.
-              </div>
-            </div>
-
-            <div class="edu-item">
-              <div class="edu-header">
-                <span class="edu-degree">HIGHER SECONDARY (10+2 SCIENCE &amp; CS)</span>
-                <span class="edu-date">2018 — 2020</span>
-              </div>
-              <div class="edu-inst">Council for Higher Secondary Education &bull; Kolkata, India</div>
-              <p class="edu-desc">
-                Concentration in Computer Science, Mathematics, Physics, Algorithmic Logic &amp; Graphic Design.
-              </p>
-            </div>
-
-            <div class="edu-item">
-              <div class="edu-header">
-                <span class="edu-degree">PROFESSIONAL CERTIFICATIONS</span>
-                <span class="edu-date">VERIFIED</span>
-              </div>
-              <p class="edu-desc">
-                Fullstack React 19 &amp; Next.js 15 Architecture &bull; Enterprise Design Systems &amp; WCAG AA in Figma &bull; Commercial Color Timing (DaVinci Resolve).
-              </p>
+                    <ul class="cv-exp-list">
+                      {item.highlights.map((bullet) => (
+                        <li>{bullet}</li>
+                      ))}
+                    </ul>
+                  </article>
+                ))
+              }
             </div>
           </section>
 
-          <!-- Engineering Delivery Standards -->
-          <section class="resume-section">
-            <div class="section-label">[ PROFESSIONAL DELIVERY STANDARDS ]</div>
-            <ul class="resume-bullets">
-              <li><strong>Agile Sprint Delivery:</strong> Structured 7-day milestones from Figma specs to production CI/CD deployment with daily transparent progress.</li>
-              <li><strong>Performance-First:</strong> Sub-1s load times, zero bloat, native browser APIs, and 95+ Lighthouse performance benchmark.</li>
-              <li><strong>Cross-Functional Collaboration:</strong> Seamless partnership with product managers, backend engineers, and executive stakeholders.</li>
-            </ul>
+          <section class="cv-section" aria-labelledby="cv-work-heading">
+            <header class="cv-sec-head">
+              <h3 id="cv-work-heading" class="cv-sec-title">02. Selected Production Work</h3>
+              <span class="cv-sec-note">Live Deployments</span>
+            </header>
+
+            <div class="cv-work-grid">
+              {
+                CV_SELECTED_WORK.map((project) => (
+                  <article
+                    class="cv-work-item js-cv-focusable"
+                    data-domains={project.domains.join(',')}
+                    data-skill-tags={project.skillTags.join(',')}
+                  >
+                    <div class="cv-work-head">
+                      <a
+                        href={project.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="cv-work-link"
+                      >
+                        <span>{project.name}</span>
+                        <span class="cv-work-arrow" aria-hidden="true">↗</span>
+                      </a>
+                    </div>
+                    <div class="cv-work-stack">{project.stack}</div>
+                    <p class="cv-work-desc">{project.summary}</p>
+                  </article>
+                ))
+              }
+            </div>
           </section>
         </div>
 
-        <!-- Column 2: Commercial Experience & Featured Deliverables -->
-        <div class="resume-col resume-col--right">
-          <!-- Commercial Experience -->
-          <section class="resume-section">
-            <div class="section-label">[ COMMERCIAL &amp; PROFESSIONAL EXPERIENCE ]</div>
+        <!-- Secondary Craft & Credentials Column -->
+        <div class="cv-col cv-col--secondary">
+          <section class="cv-section" aria-labelledby="cv-skills-heading" data-testid="cv-skills-section">
+            <header class="cv-sec-head">
+              <h3 id="cv-skills-heading" class="cv-sec-title">03. Core Capabilities</h3>
+              <span class="cv-sec-note js-cv-skill-count" data-testid="cv-skill-count">
+                {CV_SKILLS.length} Skills
+              </span>
+            </header>
 
-            <div class="exp-item">
-              <div class="exp-header">
-                <span class="exp-company">NETSCRIBES INDIA (ENTERPRISE CLIENT: AJIO)</span>
-                <span class="exp-date">OCT 2024 — MAR 2026</span>
-              </div>
-              <div class="exp-role">Creative Specialist &bull; Digital Art Consultant (Contract) &bull; Remote / Hybrid</div>
-              <ul class="exp-bullets">
-                <li>Spearheaded digital advertising assets, promotional banner suites, and catalog merchandising under rigorous multi-week retail sprint deadlines for AJIO (Reliance Retail).</li>
-                <li>Maintained <strong>100% strict brand consistency</strong> and quality control across multi-thousand SKU catalog drops for India's leading fashion retailer.</li>
-                <li>Optimized automated batch image-processing and retouching workflows, increasing team catalog output velocity by <strong>25%</strong>.</li>
-              </ul>
+            <!-- Clickable Skill Category Tag Filters -->
+            <div class="cv-skill-filters" role="group" aria-label="Filter skills by category">
+              {
+                CV_SKILL_CATEGORIES.map((cat, idx) => (
+                  <button
+                    type="button"
+                    class:list={['cv-skill-filter-btn', 'js-cv-skill-cat', { 'is-active': idx === 0 }]}
+                    data-skill-cat={cat.id}
+                    aria-pressed={idx === 0 ? 'true' : 'false'}
+                  >
+                    {cat.label}
+                  </button>
+                ))
+              }
             </div>
 
-            <div class="exp-item">
-              <div class="exp-header">
-                <span class="exp-company">WORLD MARK FOUNDATION</span>
-                <span class="exp-date">DEC 2024 — MAY 2025</span>
-              </div>
-              <div class="exp-role">Lead Web &amp; UI/UX Designer &bull; Kolkata, India</div>
-              <ul class="exp-bullets">
-                <li>Architected, designed, and deployed the foundation's dual-platform digital presence across <strong>Webflow CMS</strong> and <strong>Wix Studio (Velo Custom Code)</strong>.</li>
-                <li>Drove a <strong>3.2x surge in global donor engagement</strong> and non-profit outreach by streamlining donation user flows and mobile storytelling.</li>
-                <li>Enforced full <strong>WCAG 2.1 AA accessibility</strong> compliance and sustained a <strong>99+ Google Lighthouse</strong> performance score.</li>
-              </ul>
+            <!-- Active Skill Cross-Filter Notice -->
+            <div class="cv-skill-active-bar hidden js-cv-active-skill-bar" data-testid="cv-active-skill-bar">
+              <span class="cv-skill-active-text">
+                Filtering CV by <strong class="js-cv-active-skill-name"></strong>
+              </span>
+              <button type="button" class="cv-skill-clear-btn js-cv-clear-skill">
+                Clear
+              </button>
             </div>
 
-            <div class="exp-item">
-              <div class="exp-header">
-                <span class="exp-company">MINERVA INFOTECH</span>
-                <span class="exp-date">MAR 2024 — AUG 2024</span>
-              </div>
-              <div class="exp-role">Creative Frontend Developer &amp; Video Producer &bull; Kolkata, India</div>
-              <ul class="exp-bullets">
-                <li>Engineered high-converting responsive web interfaces and micro-interactions using modular SCSS, semantic HTML5, and modern JavaScript.</li>
-                <li>Standardized modular UI component libraries and design tokens, accelerating client delivery turnaround by <strong>30%</strong>.</li>
-                <li>Directed, edited, and post-produced commercial 4K promotional video assets (DaVinci Resolve / After Effects), generating over <strong>120,000+ targeted organic video impressions</strong>.</li>
-              </ul>
-            </div>
-
-            <div class="exp-item">
-              <div class="exp-header">
-                <span class="exp-company">ANGEL ENGINEERING SOLUTIONS</span>
-                <span class="exp-date">DEC 2020 — JAN 2023</span>
-              </div>
-              <div class="exp-role">Graphic Designer &amp; Video Editor &bull; Kolkata, India</div>
-              <ul class="exp-bullets">
-                <li>Designed high-converting promotional ad creatives, digital marketing collateral, and brand assets for engineering and industrial solutions.</li>
-                <li>Directed, produced, and edited commercial video presentations, product walkthroughs, and social campaign reels using Adobe Premiere Pro &amp; After Effects.</li>
-                <li>Standardized unified graphic design templates and brand identity guidelines to ensure marketing consistency across all deliverables.</li>
-              </ul>
-            </div>
-
-            <div class="exp-item">
-              <div class="exp-header">
-                <span class="exp-company">INDEPENDENT FREELANCE SPECIALIST &bull; MULTIDISCIPLINARY DESIGN &amp; DEV</span>
-                <span class="exp-date">2021 — PRESENT (STILL ACTIVE)</span>
-              </div>
-              <div class="exp-role">Freelance Creative Developer, UI/UX Architect, Graphic Designer &amp; Video Editor &bull; Global Remote</div>
-              <ul class="exp-bullets">
-                <li>Actively freelancing since <strong>2021 to Present (still ongoing)</strong>, delivering comprehensive client solutions spanning <strong>frontend web development</strong> (React 19, Next.js 15, Astro 5, TypeScript, Webflow), <strong>UI/UX architecture &amp; design systems</strong>, <strong>high-converting ad creatives &amp; graphics designing</strong>, and <strong>commercial video editing</strong>.</li>
-                <li>Partnered with 30+ international founders, digital agencies, and e-commerce brands across US, UK, EU, UAE, and India to architect bespoke digital platforms and promotional campaign suites.</li>
-                <li>Maintained a <strong>99.4% client milestone satisfaction rate</strong> with sub-24h rapid revision turnarounds, seamlessly bridging visual storytelling, motion finesse, and clean production code.</li>
-              </ul>
+            <!-- Interactive Clickable Skills with Animated Proficiency Bars -->
+            <div class="cv-skills-list js-cv-skills-list" data-testid="cv-skills-list">
+              {
+                CV_SKILLS.map((skill, idx) => (
+                  <button
+                    type="button"
+                    class="cv-skill-card js-cv-skill-tag"
+                    data-skill-id={skill.id}
+                    data-skill-name={skill.name}
+                    data-skill-cat={skill.category}
+                    data-domains={skill.domains.join(',')}
+                    aria-pressed="false"
+                    style={`--skill-scale: ${(skill.proficiency / 100).toFixed(2)}; --skill-delay: ${idx * 45}ms;`}
+                  >
+                    <span class="cv-skill-row-top">
+                      <span class="cv-skill-name">{skill.name}</span>
+                      <span class="cv-skill-meta">
+                        <span class="cv-skill-tier">{getSkillProficiencyLabel(skill.proficiency)}</span>
+                        <span class="cv-skill-dot" aria-hidden="true">·</span>
+                        <span class="cv-skill-pct">{skill.proficiency}%</span>
+                      </span>
+                    </span>
+                    <span class="cv-skill-bar-track" aria-hidden="true">
+                      <span class="cv-skill-bar-fill"></span>
+                    </span>
+                    <span class="cv-skill-row-foot">
+                      <span class="cv-skill-years">{skill.years} practice</span>
+                      <span class="cv-skill-hint">Click to filter roles</span>
+                    </span>
+                  </button>
+                ))
+              }
             </div>
           </section>
 
-          <!-- Featured Production Platforms -->
-          <section class="resume-section">
-            <div class="section-label">[ FEATURED PRODUCTION DELIVERABLES ]</div>
-            <div class="project-tags">
-              <span class="p-tag">
-                <strong><a href="https://you-me-less-features.vercel.app/" target="_blank" rel="noopener noreferrer">YOU &amp; ME (Live) ↗</a>:</strong> Next.js 15, React, Vercel Edge, Tailwind CSS. Luxury booking platform with interactive inquiry architecture (+65% inquiry conversion).
-              </span>
-              <span class="p-tag">
-                <strong><a href="https://restaurantweb-ruby.vercel.app/" target="_blank" rel="noopener noreferrer">Saffron &amp; Sage (Live) ↗</a>:</strong> Astro 5, GSAP Motion, SCSS. Fine dining digital experience with interactive table reservation flow and sub-second LCP.
-              </span>
-              <span class="p-tag">
-                <strong><a href="https://nestservices.vercel.app/" target="_blank" rel="noopener noreferrer">Nest Services (Live) ↗</a>:</strong> React, Fullstack Architecture, Vercel. Rental marketplace with real-time dynamic property filters &amp; verified tenant onboarding portal.
-              </span>
-              <span class="p-tag">
-                <strong><a href="https://food-website-ashy-nine.vercel.app/" target="_blank" rel="noopener noreferrer">CurryCraft &amp; Pet-First (Live) ↗</a>:</strong> Next.js App Router, React. Sub-1s gourmet food ordering system &amp; veterinary care consultation portal serving 10,000+ pets.
-              </span>
+          <section class="cv-section" aria-labelledby="cv-edu-heading">
+            <header class="cv-sec-head">
+              <h3 id="cv-edu-heading" class="cv-sec-title">04. Education</h3>
+            </header>
+
+            <div class="cv-edu-list">
+              {
+                CV_EDUCATION.map((edu) => (
+                  <article class="cv-edu-item">
+                    <div class="cv-edu-head">
+                      <h4 class="cv-edu-degree">{edu.degree}</h4>
+                      <span class="cv-edu-period">{edu.period}</span>
+                    </div>
+                    <div class="cv-edu-inst">{edu.institution}</div>
+                    <p class="cv-edu-desc">{edu.details}</p>
+                    {edu.capstone && <p class="cv-edu-capstone">{edu.capstone}</p>}
+                  </article>
+                ))
+              }
             </div>
+          </section>
+
+          <section class="cv-section" aria-labelledby="cv-cert-heading">
+            <header class="cv-sec-head">
+              <h3 id="cv-cert-heading" class="cv-sec-title">05. Certifications</h3>
+            </header>
+
+            <ul class="cv-plain-list">
+              {CV_CERTIFICATIONS.map((cert) => <li>{cert}</li>)}
+            </ul>
+          </section>
+
+          <section class="cv-section" aria-labelledby="cv-principles-heading">
+            <header class="cv-sec-head">
+              <h3 id="cv-principles-heading" class="cv-sec-title">06. Practice Standards</h3>
+            </header>
+
+            <dl class="cv-principles-list">
+              {
+                CV_PRINCIPLES.map((item) => (
+                  <div class="cv-principle-item">
+                    <dt>{item.title}</dt>
+                    <dd>{item.body}</dd>
+                  </div>
+                ))
+              }
+            </dl>
           </section>
         </div>
       </div>
 
-      <!-- Footer / Direct HR & Client Contact Action Bar -->
-      <footer class="resume-bottom">
-        <div class="resume-bottom-meta">
-          <span class="resume-bottom-text">VERIFIED CURRICULUM VITAE &bull; BRINTA DEB &bull; REFINED FOR PROFESSIONAL HR &amp; HIRING TEAMS</span>
-          <span class="resume-bottom-sub">IMMEDIATE AVAILABILITY &bull; REMOTE / HYBRID / CONTRACT / FULL-TIME READY</span>
+      <!-- Quiet Authentic Document Colophon & Direct Actions -->
+      <footer class="cv-foot">
+        <div class="cv-foot-signoff">
+          <span class="cv-signature">Brinta Deb</span>
+          <span class="cv-foot-meta">
+            Curriculum Vitae · Kolkata, India · References available upon request
+          </span>
         </div>
-        <div class="resume-bottom-actions">
+
+        <div class="cv-foot-actions">
           <a
-            href="https://wa.me/917005581453?text=Hi%20Brinta,%20I%20reviewed%20your%20CV%20and%20would%20like%20to%20discuss%20a%20role%20/%20opportunity."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="resume-action-btn resume-action-btn--primary"
-            aria-label="Direct WhatsApp Message (+91 70055 81453)"
+            href="mailto:brintadeb15@gmail.com?subject=Opportunity%20%E2%80%94%20Brinta%20Deb"
+            class="cv-foot-btn cv-foot-btn--primary"
           >
-            💬 DIRECT WHATSAPP (+91 70055 81453)
+            Write Email ↗
           </a>
           <a
-            href="mailto:brintadeb15@gmail.com?subject=Opportunity%20Inquiry%20—%20Brinta%20Deb%20Curriculum%20Vitae"
-            class="resume-action-btn resume-action-btn--secondary"
-            aria-label="Direct Email (brintadeb15@gmail.com)"
+            href="https://wa.me/917005581453?text=Hi%20Brinta,%20I%20reviewed%20your%20CV%20and%20would%20like%20to%20discuss%20an%20opportunity."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="cv-foot-btn"
           >
-            ✉️ EMAIL: brintadeb15@gmail.com
+            WhatsApp ↗
           </a>
           <a
             href="https://www.linkedin.com/in/brinta-deb-413656220"
             target="_blank"
             rel="noopener noreferrer"
-            class="resume-action-btn resume-action-btn--secondary"
-            aria-label="LinkedIn Profile (Brinta Deb)"
+            class="cv-foot-btn"
           >
-            💼 LINKEDIN PROFILE ↗
+            LinkedIn ↗
           </a>
-          <a
-            href="tel:+917005581453"
-            class="resume-action-btn resume-action-btn--secondary"
-            aria-label="Direct Call (+91 70055 81453)"
-          >
-            📞 CALL DIRECTLY
+          <a href="tel:+917005581453" class="cv-foot-btn">
+            Call
           </a>
         </div>
       </footer>
-    </div>
+    </article>
   </div>
 </div>
 
 <script>
   import { audioEngine } from '../utils/AudioEngine.js'
+  import {
+    CV_SKILLS,
+    filterCvSkills,
+    matchesCvFocusLens,
+    matchesCvSkillTag,
+    type CvFocusLens,
+    type CvSkillCategoryId,
+  } from '../utils/resumeData'
   import html2canvas from 'html2canvas'
 
   class ResumeController {
     modal: HTMLElement | null
+    sheet: HTMLElement | null
+    lensBtns: NodeListOf<HTMLButtonElement>
+    focusables: NodeListOf<HTMLElement>
+    skillCatBtns: NodeListOf<HTMLButtonElement>
+    skillCards: NodeListOf<HTMLButtonElement>
+    skillsListEl: HTMLElement | null
+    skillCountEl: HTMLElement | null
+    activeSkillBarEl: HTMLElement | null
+    activeSkillNameEl: HTMLElement | null
+    clearSkillBtn: HTMLButtonElement | null
+
+    activeLens: CvFocusLens = 'all'
+    activeCategory: CvSkillCategoryId = 'all'
+    activeSkillId: string | null = null
+    barAnimTimer: number | null = null
 
     constructor() {
       this.modal = document.getElementById('resumeModal')
+      this.sheet = this.modal?.querySelector('.js-resume-sheet') ?? null
+      this.lensBtns =
+        this.modal?.querySelectorAll<HTMLButtonElement>('.js-cv-lens-btn') ??
+        ([] as unknown as NodeListOf<HTMLButtonElement>)
+      this.focusables =
+        this.modal?.querySelectorAll<HTMLElement>('.js-cv-focusable') ??
+        ([] as unknown as NodeListOf<HTMLElement>)
+      this.skillCatBtns =
+        this.modal?.querySelectorAll<HTMLButtonElement>('.js-cv-skill-cat') ??
+        ([] as unknown as NodeListOf<HTMLButtonElement>)
+      this.skillCards =
+        this.modal?.querySelectorAll<HTMLButtonElement>('.js-cv-skill-tag') ??
+        ([] as unknown as NodeListOf<HTMLButtonElement>)
+      this.skillsListEl = this.modal?.querySelector('.js-cv-skills-list') ?? null
+      this.skillCountEl = this.modal?.querySelector('.js-cv-skill-count') ?? null
+      this.activeSkillBarEl = this.modal?.querySelector('.js-cv-active-skill-bar') ?? null
+      this.activeSkillNameEl = this.modal?.querySelector('.js-cv-active-skill-name') ?? null
+      this.clearSkillBtn = this.modal?.querySelector<HTMLButtonElement>('.js-cv-clear-skill') ?? null
+
       this.bindEvents()
+      this.applyFilters(false)
+    }
+
+    animateSkillBars() {
+      if (!this.skillsListEl) return
+      if (this.barAnimTimer !== null) {
+        window.clearTimeout(this.barAnimTimer)
+        this.barAnimTimer = null
+      }
+      this.skillsListEl.classList.remove('is-bars-ready')
+      // Trigger clean reflow so CSS bar scaleX transition animates smoothly from 0 -> target proficiency
+      void this.skillsListEl.offsetWidth
+      this.barAnimTimer = window.setTimeout(() => {
+        this.skillsListEl?.classList.add('is-bars-ready')
+        this.barAnimTimer = null
+      }, 36)
+    }
+
+    setFocusLens(lens: CvFocusLens) {
+      this.activeLens = lens
+      this.sheet?.setAttribute('data-active-lens', lens)
+
+      this.lensBtns.forEach((btn) => {
+        const isCurrent = btn.dataset.cvLens === lens
+        btn.classList.toggle('is-active', isCurrent)
+        btn.setAttribute('aria-selected', String(isCurrent))
+      })
+
+      this.applyFilters(true)
+    }
+
+    setSkillCategory(category: CvSkillCategoryId) {
+      this.activeCategory = category
+      this.skillCatBtns.forEach((btn) => {
+        const isCurrent = btn.dataset.skillCat === category
+        btn.classList.toggle('is-active', isCurrent)
+        btn.setAttribute('aria-pressed', String(isCurrent))
+      })
+
+      // If active skill tag is hidden by new category, clear active skill cross-filter
+      if (this.activeSkillId) {
+        const visibleIds = new Set(
+          filterCvSkills(CV_SKILLS, this.activeCategory, this.activeLens).map((s) => s.id)
+        )
+        if (!visibleIds.has(this.activeSkillId)) {
+          this.activeSkillId = null
+        }
+      }
+
+      this.applyFilters(true)
+    }
+
+    toggleSkillTag(skillId: string | null) {
+      this.activeSkillId = this.activeSkillId === skillId ? null : skillId
+      this.applyFilters(false)
+    }
+
+    applyFilters(reanimateBars: boolean) {
+      const visibleSkills = filterCvSkills(CV_SKILLS, this.activeCategory, this.activeLens)
+      const visibleSkillIds = new Set(visibleSkills.map((s) => s.id))
+
+      if (this.activeSkillId && !visibleSkillIds.has(this.activeSkillId)) {
+        this.activeSkillId = null
+      }
+
+      let visibleIdx = 0
+      this.skillCards.forEach((card) => {
+        const id = card.dataset.skillId || ''
+        const isVisible = visibleSkillIds.has(id)
+        const isSelected = Boolean(this.activeSkillId && this.activeSkillId === id)
+        card.classList.toggle('is-hidden', !isVisible)
+        card.classList.toggle('is-selected', isSelected)
+        card.setAttribute('aria-pressed', String(isSelected))
+        const hintEl = card.querySelector('.cv-skill-hint')
+        if (hintEl) {
+          hintEl.textContent = isSelected ? 'Active filter · Click to clear' : 'Click to filter roles'
+        }
+        if (isVisible) {
+          card.style.setProperty('--skill-delay', `${visibleIdx * 42}ms`)
+          visibleIdx += 1
+        }
+      })
+
+      if (this.skillCountEl) {
+        this.skillCountEl.textContent =
+          visibleSkills.length === CV_SKILLS.length
+            ? `${CV_SKILLS.length} Skills`
+            : `${visibleSkills.length} of ${CV_SKILLS.length}`
+      }
+
+      if (this.activeSkillBarEl && this.activeSkillNameEl) {
+        const activeSkill = CV_SKILLS.find((s) => s.id === this.activeSkillId)
+        if (activeSkill) {
+          this.activeSkillNameEl.textContent = activeSkill.name
+          this.activeSkillBarEl.classList.remove('hidden')
+        } else {
+          this.activeSkillBarEl.classList.add('hidden')
+        }
+      }
+
+      // Cross-highlight matching Experience and Selected Production Work entries
+      const hasAnyFilter = this.activeLens !== 'all' || this.activeSkillId !== null
+      this.focusables.forEach((el) => {
+        const rawDomains = (el.dataset.domains || '')
+          .split(',')
+          .map((d) => d.trim())
+          .filter((d): d is 'engineering' | 'design' => d === 'engineering' || d === 'design')
+        const rawTags = (el.dataset.skillTags || '')
+          .split(',')
+          .map((t) => t.trim())
+          .filter(Boolean)
+
+        const lensMatch = matchesCvFocusLens(rawDomains, this.activeLens)
+        const skillMatch = matchesCvSkillTag(rawTags, this.activeSkillId)
+        const matched = lensMatch && skillMatch
+
+        el.classList.toggle('is-dimmed', hasAnyFilter && !matched)
+        el.classList.toggle('is-highlighted', hasAnyFilter && matched)
+      })
+
+      if (reanimateBars) {
+        this.animateSkillBars()
+      }
     }
 
     bindEvents() {
-      // Open triggers
+      // Open triggers across header, about, and footer
       document.querySelectorAll('.js-open-resume').forEach((btn) => {
         btn.addEventListener('click', (e) => {
           e.preventDefault()
@@ -381,7 +626,6 @@
         })
       })
 
-      // Global custom event listener
       window.addEventListener('open-resume-modal', () => {
         this.open()
       })
@@ -398,29 +642,137 @@
         }
       })
 
-      // Print button - triggers clean native print / Save as PDF
-      const printBtn = this.modal?.querySelector('.js-print-resume')
-      printBtn?.addEventListener('click', () => {
-        audioEngine.playClick()
-        window.print()
+      // Discipline focus lens tabs
+      this.lensBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const nextLens = (btn.dataset.cvLens || 'all') as CvFocusLens
+          this.setFocusLens(nextLens)
+          try {
+            audioEngine?.playTab?.()
+          } catch {}
+        })
       })
 
-      // Download PNG button - exports ONLY the resume sheet into crisp 2x retina PNG
+      // Skill category filter buttons
+      this.skillCatBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const nextCat = (btn.dataset.skillCat || 'all') as CvSkillCategoryId
+          this.setSkillCategory(nextCat)
+          try {
+            audioEngine?.playTab?.()
+          } catch {}
+        })
+      })
+
+      // Individual clickable skill cards for CV cross-filtering
+      this.skillCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          const skillId = card.dataset.skillId || null
+          this.toggleSkillTag(skillId)
+          try {
+            audioEngine?.playClick?.()
+          } catch {}
+        })
+      })
+
+      // Clear active skill cross-filter
+      this.clearSkillBtn?.addEventListener('click', () => {
+        this.toggleSkillTag(null)
+        try {
+          audioEngine?.playClick?.()
+        } catch {}
+      })
+
+      // Inline Copy Email control inside contact ledger
+      const copyBtn = this.modal?.querySelector<HTMLButtonElement>('.js-cv-copy-email')
+      const copyLabel = this.modal?.querySelector<HTMLElement>('.js-cv-copy-label')
+      copyBtn?.addEventListener('click', async () => {
+        const email = 'brintadeb15@gmail.com'
+        let copied = false
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(email)
+            copied = true
+          }
+        } catch {}
+
+        if (!copied) {
+          try {
+            const ta = document.createElement('textarea')
+            ta.value = email
+            ta.setAttribute('readonly', '')
+            ta.style.position = 'fixed'
+            ta.style.opacity = '0'
+            document.body.appendChild(ta)
+            ta.select()
+            document.execCommand('copy')
+            document.body.removeChild(ta)
+            copied = true
+          } catch {}
+        }
+
+        if (copyLabel) {
+          copyLabel.textContent = copied ? 'Copied' : 'Copy'
+          copyBtn.classList.toggle('is-copied', copied)
+          window.setTimeout(() => {
+            copyLabel.textContent = 'Copy'
+            copyBtn.classList.remove('is-copied')
+          }, 2000)
+        }
+        try {
+          audioEngine?.playClick?.()
+        } catch {}
+      })
+
+      // Native Print / Save as PDF
+      const printBtn = this.modal?.querySelector('.js-print-resume')
+      printBtn?.addEventListener('click', () => {
+        const previousLens = this.activeLens
+        const previousCat = this.activeCategory
+        const previousSkill = this.activeSkillId
+        this.activeLens = 'all'
+        this.activeCategory = 'all'
+        this.activeSkillId = null
+        this.applyFilters(false)
+        this.skillsListEl?.classList.add('is-bars-ready')
+        try {
+          audioEngine?.playClick?.()
+        } catch {}
+        window.print()
+        window.setTimeout(() => {
+          this.activeLens = previousLens
+          this.activeCategory = previousCat
+          this.activeSkillId = previousSkill
+          this.applyFilters(false)
+        }, 300)
+      })
+
+      // Download crisp 2x Retina PNG of ONLY the archival CV sheet
       const pngBtn = this.modal?.querySelector('.js-download-png') as HTMLButtonElement | null
       pngBtn?.addEventListener('click', async () => {
-        audioEngine.playClick()
-        const sheet = this.modal?.querySelector('.resume-sheet') as HTMLElement | null
-        if (!sheet) return
+        try {
+          audioEngine?.playClick?.()
+        } catch {}
+        if (!this.sheet) return
+
+        const previousLens = this.activeLens
+        const previousCat = this.activeCategory
+        const previousSkill = this.activeSkillId
+        this.activeLens = 'all'
+        this.activeCategory = 'all'
+        this.activeSkillId = null
+        this.applyFilters(false)
+        this.skillsListEl?.classList.add('is-bars-ready')
 
         const btnText = pngBtn.querySelector('.btn-text')
-        const originalText = btnText ? btnText.textContent : 'DOWNLOAD PNG'
-        if (btnText) btnText.textContent = 'EXPORTING...'
+        const originalText = btnText ? btnText.textContent : 'Save PNG'
+        if (btnText) btnText.textContent = 'Exporting…'
         pngBtn.disabled = true
 
         try {
-          const canvas = await html2canvas(sheet, {
-            scale: 2, // 2x sharp retina resolution
-            backgroundColor: '#fff2ed',
+          const canvas = await html2canvas(this.sheet, {
+            scale: 2,
+            backgroundColor: '#faf9f6',
             useCORS: true,
             logging: false,
             scrollX: 0,
@@ -428,36 +780,45 @@
           })
 
           const link = document.createElement('a')
-          link.download = 'Brinta_Deb_Curriculum_Vitae_OnePager.png'
+          link.download = 'Brinta_Deb_Curriculum_Vitae.png'
           link.href = canvas.toDataURL('image/png')
           link.click()
         } catch (err) {
-          console.error('Failed to export one-pager PNG:', err)
+          console.error('Failed to export CV PNG:', err)
         } finally {
+          this.activeLens = previousLens
+          this.activeCategory = previousCat
+          this.activeSkillId = previousSkill
+          this.applyFilters(false)
           if (btnText) btnText.textContent = originalText
           pngBtn.disabled = false
         }
       })
 
-      // Before print handler: ensure resume modal is fully active and visible
       window.addEventListener('beforeprint', () => {
         if (this.modal) {
           this.modal.classList.remove('hidden')
           this.modal.setAttribute('aria-hidden', 'false')
+          this.skillsListEl?.classList.add('is-bars-ready')
         }
       })
     }
 
     open() {
-      audioEngine.playChime()
+      try {
+        audioEngine?.playChime?.()
+      } catch {}
       this.modal?.classList.remove('hidden')
       this.modal?.setAttribute('aria-hidden', 'false')
       document.body.style.overflow = 'hidden'
       ;(window as any).lenis?.stop?.()
+      this.animateSkillBars()
     }
 
     close() {
-      audioEngine.playClick()
+      try {
+        audioEngine?.playClick?.()
+      } catch {}
       this.modal?.classList.add('hidden')
       this.modal?.setAttribute('aria-hidden', 'true')
       document.body.style.overflow = ''
@@ -475,10 +836,9 @@
 <style lang="scss">
   .resume-modal {
     position: fixed;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100vw;
-    height: 100vh;
+    height: 100dvh;
     z-index: 99999;
     display: flex;
     align-items: center;
@@ -486,8 +846,12 @@
     padding: 1.5rem;
     box-sizing: border-box;
 
+    @include mq(tablet-sm) {
+      padding: 0.75rem;
+    }
+
     @include mq(phone) {
-      padding: 0.5rem;
+      padding: 0.4rem;
     }
 
     &.hidden {
@@ -496,710 +860,1196 @@
 
     .modal-backdrop {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(22, 0, 0, 0.78);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      inset: 0;
+      background: rgba(16, 15, 13, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
 
     .modal-card {
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 920px;
+      max-width: 980px;
       max-height: 94dvh;
       overflow-y: auto;
+      overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
-      background: color(primary);
-      border: 1px solid color(secondary);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      background: #faf9f6;
+      color: #141210;
+      border-radius: 18px;
+      border: 1px solid rgba(20, 18, 16, 0.14);
+      box-shadow:
+        0 32px 84px -20px rgba(0, 0, 0, 0.5),
+        0 10px 28px -12px rgba(0, 0, 0, 0.28);
+
+      @include mq(phone) {
+        border-radius: 14px;
+        max-height: 96dvh;
+      }
     }
 
+    /* Sticky Control Bar */
     .modal-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
-      padding: 1rem 1.5rem;
-      border-bottom: 1px solid color(secondary);
-      background: color(primary);
-      position: sticky;
-      top: 0;
-      z-index: 5;
+      gap: 0.65rem 1rem;
+      padding: 0.85rem 1.75rem;
+      background: rgba(250, 249, 246, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(20, 18, 16, 0.1);
 
       @include mq(tablet-sm) {
         padding: 0.75rem 1rem;
       }
-
-      &-tag {
-        font: 600 0.6875rem / 1 font-family(detail);
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: color(secondary);
-
-        @include mq(phone-sm) {
-          display: none;
-        }
-      }
-
-      &-actions {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0.45rem;
-
-        @include mq(tablet-sm) {
-          width: 100%;
-          justify-content: flex-end;
-        }
-
-        @include mq(phone-sm) {
-          justify-content: space-between;
-        }
-      }
-
-      .resume-header-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.4rem;
-        min-height: 36px;
-        background: transparent;
-        border: 1px solid color(secondary);
-        color: color(secondary);
-        font: 600 0.6875rem / 1 font-family(detail);
-        letter-spacing: 0.06em;
-        padding: 0.4rem 0.65rem;
-        white-space: nowrap;
-        cursor: pointer;
-        transition: all 0.2s ease;
-
-        @include mq(tablet-sm) {
-          min-height: 42px;
-          padding: 0.48rem 0.72rem;
-        }
-
-        @include mq(phone-xs) {
-          padding: 0.44rem 0.52rem;
-          font-size: 0.625rem;
-        }
-
-        &:hover {
-          background: color(secondary);
-          color: color(primary);
-        }
-      }
-
-      .modal-close-btn {
-        background: transparent;
-        border: 1px solid color(secondary);
-        color: color(secondary);
-        font: 700 0.875rem / 1 font-family(fraktion);
-        min-width: 36px;
-        min-height: 36px;
-        padding: 0.35rem 0.55rem;
-        cursor: pointer;
-        transition: all 0.2s ease;
-
-        @include mq(tablet-sm) {
-          min-width: 42px;
-          min-height: 42px;
-        }
-
-        &:hover {
-          background: color(secondary);
-          color: color(primary);
-        }
-      }
     }
 
-    /* Resume Sheet */
-    .resume-sheet {
-      padding: 1.5rem 1.75rem 2rem;
-      color: color(secondary);
-
-      @include mq(phone) {
-        padding: 1.15rem 1.15rem 1.5rem;
-      }
-    }
-
-    /* Top Identity with Creative QR Portal */
-    .resume-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 1.25rem;
-      padding-bottom: 1.15rem;
-      border-bottom: 1px solid color(secondary);
-      margin-bottom: 1.15rem;
-
-      @include mq(tablet) {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 1.25rem;
-      }
-
-      &-left {
-        flex: 1;
-        min-width: 0;
-      }
-
-      &-right {
-        flex-shrink: 0;
-        display: flex;
-        justify-content: flex-end;
-
-        @include mq(tablet) {
-          justify-content: flex-start;
-        }
-      }
-    }
-
-    /* Creative QR Code Badge */
-    .resume-qr-badge {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 0.65rem 0.75rem 0.55rem;
-      border: 1px solid color(secondary);
-      background: rgba(22, 0, 0, 0.03);
-      text-decoration: none;
-      color: color(secondary);
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-      width: 128px;
-      box-sizing: border-box;
-
-      &:hover {
-        background: color(secondary);
-        color: color(primary);
-        transform: translateY(-2px);
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
-
-        .resume-qr-center-mark {
-          background: color(primary);
-          color: color(secondary);
-          border-color: color(primary);
-        }
-
-        .resume-qr-pulse {
-          background: #00ff66;
-          box-shadow: 0 0 8px #00ff66;
-        }
-      }
-
-      .resume-qr-corner {
-        position: absolute;
-        font: 700 0.625rem / 1 font-family(fraktion);
-        line-height: 1;
-        opacity: 0.65;
-        user-select: none;
-        pointer-events: none;
-
-        &--tl { top: -4px; left: -3px; }
-        &--tr { top: -4px; right: -3px; }
-        &--bl { bottom: -4px; left: -3px; }
-        &--br { bottom: -4px; right: -3px; }
-      }
-
-      .resume-qr-header {
-        display: flex;
-        align-items: center;
-        gap: 0.35rem;
-        margin-bottom: 0.35rem;
-      }
-
-      .resume-qr-pulse {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: #10b981;
-        box-shadow: 0 0 6px rgba(16, 185, 129, 0.6);
-        animation: pulseQr 2s infinite ease-in-out;
-      }
-
-      @keyframes pulseQr {
-        0%, 100% {
-          transform: scale(1);
-          opacity: 1;
-        }
-        50% {
-          transform: scale(1.4);
-          opacity: 0.6;
-        }
-      }
-
-      .resume-qr-tag {
-        font: 700 0.5625rem / 1 font-family(fraktion);
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        opacity: 0.85;
-      }
-
-      .resume-qr-frame {
-        position: relative;
-        width: 90px;
-        height: 90px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: #ffffff;
-        padding: 4px;
-        border: 1px solid rgba(0, 0, 0, 0.1);
-        border-radius: 2px;
-        box-sizing: border-box;
-      }
-
-      .resume-qr-svg {
-        width: 100%;
-        height: 100%;
-        color: #160000;
-        display: block;
-      }
-
-      .resume-qr-center-mark {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        width: 22px;
-        height: 22px;
-        border-radius: 3px;
-        background: #160000;
-        color: #ffffff;
-        border: 2px solid #ffffff;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font: 700 0.5rem / 1 font-family(bigger);
-        letter-spacing: -0.02em;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
-        transition: all 0.2s ease;
-      }
-
-      .resume-qr-footer {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 0.15rem;
-        margin-top: 0.35rem;
-      }
-
-      .resume-qr-label {
-        font: 700 0.5625rem / 1 font-family(fraktion);
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        opacity: 0.9;
-      }
-
-      .resume-qr-url {
-        font: 400 0.5rem / 1 font-family(fraktion);
-        letter-spacing: 0.06em;
-        opacity: 0.75;
-      }
-    }
-
-    .resume-name {
-      font: 700 2.75rem / 0.95 font-family(bigger);
-      letter-spacing: -0.02em;
-      margin: 0 0 0.35rem 0;
-      color: color(secondary);
-
-      @include mq(phone) {
-        font-size: 2rem;
-      }
-    }
-
-    .resume-title-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.6rem 1.25rem;
-      font: 600 0.71875rem / 1.35 font-family(detail);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      opacity: 0.9;
-    }
-
-    .resume-loc {
-      opacity: 0.7;
-    }
-
-    .resume-contact-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-top: 0.75rem;
-    }
-
-    .contact-pill {
+    .modal-header-left {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      border: 1px solid color(secondary);
-      padding: 0.3rem 0.55rem;
-      font: 500 0.65625rem / 1 font-family(detail);
-      letter-spacing: 0.02em;
-      text-decoration: none;
-      color: color(secondary);
-      transition: all 0.2s ease;
+      gap: 0.45rem;
+      font-family: font-family(detail);
+      font-size: 0.82rem;
+      white-space: nowrap;
 
-      .pill-k {
-        font-weight: 700;
-        opacity: 0.65;
+      @include mq(phone) {
+        display: none;
+      }
+    }
+
+    .modal-header-doc {
+      font-weight: 700;
+      color: #141210;
+    }
+
+    .modal-header-sep {
+      color: rgba(20, 18, 16, 0.35);
+    }
+
+    .modal-header-owner {
+      color: #5b564e;
+      font-weight: 500;
+    }
+
+    /* Interactive Discipline Focus Lens */
+    .cv-lens-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+      padding: 0.22rem;
+      border-radius: 10px;
+      background: rgba(20, 18, 16, 0.06);
+      border: 1px solid rgba(20, 18, 16, 0.08);
+
+      @include mq(tablet-sm) {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    .cv-lens-btn {
+      min-height: 32px;
+      padding: 0.32rem 0.72rem;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: #555048;
+      font-family: font-family(detail);
+      font-size: 0.76rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+
+      @include mq(tablet-sm) {
+        flex: 1 1 0;
+        min-height: 38px;
+        padding: 0.35rem 0.5rem;
+        font-size: 0.74rem;
       }
 
       &:hover {
-        background: color(secondary);
-        color: color(primary);
+        color: #141210;
       }
 
-      &--highlight {
-        background: color(secondary);
-        color: color(primary);
+      &.is-active {
+        background: #ffffff;
+        color: #141210;
+        box-shadow: 0 2px 8px -2px rgba(20, 18, 16, 0.16);
+      }
 
-        .pill-k {
-          opacity: 0.9;
+      &:focus-visible {
+        outline: 2px solid #d93829;
+        outline-offset: 2px;
+      }
+    }
+
+    .modal-header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-left: auto;
+
+      @include mq(phone) {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    .resume-header-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 38px;
+      padding: 0.45rem 0.85rem;
+      border-radius: 9px;
+      border: 1px solid rgba(20, 18, 16, 0.18);
+      background: #ffffff;
+      color: #141210;
+      font-family: font-family(detail);
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+
+      @include mq(tablet-sm) {
+        min-height: 44px;
+        padding: 0.45rem 0.78rem;
+      }
+
+      &:hover:not(:disabled) {
+        border-color: #141210;
+        background: #f3f1ec;
+        transform: translateY(-1px);
+      }
+
+      &:disabled {
+        opacity: 0.6;
+        cursor: wait;
+      }
+
+      &--ink {
+        background: #141210;
+        color: #faf9f6;
+        border-color: #141210;
+
+        &:hover:not(:disabled) {
+          background: #d93829;
+          border-color: #d93829;
+          color: #ffffff;
         }
-
-        &:hover {
-          opacity: 0.85;
-          background: color(secondary);
-          color: color(primary);
-        }
       }
     }
 
-    /* Sections */
-    .resume-section {
-      margin-bottom: 1.15rem;
-    }
+    .modal-close-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 38px;
+      min-height: 38px;
+      border-radius: 9px;
+      border: 1px solid rgba(20, 18, 16, 0.16);
+      background: transparent;
+      color: #141210;
+      font-family: font-family(detail);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 
-    .section-label {
-      font: 700 0.65625rem / 1 font-family(detail);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: color(secondary);
-      margin-bottom: 0.65rem;
-      padding-bottom: 0.3rem;
-      border-bottom: 1px dashed color(secondary);
-      opacity: 0.85;
-    }
+      @include mq(tablet-sm) {
+        min-width: 44px;
+        min-height: 44px;
+      }
 
-    .overview-text {
-      font: 400 0.84375rem / 1.55 font-family(detail);
-      margin: 0;
-      color: color(secondary);
-
-      strong {
-        font-weight: 700;
+      &:hover {
+        background: #141210;
+        color: #faf9f6;
+        border-color: #141210;
       }
     }
 
-    /* Body Grid */
-    .resume-body-grid {
+    /* Archival Editorial CV Document Sheet */
+    .resume-sheet {
+      position: relative;
+      padding: 2.25rem 2.75rem 2.5rem;
+      background: #faf9f6;
+      color: #141210;
+
+      @include mq(tablet) {
+        padding: 1.75rem 1.75rem 2rem;
+      }
+
+      @include mq(phone) {
+        padding: 1.3rem 1.15rem 1.65rem;
+      }
+    }
+
+    .cv-editorial-rule {
+      display: flex;
+      width: 100%;
+      height: 3px;
+      margin-bottom: 1.85rem;
+      border-radius: 2px;
+      overflow: hidden;
+
+      @include mq(phone) {
+        margin-bottom: 1.25rem;
+      }
+    }
+
+    .cv-rule-accent {
+      width: 18%;
+      background: #d93829;
+    }
+
+    .cv-rule-ink {
+      flex: 1;
+      background: #141210;
+    }
+
+    /* Masthead: Identity Left | Direct Contact Ledger Right */
+    .cv-masthead {
       display: grid;
-      grid-template-columns: 1fr 1.35fr;
-      gap: 1.5rem;
+      grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.95fr);
+      gap: 1.5rem 2.5rem;
+      align-items: end;
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid rgba(20, 18, 16, 0.14);
 
       @include mq(tablet) {
         grid-template-columns: 1fr;
-        gap: 1.15rem;
+        align-items: start;
+        gap: 1.35rem;
+        padding-bottom: 1.35rem;
       }
     }
 
-    /* Education Items */
-    .edu-item {
-      margin-bottom: 0.85rem;
+    .cv-monogram-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.7rem;
+    }
 
-      .edu-header {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 0.35rem 0.5rem;
-        margin-bottom: 0.15rem;
-      }
+    .cv-monogram {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: #141210;
+      color: #faf9f6;
+      font-family: font-family(detail);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
 
-      .edu-degree {
-        font: 700 0.71875rem / 1.25 font-family(detail);
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-      }
+    .cv-edition-meta {
+      font-family: font-family(fraktion);
+      font-size: 0.75rem;
+      color: #625d54;
+      font-variant-numeric: tabular-nums;
+    }
 
-      .edu-date {
-        font: 700 0.59375rem / 1 font-family(detail);
-        letter-spacing: 0.06em;
-        padding: 0.12rem 0.35rem;
-        background: color(secondary);
-        color: color(primary);
-        border-radius: 2px;
-        white-space: nowrap;
-      }
+    .cv-name {
+      margin: 0 0 0.35rem;
+      font-family: font-family(bigger);
+      font-size: clamp(2.65rem, 5.2vw, 3.85rem);
+      font-weight: 700;
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+      color: #141210;
+      text-wrap: balance;
 
-      .edu-inst {
-        font: italic 300 0.78125rem / 1.25 font-family(editorial);
-        margin-bottom: 0.25rem;
-        opacity: 0.9;
-      }
-
-      .edu-desc {
-        font: 400 0.6875rem / 1.45 font-family(detail);
-        opacity: 0.85;
-        margin: 0 0 0.25rem 0;
-      }
-
-      .edu-highlight {
-        font: 400 0.6875rem / 1.4 font-family(detail);
-        padding: 0.35rem 0.5rem;
-        border-left: 2px solid color(secondary);
-        background: rgba(22, 0, 0, 0.04);
-        margin-top: 0.25rem;
-
-        strong {
-          font-weight: 700;
-        }
-
-        em {
-          font-style: italic;
-        }
+      @include mq(phone) {
+        font-size: 2.35rem;
       }
     }
 
-    /* Left Col - Skills */
-    .skill-group {
-      margin-bottom: 0.75rem;
-
-      .skill-heading {
-        font: 700 0.59375rem / 1 font-family(detail);
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        margin-bottom: 0.25rem;
-      }
-
-      .skill-items {
-        font: 400 0.71875rem / 1.45 font-family(detail);
-        opacity: 0.85;
-        margin: 0;
-      }
+    .cv-role {
+      margin: 0 0 0.55rem;
+      font-family: font-family(editorial);
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(1.12rem, 1.8vw, 1.35rem);
+      line-height: 1.25;
+      color: #292622;
     }
 
-    .resume-bullets {
-      list-style: none;
-      padding: 0;
+    .cv-availability {
       margin: 0;
       display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: font-family(detail);
+      font-size: 0.82rem;
+      color: #5c574f;
+    }
+
+    /* Clean Contact Ledger */
+    .cv-contact-ledger {
+      display: flex;
       flex-direction: column;
+      border-top: 1px solid rgba(20, 18, 16, 0.12);
+    }
+
+    .cv-contact-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.42rem 0;
+      border-bottom: 1px solid rgba(20, 18, 16, 0.08);
+      font-family: font-family(detail);
+      font-size: 0.8rem;
+    }
+
+    .cv-contact-key {
+      color: #69635a;
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .cv-contact-val-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-width: 0;
+    }
+
+    .cv-contact-link {
+      color: #141210;
+      font-weight: 600;
+      text-decoration: none;
+      text-align: right;
+      word-break: break-word;
+      transition: color 0.18s ease;
+
+      &:hover {
+        color: #d93829;
+      }
+    }
+
+    .cv-copy-inline {
+      border: 1px solid rgba(20, 18, 16, 0.16);
+      border-radius: 5px;
+      background: transparent;
+      color: #57524a;
+      font-family: font-family(detail);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.14rem 0.42rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+
+      &:hover {
+        background: #141210;
+        color: #faf9f6;
+        border-color: #141210;
+      }
+
+      &.is-copied {
+        background: #0f766e;
+        color: #ffffff;
+        border-color: #0f766e;
+      }
+    }
+
+    /* Profile Summary + 4-Column Proof Ledger */
+    .cv-summary-band {
+      padding: 1.55rem 0;
+      border-bottom: 1px solid rgba(20, 18, 16, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .cv-summary-prose {
+      margin: 0;
+      max-width: 74ch;
+      font-family: font-family(detail);
+      font-size: 0.94rem;
+      line-height: 1.68;
+      color: #26231f;
+
+      strong {
+        font-weight: 700;
+        color: #141210;
+      }
+    }
+
+    .cv-metrics-ledger {
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid rgba(20, 18, 16, 0.08);
+
+      @include mq(tablet-sm) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.9rem 1.15rem;
+      }
+    }
+
+    .cv-metric-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+      padding-right: 0.75rem;
+      border-right: 1px solid rgba(20, 18, 16, 0.09);
+
+      &:last-child {
+        border-right: none;
+      }
+
+      @include mq(tablet-sm) {
+        border-right: none;
+        padding-right: 0;
+      }
+    }
+
+    .cv-metric-val {
+      font-family: font-family(detail);
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #141210;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+
+    .cv-metric-label {
+      margin: 0;
+      font-family: font-family(detail);
+      font-size: 0.75rem;
+      line-height: 1.38;
+      color: #625d54;
+    }
+
+    /* Main Asymmetric Two-Column Editorial Layout */
+    .cv-main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.52fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      padding-top: 1.85rem;
+
+      @include mq(tablet) {
+        grid-template-columns: 1fr;
+        gap: 1.85rem;
+        padding-top: 1.45rem;
+      }
+    }
+
+    .cv-col {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      min-width: 0;
+    }
+
+    .cv-col--secondary {
+      padding-left: 1.85rem;
+      border-left: 1px solid rgba(20, 18, 16, 0.1);
+
+      @include mq(tablet) {
+        padding-left: 0;
+        border-left: none;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(20, 18, 16, 0.12);
+      }
+    }
+
+    /* Section Headers */
+    .cv-sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 0.55rem;
+      margin-bottom: 1.1rem;
+      border-bottom: 1px solid rgba(20, 18, 16, 0.16);
+    }
+
+    .cv-sec-title {
+      margin: 0;
+      font-family: font-family(detail);
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #141210;
+    }
+
+    .cv-sec-note {
+      font-family: font-family(fraktion);
+      font-size: 0.72rem;
+      color: #6b655c;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Focus Lens Visual Highlighting */
+    .js-cv-focusable {
+      transition: opacity 0.22s ease, transform 0.22s ease;
+
+      &.is-dimmed {
+        opacity: 0.34;
+      }
+
+      &.is-highlighted {
+        opacity: 1;
+      }
+    }
+
+    /* Chronological Experience Timeline */
+    .cv-timeline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 1.45rem;
+      padding-left: 1.2rem;
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 3px;
+        top: 8px;
+        bottom: 10px;
+        width: 1px;
+        background: rgba(20, 18, 16, 0.16);
+      }
+    }
+
+    .cv-exp-entry {
+      position: relative;
+    }
+
+    .cv-timeline-node {
+      position: absolute;
+      left: -1.2rem;
+      top: 0.42rem;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #faf9f6;
+      border: 1.5px solid #141210;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .cv-exp-entry:first-child .cv-timeline-node,
+    .cv-exp-entry.is-highlighted .cv-timeline-node {
+      background: #d93829;
+      border-color: #d93829;
+    }
+
+    .cv-exp-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.25rem 0.85rem;
+    }
+
+    .cv-exp-org-block {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.25rem 0.55rem;
+    }
+
+    .cv-exp-org {
+      margin: 0;
+      font-family: font-family(detail);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #141210;
+      line-height: 1.25;
+    }
+
+    .cv-exp-client {
+      font-family: font-family(detail);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #b83224;
+    }
+
+    .cv-exp-period {
+      font-family: font-family(fraktion);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #5b564e;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .cv-exp-sub {
+      margin-top: 0.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.18rem 0.75rem;
+      line-height: 1.35;
+    }
+
+    .cv-exp-role {
+      font-family: font-family(editorial);
+      font-style: italic;
+      font-weight: 300;
+      font-size: 0.92rem;
+      color: #2d2924;
+    }
+
+    .cv-exp-loc {
+      font-family: font-family(detail);
+      font-size: 0.74rem;
+      color: #6b655c;
+      white-space: nowrap;
+    }
+
+    .cv-exp-list {
+      margin: 0.52rem 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+      font-family: font-family(detail);
+      font-size: 0.82rem;
+      line-height: 1.56;
+      color: #312e29;
+
+      li {
+        position: relative;
+        padding-left: 0.95rem;
+
+        &::before {
+          content: '–';
+          position: absolute;
+          left: 0;
+          color: #8f887d;
+          font-weight: 600;
+        }
+      }
+    }
+
+    /* Selected Production Work Grid */
+    .cv-work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem 1.35rem;
+
+      @include mq(phone) {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+    }
+
+    .cv-work-item {
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid rgba(20, 18, 16, 0.09);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .cv-work-link {
+      display: inline-flex;
+      align-items: baseline;
       gap: 0.35rem;
-      font: 400 0.6875rem / 1.45 font-family(detail);
+      font-family: font-family(detail);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #141210;
+      text-decoration: none;
+      transition: color 0.18s ease;
+
+      &:hover {
+        color: #d93829;
+
+        .cv-work-arrow {
+          transform: translate(2px, -2px);
+        }
+      }
+    }
+
+    .cv-work-arrow {
+      font-size: 0.78rem;
+      transition: transform 0.18s ease;
+    }
+
+    .cv-work-stack {
+      font-family: font-family(fraktion);
+      font-size: 0.7rem;
+      color: #6b655c;
+    }
+
+    .cv-work-desc {
+      margin: 0.12rem 0 0;
+      font-family: font-family(detail);
+      font-size: 0.79rem;
+      line-height: 1.48;
+      color: #3a3630;
+    }
+
+    /* Secondary Column: Interactive Core Capabilities with Animated Proficiency Bars */
+    .cv-skill-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.32rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .cv-skill-filter-btn {
+      min-height: 30px;
+      padding: 0.28rem 0.62rem;
+      border-radius: 7px;
+      border: 1px solid rgba(20, 18, 16, 0.14);
+      background: #ffffff;
+      color: #4f4b43;
+      font-family: font-family(detail);
+      font-size: 0.72rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+
+      @include mq(tablet-sm) {
+        min-height: 38px;
+        padding: 0.34rem 0.72rem;
+      }
+
+      &:hover {
+        border-color: #141210;
+        color: #141210;
+      }
+
+      &.is-active {
+        background: #141210;
+        border-color: #141210;
+        color: #faf9f6;
+      }
+
+      &:focus-visible {
+        outline: 2px solid #d93829;
+        outline-offset: 2px;
+      }
+    }
+
+    .cv-skill-active-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      padding: 0.45rem 0.65rem;
+      border-radius: 8px;
+      background: rgba(217, 56, 41, 0.08);
+      border: 1px solid rgba(217, 56, 41, 0.24);
+      font-family: font-family(detail);
+      font-size: 0.74rem;
+      color: #26231f;
+
+      &.hidden {
+        display: none;
+      }
+
+      strong {
+        color: #b83224;
+        font-weight: 700;
+      }
+    }
+
+    .cv-skill-clear-btn {
+      border: 1px solid rgba(217, 56, 41, 0.35);
+      border-radius: 6px;
+      background: #ffffff;
+      color: #b83224;
+      font-family: font-family(detail);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.18rem 0.5rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease;
+
+      &:hover {
+        background: #d93829;
+        color: #ffffff;
+      }
+    }
+
+    .cv-skills-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .cv-skill-card {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.34rem;
+      padding: 0.58rem 0.68rem;
+      border-radius: 9px;
+      border: 1px solid rgba(20, 18, 16, 0.09);
+      background: rgba(255, 255, 255, 0.74);
+      color: #141210;
+      text-align: left;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition:
+        border-color 0.18s ease,
+        background-color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease;
+
+      &.is-hidden {
+        display: none;
+      }
+
+      &:hover {
+        border-color: rgba(20, 18, 16, 0.28);
+        background: #ffffff;
+        transform: translateX(2px);
+      }
+
+      &.is-selected {
+        border-color: #d93829;
+        background: rgba(217, 56, 41, 0.06);
+        box-shadow: 0 4px 14px -8px rgba(217, 56, 41, 0.32);
+
+        .cv-skill-bar-fill {
+          background: linear-gradient(90deg, #d93829 0%, #f97316 100%);
+        }
+
+        .cv-skill-hint {
+          color: #b83224;
+          opacity: 1;
+        }
+      }
+
+      &:focus-visible {
+        outline: 2px solid #d93829;
+        outline-offset: 2px;
+      }
+    }
+
+    .cv-skill-row-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .cv-skill-name {
+      font-family: font-family(detail);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #141210;
+      line-height: 1.25;
+    }
+
+    .cv-skill-meta {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.28rem;
+      font-family: font-family(fraktion);
+      font-size: 0.69rem;
+      color: #625d54;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .cv-skill-pct {
+      font-weight: 700;
+      color: #141210;
+    }
+
+    .cv-skill-dot {
+      opacity: 0.4;
+    }
+
+    .cv-skill-bar-track {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(20, 18, 16, 0.09);
+      overflow: hidden;
+    }
+
+    .cv-skill-bar-fill {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #141210 0%, #3d3933 78%, #d93829 100%);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--skill-delay, 0ms);
+    }
+
+    .cv-skills-list.is-bars-ready .cv-skill-bar-fill {
+      transform: scaleX(var(--skill-scale, 0.9));
+    }
+
+    .cv-skill-row-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-family: font-family(detail);
+      font-size: 0.68rem;
+      color: #6e685f;
+    }
+
+    .cv-skill-hint {
+      opacity: 0.62;
+      transition: opacity 0.16s ease, color 0.16s ease;
+    }
+
+    .cv-skill-card:hover .cv-skill-hint {
+      opacity: 1;
+      color: #141210;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cv-skill-bar-fill {
+        transition: none !important;
+        transform: scaleX(var(--skill-scale, 0.9)) !important;
+      }
+    }
+
+    /* Education */
+    .cv-edu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .cv-edu-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.2rem 0.65rem;
+    }
+
+    .cv-edu-degree {
+      margin: 0;
+      font-family: font-family(detail);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #141210;
+      line-height: 1.3;
+    }
+
+    .cv-edu-period {
+      font-family: font-family(fraktion);
+      font-size: 0.72rem;
+      color: #625d54;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .cv-edu-inst {
+      margin-top: 0.18rem;
+      font-family: font-family(editorial);
+      font-style: italic;
+      font-weight: 300;
+      font-size: 0.86rem;
+      color: #36322d;
+    }
+
+    .cv-edu-desc {
+      margin: 0.38rem 0 0;
+      font-family: font-family(detail);
+      font-size: 0.78rem;
+      line-height: 1.52;
+      color: #4a463f;
+    }
+
+    .cv-edu-capstone {
+      margin: 0.52rem 0 0;
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      background: rgba(20, 18, 16, 0.035);
+      border: 1px solid rgba(20, 18, 16, 0.08);
+      font-family: font-family(detail);
+      font-size: 0.76rem;
+      line-height: 1.5;
+      color: #292622;
+    }
+
+    /* Certifications */
+    .cv-plain-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-family: font-family(detail);
+      font-size: 0.79rem;
+      line-height: 1.48;
+      color: #3a3630;
 
       li {
         position: relative;
         padding-left: 0.9rem;
 
         &::before {
-          content: '→';
+          content: '–';
           position: absolute;
           left: 0;
-          font-weight: 700;
-        }
-
-        strong {
-          font-weight: 700;
+          color: #8f887d;
         }
       }
     }
 
-    /* Right Col - Experience */
-    .exp-item {
-      margin-bottom: 0.95rem;
+    /* Practice Standards */
+    .cv-principles-list {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
 
-      .exp-header {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 0.35rem 0.5rem;
-        margin-bottom: 0.15rem;
+    .cv-principle-item {
+      dt {
+        font-family: font-family(detail);
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #141210;
+        margin-bottom: 0.12rem;
       }
 
-      .exp-company {
-        font: 700 0.75rem / 1.25 font-family(detail);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-      }
-
-      .exp-date {
-        font: 700 0.59375rem / 1 font-family(detail);
-        letter-spacing: 0.06em;
-        padding: 0.12rem 0.35rem;
-        background: color(secondary);
-        color: color(primary);
-        border-radius: 2px;
-        white-space: nowrap;
-      }
-
-      .exp-role {
-        font: italic 300 0.8125rem / 1.2 font-family(editorial);
-        margin-bottom: 0.25rem;
-        opacity: 0.9;
-      }
-
-      .exp-desc {
-        font: 400 0.71875rem / 1.45 font-family(detail);
-        opacity: 0.85;
+      dd {
         margin: 0;
-      }
-
-      .exp-bullets {
-        list-style: none;
-        padding: 0;
-        margin: 0.25rem 0 0 0;
-        display: flex;
-        flex-direction: column;
-        gap: 0.25rem;
-        font: 400 0.6875rem / 1.45 font-family(detail);
-
-        li {
-          position: relative;
-          padding-left: 0.85rem;
-
-          &::before {
-            content: '→';
-            position: absolute;
-            left: 0;
-            font-weight: 700;
-            opacity: 0.7;
-          }
-
-          strong {
-            font-weight: 700;
-          }
-        }
+        font-family: font-family(detail);
+        font-size: 0.77rem;
+        line-height: 1.48;
+        color: #4f4b43;
       }
     }
 
-    .project-tags {
+    /* Authentic Editorial Footer */
+    .cv-foot {
+      margin-top: 2rem;
+      padding-top: 1.35rem;
+      border-top: 1px solid rgba(20, 18, 16, 0.15);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 1.5rem;
+    }
+
+    .cv-foot-signoff {
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
-      font: 400 0.71875rem / 1.45 font-family(detail);
+      gap: 0.2rem;
+    }
 
-      .p-tag {
-        padding-left: 0.85rem;
-        position: relative;
+    .cv-signature {
+      font-family: font-family(editorial);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.25rem;
+      color: #141210;
+      line-height: 1.1;
+    }
 
-        &::before {
-          content: '•';
-          position: absolute;
-          left: 0;
-        }
+    .cv-foot-meta {
+      font-family: font-family(detail);
+      font-size: 0.74rem;
+      color: #666057;
+    }
 
-        a {
-          color: inherit;
-          text-decoration: underline;
-          text-underline-offset: 2px;
-          font-weight: 700;
+    .cv-foot-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
 
-          &:hover {
-            opacity: 0.75;
-          }
-        }
+      @include mq(phone) {
+        width: 100%;
       }
     }
 
-    /* Footer Meta & Direct Actions */
-    .resume-bottom {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      padding-top: 1rem;
-      border-top: 1px solid color(secondary);
-      margin-top: 1.15rem;
+    .cv-foot-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 0.48rem 0.95rem;
+      border-radius: 9px;
+      border: 1px solid rgba(20, 18, 16, 0.18);
+      background: #ffffff;
+      color: #141210;
+      font-family: font-family(detail);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      touch-action: manipulation;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
 
-      &-meta {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.5rem;
+      @include mq(phone) {
+        flex: 1 1 auto;
+        min-height: 44px;
       }
 
-      &-text {
-        font: 700 0.625rem / 1 font-family(fraktion);
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        opacity: 0.8;
+      &:hover {
+        background: #141210;
+        color: #faf9f6;
+        border-color: #141210;
+        transform: translateY(-1px);
       }
 
-      &-sub {
-        font: 400 0.625rem / 1 font-family(fraktion);
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        opacity: 0.65;
-      }
+      &--primary {
+        background: #141210;
+        color: #faf9f6;
+        border-color: #141210;
 
-      &-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.45rem;
-      }
-
-      .resume-action-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.35rem;
-        min-height: 38px;
-        padding: 0.45rem 0.75rem;
-        font: 700 0.65625rem / 1 font-family(fraktion);
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        text-decoration: none;
-        border: 1px solid color(secondary);
-        transition: all 0.2s ease;
-        cursor: pointer;
-
-        @include mq(phone) {
-          flex: 1 1 auto;
-        }
-
-        &--primary {
-          background: color(secondary);
-          color: color(primary);
-
-          &:hover {
-            opacity: 0.85;
-          }
-        }
-
-        &--secondary {
-          background: transparent;
-          color: color(secondary);
-
-          &:hover {
-            background: color(secondary);
-            color: color(primary);
-          }
+        &:hover {
+          background: #d93829;
+          border-color: #d93829;
+          color: #ffffff;
         }
       }
     }
   }
 </style>
 
-<!-- Dedicated Global Print Stylesheet: Isolates ONLY #resumeModal .resume-sheet -->
+<!-- Dedicated Global Print Stylesheet: Isolates ONLY #resumeModal .resume-sheet as a crisp A4 editorial CV -->
 <style is:global lang="scss">
   @media print {
     @page {
       size: A4 portrait;
-      margin: 6mm 8mm 6mm 8mm;
+      margin: 8mm 9mm;
     }
 
-    /* 1. COMPLETELY HIDE every element in body and .site-wrapper except #resumeModal */
     body > *:not(.site-wrapper),
     .site-wrapper > *:not(#resumeModal),
     .site-intro,
@@ -1216,7 +2066,6 @@
       pointer-events: none !important;
     }
 
-    /* 2. Reset html, body, and .site-wrapper to a single pristine document */
     html,
     body,
     .site-wrapper {
@@ -1227,226 +2076,109 @@
       padding: 0 !important;
       overflow: visible !important;
       background: #ffffff !important;
-      color: #111111 !important;
-      font-size: 9.5pt !important;
+      color: #141210 !important;
+      font-size: 9pt !important;
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }
 
-    /* 3. Render ONLY the resume modal and its sheet */
     #resumeModal {
       position: static !important;
       display: block !important;
       visibility: visible !important;
       width: 100% !important;
       height: auto !important;
-      min-height: 0 !important;
       padding: 0 !important;
       margin: 0 !important;
       background: #ffffff !important;
-      color: #111111 !important;
       overflow: visible !important;
-      box-sizing: border-box !important;
-      z-index: 999999 !important;
     }
 
     #resumeModal .modal-backdrop,
-    #resumeModal .modal-header {
+    #resumeModal .modal-header,
+    #resumeModal .cv-copy-inline,
+    #resumeModal .cv-foot-actions,
+    #resumeModal .cv-skill-filters,
+    #resumeModal .cv-skill-active-bar,
+    #resumeModal .cv-skill-hint {
       display: none !important;
       visibility: hidden !important;
-      height: 0 !important;
+    }
+
+    #resumeModal .cv-skill-bar-fill {
+      transform: scaleX(var(--skill-scale, 0.9)) !important;
     }
 
     #resumeModal .modal-card {
       position: static !important;
       width: 100% !important;
       max-width: 100% !important;
-      height: auto !important;
       max-height: none !important;
       overflow: visible !important;
       border: none !important;
+      border-radius: 0 !important;
       box-shadow: none !important;
       background: #ffffff !important;
-      color: #111111 !important;
-      margin: 0 !important;
-      padding: 0 !important;
     }
 
     #resumeModal .resume-sheet {
-      width: 100% !important;
-      max-width: 100% !important;
-      margin: 0 !important;
       padding: 0 !important;
       background: #ffffff !important;
-      color: #111111 !important;
-      box-sizing: border-box !important;
-      page-break-after: auto !important;
-      page-break-inside: auto !important;
+      color: #141210 !important;
     }
 
-    #resumeModal .resume-top {
-      display: flex !important;
-      flex-direction: row !important;
-      justify-content: space-between !important;
-      align-items: flex-start !important;
-      padding-bottom: 0.55rem !important;
-      margin-bottom: 0.55rem !important;
-      border-bottom: 1px solid #111111 !important;
+    #resumeModal .cv-editorial-rule {
+      margin-bottom: 0.7rem !important;
     }
 
-    #resumeModal .resume-top-left {
-      flex: 1 !important;
+    #resumeModal .cv-masthead {
+      grid-template-columns: 1.35fr 0.95fr !important;
+      gap: 1.25rem !important;
+      padding-bottom: 0.75rem !important;
     }
 
-    #resumeModal .resume-top-right {
-      display: block !important;
-      margin-left: 0.85rem !important;
+    #resumeModal .cv-name {
+      font-size: 2.3rem !important;
     }
 
-    #resumeModal .resume-qr-badge {
-      display: flex !important;
-      width: 95px !important;
-      padding: 0.25rem 0.35rem !important;
-      border: 1px solid #111111 !important;
-      background: #ffffff !important;
-      color: #111111 !important;
-      box-shadow: none !important;
+    #resumeModal .cv-summary-band {
+      padding: 0.75rem 0 !important;
+      gap: 0.65rem !important;
+    }
+
+    #resumeModal .cv-metrics-ledger {
+      padding-top: 0.55rem !important;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    }
+
+    #resumeModal .cv-main-grid {
+      grid-template-columns: 1.5fr 1fr !important;
+      gap: 1.4rem !important;
+      padding-top: 0.85rem !important;
+    }
+
+    #resumeModal .cv-col {
+      gap: 1rem !important;
+    }
+
+    #resumeModal .cv-col--secondary {
+      padding-left: 1rem !important;
+      border-left: 1px solid #d9d6cf !important;
+    }
+
+    #resumeModal .cv-timeline {
+      gap: 0.72rem !important;
+    }
+
+    #resumeModal .cv-exp-entry,
+    #resumeModal .cv-edu-item,
+    #resumeModal .cv-work-item {
       page-break-inside: avoid !important;
     }
 
-    #resumeModal .resume-qr-frame {
-      width: 66px !important;
-      height: 66px !important;
-      padding: 2px !important;
-      background: #ffffff !important;
-      border: 1px solid #cccccc !important;
-    }
-
-    #resumeModal .resume-qr-svg {
-      color: #111111 !important;
-    }
-
-    #resumeModal .resume-qr-center-mark {
-      background: #111111 !important;
-      color: #ffffff !important;
-      border: 2px solid #ffffff !important;
-    }
-
-    #resumeModal .resume-qr-tag,
-    #resumeModal .resume-qr-label,
-    #resumeModal .resume-qr-url {
-      color: #111111 !important;
-    }
-
-    #resumeModal .resume-name {
-      font-size: 2.1rem !important;
-      color: #111111 !important;
-      margin-bottom: 0.15rem !important;
-    }
-
-    #resumeModal .resume-section {
-      margin-bottom: 0.6rem !important;
-      page-break-inside: avoid !important;
-    }
-
-    #resumeModal .section-label {
-      margin-bottom: 0.3rem !important;
-      padding-bottom: 0.15rem !important;
-      border-bottom: 1px dashed #111111 !important;
-      color: #111111 !important;
-      font-size: 0.625rem !important;
-    }
-
-    #resumeModal .resume-name,
-    #resumeModal .section-label,
-    #resumeModal .exp-company,
-    #resumeModal .edu-degree,
-    #resumeModal .contact-pill,
-    #resumeModal .overview-text,
-    #resumeModal .skill-items,
-    #resumeModal .exp-desc,
-    #resumeModal .edu-desc,
-    #resumeModal .resume-title-row,
-    #resumeModal .resume-bullets,
-    #resumeModal .exp-bullets,
-    #resumeModal .project-tags,
-    #resumeModal .resume-bottom-text,
-    #resumeModal .resume-bottom-sub {
-      color: #111111 !important;
-    }
-
-    #resumeModal .overview-text {
-      font-size: 0.78125rem !important;
-      line-height: 1.4 !important;
-    }
-
-    #resumeModal .exp-item,
-    #resumeModal .edu-item,
-    #resumeModal .skill-group {
-      margin-bottom: 0.45rem !important;
-      page-break-inside: avoid !important;
-    }
-
-    #resumeModal .exp-role,
-    #resumeModal .edu-inst {
-      font-size: 0.75rem !important;
-      line-height: 1.2 !important;
-      margin-bottom: 0.15rem !important;
-    }
-
-    #resumeModal .skill-items,
-    #resumeModal .exp-bullets,
-    #resumeModal .edu-desc,
-    #resumeModal .project-tags,
-    #resumeModal .resume-bullets {
-      font-size: 0.65625rem !important;
-      line-height: 1.35 !important;
-    }
-
-    #resumeModal .exp-bullets li,
-    #resumeModal .resume-bullets li {
-      padding-left: 0.75rem !important;
-    }
-
-    #resumeModal .exp-date,
-    #resumeModal .edu-date {
-      background: #f0f0f0 !important;
-      color: #111111 !important;
-      border: 1px solid #cccccc !important;
-    }
-
-    #resumeModal .contact-pill {
-      border-color: #cccccc !important;
-      background: #fafafa !important;
-      color: #111111 !important;
-      padding: 0.15rem 0.4rem !important;
-      font-size: 0.625rem !important;
-    }
-
-    #resumeModal .edu-highlight {
-      background: #f5f5f5 !important;
-      border-left: 2px solid #111111 !important;
-      padding: 0.25rem 0.4rem !important;
-      font-size: 0.625rem !important;
-    }
-
-    #resumeModal .resume-bottom {
-      border-top: 1px solid #111111 !important;
-      padding-top: 0.5rem !important;
-      margin-top: 0.55rem !important;
-    }
-
-    #resumeModal .resume-bottom-actions {
-      display: flex !important;
-      gap: 0.4rem !important;
-    }
-
-    #resumeModal .resume-action-btn {
-      border: 1px solid #111111 !important;
-      color: #111111 !important;
-      background: transparent !important;
-      font-size: 0.5625rem !important;
-      padding: 0.2rem 0.4rem !important;
+    #resumeModal .cv-foot {
+      margin-top: 0.85rem !important;
+      padding-top: 0.65rem !important;
     }
   }
 </style>

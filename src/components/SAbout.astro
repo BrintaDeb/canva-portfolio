@@ -1,12 +1,19 @@
 ---
 import MotionReveal from './MotionReveal'
 import { computeStaggerDelay } from '../utils/motionPresets'
+import { RAINBOW_SPECTRUM } from '../utils/interactiveDesign'
 import {
   STACK_ROW_ONE as stackRowOne,
   STACK_ROW_TWO as stackRowTwo,
 } from '../data/portfolio'
 
 const { isDedicatedPage = false } = Astro.props
+
+const colourfulChars = 'Colourful.'.split('').map((char, idx) => ({
+  char,
+  idx,
+  swatch: RAINBOW_SPECTRUM[idx % RAINBOW_SPECTRUM.length],
+}))
 
 const experienceHighlights = [
   {
@@ -54,18 +61,75 @@ const experienceHighlights = [
     <div class="about-spread">
       <div class="about-content-col">
         <MotionReveal client:load variant="fadeUp" distance={18} delay={0.1}>
-          <div class="manifesto-glass glass-3d js-glass-3d">
+          <div class="manifesto-glass glass-3d js-glass-3d js-manifesto-card">
+            <!-- Back Canvas: Smeared Paper-Grain Powder & Billowing Pigment Clouds -->
+            <canvas
+              class="manifesto-powder-back js-powder-back"
+              data-testid="colourful-powder-back"
+              aria-hidden="true"
+            ></canvas>
+            <!-- Front Canvas: Fine Airborne Chalk Dust & Micro-Granules -->
+            <canvas
+              class="manifesto-powder-front js-powder-front"
+              data-testid="colourful-powder-front"
+              aria-hidden="true"
+            ></canvas>
+            <div class="manifesto-top-spectrum" aria-hidden="true"></div>
+
             {isDedicatedPage ? (
               <h1 class="manifesto-title">
-                Being in a Black &amp; White World,{' '}
-                <span class="title-coral">Making Things Colorful.</span>
+                <span class="manifesto-mono">Being in a Black &amp; White World,</span>{' '}
+                <span class="manifesto-italic">Making Things</span>{' '}
+                <span
+                  class="colourful-word js-colourful-word"
+                  data-testid="colourful-word-target"
+                  tabindex="0"
+                  aria-label="Colourful — hover to smear and splash rainbow pigment powder"
+                >
+                  <span class="colourful-letters js-colourful-letters" aria-hidden="true">
+                    {colourfulChars.map(({ char, idx, swatch }) => (
+                      <span
+                        class="c-glyph js-c-glyph"
+                        data-char-idx={idx}
+                        data-rgb={swatch.rgb}
+                        style={`--c-color: ${swatch.hex}; --c-rgb: ${swatch.rgb}; --c-delay: ${(idx * 0.08).toFixed(2)}s;`}
+                      >
+                        {char}
+                      </span>
+                    ))}
+                  </span>
+                  <span class="colourful-sr">Colourful.</span>
+                  <span class="colourful-powder-smudge" aria-hidden="true"></span>
+                </span>
               </h1>
             ) : (
               <h2 class="manifesto-title">
-                Being in a Black &amp; White World,{' '}
-                <span class="title-coral">Making Things Colorful.</span>
+                <span class="manifesto-mono">Being in a Black &amp; White World,</span>{' '}
+                <span class="manifesto-italic">Making Things</span>{' '}
+                <span
+                  class="colourful-word js-colourful-word"
+                  data-testid="colourful-word-target"
+                  tabindex="0"
+                  aria-label="Colourful — hover to smear and splash rainbow pigment powder"
+                >
+                  <span class="colourful-letters js-colourful-letters" aria-hidden="true">
+                    {colourfulChars.map(({ char, idx, swatch }) => (
+                      <span
+                        class="c-glyph js-c-glyph"
+                        data-char-idx={idx}
+                        data-rgb={swatch.rgb}
+                        style={`--c-color: ${swatch.hex}; --c-rgb: ${swatch.rgb}; --c-delay: ${(idx * 0.08).toFixed(2)}s;`}
+                      >
+                        {char}
+                      </span>
+                    ))}
+                  </span>
+                  <span class="colourful-sr">Colourful.</span>
+                  <span class="colourful-powder-smudge" aria-hidden="true"></span>
+                </span>
               </h2>
             )}
+
             <p class="manifesto-copy">
               I design and engineer expressive web experiences where subtle craftsmanship meets fluid
               interactivity &mdash; building minimal, fast, high-craft websites and products from
@@ -135,10 +199,457 @@ const experienceHighlights = [
 
 <script>
   import initGlass3DTilt from '../utils/Glass3DTilt.js'
+  import { audioEngine } from '../utils/AudioEngine.js'
+  import {
+    RAINBOW_SPECTRUM,
+    computeLetterWave,
+    generatePowderSplash,
+    stepPowderParticle,
+    type PowderParticle,
+  } from '../utils/interactiveDesign'
 
-  if (document.getElementById('about')) {
-    initGlass3DTilt('#about .js-glass-3d', 4)
+  /**
+   * Real-life dry pigment powder (Holi gulal / soft artist pastel) hover engine.
+   * Renders velvety smeared paper-grain stains + billowing volumetric powder clouds
+   * on the back canvas and crisp fluttering chalk dust granules on the front canvas.
+   */
+  class RealisticColourfulPowder {
+    card: HTMLElement | null
+    wordEl: HTMLElement | null
+    glyphs: HTMLElement[] = []
+    backCanvas: HTMLCanvasElement | null
+    frontCanvas: HTMLCanvasElement | null
+    backCtx: CanvasRenderingContext2D | null = null
+    frontCtx: CanvasRenderingContext2D | null = null
+
+    // Persistent offscreen paper-smear stain layer (gradually fades back to clean paper)
+    smudgeCanvas: HTMLCanvasElement | null = null
+    smudgeCtx: CanvasRenderingContext2D | null = null
+
+    width = 0
+    height = 0
+    dpr = 1
+    plumes: PowderParticle[] = []
+    smears: PowderParticle[] = []
+    specks: PowderParticle[] = []
+    rafId: number | null = null
+    isHovering = false
+    smudgeHasInk = false
+    idleFadeFrames = 0
+    lastPtr: { x: number; y: number } | null = null
+    lastEmitTime = 0
+    seed = 1
+    reducedMotion = false
+    paletteRgbs = RAINBOW_SPECTRUM.map((s) => s.rgb)
+
+    constructor() {
+      const aboutSection = document.getElementById('about')
+      if (!aboutSection) return
+
+      initGlass3DTilt('#about .js-glass-3d', 1.15)
+
+      this.card = aboutSection.querySelector('.js-manifesto-card')
+      this.wordEl = aboutSection.querySelector('.js-colourful-word')
+      this.glyphs = Array.from(aboutSection.querySelectorAll<HTMLElement>('.js-c-glyph'))
+      this.backCanvas = aboutSection.querySelector('.js-powder-back')
+      this.frontCanvas = aboutSection.querySelector('.js-powder-front')
+      this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+      if (this.card && this.backCanvas && this.frontCanvas) {
+        this.backCtx = this.backCanvas.getContext('2d')
+        this.frontCtx = this.frontCanvas.getContext('2d')
+        this.smudgeCanvas = document.createElement('canvas')
+        this.smudgeCtx = this.smudgeCanvas.getContext('2d')
+        this.resizeCanvases()
+        window.addEventListener('resize', () => this.resizeCanvases(), { passive: true })
+      }
+
+      this.bindEvents()
+    }
+
+    resizeCanvases() {
+      if (!this.card || !this.backCanvas || !this.frontCanvas || !this.smudgeCanvas) return
+      const rect = this.card.getBoundingClientRect()
+      this.dpr = Math.min(window.devicePixelRatio || 1, 2)
+      this.width = Math.max(1, rect.width)
+      this.height = Math.max(1, rect.height)
+
+      const pw = Math.round(this.width * this.dpr)
+      const ph = Math.round(this.height * this.dpr)
+
+      this.backCanvas.width = pw
+      this.backCanvas.height = ph
+      this.frontCanvas.width = pw
+      this.frontCanvas.height = ph
+      this.smudgeCanvas.width = pw
+      this.smudgeCanvas.height = ph
+
+      this.backCtx?.setTransform(this.dpr, 0, 0, this.dpr, 0, 0)
+      this.frontCtx?.setTransform(this.dpr, 0, 0, this.dpr, 0, 0)
+      this.smudgeCtx?.setTransform(this.dpr, 0, 0, this.dpr, 0, 0)
+    }
+
+    applyLetterWave(activeIdx: number) {
+      if (this.reducedMotion) return
+      this.glyphs.forEach((glyph, i) => {
+        const wave = computeLetterWave(activeIdx, i, this.glyphs.length)
+        if (activeIdx < 0 || (wave.liftY === 0 && wave.scale === 1)) {
+          glyph.style.transform = ''
+          glyph.classList.remove('is-dusted')
+        } else {
+          glyph.style.transform = `translate3d(0, ${wave.liftY}px, 0) scale(${wave.scale}) rotate(${wave.rotateDeg}deg)`
+          glyph.classList.toggle('is-dusted', Math.abs(i - activeIdx) <= 2)
+        }
+      })
+    }
+
+    /**
+     * Stamps realistic dry chalk/pastel smudge grain onto the persistent offscreen smudge layer
+     * so hovering leaves an authentic smeared colour-powder trail across the paper.
+     */
+    stampPaperSmear(x: number, y: number, vx: number, vy: number, rgb: string, isEntry: boolean) {
+      if (!this.smudgeCtx) return
+      const ctx = this.smudgeCtx
+      const speed = Math.hypot(vx, vy)
+      const angle = speed > 0.3 ? Math.atan2(vy, vx) : Math.random() * Math.PI * 2
+      const smearCount = isEntry ? 18 : 10
+      const baseStretch = isEntry ? 1.55 : Math.min(2.6, 1.35 + speed * 0.08)
+
+      ctx.save()
+      // Softly smear overlapping dry chalk puffs
+      for (let i = 0; i < smearCount; i++) {
+        const spreadAlong = (Math.random() - 0.5) * (isEntry ? 56 : 36)
+        const spreadAcross = (Math.random() - 0.5) * (isEntry ? 30 : 20)
+        const sx = x + Math.cos(angle) * spreadAlong - Math.sin(angle) * spreadAcross
+        const sy = y + Math.sin(angle) * spreadAlong + Math.cos(angle) * spreadAcross
+        const r = (isEntry ? 14 : 10) + Math.random() * (isEntry ? 22 : 16)
+
+        ctx.save()
+        ctx.translate(sx, sy)
+        ctx.rotate(angle + (Math.random() - 0.5) * 0.45)
+        ctx.scale(baseStretch, 0.58 + Math.random() * 0.25)
+
+        const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, r)
+        const peakAlpha = isEntry ? 0.13 : 0.085
+        grad.addColorStop(0, `rgba(${rgb}, ${peakAlpha})`)
+        grad.addColorStop(0.45, `rgba(${rgb}, ${(peakAlpha * 0.52).toFixed(3)})`)
+        grad.addColorStop(1, `rgba(${rgb}, 0)`)
+
+        ctx.fillStyle = grad
+        ctx.beginPath()
+        ctx.arc(0, 0, r, 0, Math.PI * 2)
+        ctx.fill()
+        ctx.restore()
+      }
+
+      // Add tactile paper-tooth stippled chalk micro-grains into the smear
+      const grainDots = isEntry ? 54 : 26
+      for (let i = 0; i < grainDots; i++) {
+        const spreadAlong = (Math.random() - 0.5) * (isEntry ? 84 : 52)
+        const spreadAcross = (Math.random() - 0.5) * (isEntry ? 44 : 28)
+        const gx = x + Math.cos(angle) * spreadAlong - Math.sin(angle) * spreadAcross
+        const gy = y + Math.sin(angle) * spreadAlong + Math.cos(angle) * spreadAcross
+        const gr = 0.65 + Math.random() * 1.65
+        ctx.fillStyle = `rgba(${rgb}, ${(0.18 + Math.random() * 0.34).toFixed(3)})`
+        ctx.fillRect(gx, gy, gr * 1.25, gr)
+      }
+      ctx.restore()
+
+      this.smudgeHasInk = true
+      this.idleFadeFrames = 0
+    }
+
+    emitPowder(
+      x: number,
+      y: number,
+      vx: number,
+      vy: number,
+      primaryRgb: string,
+      intensity: 'entry' | 'trail'
+    ) {
+      if (this.reducedMotion || !this.card) return
+      if (this.width <= 1) this.resizeCanvases()
+
+      this.seed += 1
+      const packet = generatePowderSplash(
+        x,
+        y,
+        vx,
+        vy,
+        primaryRgb,
+        this.paletteRgbs,
+        intensity,
+        this.seed
+      )
+
+      this.plumes.push(...packet.plumes)
+      this.smears.push(...packet.smears)
+      this.specks.push(...packet.specks)
+
+      // Stamp authentic smeared dry powder directly into the paper smudge canvas
+      this.stampPaperSmear(x, y, vx, vy, primaryRgb, intensity === 'entry')
+
+      // Keep particle budgets buttery smooth at 60fps
+      if (this.plumes.length > 95) this.plumes.splice(0, this.plumes.length - 95)
+      if (this.smears.length > 130) this.smears.splice(0, this.smears.length - 130)
+      if (this.specks.length > 260) this.specks.splice(0, this.specks.length - 260)
+
+      if (this.rafId === null) {
+        this.rafId = requestAnimationFrame(() => this.tick())
+      }
+    }
+
+    drawPlumeCloud(ctx: CanvasRenderingContext2D, p: PowderParticle) {
+      ctx.save()
+      ctx.translate(p.x, p.y)
+      ctx.rotate(p.angle)
+      ctx.scale(p.stretch, 0.78)
+
+      // Primary soft powder cloud lobe
+      const grad = ctx.createRadialGradient(0, 0, p.radius * 0.05, 0, 0, p.radius)
+      grad.addColorStop(0, `rgba(${p.rgb}, ${p.alpha.toFixed(3)})`)
+      grad.addColorStop(0.42, `rgba(${p.rgb}, ${(p.alpha * 0.56).toFixed(3)})`)
+      grad.addColorStop(0.75, `rgba(${p.rgb}, ${(p.alpha * 0.16).toFixed(3)})`)
+      grad.addColorStop(1, `rgba(${p.rgb}, 0)`)
+
+      ctx.fillStyle = grad
+      ctx.beginPath()
+      ctx.arc(0, 0, p.radius, 0, Math.PI * 2)
+      ctx.fill()
+
+      // Secondary offset wispy powder sub-lobe for organic cloudy silhouette (no rigid circles)
+      const subR = p.radius * 0.68
+      const ox = p.radius * 0.34
+      const oy = -p.radius * 0.18
+      const subGrad = ctx.createRadialGradient(ox, oy, 0, ox, oy, subR)
+      subGrad.addColorStop(0, `rgba(${p.rgb}, ${(p.alpha * 0.65).toFixed(3)})`)
+      subGrad.addColorStop(0.6, `rgba(${p.rgb}, ${(p.alpha * 0.2).toFixed(3)})`)
+      subGrad.addColorStop(1, `rgba(${p.rgb}, 0)`)
+
+      ctx.fillStyle = subGrad
+      ctx.beginPath()
+      ctx.arc(ox, oy, subR, 0, Math.PI * 2)
+      ctx.fill()
+
+      ctx.restore()
+    }
+
+    drawSmearStreak(ctx: CanvasRenderingContext2D, p: PowderParticle) {
+      ctx.save()
+      ctx.translate(p.x, p.y)
+      ctx.rotate(p.angle)
+      ctx.scale(p.stretch, 0.44)
+
+      const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, p.radius)
+      grad.addColorStop(0, `rgba(${p.rgb}, ${(p.alpha * 0.85).toFixed(3)})`)
+      grad.addColorStop(0.55, `rgba(${p.rgb}, ${(p.alpha * 0.35).toFixed(3)})`)
+      grad.addColorStop(1, `rgba(${p.rgb}, 0)`)
+
+      ctx.fillStyle = grad
+      ctx.beginPath()
+      ctx.arc(0, 0, p.radius, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.restore()
+    }
+
+    drawPowderSpeck(ctx: CanvasRenderingContext2D, p: PowderParticle) {
+      ctx.save()
+      ctx.translate(p.x, p.y)
+      ctx.rotate(p.angle)
+      ctx.fillStyle = `rgba(${p.rgb}, ${Math.max(0, p.alpha).toFixed(3)})`
+
+      // Irregular tiny matte chalk granule instead of uniform round dots
+      const w = p.radius * p.stretch
+      const h = p.radius * 0.82
+      ctx.beginPath()
+      ctx.moveTo(-w, -h * 0.4)
+      ctx.lineTo(w * 0.5, -h)
+      ctx.lineTo(w, h * 0.5)
+      ctx.lineTo(-w * 0.3, h)
+      ctx.closePath()
+      ctx.fill()
+      ctx.restore()
+    }
+
+    tick() {
+      if (!this.backCtx || !this.frontCtx || !this.smudgeCanvas || !this.smudgeCtx) {
+        this.rafId = null
+        return
+      }
+
+      // Gently evaporate the persistent smeared powder on the paper when not actively hovering
+      if (this.smudgeHasInk) {
+        const fadeRate = this.isHovering ? 0.004 : 0.012
+        this.smudgeCtx.save()
+        this.smudgeCtx.globalCompositeOperation = 'destination-out'
+        this.smudgeCtx.fillStyle = `rgba(0, 0, 0, ${fadeRate})`
+        this.smudgeCtx.fillRect(0, 0, this.width, this.height)
+        this.smudgeCtx.restore()
+
+        if (!this.isHovering) {
+          this.idleFadeFrames += 1
+          if (this.idleFadeFrames > 260) {
+            this.smudgeCtx.clearRect(0, 0, this.width, this.height)
+            this.smudgeHasInk = false
+            this.idleFadeFrames = 0
+          }
+        }
+      }
+
+      // Clear & compose Back Layer (smeared paper pigment + billowing volumetric powder clouds)
+      this.backCtx.clearRect(0, 0, this.width, this.height)
+      if (this.smudgeHasInk) {
+        this.backCtx.drawImage(this.smudgeCanvas, 0, 0, this.width, this.height)
+      }
+
+      for (let i = this.smears.length - 1; i >= 0; i--) {
+        const s = this.smears[i]
+        if (!stepPowderParticle(s)) {
+          this.smears.splice(i, 1)
+          continue
+        }
+        this.drawSmearStreak(this.backCtx, s)
+      }
+
+      for (let i = this.plumes.length - 1; i >= 0; i--) {
+        const p = this.plumes[i]
+        if (!stepPowderParticle(p)) {
+          this.plumes.splice(i, 1)
+          continue
+        }
+        this.drawPlumeCloud(this.backCtx, p)
+      }
+
+      // Clear & compose Front Layer (fine airborne chalk dust & micro-granules drifting in front)
+      this.frontCtx.clearRect(0, 0, this.width, this.height)
+      for (let i = this.specks.length - 1; i >= 0; i--) {
+        const sp = this.specks[i]
+        if (!stepPowderParticle(sp)) {
+          this.specks.splice(i, 1)
+          continue
+        }
+        this.drawPowderSpeck(this.frontCtx, sp)
+      }
+
+      const stillActive =
+        this.plumes.length > 0 ||
+        this.smears.length > 0 ||
+        this.specks.length > 0 ||
+        this.smudgeHasInk
+
+      if (stillActive) {
+        this.rafId = requestAnimationFrame(() => this.tick())
+      } else {
+        this.backCtx.clearRect(0, 0, this.width, this.height)
+        this.frontCtx.clearRect(0, 0, this.width, this.height)
+        this.rafId = null
+      }
+    }
+
+    findClosestGlyphIndex(clientX: number): { index: number; rgb: string } {
+      let bestIdx = 0
+      let bestDist = Infinity
+      this.glyphs.forEach((glyph, idx) => {
+        const r = glyph.getBoundingClientRect()
+        const dist = Math.abs(clientX - (r.left + r.width * 0.5))
+        if (dist < bestDist) {
+          bestDist = dist
+          bestIdx = idx
+        }
+      })
+      const rgb =
+        this.glyphs[bestIdx]?.dataset.rgb || RAINBOW_SPECTRUM[bestIdx % RAINBOW_SPECTRUM.length].rgb
+      return { index: bestIdx, rgb }
+    }
+
+    bindEvents() {
+      if (!this.wordEl || !this.card) return
+
+      // Instant lush powder burst on hover entry (NO click needed)
+      this.wordEl.addEventListener('pointerenter', (e: PointerEvent) => {
+        this.isHovering = true
+        this.wordEl?.classList.add('is-hovered')
+        this.card?.classList.add('is-powder-active')
+
+        const cardRect = this.card!.getBoundingClientRect()
+        const x = e.clientX - cardRect.left
+        const y = e.clientY - cardRect.top
+        this.lastPtr = { x, y }
+
+        const { index, rgb } = this.findClosestGlyphIndex(e.clientX)
+        this.applyLetterWave(index)
+        this.card?.style.setProperty('--manifesto-tint-rgb', rgb)
+
+        // Multi-hue entry powder splash across the word
+        this.emitPowder(x, y, 4.5, -1.2, rgb, 'entry')
+        const neighborRgb = RAINBOW_SPECTRUM[(index + 2) % RAINBOW_SPECTRUM.length].rgb
+        this.emitPowder(x + 28, y - 6, 3.2, -2.0, neighborRgb, 'trail')
+
+        try {
+          audioEngine?.playKineticWhoosh?.()
+        } catch {}
+      })
+
+      // Continuous real-life powder smear & billowing dust as cursor glides across "Colourful."
+      this.wordEl.addEventListener('pointermove', (e: PointerEvent) => {
+        this.isHovering = true
+        const cardRect = this.card!.getBoundingClientRect()
+        const x = e.clientX - cardRect.left
+        const y = e.clientY - cardRect.top
+
+        const vx = this.lastPtr ? x - this.lastPtr.x : 0
+        const vy = this.lastPtr ? y - this.lastPtr.y : 0
+        const moveDist = Math.hypot(vx, vy)
+
+        const { index, rgb } = this.findClosestGlyphIndex(e.clientX)
+        this.applyLetterWave(index)
+        this.card?.style.setProperty('--manifesto-tint-rgb', rgb)
+
+        const now = performance.now()
+        if (moveDist >= 4 && now - this.lastEmitTime >= 22) {
+          this.emitPowder(x, y, vx, vy, rgb, 'trail')
+          this.lastEmitTime = now
+        }
+        this.lastPtr = { x, y }
+      })
+
+      this.wordEl.addEventListener('pointerleave', () => {
+        this.isHovering = false
+        this.lastPtr = null
+        this.wordEl?.classList.remove('is-hovered')
+        this.card?.classList.remove('is-powder-active')
+        this.applyLetterWave(-1)
+      })
+
+      // Touch support (gently splash & smear when finger touches "Colourful.")
+      this.wordEl.addEventListener('pointerdown', (e: PointerEvent) => {
+        if (e.pointerType !== 'touch') return
+        const cardRect = this.card!.getBoundingClientRect()
+        const x = e.clientX - cardRect.left
+        const y = e.clientY - cardRect.top
+        const { index, rgb } = this.findClosestGlyphIndex(e.clientX)
+        this.applyLetterWave(index)
+        this.emitPowder(x, y, 5, -2, rgb, 'entry')
+        window.setTimeout(() => this.applyLetterWave(-1), 600)
+      })
+
+      // Keyboard focus accessibility
+      this.wordEl.addEventListener('focus', () => {
+        const wordRect = this.wordEl!.getBoundingClientRect()
+        const cardRect = this.card!.getBoundingClientRect()
+        const cx = wordRect.left - cardRect.left + wordRect.width * 0.5
+        const cy = wordRect.top - cardRect.top + wordRect.height * 0.5
+        this.applyLetterWave(4)
+        this.emitPowder(cx, cy, 4, -1, RAINBOW_SPECTRUM[4].rgb, 'entry')
+      })
+
+      this.wordEl.addEventListener('blur', () => {
+        this.applyLetterWave(-1)
+      })
+    }
   }
+
+  new RealisticColourfulPowder()
 </script>
 
 <style lang="scss">
@@ -239,37 +750,227 @@ const experienceHighlights = [
   }
 
   .manifesto-glass {
-    border-radius: 20px;
-    padding: clamp(2rem, 3.6vw, 3rem);
+    position: relative;
+    border-radius: 22px;
+    padding: clamp(2rem, 3.6vw, 3.1rem);
     display: flex;
     flex-direction: column;
-    gap: 1.2rem;
+    gap: 1.25rem;
+    overflow: hidden;
 
     @include mq(phone) {
-      padding: 1.3rem;
+      padding: 1.35rem;
       border-radius: 18px;
-      gap: 0.9rem;
+      gap: 0.95rem;
     }
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        520px circle at 80% 22%,
+        rgba(var(--manifesto-tint-rgb, 224, 62, 45), 0.085),
+        transparent 62%
+      );
+      opacity: 0.65;
+      transition: opacity 0.4s ease, background 0.35s ease;
+      z-index: 0;
+    }
+
+    &.is-powder-active::before {
+      opacity: 1;
+    }
+
+    > *:not(.manifesto-powder-back):not(.manifesto-powder-front):not(.manifesto-top-spectrum) {
+      position: relative;
+      z-index: 2;
+    }
+  }
+
+  .manifesto-top-spectrum {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    z-index: 5;
+    background: linear-gradient(
+      90deg,
+      #e03e2d 0%,
+      #f97316 15%,
+      #eab308 30%,
+      #10b981 46%,
+      #0284c7 62%,
+      #4f46e5 78%,
+      #9333ea 90%,
+      #e11d48 100%
+    );
+    background-size: 200% 100%;
+    animation: rainbowRibbonDrift 10s linear infinite;
+  }
+
+  /* Back Powder Layer: smeared paper-grain stains & volumetric pigment billows */
+  .manifesto-powder-back {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    mix-blend-mode: multiply;
+  }
+
+  /* Front Powder Layer: crisp airborne chalk dust & micro-granules */
+  .manifesto-powder-front {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 4;
   }
 
   .manifesto-title {
     margin: 0;
     font-family: font-family(detail);
     font-weight: 800;
-    font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+    font-size: clamp(1.9rem, 3.4vw, 2.95rem);
     letter-spacing: -0.03em;
-    line-height: 1.1;
+    line-height: 1.15;
     text-wrap: balance;
 
     @include mq(phone) {
-      font-size: clamp(1.6rem, 7vw, 2.05rem);
+      font-size: clamp(1.55rem, 6.8vw, 2.05rem);
+      line-height: 1.18;
     }
 
-    .title-coral {
+    .manifesto-mono {
+      color: var(--ui-ink, #12110f);
+    }
+
+    .manifesto-italic {
       font-family: 'PP Editorial New', Georgia, serif;
       font-style: italic;
       font-weight: 400;
-      color: var(--ui-accent, #e03e2d);
+      color: var(--ui-ink, #12110f);
+    }
+  }
+
+  /* Hover-Driven Real-Life Smeared Rainbow Powder "Colourful." Typography */
+  .colourful-word {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    vertical-align: baseline;
+    padding: 0.08em 0.08em 0.14em;
+    margin: -0.08em -0.04em 0;
+    font-family: 'PP Editorial New', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.09em;
+    line-height: 1;
+    letter-spacing: -0.015em;
+    cursor: default;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+
+    &:focus-visible {
+      outline: 2px solid #4f46e5;
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+
+    &.is-hovered .colourful-powder-smudge {
+      opacity: 1;
+      filter: blur(4px) saturate(1.25);
+      transform: scaleX(1.06) scaleY(1.7);
+    }
+  }
+
+  .colourful-letters {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: baseline;
+  }
+
+  .colourful-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .c-glyph {
+    display: inline-block;
+    color: var(--c-color, #e03e2d);
+    text-shadow: 0 2px 10px rgba(var(--c-rgb, 224, 62, 45), 0.14);
+    transition:
+      transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+      text-shadow 0.28s ease,
+      filter 0.24s ease;
+    will-change: transform;
+
+    &.is-dusted {
+      text-shadow:
+        0 0 12px rgba(var(--c-rgb, 224, 62, 45), 0.42),
+        0 4px 18px rgba(var(--c-rgb, 224, 62, 45), 0.28);
+      filter: saturate(1.16);
+    }
+  }
+
+  /* Soft powdery pastel smear resting organically under "Colourful." */
+  .colourful-powder-smudge {
+    position: absolute;
+    left: -0.02em;
+    right: -0.02em;
+    bottom: 0.02em;
+    height: 7px;
+    border-radius: 999px;
+    z-index: 1;
+    background: linear-gradient(
+      90deg,
+      rgba(224, 62, 45, 0.72) 0%,
+      rgba(249, 115, 22, 0.74) 17%,
+      rgba(234, 179, 8, 0.72) 34%,
+      rgba(16, 185, 129, 0.72) 52%,
+      rgba(2, 132, 199, 0.74) 68%,
+      rgba(79, 70, 229, 0.74) 84%,
+      rgba(225, 29, 72, 0.72) 100%
+    );
+    background-size: 200% 100%;
+    filter: blur(2.6px);
+    opacity: 0.78;
+    animation: rainbowRibbonDrift 8s linear infinite;
+    transition:
+      transform 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+      filter 0.36s ease,
+      opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  @keyframes rainbowRibbonDrift {
+    0% {
+      background-position: 0% 50%;
+    }
+    100% {
+      background-position: 200% 50%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .manifesto-top-spectrum,
+    .colourful-powder-smudge,
+    .c-glyph {
+      animation: none !important;
+      transition: none !important;
     }
   }
 

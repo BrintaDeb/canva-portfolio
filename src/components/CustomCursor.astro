@@ -1,226 +1,281 @@
 ---
+/**
+ * CustomCursor.astro
+ * Single Ultra-Fine Living Kinetic Scribble Cursor inspired by https://quang.studio/
+ *
+ * Craft details:
+ * - Strictly ONE gossamer-thin continuous scribble thread (no double cursor, no ghost trail,
+ *   no backdrop layer) with razor-fine scaled SVG hairline stroke (~0.75px on screen).
+ * - Continuously alive even when completely stationary: organic per-vertex harmonic breathing,
+ *   a traveling silk filament gliding along the exact same single path, and a delicate orbiting
+ *   ink-spark bead.
+ * - Creatively interactive: velocity-driven directional stretch, hover bloom unfurling, press
+ *   pinch + expanding hairline click ripple, scroll-energy flutter, and direct viewport-level
+ *   `mix-blend-mode: difference` legibility on every surface.
+ */
+import { interpolateScribblePath } from '../utils/scribbleCursor'
+
+const initialPrimaryD = interpolateScribblePath(0)
 ---
 
-<div class="custom-cursor js-custom-cursor" aria-hidden="true">
-  <div class="cursor__fluid-wrap js-cursor-fluid">
-    <div class="cursor__dot js-cursor-dot"></div>
-    <div class="cursor__droplet js-cursor-drop-1"></div>
-    <div class="cursor__droplet js-cursor-drop-2"></div>
-    <div class="cursor__follower js-cursor-follower">
-      <span class="cursor__label js-cursor-label"></span>
-    </div>
+<!-- Single Ultra-Fine Morphing Scribble Knot Follower (Direct viewport-level mix-blend-mode: difference) -->
+<div
+  class="cursor-scribble-wrap js-custom-cursor js-cursor-scribble-wrap"
+  aria-hidden="true"
+  data-testid="custom-cursor"
+>
+  <div class="cursor-scribble-box js-cursor-scribble-box">
+    <svg
+      class="cursor-scribble-svg"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 96 96"
+      width="96"
+      height="96"
+      preserveAspectRatio="xMidYMid meet"
+    >
+      <!-- Single razor-thin continuous hand-drawn thread -->
+      <path
+        class="cursor-scribble-path js-cursor-scribble-path"
+        d={initialPrimaryD}
+        fill="none"
+        stroke="#ffffff"
+        stroke-width="1.95"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+
+      <!-- Traveling silk highlight gliding continuously along the exact same single thread -->
+      <path
+        class="cursor-filament-path js-cursor-filament-path"
+        d={initialPrimaryD}
+        fill="none"
+        stroke="#ffffff"
+        stroke-opacity="0.95"
+        stroke-width="2.5"
+        stroke-dasharray="26 194"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+
+      <!-- Delicate orbiting ink-tip spark & crisp center pinpoint -->
+      <circle
+        class="cursor-orbit-spark js-cursor-orbit-spark"
+        cx="72"
+        cy="48"
+        r="1.85"
+        fill="#ffffff"
+      ></circle>
+      <circle
+        class="cursor-center-pin"
+        cx="48"
+        cy="48"
+        r="1.2"
+        fill="#ffffff"
+        fill-opacity="0.88"
+      ></circle>
+    </svg>
   </div>
 </div>
 
+<!-- Expanding Hairline Thread Ripple emitted on click -->
+<div class="cursor-click-ring js-cursor-click-ring" aria-hidden="true"></div>
+
+<!-- Contextual Secondary Pill Label (appears only on cards, stickers & copy actions) -->
+<div class="cursor-pill-wrap js-cursor-pill-wrap" aria-hidden="true">
+  <span class="cursor-pill-label js-cursor-label"></span>
+</div>
+
 <script>
-  import { gsap } from 'gsap'
   import { audioEngine } from '../utils/AudioEngine.js'
+  import {
+    computeCursorKinematics,
+    interpolateScribblePath,
+    stepCursorFollower,
+  } from '../utils/scribbleCursor'
 
-  interface Point {
-    x: number
-    y: number
-  }
-
-  class CustomCursor {
+  class QuangScribbleCursor {
     cursorEl: HTMLElement | null
-    fluidEl: HTMLElement | null
-    dotEl: HTMLElement | null
-    drop1El: HTMLElement | null
-    drop2El: HTMLElement | null
-    followerEl: HTMLElement | null
+    scribbleWrap: HTMLElement | null
+    scribbleBox: HTMLElement | null
+    pillWrap: HTMLElement | null
+    clickRing: HTMLElement | null
+    pathEl: SVGPathElement | null
+    filamentEl: SVGPathElement | null
+    sparkEl: SVGCircleElement | null
     labelEl: HTMLElement | null
 
-    mouse: Point
-    dotPos: Point
-    drop1Pos: Point
-    drop2Pos: Point
-    followerPos: Point
-    velocity: Point
+    mouse = { x: -120, y: -120 }
+    pos = { x: -120, y: -120 }
+    pillPos = { x: -120, y: -120 }
+    vel = { x: 0, y: 0 }
 
-    rafId: number | null
-    isVisible: boolean
-    isHoveringInteractive: boolean
-    currentLabel: string
-
-    magneticTarget: HTMLElement | null
-    targetRect: DOMRect | null
+    rafId: number | null = null
+    lastTime = 0
+    elapsedSec = 0
+    phase = 0
+    filamentOffset = 0
+    scrollPulse = 0
+    lastScrollY = 0
+    isVisible = false
+    isHovering = false
+    isPressed = false
+    currentLabel = ''
+    reducedMotion = false
 
     constructor() {
       this.cursorEl = document.querySelector('.js-custom-cursor')
-      this.fluidEl = document.querySelector('.js-cursor-fluid')
-      this.dotEl = document.querySelector('.js-cursor-dot')
-      this.drop1El = document.querySelector('.js-cursor-drop-1')
-      this.drop2El = document.querySelector('.js-cursor-drop-2')
-      this.followerEl = document.querySelector('.js-cursor-follower')
+      this.scribbleWrap = document.querySelector('.js-cursor-scribble-wrap')
+      this.scribbleBox = document.querySelector('.js-cursor-scribble-box')
+      this.pillWrap = document.querySelector('.js-cursor-pill-wrap')
+      this.clickRing = document.querySelector('.js-cursor-click-ring')
+      this.pathEl = document.querySelector('.js-cursor-scribble-path')
+      this.filamentEl = document.querySelector('.js-cursor-filament-path')
+      this.sparkEl = document.querySelector('.js-cursor-orbit-spark')
       this.labelEl = document.querySelector('.js-cursor-label')
 
-      this.mouse = { x: -100, y: -100 }
-      this.dotPos = { x: -100, y: -100 }
-      this.drop1Pos = { x: -100, y: -100 }
-      this.drop2Pos = { x: -100, y: -100 }
-      this.followerPos = { x: -100, y: -100 }
-      this.velocity = { x: 0, y: 0 }
+      if (!this.cursorEl || !this.scribbleWrap || !this.pathEl) return
+      if (window.matchMedia('(hover: none) and (pointer: coarse)').matches) return
 
-      this.rafId = null
-      this.isVisible = false
-      this.isHoveringInteractive = false
-      this.currentLabel = ''
-
-      this.magneticTarget = null
-      this.targetRect = null
-
-      if (window.matchMedia('(hover: none) and (pointer: coarse)').matches) {
-        return
-      }
-
-      this.init()
+      this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      this.lastScrollY = window.scrollY
+      this.bindEvents()
     }
 
-    init() {
-      window.addEventListener('mousemove', this.onMouseMove.bind(this), { passive: true })
-      document.documentElement.addEventListener('mouseenter', this.onMouseEnter.bind(this))
-      document.documentElement.addEventListener('mouseleave', this.onMouseLeave.bind(this))
-      window.addEventListener('mousedown', this.onMouseDown.bind(this))
-      window.addEventListener('mouseup', this.onMouseUp.bind(this))
+    bindEvents() {
       window.addEventListener(
-        'scroll',
-        () => {
-          this.clearLabel()
-          this.cursorEl?.classList.remove('has-label', 'is-hovering')
-          this.releaseMagneticTarget()
+        'mousemove',
+        (e: MouseEvent) => {
+          const dx = e.clientX - this.mouse.x
+          const dy = e.clientY - this.mouse.y
+          this.mouse.x = e.clientX
+          this.mouse.y = e.clientY
+
+          if (!this.isVisible) {
+            this.isVisible = true
+            this.pos.x = e.clientX
+            this.pos.y = e.clientY
+            this.pillPos.x = e.clientX
+            this.pillPos.y = e.clientY
+            this.vel.x = 0
+            this.vel.y = 0
+            this.cursorEl?.classList.add('is-visible')
+            this.pillWrap?.classList.add('is-visible')
+          } else {
+            this.vel.x = this.vel.x * 0.55 + dx * 0.45
+            this.vel.y = this.vel.y * 0.55 + dy * 0.45
+          }
+
+          this.startLoop()
         },
         { passive: true }
       )
 
-      this.bindInteractiveElements()
-    }
-
-    startLoop() {
-      if (this.rafId === null) {
-        this.rafId = requestAnimationFrame(this.render.bind(this))
-      }
-    }
-
-    onMouseMove(e: MouseEvent) {
-      const prevX = this.mouse.x
-      const prevY = this.mouse.y
-
-      this.mouse.x = e.clientX
-      this.mouse.y = e.clientY
-
-      this.velocity.x = this.mouse.x - prevX
-      this.velocity.y = this.mouse.y - prevY
-
-      if (!this.isVisible) {
+      document.documentElement.addEventListener('mouseenter', () => {
         this.isVisible = true
-        this.dotPos.x = this.mouse.x
-        this.dotPos.y = this.mouse.y
-        this.drop1Pos.x = this.mouse.x
-        this.drop1Pos.y = this.mouse.y
-        this.drop2Pos.x = this.mouse.x
-        this.drop2Pos.y = this.mouse.y
-        this.followerPos.x = this.mouse.x
-        this.followerPos.y = this.mouse.y
         this.cursorEl?.classList.add('is-visible')
-      }
+        this.pillWrap?.classList.add('is-visible')
+        this.startLoop()
+      })
 
-      this.startLoop()
-    }
+      document.documentElement.addEventListener('mouseleave', () => {
+        this.isVisible = false
+        this.cursorEl?.classList.remove('is-visible')
+        this.pillWrap?.classList.remove('is-visible', 'has-label')
+        this.stopLoop()
+      })
 
-    onMouseEnter() {
-      this.isVisible = true
-      this.cursorEl?.classList.add('is-visible')
-    }
+      window.addEventListener('mousedown', (e: MouseEvent) => {
+        this.isPressed = true
+        this.cursorEl?.classList.add('is-pressed')
+        this.triggerClickRipple(e.clientX, e.clientY)
+      })
 
-    onMouseLeave() {
-      this.isVisible = false
-      this.cursorEl?.classList.remove('is-visible')
-      this.releaseMagneticTarget()
-    }
+      window.addEventListener('mouseup', () => {
+        this.isPressed = false
+        this.cursorEl?.classList.remove('is-pressed')
+      })
 
-    onMouseDown() {
-      this.cursorEl?.classList.add('is-pressed')
-    }
+      window.addEventListener(
+        'scroll',
+        () => {
+          const delta = Math.abs(window.scrollY - this.lastScrollY)
+          this.lastScrollY = window.scrollY
+          this.scrollPulse = Math.min(35, this.scrollPulse + delta * 0.35)
 
-    onMouseUp() {
-      this.cursorEl?.classList.remove('is-pressed')
-    }
+          this.clearLabel()
+          this.isHovering = false
+          this.cursorEl?.classList.remove('has-label', 'is-hovering')
+          this.pillWrap?.classList.remove('has-label')
+        },
+        { passive: true }
+      )
 
-    releaseMagneticTarget() {
-      if (this.magneticTarget) {
-        gsap.to(this.magneticTarget, {
-          x: 0,
-          y: 0,
-          duration: 0.6,
-          ease: 'elastic.out(1.1, 0.4)',
-        })
-        this.magneticTarget = null
-        this.targetRect = null
-        this.cursorEl?.classList.remove('is-magnetic')
-      }
-    }
+      const interactiveSelector =
+        'a, button, [role="button"], input, select, textarea, .js-contrast, .js-audio-toggle'
 
-    bindInteractiveElements() {
-      const magneticSelector = '.s__button, .s__cta__link, .site-foot__resume-btn, .sb__link, .js-audio-toggle, .js-contrast, .copy-small-btn'
-      const interactiveSelector = 'a, button, [role="button"], input, select, textarea, .js-contrast, .js-audio-toggle'
-
-      document.addEventListener('mouseover', (e) => {
+      document.addEventListener('mouseover', (e: MouseEvent) => {
         const target = e.target as HTMLElement | null
         if (!target) return
 
-        // Magnetic Attraction
-        const magnetic = target.closest(magneticSelector) as HTMLElement | null
-        if (magnetic) {
-          if (!this.magneticTarget) {
-            audioEngine.playSnap()
-          }
-          this.magneticTarget = magnetic
-          this.targetRect = magnetic.getBoundingClientRect()
-          this.cursorEl?.classList.add('is-magnetic')
-        } else {
-          this.releaseMagneticTarget()
+        // 1. Draggable vinyl stickers
+        const sticker = target.closest('.js-cap-sticker') as HTMLElement | null
+        if (sticker) {
+          const isPlaced = sticker.classList.contains('is-placed')
+          this.setLabel(isPlaced ? 'PEEL' : 'DRAG')
+          this.setHoverState(true, true)
+          return
         }
 
-        // 1. Check for Project Card / Lightbox triggers
-        const lightboxTrigger = target.closest('[data-lightbox], .clickable-project, .s-work__card, .js-work-card, .s-work__column, a-work, .js-card-link') as HTMLElement | null
+        // 2. Project cards / Lightbox triggers
+        const lightboxTrigger = target.closest(
+          '[data-lightbox], .clickable-project, .s-work__card, .js-work-card, .s-work__column, a-work, .js-card-link'
+        ) as HTMLElement | null
         if (lightboxTrigger) {
           this.setLabel('VIEW ↗')
-          this.cursorEl?.classList.add('has-label', 'is-hovering')
+          this.setHoverState(true, true)
           return
         }
 
-        // 2. Check for sketches / artworks
-        const sketchTrigger = target.closest('.sketch-card, .ctrl-illustration, .item-masks, .item-spongebob') as HTMLElement | null
-        if (sketchTrigger) {
-          this.setLabel('ZOOM')
-          this.cursorEl?.classList.add('has-label', 'is-hovering')
-          return
-        }
-
-        // 3. Check for copy triggers
-        const copyTrigger = target.closest('.js-copy-email, [data-copy]') as HTMLElement | null
+        // 3. Copy email triggers
+        const copyTrigger = target.closest('.js-copy-email, .js-cv-copy-email, [data-copy]') as HTMLElement | null
         if (copyTrigger) {
           this.setLabel('COPY')
-          this.cursorEl?.classList.add('has-label', 'is-hovering')
+          this.setHoverState(true, true)
           return
         }
 
-        // 4. Check for standard clickable elements
+        // 4. Standard clickable elements
         const interactive = target.closest(interactiveSelector) as HTMLElement | null
         if (interactive) {
+          if (!this.isHovering) {
+            try {
+              audioEngine?.playSnap?.()
+            } catch {}
+          }
           this.clearLabel()
-          this.cursorEl?.classList.add('is-hovering')
+          this.setHoverState(true, false)
           return
         }
 
-        // Default reset
         this.clearLabel()
-        this.cursorEl?.classList.remove('is-hovering', 'has-label')
+        this.setHoverState(false, false)
       })
+    }
 
-      document.addEventListener('mouseleave', () => {
-        this.releaseMagneticTarget()
-      })
+    setHoverState(hovering: boolean, hasLabel: boolean) {
+      this.isHovering = hovering
+      this.cursorEl?.classList.toggle('is-hovering', hovering)
+      this.cursorEl?.classList.toggle('has-label', hasLabel)
+      this.pillWrap?.classList.toggle('has-label', hasLabel)
+    }
+
+    triggerClickRipple(x: number, y: number) {
+      if (!this.clickRing || this.reducedMotion) return
+      this.clickRing.style.left = `${x}px`
+      this.clickRing.style.top = `${y}px`
+      this.clickRing.classList.remove('is-bursting')
+      void this.clickRing.offsetWidth
+      this.clickRing.classList.add('is-bursting')
     }
 
     setLabel(text: string) {
@@ -237,118 +292,125 @@
       }
     }
 
-    render() {
-      let targetFollowerX = this.mouse.x
-      let targetFollowerY = this.mouse.y
+    startLoop() {
+      if (this.rafId === null) {
+        this.lastTime = performance.now()
+        this.rafId = requestAnimationFrame((now) => this.tick(now))
+      }
+    }
 
-      // Magnetic interpolation when locking onto elements
-      if (this.magneticTarget && this.targetRect) {
-        const freshRect = this.magneticTarget.getBoundingClientRect()
-        const centerX = freshRect.left + freshRect.width / 2
-        const centerY = freshRect.top + freshRect.height / 2
+    stopLoop() {
+      if (this.rafId !== null) {
+        cancelAnimationFrame(this.rafId)
+        this.rafId = null
+      }
+    }
 
-        const dx = this.mouse.x - centerX
-        const dy = this.mouse.y - centerY
-        const dist = Math.hypot(dx, dy)
-        const radius = Math.max(freshRect.width, freshRect.height) * 0.9 + 40
+    tick(now: number) {
+      const dtSec = Math.min(0.05, Math.max(0.001, (now - this.lastTime) / 1000))
+      this.lastTime = now
+      this.elapsedSec += dtSec
 
-        if (dist < radius) {
-          const strength = 1 - dist / radius
-          targetFollowerX = centerX + dx * (1 - strength * 0.6)
-          targetFollowerY = centerY + dy * (1 - strength * 0.6)
+      // Smoothly decay velocity and scroll impulse when mouse stops moving
+      this.vel.x *= 0.84
+      this.vel.y *= 0.84
+      this.scrollPulse *= 0.9
 
-          // Magnetic tug on target element itself
-          gsap.to(this.magneticTarget, {
-            x: dx * strength * 0.28,
-            y: dy * strength * 0.28,
-            duration: 0.25,
-            ease: 'power2.out',
-            overwrite: 'auto',
-          })
-        } else {
-          this.releaseMagneticTarget()
+      // Crisp single-follower tracking
+      const nextPrimary = stepCursorFollower(this.pos, this.mouse, 0.28)
+      this.pos.x = nextPrimary.x
+      this.pos.y = nextPrimary.y
+
+      const nextPill = stepCursorFollower(this.pillPos, this.mouse, 0.28)
+      this.pillPos.x = nextPill.x
+      this.pillPos.y = nextPill.y
+
+      if (this.scribbleWrap) {
+        this.scribbleWrap.style.transform = `translate3d(${this.pos.x}px, ${this.pos.y}px, 0)`
+      }
+
+      if (this.pillWrap) {
+        this.pillWrap.style.transform = `translate3d(${this.pillPos.x}px, ${this.pillPos.y}px, 0)`
+      }
+
+      if (!this.reducedMotion && this.pathEl) {
+        const kin = computeCursorKinematics({
+          timeSec: this.elapsedSec,
+          vx: this.vel.x,
+          vy: this.vel.y,
+          isHovering: this.isHovering,
+          isPressed: this.isPressed,
+          scrollPulse: this.scrollPulse,
+        })
+
+        // Continuously morph the single 17-segment fine scribble thread (alive even while idle)
+        const cycleRate = 0.72 + kin.energy * 1.15
+        this.phase = (this.phase + dtSec * cycleRate) % 1
+
+        const primaryBreathAmp = this.isPressed ? 4.4 : this.isHovering ? 3.5 : 2.35
+        const primaryRadial = this.isPressed ? 0.86 : this.isHovering ? 1.1 : 1.0
+        const primaryD = interpolateScribblePath(this.phase, {
+          timeSec: this.elapsedSec,
+          breathAmp: primaryBreathAmp,
+          radialScale: primaryRadial,
+          waveOffsetRad: 0,
+        })
+        this.pathEl.setAttribute('d', primaryD)
+
+        // Traveling silk highlight glides continuously along the exact same single path
+        if (this.filamentEl) {
+          this.filamentEl.setAttribute('d', primaryD)
+          this.filamentOffset = (this.filamentOffset - dtSec * (115 + kin.energy * 210)) % 220
+          this.filamentEl.style.strokeDashoffset = this.filamentOffset.toFixed(1)
+        }
+
+        // Apply fluid breathing + velocity stretch + slow rotation
+        if (this.scribbleBox) {
+          const stretchPart =
+            kin.stretchX > 1.01
+              ? `rotate(${kin.velocityAngleDeg}deg) scale(${kin.stretchX}, ${kin.squashY}) rotate(${-kin.velocityAngleDeg}deg)`
+              : ''
+          this.scribbleBox.style.transform = `${stretchPart} scale(${kin.breathScale}) rotate(${kin.primaryRotateDeg}deg)`
+        }
+
+        // Orbiting ink-tip spark bead
+        if (this.sparkEl) {
+          this.sparkEl.setAttribute('cx', String(kin.sparkX))
+          this.sparkEl.setAttribute('cy', String(kin.sparkY))
         }
       }
 
-      // Physics lerping with viscous trail
-      const lerpDot = 0.88
-      const lerpDrop1 = 0.42
-      const lerpDrop2 = 0.25
-      const lerpFollower = 0.16
-
-      this.dotPos.x += (this.mouse.x - this.dotPos.x) * lerpDot
-      this.dotPos.y += (this.mouse.y - this.dotPos.y) * lerpDot
-
-      this.drop1Pos.x += (this.mouse.x - this.drop1Pos.x) * lerpDrop1
-      this.drop1Pos.y += (this.mouse.y - this.drop1Pos.y) * lerpDrop1
-
-      this.drop2Pos.x += (this.mouse.x - this.drop2Pos.x) * lerpDrop2
-      this.drop2Pos.y += (this.mouse.y - this.drop2Pos.y) * lerpDrop2
-
-      this.followerPos.x += (targetFollowerX - this.followerPos.x) * lerpFollower
-      this.followerPos.y += (targetFollowerY - this.followerPos.y) * lerpFollower
-
-      // Speed-based elongation vector for liquid stretching
-      const speed = Math.hypot(this.velocity.x, this.velocity.y)
-      const stretch = Math.min(1.4, 1 + speed * 0.012)
-      const angle = Math.atan2(this.velocity.y, this.velocity.x) * (180 / Math.PI)
-
-      // Friction on velocity
-      this.velocity.x *= 0.82
-      this.velocity.y *= 0.82
-
-      if (this.dotEl) {
-        this.dotEl.style.transform = `translate3d(${this.dotPos.x}px, ${this.dotPos.y}px, 0)`
-      }
-
-      if (this.drop1El) {
-        this.drop1El.style.transform = `translate3d(${this.drop1Pos.x}px, ${this.drop1Pos.y}px, 0) scale(${Math.max(0.7, 1 - speed * 0.005)})`
-      }
-
-      if (this.drop2El) {
-        this.drop2El.style.transform = `translate3d(${this.drop2Pos.x}px, ${this.drop2Pos.y}px, 0) scale(${Math.max(0.5, 0.85 - speed * 0.006)})`
-      }
-
-      if (this.followerEl) {
-        const transformStr = !this.cursorEl?.classList.contains('has-label') && speed > 2
-          ? `translate3d(${this.followerPos.x}px, ${this.followerPos.y}px, 0) rotate(${angle}deg) scale(${stretch}, ${2 - stretch})`
-          : `translate3d(${this.followerPos.x}px, ${this.followerPos.y}px, 0)`
-
-        this.followerEl.style.transform = transformStr
-      }
-
-      const settled =
-        !this.magneticTarget &&
-        speed < 0.15 &&
-        Math.abs(targetFollowerX - this.followerPos.x) < 0.25 &&
-        Math.abs(targetFollowerY - this.followerPos.y) < 0.25 &&
-        Math.abs(this.mouse.x - this.drop2Pos.x) < 0.25 &&
-        Math.abs(this.mouse.y - this.drop2Pos.y) < 0.25
-
-      if (settled) {
-        this.rafId = null
+      if (this.isVisible) {
+        this.rafId = requestAnimationFrame((t) => this.tick(t))
       } else {
-        this.rafId = requestAnimationFrame(this.render.bind(this))
+        this.rafId = null
       }
     }
   }
 
   if (typeof window !== 'undefined') {
-    new CustomCursor()
+    new QuangScribbleCursor()
   }
 </script>
 
 <style lang="scss">
-  .custom-cursor {
+  /* Single Ultra-Fine Living Kinetic Scribble Cursor
+     Direct viewport-level mix-blend-mode: difference guarantees crisp hairline contrast
+     with zero backdrop or duplicate ghost layer. */
+  .cursor-scribble-wrap {
     position: fixed;
-    top: 0;
     left: 0;
-    width: 100%;
-    height: 100%;
+    top: 0;
+    width: 38px;
+    height: 38px;
+    margin-left: -19px;
+    margin-top: -19px;
     pointer-events: none;
+    mix-blend-mode: difference;
+    will-change: transform;
     z-index: 99999;
     opacity: 0;
-    transition: opacity 0.35s ease;
+    transition: opacity 0.22s ease;
 
     &.is-visible {
       opacity: 1;
@@ -363,140 +425,107 @@
     }
   }
 
-  .cursor__fluid-wrap {
-    position: absolute;
-    top: 0;
-    left: 0;
+  .cursor-scribble-box {
+    width: 38px;
+    height: 38px;
+    transform-origin: center center;
+    will-change: transform;
+  }
+
+  .cursor-scribble-svg {
+    display: block;
     width: 100%;
     height: 100%;
-    pointer-events: none;
+    overflow: visible;
   }
 
-  .cursor__dot {
+  /* Expanding Hairline Thread Click Ripple */
+  .cursor-click-ring {
     position: fixed;
-    top: -4px;
-    left: -4px;
-    width: 8px;
-    height: 8px;
-    background-color: #ffffff;
+    left: -100px;
+    top: -100px;
+    width: 14px;
+    height: 14px;
+    margin-left: -7px;
+    margin-top: -7px;
     border-radius: 50%;
-    pointer-events: none;
+    border: 1px solid #ffffff;
     mix-blend-mode: difference;
-    z-index: 100002;
-    transition: width 0.2s ease, height 0.2s ease, opacity 0.2s ease;
-    will-change: transform;
-  }
-
-  .cursor__droplet {
-    position: fixed;
-    border-radius: 50%;
-    background-color: #ffffff;
     pointer-events: none;
-    mix-blend-mode: difference;
-    z-index: 100001;
-    will-change: transform;
-    opacity: 0.85;
+    z-index: 99997;
+    opacity: 0;
+    transform: scale(0.5);
 
-    &.js-cursor-drop-1 {
-      top: -3px;
-      left: -3px;
-      width: 6px;
-      height: 6px;
+    &.is-bursting {
+      animation: cursorThreadRipple 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    &.js-cursor-drop-2 {
-      top: -2.5px;
-      left: -2.5px;
-      width: 5px;
-      height: 5px;
-      opacity: 0.65;
+    @media (hover: none) and (pointer: coarse) {
+      display: none !important;
+    }
+
+    @include mq(tablet-sm) {
+      display: none !important;
     }
   }
 
-  .cursor__follower {
+  @keyframes cursorThreadRipple {
+    0% {
+      opacity: 0.92;
+      transform: scale(0.7);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(4.2);
+    }
+  }
+
+  /* Contextual Secondary Pill Label (offsets neatly below-right of scribble knot) */
+  .cursor-pill-wrap {
     position: fixed;
-    top: -18px;
-    left: -18px;
-    width: 36px;
-    height: 36px;
-    border: 1.5px solid rgba(255, 255, 255, 0.85);
-    background-color: rgba(255, 255, 255, 0.12);
-    border-radius: 50%;
+    left: 0;
+    top: 0;
+    margin-left: 20px;
+    margin-top: 16px;
     pointer-events: none;
-    mix-blend-mode: difference;
+    will-change: transform;
     z-index: 100000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition:
-      width 0.3s cubic-bezier(0.25, 1, 0.5, 1),
-      height 0.3s cubic-bezier(0.25, 1, 0.5, 1),
-      border-radius 0.3s cubic-bezier(0.25, 1, 0.5, 1),
-      background-color 0.25s ease,
-      border-color 0.25s ease,
-      box-shadow 0.25s ease;
-    will-change: transform;
+    opacity: 0;
+    transition: opacity 0.18s ease;
+
+    &.is-visible.has-label {
+      opacity: 1;
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      display: none !important;
+    }
+
+    @include mq(tablet-sm) {
+      display: none !important;
+    }
   }
 
-  .cursor__label {
-    font-family: 'PP Fraktion Mono', monospace, monospace;
-    font-size: 0.65rem;
+  .cursor-pill-label {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.22rem 0.6rem;
+    border-radius: 999px;
+    background: #121212;
+    color: #e3ff7a;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    font-family: font-family(fraktion);
+    font-size: 0.62rem;
     font-weight: 700;
     letter-spacing: 0.08em;
-    color: #000000;
-    opacity: 0;
-    transform: scale(0.7);
-    transition: opacity 0.2s ease, transform 0.2s ease;
-    white-space: nowrap;
     text-transform: uppercase;
+    white-space: nowrap;
+    box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.45);
+    transform: scale(0.86);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  /* Hover state: scale ring slightly */
-  .custom-cursor.is-hovering:not(.has-label) .cursor__follower {
-    top: -24px;
-    left: -24px;
-    width: 48px;
-    height: 48px;
-    border-color: #ffffff;
-    background-color: rgba(255, 255, 255, 0.22);
-  }
-
-  .custom-cursor.is-hovering:not(.has-label) .cursor__dot {
-    opacity: 0.4;
-  }
-
-  /* Magnetic state: fluid snap and subtle glow */
-  .custom-cursor.is-magnetic .cursor__follower {
-    border-color: #ffffff;
-    background-color: rgba(255, 255, 255, 0.28);
-    box-shadow: 0 0 16px rgba(255, 255, 255, 0.4);
-  }
-
-  /* Label active state: expand into solid badge */
-  .custom-cursor.has-label .cursor__follower {
-    top: -20px;
-    left: -44px;
-    width: 88px;
-    height: 40px;
-    border-radius: 20px;
-    background-color: #ffffff;
-    border-color: #ffffff;
-    mix-blend-mode: normal;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-  }
-
-  .custom-cursor.has-label .cursor__dot,
-  .custom-cursor.has-label .cursor__droplet {
-    opacity: 0;
-  }
-
-  .custom-cursor.has-label .cursor__label {
-    opacity: 1;
+  .cursor-pill-wrap.is-visible.has-label .cursor-pill-label {
     transform: scale(1);
-  }
-
-  /* Click / Pressed state */
-  .custom-cursor.is-pressed .cursor__follower {
-    transform: scale(0.88);
   }
 </style>

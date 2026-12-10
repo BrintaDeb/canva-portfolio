@@ -1,141 +1,466 @@
 ---
-import MotionReveal from './MotionReveal'
+/**
+ * SiteFoot.astro
+ * Full-bleed acid-lime editorial footer directly modeled on https://quang.studio/
+ * Features the bold two-line condensed headline ("YOU REACHED THE FOOTER. WHEN WILL YOU REACH ME?"),
+ * split monospace dot-separated navigation & direct social/email strip, and giant edge-to-edge
+ * geometric BRINTA wordmark with the signature tiny white scribble accent inside the A.
+ */
 ---
 
-<footer class="site-foot sketch-bg-canvas">
-  <MotionReveal client:load variant="fadeIn" duration={0.55}>
-    <div class="site-foot__inner">
-      <div class="foot-left">
-        <strong class="foot-brand">Brinta Deb</strong>
-        <span class="foot-sep" aria-hidden="true">·</span>
-        <span class="foot-note">Creative Developer &amp; UI/UX</span>
-      </div>
-
-      <div class="foot-links">
+<footer
+  class="site-foot js-site-foot"
+  aria-label="Site footer"
+  data-testid="site-footer"
+>
+  <div class="foot-inner">
+    <!-- Giant Two-Line Condensed Display Headline (Exact Reference Copy & Rhythm) -->
+    <div class="foot-headline-block">
+      <h2 class="foot-headline">
+        <span class="foot-headline-line">YOU REACHED THE FOOTER.</span>
         <button
           type="button"
-          class="site-foot__resume-btn js-open-resume"
-          aria-label="Open Curriculum Vitae / Resume Modal"
+          class="foot-headline-cta js-foot-reach-cta js-open-quote"
+          data-testid="footer-reach-cta"
+          aria-label="Reach out to Brinta Deb — open project scope modal"
         >
-          <span>Curriculum Vitae</span>
-          <span aria-hidden="true">↗</span>
+          WHEN WILL YOU REACH ME?
         </button>
-        <a href="/work" class="site-foot__nav-link">Work Archive ↗</a>
-        <a href="/about" class="site-foot__nav-link">About ↗</a>
-        <a
-          href="#"
-          class="site-foot__nav-link js-back-to-top"
-          title="Back to Top"
-          aria-label="Back to top"
+      </h2>
+    </div>
+
+    <!-- Split Monospace Dot-Separated Navigation & Social Strip -->
+    <div class="foot-strip">
+      <nav class="foot-nav-group" aria-label="Footer navigation">
+        <a href="/" class="foot-mono-link">Home</a>
+        <span class="foot-dot" aria-hidden="true">&middot;</span>
+        <a href="/about" class="foot-mono-link">About</a>
+        <span class="foot-dot" aria-hidden="true">&middot;</span>
+        <a href="/work" class="foot-mono-link">Work</a>
+        <span class="foot-dot" aria-hidden="true">&middot;</span>
+        <button
+          type="button"
+          class="foot-mono-link foot-mono-link--btn js-open-quote"
         >
-          Back to Top ↑
+          Contact
+        </button>
+        <span class="foot-dot" aria-hidden="true">&middot;</span>
+        <button
+          type="button"
+          class="foot-mono-link foot-mono-link--btn site-foot__resume-btn js-open-resume"
+          aria-label="Open Curriculum Vitae modal"
+        >
+          CV
+        </button>
+      </nav>
+
+      <div class="foot-social-group" aria-label="Direct contact and social handles">
+        <a
+          href="mailto:brintadeb15@gmail.com"
+          class="foot-mono-link foot-mono-link--email"
+          data-testid="footer-email-link"
+        >
+          BRINTADEB15@GMAIL.COM
+        </a>
+        <span class="foot-dot" aria-hidden="true">&middot;</span>
+        <a
+          href="https://www.instagram.com/_.brinta._?igsh=aXllcmJocWh2cGRq"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="foot-mono-link"
+        >
+          Instagram
+        </a>
+        <span class="foot-dot" aria-hidden="true">&middot;</span>
+        <a
+          href="https://www.linkedin.com/in/brinta-deb-413656220"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="foot-mono-link"
+        >
+          LinkedIn
+        </a>
+        <span class="foot-dot" aria-hidden="true">&middot;</span>
+        <a
+          href="https://www.youtube.com/playlist?list=PLAZBcMMkgx1s"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="foot-mono-link"
+        >
+          YouTube
+        </a>
+        <span class="foot-dot" aria-hidden="true">&middot;</span>
+        <a
+          href="https://wa.me/917005581453?text=Hi%20Brinta,%20I%20reached%20your%20footer%20and%20would%20love%20to%20connect!"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="foot-mono-link"
+        >
+          WhatsApp
         </a>
       </div>
     </div>
-  </MotionReveal>
+
+    <!-- Edge-to-Edge Giant Architectural Geometric Wordmark -->
+    <div class="foot-wordmark-wrap" data-testid="footer-wordmark" aria-label="BRINTA">
+      <svg
+        class="foot-wordmark-svg"
+        viewBox="0 0 1320 300"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        role="img"
+        aria-label="BRINTA"
+      >
+        <!-- B -->
+        <g class="foot-wm-glyph js-foot-glyph" data-glyph="B">
+          <path
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M12 18 H134 C182 18 212 46 212 88 C212 117 195 137 168 147 C201 157 220 182 220 216 C220 264 186 290 132 290 H12 V18 Z M72 68 V124 H126 C144 124 154 114 154 96 C154 78 144 68 126 68 H72 Z M72 172 V240 H130 C150 240 162 228 162 206 C162 184 150 172 130 172 H72 Z"
+            fill="#121212"
+          />
+        </g>
+
+        <!-- R -->
+        <g class="foot-wm-glyph js-foot-glyph" data-glyph="R">
+          <path
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M254 18 H378 C430 18 462 50 462 102 C462 142 440 168 406 180 L468 290 H398 L344 188 H314 V290 H254 V18 Z M314 70 V138 H372 C392 138 402 126 402 104 C402 82 392 70 372 70 H314 Z"
+            fill="#121212"
+          />
+        </g>
+
+        <!-- I -->
+        <g class="foot-wm-glyph js-foot-glyph" data-glyph="I">
+          <rect x="504" y="18" width="64" height="272" fill="#121212" />
+        </g>
+
+        <!-- N (signature crisp geometric split diagonal inspired by reference N) -->
+        <g class="foot-wm-glyph js-foot-glyph" data-glyph="N">
+          <path
+            d="M614 18 H686 L776 206 V18 H836 V290 H766 L674 96 V290 H614 V18 Z"
+            fill="#121212"
+          />
+          <path d="M674 96 L766 290" stroke="#E3FF7A" stroke-width="5" />
+        </g>
+
+        <!-- T -->
+        <g class="foot-wm-glyph js-foot-glyph" data-glyph="T">
+          <path d="M870 18 H1072 V74 H1002 V290 H940 V74 H870 V18 Z" fill="#121212" />
+        </g>
+
+        <!-- A -->
+        <g class="foot-wm-glyph js-foot-glyph" data-glyph="A">
+          <path
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M1142 18 H1228 L1308 290 H1244 L1228 228 H1142 L1126 290 H1062 L1142 18 Z M1156 174 H1214 L1185 68 L1156 174 Z"
+            fill="#121212"
+          />
+        </g>
+      </svg>
+    </div>
+  </div>
 </footer>
 
 <script>
-  const backToTop = document.querySelector('.js-back-to-top')
-  backToTop?.addEventListener('click', (e) => {
-    e.preventDefault()
-    if ((window as any).lenis) {
-      ;(window as any).lenis.scrollTo(0, { duration: 1.2 })
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' })
+  import { audioEngine } from '../utils/AudioEngine.js'
+
+  class QuangInspiredFooter {
+    root: HTMLElement | null
+
+    constructor() {
+      this.root = document.querySelector('.js-site-foot')
+      if (!this.root) return
+
+      this.bindInteractions()
     }
-  })
+
+    bindInteractions() {
+      if (!this.root) return
+
+      // Subtle tactile audio & bounce on giant wordmark glyph hover
+      this.root.querySelectorAll<SVGGElement>('.js-foot-glyph').forEach((glyph) => {
+        glyph.addEventListener('pointerenter', () => {
+          try {
+            audioEngine?.playTab?.()
+          } catch {}
+        })
+      })
+
+      // Tactile click chime on main headline CTA
+      const reachCta = this.root.querySelector('.js-foot-reach-cta')
+      reachCta?.addEventListener('click', () => {
+        try {
+          audioEngine?.playClick?.()
+        } catch {}
+      })
+    }
+  }
+
+  new QuangInspiredFooter()
 </script>
 
 <style lang="scss">
   .site-foot {
     position: relative;
     z-index: 3;
-    padding: 2rem 2rem calc(5.75rem + env(safe-area-inset-bottom, 0px));
-    color: var(--ui-ink, #12110f);
+    width: 100%;
+    background: #e3ff7a;
+    color: #121212;
+    padding: clamp(2.1rem, 3.8vw, 3.25rem) clamp(1.15rem, 3.6vw, 3.25rem)
+      calc(5.15rem + env(safe-area-inset-bottom, 0px));
+    overflow: hidden;
 
     @include mq(tablet-sm) {
-      padding: 1.75rem 1.25rem calc(6.25rem + env(safe-area-inset-bottom, 0px));
+      padding: 2.25rem 1.25rem calc(6rem + env(safe-area-inset-bottom, 0px));
     }
 
     @include mq(phone) {
-      padding: 1.5rem 1rem calc(6rem + env(safe-area-inset-bottom, 0px));
+      padding: 2rem 1rem calc(5.75rem + env(safe-area-inset-bottom, 0px));
+    }
+  }
+
+  .foot-inner {
+    width: 100%;
+    max-width: 1480px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.75rem, 3.4vw, 2.85rem);
+
+    @include mq(phone) {
+      gap: 1.65rem;
+    }
+  }
+
+  /* Giant Two-Line Condensed Display Headline (Exact 2-line Quang Studio Lockup) */
+  .foot-headline-block {
+    width: 100%;
+    padding-bottom: 0.35rem;
+  }
+
+  .foot-headline {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.1em;
+    font-family: font-family(bigger);
+    font-weight: 800;
+    font-size: clamp(2.05rem, 5.15vw, 5.05rem);
+    line-height: 0.96;
+    letter-spacing: -0.025em;
+    color: #121212;
+    text-transform: uppercase;
+    transform: scaleY(1.16);
+    transform-origin: left top;
+
+    @include mq(tablet) {
+      font-size: clamp(2rem, 5.6vw, 3.8rem);
+      transform: scaleY(1.1);
     }
 
-    &__inner {
-      max-width: 1380px;
-      margin: 0 auto;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--glass-hairline, rgba(18, 17, 15, 0.1));
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
+    @include mq(tablet-sm) {
+      font-size: clamp(2.1rem, 9.6vw, 3.5rem);
+      line-height: 0.96;
+      transform: none;
+    }
 
-      @include mq(tablet-sm) {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.85rem;
+    @include mq(phone) {
+      font-size: clamp(1.95rem, 10.6vw, 2.95rem);
+      line-height: 0.98;
+      transform: none;
+    }
+  }
+
+  .foot-headline-line {
+    display: block;
+    white-space: nowrap;
+
+    @include mq(tablet-sm) {
+      white-space: normal;
+    }
+  }
+
+  .foot-headline-cta {
+    position: relative;
+    display: inline-block;
+    margin: 0.02em 0 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #121212;
+    font: inherit;
+    text-transform: inherit;
+    letter-spacing: inherit;
+    line-height: inherit;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+
+    @include mq(tablet-sm) {
+      white-space: normal;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -0.04em;
+      height: clamp(3px, 0.55vw, 7px);
+      background: #121212;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    &:hover {
+      transform: translateX(6px);
+
+      &::after {
+        transform: scaleX(1);
       }
     }
 
-    .foot-left {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
-      font-family: font-family(detail);
-      font-size: 0.88rem;
+    &:focus-visible {
+      outline: 3px solid #121212;
+      outline-offset: 6px;
+      border-radius: 4px;
+    }
+  }
+
+  /* Split Monospace Dot-Separated Link Strip */
+  .foot-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding: 0.25rem 0;
+
+    @include mq(tablet) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+  }
+
+  .foot-nav-group,
+  .foot-social-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 0.65rem;
+    font-family: font-family(fraktion);
+    font-size: clamp(0.76rem, 1.05vw, 0.92rem);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: #121212;
+
+    @include mq(phone) {
+      gap: 0.25rem 0.5rem;
+      font-size: 0.78rem;
+    }
+  }
+
+  .foot-dot {
+    color: rgba(18, 18, 18, 0.45);
+    user-select: none;
+  }
+
+  .foot-mono-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0.15rem 0;
+    color: #121212;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+
+    @include mq(tablet-sm) {
+      min-height: 44px;
     }
 
-    .foot-brand {
-      font-weight: 700;
-    }
-
-    .foot-sep {
-      color: var(--ui-accent, #e03e2d);
-    }
-
-    .foot-note {
-      color: var(--ui-ink-dim);
-    }
-
-    .foot-links {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.75rem 1.35rem;
-
-      @include mq(phone) {
-        gap: 0.5rem 1rem;
-      }
-    }
-
-    &__resume-btn,
-    &__nav-link {
-      background: transparent;
+    &--btn {
       border: none;
-      min-height: 40px;
-      padding: 0.3rem 0;
-      text-decoration: none;
-      color: var(--ui-ink-dim);
-      font-family: font-family(detail);
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      transition: color 0.2s ease;
+      background: transparent;
+      font: inherit;
+      letter-spacing: inherit;
+    }
 
-      @include mq(tablet-sm) {
-        min-height: 44px;
-      }
+    &--email {
+      letter-spacing: 0.02em;
+    }
 
-      &:hover {
-        color: var(--ui-accent, #e03e2d);
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 6px;
+      height: 1.5px;
+      background: #121212;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    &:hover {
+      transform: translateY(-1px);
+
+      &::after {
+        transform: scaleX(1);
       }
+    }
+
+    &:focus-visible {
+      outline: 2px solid #121212;
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+  }
+
+  /* Edge-to-Edge Giant Geometric Wordmark */
+  .foot-wordmark-wrap {
+    width: 100%;
+    padding-top: clamp(0.25rem, 1.2vw, 0.9rem);
+    line-height: 0;
+    user-select: none;
+  }
+
+  .foot-wordmark-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .foot-wm-glyph {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+
+    &:hover {
+      transform: translateY(-7px) scaleY(1.03);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .foot-headline-cta,
+    .foot-headline-cta::after,
+    .foot-mono-link,
+    .foot-mono-link::after,
+    .foot-wm-glyph {
+      transition: none !important;
     }
   }
 </style>

@@ -2,6 +2,14 @@ export function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value))
 }
 
+export interface SectionTransitionState {
+  inView: boolean
+  shouldReveal: boolean
+  progress: number
+  slideY: number
+  opacity: number
+}
+
 /**
  * Computes normalized visibility progress [0, 1] as a section traverses the viewport.
  */
@@ -10,9 +18,50 @@ export function computeSectionProgress(
   rectHeight: number,
   viewportHeight: number
 ): number {
-  const totalTravel = viewportHeight + Math.max(rectHeight, 1)
-  const traveled = viewportHeight - rectTop
+  const safeVh = Math.max(viewportHeight, 1)
+  const totalTravel = safeVh + Math.max(rectHeight, 1)
+  const traveled = safeVh - rectTop
   return clamp(traveled / totalTravel, 0, 1)
+}
+
+/**
+ * Pure helper computing smooth fade-and-slide section transition state.
+ * Guarantees `shouldReveal` is true once a section reaches or passes the reveal line
+ * (including fast scrolls or anchor jumps past the section), so sections never stay hidden.
+ */
+export function computeSectionTransitionState(
+  rectTop: number,
+  rectHeight: number,
+  viewportHeight: number,
+  revealThresholdRatio = 0.94,
+  maxSlidePx = 44
+): SectionTransitionState {
+  const safeVh = Math.max(viewportHeight, 1)
+  const safeHeight = Math.max(rectHeight, 1)
+  const rectBottom = rectTop + safeHeight
+  const triggerY = safeVh * clamp(revealThresholdRatio, 0.1, 1)
+
+  const inView = rectTop < safeVh && rectBottom > 0
+  const shouldReveal = rectTop <= triggerY
+
+  // Entrance ratio [0, 1] across the lower ~38% of the viewport into settled reading band
+  const enterStart = safeVh * 1.02
+  const enterEnd = safeVh * 0.64
+  const entranceT = clamp((enterStart - rectTop) / Math.max(enterStart - enterEnd, 1), 0, 1)
+  // Smooth cubic ease-out for fluid arrival
+  const eased = 1 - Math.pow(1 - entranceT, 3)
+
+  const progress = computeSectionProgress(rectTop, safeHeight, safeVh)
+  const slideY = Number(((1 - eased) * maxSlidePx).toFixed(2))
+  const opacity = Number(clamp(eased, 0, 1).toFixed(3))
+
+  return {
+    inView,
+    shouldReveal,
+    progress: Number(progress.toFixed(4)),
+    slideY,
+    opacity,
+  }
 }
 
 /**
@@ -50,8 +99,8 @@ export function computeSpotlightPercent(
 }
 
 /**
- * Initializes editorial section hover spotlights, smooth scroll-linked parallax planes,
- * scroll-triggered reveal choreography, and sibling focus dimming across the page.
+ * Initializes editorial section fade-and-slide transitions, hover spotlights,
+ * smooth scroll-linked parallax planes, and scroll-triggered reveal choreography.
  */
 export function initSectionChoreography(): () => void {
   if (typeof window === 'undefined' || typeof document === 'undefined') {
@@ -61,7 +110,115 @@ export function initSectionChoreography(): () => void {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const cleanups: Array<() => void> = []
 
-  // 1. Scroll-reveal sections & editorial items with immediate fallback visibility
+  // 0. Smooth Fade & Slide Section Transitions across all major portfolio bands
+  const sectionTargets = Array.from(
+    document.querySelectorAll<HTMLElement>(
+      'main > section:not(#hero), main > .a-separator, footer.site-foot'
+    )
+  )
+
+  if (sectionTargets.length > 0) {
+    const settleTimers = new WeakMap<HTMLElement, number>()
+
+    const revealSection = (el: HTMLElement, immediate = false) => {
+      if (el.classList.contains('is-section-in')) return
+      el.classList.add('is-section-in')
+      if (immediate || prefersReduced) {
+        el.classList.add('is-section-settled')
+        return
+      }
+      const existing = settleTimers.get(el)
+      if (existing) window.clearTimeout(existing)
+      const timer = window.setTimeout(() => {
+        el.classList.add('is-section-settled')
+      }, 940)
+      settleTimers.set(el, timer)
+    }
+
+    sectionTargets.forEach((el) => {
+      const isSeparator = el.classList.contains('a-separator')
+      if (!el.hasAttribute('data-section-transition')) {
+        el.setAttribute('data-section-transition', isSeparator ? 'fade-glide' : 'fade-slide')
+      }
+    })
+
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+      sectionTargets.forEach((el) => revealSection(el, true))
+    } else {
+      const pendingSections = new Set<HTMLElement>()
+
+      const sectionObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const target = entry.target as HTMLElement
+            const vh = window.innerHeight || 900
+            const state = computeSectionTransitionState(
+              entry.boundingClientRect.top,
+              entry.boundingClientRect.height,
+              vh
+            )
+            if (entry.isIntersecting || state.shouldReveal) {
+              revealSection(target)
+              pendingSections.delete(target)
+              sectionObserver.unobserve(target)
+            }
+          })
+        },
+        { threshold: 0.01, rootMargin: '0px 0px -4% 0px' }
+      )
+
+      const syncSectionsInView = (immediate = false) => {
+        const vh = window.innerHeight || 900
+        for (const el of Array.from(pendingSections)) {
+          const rect = el.getBoundingClientRect()
+          const state = computeSectionTransitionState(rect.top, rect.height, vh)
+          if (state.shouldReveal) {
+            revealSection(el, immediate)
+            pendingSections.delete(el)
+            sectionObserver.unobserve(el)
+          }
+        }
+      }
+
+      sectionTargets.forEach((el) => {
+        const rect = el.getBoundingClientRect()
+        const state = computeSectionTransitionState(rect.top, rect.height, window.innerHeight || 900)
+        if (state.shouldReveal) {
+          revealSection(el, true)
+        } else {
+          pendingSections.add(el)
+          sectionObserver.observe(el)
+        }
+      })
+
+      let secRaf = false
+      const onScrollCheck = () => {
+        if (pendingSections.size === 0 || secRaf) return
+        secRaf = true
+        requestAnimationFrame(() => {
+          secRaf = false
+          syncSectionsInView(false)
+        })
+      }
+
+      const onHashChange = () => {
+        window.setTimeout(() => syncSectionsInView(false), 80)
+      }
+
+      window.addEventListener('scroll', onScrollCheck, { passive: true })
+      window.addEventListener('resize', onScrollCheck, { passive: true })
+      window.addEventListener('hashchange', onHashChange, { passive: true })
+
+      cleanups.push(() => {
+        sectionObserver.disconnect()
+        window.removeEventListener('scroll', onScrollCheck)
+        window.removeEventListener('resize', onScrollCheck)
+        window.removeEventListener('hashchange', onHashChange)
+      })
+    }
+  }
+
+  // 1. Scroll-reveal editorial sub-items with immediate fallback visibility
   const revealItems = Array.from(
     document.querySelectorAll<HTMLElement>('[data-reveal]')
   )
@@ -72,13 +229,13 @@ export function initSectionChoreography(): () => void {
     const revealObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting || entry.boundingClientRect.top <= (window.innerHeight || 900) * 0.96) {
             entry.target.classList.add('is-revealed')
             revealObserver.unobserve(entry.target)
           }
         })
       },
-      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.04, rootMargin: '0px 0px -30px 0px' }
     )
 
     revealItems.forEach((el) => {

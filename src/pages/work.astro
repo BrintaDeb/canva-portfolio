@@ -4,6 +4,7 @@ import SiteHead from '../components/SiteHead.astro'
 import SiteScrollbar from '../components/SiteScrollbar.astro'
 import InteractiveSvgBackdrop from '../components/InteractiveSvgBackdrop.astro'
 import SWork from '../components/SWork.astro'
+import SiteFoot from '../components/SiteFoot.astro'
 import ProjectLightbox from '../components/ProjectLightbox.astro'
 import SpotlightNav from '../components/SpotlightNav.astro'
 import ResumeModal from '../components/ResumeModal.astro'
@@ -165,23 +166,9 @@ const craftTicker = [
         </MotionReveal>
       </section>
 
-      <!-- Editorial Dark Footer Email Strip -->
-      <footer class="work-page-footer">
-        <MotionReveal client:load variant="fadeUp" distance={14} delay={0.05}>
-          <a href="mailto:brintadeb15@gmail.com" class="work-email-cta">
-            <span>brintadeb15@gmail.com</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-          <div class="work-footer-sub">
-            <a href="/">Home Overview</a>
-            <span>·</span>
-            <a href="/about">About Me</a>
-            <span>·</span>
-            <button type="button" class="js-open-resume">Curriculum Vitae ↗</button>
-          </div>
-        </MotionReveal>
-      </footer>
     </main>
+
+    <SiteFoot />
 
     <ProjectLightbox />
     <SpotlightNav />

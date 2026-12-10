@@ -2,6 +2,10 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
   MAX_WORK_TRACKS,
+  clampVolume,
+  computeTrackProgress,
+  computeVisualizerLevels,
+  cycleVisualizerStyle,
   extractYouTubePlaylistId,
   extractYouTubeVideoIds,
   filterTracksByQuery,
@@ -12,12 +16,15 @@ import {
   isPrivateLikedPlaylistId,
   isValidYouTubeVideoId,
   normalizeTracks,
+  parseDurationLabel,
   parseImportedPlaylistPayload,
   parseStoredPlaylist,
   pickNextTrackIndex,
+  resolveMuteToggle,
   stepTrackIndex,
 } from './workMusicPlayer'
 import { WORK_PLAYLIST_CONFIG, WORK_PLAYLIST_TRACKS } from '../data/workPlaylist'
+import { MAX_PANEL_TILT_DEG, computeSubtlePanelTilt } from './Glass3DTilt.js'
 
 test('baked Work Shop playlist contains all 35 exact unique playable tracks from PLAZBcMMkgx1s', () => {
   assert.equal(WORK_PLAYLIST_CONFIG.publicPlaylistId, 'PLAZBcMMkgx1s')
@@ -171,3 +178,68 @@ test('normalizes stored playlist payloads safely and drops malformed entries', (
   assert.equal(parseStoredPlaylist('corrupted-json'), null)
   assert.equal(parseImportedPlaylistPayload('').kind, 'invalid')
 })
+
+test('parses duration labels and computes accurate track progress snapshots', () => {
+  assert.equal(parseDurationLabel('2:49'), 169)
+  assert.equal(parseDurationLabel('1:02:05'), 3725)
+  assert.equal(parseDurationLabel('invalid'), 0)
+  assert.equal(parseDurationLabel(undefined), 0)
+
+  const mid = computeTrackProgress(84.5, 169)
+  assert.equal(mid.clampedCurrent, 84.5)
+  assert.equal(mid.remainingSec, 84.5)
+  assert.equal(mid.percent, 50)
+
+  const over = computeTrackProgress(999, 169)
+  assert.equal(over.clampedCurrent, 169)
+  assert.equal(over.remainingSec, 0)
+  assert.equal(over.percent, 100)
+
+  const empty = computeTrackProgress(10, 0)
+  assert.equal(empty.percent, 0)
+  assert.equal(empty.remainingSec, 0)
+})
+
+test('clamps volume and preserves last non-zero level across mute toggles', () => {
+  assert.equal(clampVolume(-10), 0)
+  assert.equal(clampVolume(142), 100)
+  assert.equal(clampVolume(63.6), 64)
+  assert.equal(clampVolume(Number.NaN, 75), 75)
+
+  const muted = resolveMuteToggle(false, 65, 80)
+  assert.deepEqual(muted, { isMuted: true, volume: 0, lastNonZeroVolume: 65 })
+
+  const unmuted = resolveMuteToggle(true, 0, muted.lastNonZeroVolume)
+  assert.deepEqual(unmuted, { isMuted: false, volume: 65, lastNonZeroVolume: 65 })
+})
+
+test('cycles visualizer styles and scales visualizer bar amplitudes with playback energy', () => {
+  assert.equal(cycleVisualizerStyle('bars'), 'wave')
+  assert.equal(cycleVisualizerStyle('wave'), 'pulse')
+  assert.equal(cycleVisualizerStyle('pulse'), 'bars')
+
+  const idle = computeVisualizerLevels(24, 1.5, 0, 0)
+  const active = computeVisualizerLevels(24, 1.5, 0.9, 0)
+  assert.equal(idle.length, 24)
+  assert.equal(active.length, 24)
+
+  const idleAvg = idle.reduce((a, b) => a + b, 0) / idle.length
+  const activeAvg = active.reduce((a, b) => a + b, 0) / active.length
+  assert.ok(idleAvg < 0.2, `Expected calm idle visualizer baseline, got ${idleAvg}`)
+  assert.ok(activeAvg > idleAvg * 2.2, `Expected energetic active visualizer, got ${activeAvg}`)
+  for (const val of active) {
+    assert.ok(val >= 0.06 && val <= 1)
+  }
+})
+
+test('caps Glass3DTilt angles strictly to subtle micro-tilt range even if larger value requested', () => {
+  const corner = computeSubtlePanelTilt(1, 0, 10)
+  assert.equal(corner.cappedMax, MAX_PANEL_TILT_DEG)
+  assert.ok(Math.abs(corner.rx) <= MAX_PANEL_TILT_DEG / 2 + 0.01)
+  assert.ok(Math.abs(corner.ry) <= MAX_PANEL_TILT_DEG / 2 + 0.01)
+
+  const center = computeSubtlePanelTilt(0.5, 0.5, 1.2)
+  assert.equal(center.rx, 0)
+  assert.equal(center.ry, 0)
+})
+

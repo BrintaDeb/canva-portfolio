@@ -338,3 +338,149 @@ export function parseStoredPlaylist(raw: string | null): StoredWorkPlaylist | nu
     return null
   }
 }
+
+export const WORK_VOLUME_STORAGE_KEY = 'brinta_work_shop_volume_v1'
+export const WORK_VISUALIZER_STYLE_STORAGE_KEY = 'brinta_work_shop_viz_style_v1'
+
+export type VisualizerStyle = 'bars' | 'wave' | 'pulse'
+
+export const VISUALIZER_STYLES: readonly VisualizerStyle[] = ['bars', 'wave', 'pulse'] as const
+
+export const VISUALIZER_STYLE_LABELS: Record<VisualizerStyle, string> = {
+  bars: 'Spectrum',
+  wave: 'Wave',
+  pulse: 'Prism',
+}
+
+export function isVisualizerStyle(value: unknown): value is VisualizerStyle {
+  return value === 'bars' || value === 'wave' || value === 'pulse'
+}
+
+export function cycleVisualizerStyle(current: VisualizerStyle): VisualizerStyle {
+  const idx = VISUALIZER_STYLES.indexOf(current)
+  return VISUALIZER_STYLES[(idx + 1) % VISUALIZER_STYLES.length]
+}
+
+export function parseDurationLabel(label?: string): number {
+  if (!label || typeof label !== 'string') return 0
+  const parts = label
+    .trim()
+    .split(':')
+    .map((segment) => Number(segment))
+  if (parts.length < 2 || parts.length > 3) return 0
+  if (parts.some((n) => !Number.isFinite(n) || n < 0)) return 0
+  if (parts.length === 2) {
+    return Math.floor(parts[0] * 60 + parts[1])
+  }
+  return Math.floor(parts[0] * 3600 + parts[1] * 60 + parts[2])
+}
+
+export interface TrackProgressSnapshot {
+  clampedCurrent: number
+  safeDuration: number
+  remainingSec: number
+  percent: number
+}
+
+export function computeTrackProgress(
+  currentSec: number,
+  durationSec: number
+): TrackProgressSnapshot {
+  const safeDuration = Number.isFinite(durationSec) && durationSec > 0 ? durationSec : 0
+  if (safeDuration <= 0) {
+    return {
+      clampedCurrent: 0,
+      safeDuration: 0,
+      remainingSec: 0,
+      percent: 0,
+    }
+  }
+  const safeCur = Number.isFinite(currentSec) ? currentSec : 0
+  const clampedCurrent = Math.min(Math.max(safeCur, 0), safeDuration)
+  const remainingSec = Math.max(0, safeDuration - clampedCurrent)
+  const percent = Number(((clampedCurrent / safeDuration) * 100).toFixed(1))
+  return {
+    clampedCurrent,
+    safeDuration,
+    remainingSec,
+    percent: Math.min(100, Math.max(0, percent)),
+  }
+}
+
+export function clampVolume(value: number, fallback = 80): number {
+  if (!Number.isFinite(value)) return Math.min(100, Math.max(0, Math.round(fallback)))
+  return Math.min(100, Math.max(0, Math.round(value)))
+}
+
+export interface MuteToggleResult {
+  isMuted: boolean
+  volume: number
+  lastNonZeroVolume: number
+}
+
+export function resolveMuteToggle(
+  isMuted: boolean,
+  currentVolume: number,
+  lastNonZeroVolume: number
+): MuteToggleResult {
+  const safeCur = clampVolume(currentVolume, 80)
+  const safeLast = Math.max(10, clampVolume(lastNonZeroVolume, 80))
+
+  if (!isMuted && safeCur > 0) {
+    return {
+      isMuted: true,
+      volume: 0,
+      lastNonZeroVolume: safeCur,
+    }
+  }
+
+  const restored = safeCur > 0 ? safeCur : safeLast
+  return {
+    isMuted: false,
+    volume: restored,
+    lastNonZeroVolume: restored,
+  }
+}
+
+/**
+ * Generates normalized [0.06..1.0] spectral band heights for the drawer audio visualizer.
+ * Scales smoothly with playback energy (volumeRatio when playing, ~0 when paused/muted)
+ * so volume changes and playback state visibly drive the acoustic response.
+ */
+export function computeVisualizerLevels(
+  barCount: number,
+  timeSec: number,
+  energy: number,
+  trackSeed = 0
+): number[] {
+  const count = Math.max(4, Math.min(64, Math.floor(barCount)))
+  const safeEnergy = Number.isFinite(energy) ? Math.min(1, Math.max(0, energy)) : 0
+  const t = Number.isFinite(timeSec) ? timeSec : 0
+  const seedOffset = (trackSeed % 37) * 0.73
+  const levels: number[] = new Array(count)
+
+  // Subtle macro beat envelope (~118 BPM feel)
+  const beatPulse = 0.5 + 0.5 * Math.sin(t * 6.2 + seedOffset)
+  const subPulse = 0.5 + 0.5 * Math.sin(t * 3.1 - seedOffset * 0.5)
+
+  for (let i = 0; i < count; i++) {
+    const norm = count > 1 ? i / (count - 1) : 0.5
+    // Natural musical frequency roll-off: punchy lows/mids, agile airy highs
+    const contour = 0.72 + 0.36 * Math.sin(norm * Math.PI) - norm * 0.14
+    const waveA = 0.5 + 0.5 * Math.sin(t * (4.1 + norm * 3.4) + i * 0.62 + seedOffset)
+    const waveB = 0.5 + 0.5 * Math.cos(t * (2.6 + (1 - norm) * 2.8) - i * 0.41 + seedOffset * 1.4)
+    const shimmer = 0.5 + 0.5 * Math.sin(t * 9.3 + i * 1.27 + seedOffset)
+
+    const idleBreath = 0.11 + 0.065 * (0.5 + 0.5 * Math.sin(t * 1.6 + i * 0.48)) * contour
+    const activeRaw =
+      (waveA * 0.44 + waveB * 0.32 + shimmer * 0.24) *
+      (0.68 + 0.32 * (norm < 0.35 ? beatPulse : subPulse)) *
+      contour
+
+    const blended = idleBreath + safeEnergy * Math.max(0.12, activeRaw) * 0.86
+    levels[i] = Number(Math.min(1, Math.max(0.06, blended)).toFixed(4))
+  }
+
+  return levels
+}
+

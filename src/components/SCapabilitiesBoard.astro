@@ -1,0 +1,2503 @@
+---
+/**
+ * SCapabilitiesBoard.astro
+ * Enhanced 6-Sticker Interactive Capabilities Studio Board
+ * Harmonizes the matte-obsidian 3x2 dashed grid & tactile die-cut glossy vinyl stickers
+ * with Brinta Deb's Swiss-editorial portfolio identity (Studio Paper tones, PP Fraktion Mono
+ * numbering, editorial typography, silky RAF drag physics, dynamic vinyl foil sheen,
+ * radial circular-wipe light reveal, and interactive micro-artworks in every cell).
+ */
+import { STICKER_CAPABILITIES } from '../utils/stickerBoard'
+---
+
+<section
+  id="capabilities"
+  class="s-cap-board js-cap-board"
+  aria-label="Capabilities Studio — Interactive Drag and Drop Stickers"
+  data-testid="capabilities-board"
+>
+  <!-- Integrated Swiss-Editorial Studio Header Band -->
+  <header class="cap-studio-bar">
+    <div class="cap-studio-bar__inner">
+      <div class="cap-studio-left">
+        <h2 class="cap-studio-heading">
+          <span>Peel, Drop &amp;</span>{' '}
+          <span class="cap-studio-heading--italic">Inspect the Craft.</span>
+        </h2>
+      </div>
+
+      <div class="cap-studio-right">
+        <div class="cap-progress-cluster" aria-live="polite">
+          <div class="cap-progress-pips" aria-hidden="true">
+            {
+              STICKER_CAPABILITIES.map((item) => (
+                <span
+                  class="cap-pip js-cap-pip"
+                  data-pip-id={item.id}
+                ></span>
+              ))
+            }
+          </div>
+          <span class="cap-board-counter js-cap-counter" data-testid="cap-board-counter">
+            0 / 6
+          </span>
+        </div>
+
+        <button
+          type="button"
+          class="cap-util-btn js-cap-toggle-all"
+          data-testid="cap-toggle-all"
+          aria-label="Reveal or reset all capability stickers"
+        >
+          <span class="cap-util-btn__label js-cap-toggle-label">Reveal all</span>
+          <span class="cap-util-btn__arrow" aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3x2 Architectural Dashed Grid -->
+  <div class="cap-grid">
+    {
+      STICKER_CAPABILITIES.map((item, idx) => (
+        <div
+          class:list={['cap-cell', `cap-cell--${item.id}`, 'js-cap-cell']}
+          data-cap-id={item.id}
+          data-placed="false"
+          data-testid={`cap-cell-${item.id}`}
+        >
+          {/* Ambient Darkroom Pointer Spotlight */}
+          <div class="cap-cell-spotlight" aria-hidden="true"></div>
+
+          {/* Swiss Architectural Corner Index */}
+          <span class="cap-cell-code" aria-hidden="true">
+            {item.indexCode}
+          </span>
+
+          {/* Crisp Snap Ripple Ring emitted on sticker drop */}
+          <span class="cap-snap-ring js-cap-snap-ring" aria-hidden="true"></span>
+
+          {/* Floating tilted white DRAG AND DROP label + curved pointer cue in Cell 1 */}
+          {idx === 0 && (
+            <div class="cap-drag-cue js-cap-drag-badge" aria-hidden="true">
+              <div class="cap-drag-badge">DRAG AND DROP</div>
+              <svg class="cap-drag-arrow" viewBox="0 0 64 46" fill="none">
+                <path
+                  d="M12 36 C24 14 42 12 56 14"
+                  stroke="rgba(227,255,122,0.72)"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-dasharray="3 4"
+                />
+                <path
+                  d="M50 8 L58 14 L50 20"
+                  stroke="rgba(227,255,122,0.85)"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+          )}
+
+          {/* DARK STATE: Shaped dotted-grid DROP IT HERE silhouette */}
+          <button
+            type="button"
+            class:list={['cap-drop-zone', `cap-drop-zone--${item.id}`, 'js-cap-drop-zone']}
+            data-cap-id={item.id}
+            data-testid={`cap-drop-zone-${item.id}`}
+            aria-label={`Drop ${item.titleTop} ${item.titleBottom} sticker here, or click to place`}
+          >
+            {item.id === 'product-thinking' && (
+              <svg class="cap-drop-svg" viewBox="0 0 240 205" fill="none" aria-hidden="true">
+                <defs>
+                  <pattern id="dotGrid1" width="7" height="7" patternUnits="userSpaceOnUse">
+                    <circle cx="2" cy="2" r="0.85" fill="rgba(255,255,255,0.16)" />
+                  </pattern>
+                </defs>
+                <path
+                  d="M66 10 H174 V38 H206 V68 H228 V112 H206 V140 H192 V194 H48 V140 H34 V112 H12 V68 H34 V38 H66 Z"
+                  fill="url(#dotGrid1)"
+                  stroke="rgba(255,255,255,0.24)"
+                  stroke-width="1.35"
+                />
+                <text x="120" y="79" text-anchor="middle" class="drop-svg-txt">DROP</text>
+                <text x="120" y="116" text-anchor="middle" class="drop-svg-txt">IT</text>
+                <text x="120" y="153" text-anchor="middle" class="drop-svg-txt">HERE</text>
+              </svg>
+            )}
+
+            {item.id === 'interaction-ux' && (
+              <svg class="cap-drop-svg" viewBox="0 0 280 150" fill="none" aria-hidden="true">
+                <defs>
+                  <pattern id="dotGrid2" width="7" height="7" patternUnits="userSpaceOnUse">
+                    <circle cx="2" cy="2" r="0.85" fill="rgba(255,255,255,0.16)" />
+                  </pattern>
+                </defs>
+                <g transform="rotate(-3.5 140 75)">
+                  <path
+                    d="M32 22 H248 V48 H266 V98 H244 V112 H188 V126 H94 V118 L34 134 V104 H16 V48 H32 Z"
+                    fill="url(#dotGrid2)"
+                    stroke="rgba(255,255,255,0.24)"
+                    stroke-width="1.35"
+                  />
+                  <text x="142" y="83" text-anchor="middle" class="drop-svg-txt drop-svg-txt--sm">
+                    DROP IT HERE
+                  </text>
+                </g>
+              </svg>
+            )}
+
+            {item.id === 'ai-assisted' && (
+              <svg class="cap-drop-svg" viewBox="0 0 270 170" fill="none" aria-hidden="true">
+                <defs>
+                  <pattern id="dotGrid3" width="7" height="7" patternUnits="userSpaceOnUse">
+                    <circle cx="2" cy="2" r="0.85" fill="rgba(255,255,255,0.16)" />
+                  </pattern>
+                </defs>
+                <g transform="rotate(5.5 135 85)">
+                  <path
+                    d="M32 20 H242 V50 H256 V108 H240 V138 H198 V152 H136 V142 H22 V86 H34 V56 H24 V28 Z"
+                    fill="url(#dotGrid3)"
+                    stroke="rgba(255,255,255,0.24)"
+                    stroke-width="1.35"
+                  />
+                  <text x="136" y="76" text-anchor="middle" class="drop-svg-txt drop-svg-txt--sm">
+                    DROP IT
+                  </text>
+                  <text x="108" y="114" text-anchor="middle" class="drop-svg-txt drop-svg-txt--sm">
+                    HERE
+                  </text>
+                </g>
+              </svg>
+            )}
+
+            {item.id === 'purpose-3d' && (
+              <svg class="cap-drop-svg" viewBox="0 0 275 150" fill="none" aria-hidden="true">
+                <defs>
+                  <pattern id="dotGrid4" width="7" height="7" patternUnits="userSpaceOnUse">
+                    <circle cx="2" cy="2" r="0.85" fill="rgba(255,255,255,0.16)" />
+                  </pattern>
+                </defs>
+                <g transform="rotate(-6.5 138 75)">
+                  <path
+                    d="M22 26 H196 V38 H212 V20 H258 V116 H204 V104 H188 V124 H22 Z"
+                    fill="url(#dotGrid4)"
+                    stroke="rgba(255,255,255,0.24)"
+                    stroke-width="1.35"
+                  />
+                  <text x="108" y="68" text-anchor="middle" class="drop-svg-txt drop-svg-txt--sm">
+                    DROP IT
+                  </text>
+                  <text x="96" y="106" text-anchor="middle" class="drop-svg-txt drop-svg-txt--sm">
+                    HERE
+                  </text>
+                </g>
+              </svg>
+            )}
+
+            {item.id === 'motion-design' && (
+              <svg class="cap-drop-svg" viewBox="0 0 275 155" fill="none" aria-hidden="true">
+                <defs>
+                  <pattern id="dotGrid5" width="7" height="7" patternUnits="userSpaceOnUse">
+                    <circle cx="2" cy="2" r="0.85" fill="rgba(255,255,255,0.16)" />
+                  </pattern>
+                </defs>
+                <g transform="rotate(3.5 138 78)">
+                  <path
+                    d="M24 22 H214 V44 H246 V78 H258 V136 H166 V122 H24 Z"
+                    fill="url(#dotGrid5)"
+                    stroke="rgba(255,255,255,0.24)"
+                    stroke-width="1.35"
+                  />
+                  <text x="116" y="70" text-anchor="middle" class="drop-svg-txt drop-svg-txt--sm">
+                    DROP IT
+                  </text>
+                  <text x="106" y="106" text-anchor="middle" class="drop-svg-txt drop-svg-txt--sm">
+                    HERE
+                  </text>
+                </g>
+              </svg>
+            )}
+
+            {item.id === 'brand-design' && (
+              <svg class="cap-drop-svg" viewBox="0 0 245 190" fill="none" aria-hidden="true">
+                <defs>
+                  <pattern id="dotGrid6" width="7" height="7" patternUnits="userSpaceOnUse">
+                    <circle cx="2" cy="2" r="0.85" fill="rgba(255,255,255,0.16)" />
+                  </pattern>
+                </defs>
+                <path
+                  d="M68 18 H178 V44 H212 V80 H232 V170 H148 V142 H126 V108 H108 V170 H26 V130 H14 V72 H38 V44 H68 Z"
+                  fill="url(#dotGrid6)"
+                  stroke="rgba(255,255,255,0.24)"
+                  stroke-width="1.35"
+                />
+                <text x="122" y="54" text-anchor="middle" class="drop-svg-txt drop-svg-txt--xs">IT</text>
+                <text
+                  x="62"
+                  y="112"
+                  text-anchor="middle"
+                  transform="rotate(-74 62 112)"
+                  class="drop-svg-txt drop-svg-txt--xs"
+                >
+                  DROP
+                </text>
+                <text x="184" y="128" text-anchor="middle" class="drop-svg-txt drop-svg-txt--xs">HERE</text>
+              </svg>
+            )}
+          </button>
+
+          {/* REVEALED STUDIO PAPER LIGHT STAGE (Circular wipe reveal from landing corner) */}
+          <div class="cap-light-stage" aria-hidden="true">
+            <div class="cap-speckle-layer"></div>
+
+            {/* 1. PRODUCT THINKING — Tilted Wireframe Mobile Screens + Interactive Create/Confirm Buttons */}
+            {item.id === 'product-thinking' && (
+              <div class="cap-art cap-art--product">
+                <div class="pt-wireframe-canvas">
+                  <div class="pt-phone pt-phone--top-left"></div>
+                  <div class="pt-phone pt-phone--mid-left">
+                    <button
+                      type="button"
+                      class="pt-pill-btn js-pt-action"
+                      data-default-label="Create →"
+                      data-done-label="Created ✓"
+                      tabindex="-1"
+                    >
+                      Create →
+                    </button>
+                  </div>
+                  <div class="pt-phone pt-phone--center">
+                    <div class="pt-sketch-seam"></div>
+                    <button
+                      type="button"
+                      class="pt-pill-btn js-pt-action"
+                      data-default-label="Create →"
+                      data-done-label="Created ✓"
+                      tabindex="-1"
+                    >
+                      Create →
+                    </button>
+                  </div>
+                  <div class="pt-phone pt-phone--bottom-right">
+                    <button
+                      type="button"
+                      class="pt-pill-btn js-pt-action"
+                      data-default-label="Confirm →"
+                      data-done-label="Confirmed ✓"
+                      tabindex="-1"
+                    >
+                      Confirm →
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* 2. INTERACTION & UX DESIGN — Tactile Smartphone Wireframe with Shuffling Dotted Bento Grid */}
+            {item.id === 'interaction-ux' && (
+              <div class="cap-art cap-art--ux">
+                <div class="ux-wire-flank ux-wire-flank--left"></div>
+                <button
+                  type="button"
+                  class="ux-phone-shell js-ux-bento-cycle"
+                  data-layout="0"
+                  aria-label="Cycle bento wireframe layout"
+                  tabindex="-1"
+                >
+                  <div class="ux-phone-inner">
+                    <div class="ux-bento-card ux-bento-card--hero">
+                      <span class="ux-bento-micro js-ux-layout-label">GRID A</span>
+                    </div>
+                    <div class="ux-bento-bottom">
+                      <div class="ux-bento-card ux-bento-card--tall"></div>
+                      <div class="ux-bento-stack">
+                        <div class="ux-bento-card ux-bento-card--sq"></div>
+                        <div class="ux-bento-card ux-bento-card--sq"></div>
+                      </div>
+                    </div>
+                  </div>
+                </button>
+                <div class="ux-wire-flank ux-wire-flank--right"></div>
+              </div>
+            )}
+
+            {/* 3. AI - ASSISTED DESIGN — Minimal Chat Box + Interactive Prompt & Send Button */}
+            {item.id === 'ai-assisted' && (
+              <div class="cap-art cap-art--ai">
+                <div class="ai-chat-card">
+                  <div class="ai-chat-window">
+                    <p class="ai-chat-status js-ai-status" data-testid="ai-chat-status">
+                      AI has left the chat.
+                    </p>
+                  </div>
+                  <div class="ai-chat-composer">
+                    <span class="ai-chat-prompt js-ai-prompt">But it looks so empty?</span>
+                    <button
+                      type="button"
+                      class="ai-send-btn js-ai-send"
+                      data-testid="ai-chat-send"
+                      tabindex="-1"
+                    >
+                      Send →
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* 4. PURPOSE DRIVEN 3D — Sculptural 3D Wireframe Pouring Paint Bucket Mesh */}
+            {item.id === 'purpose-3d' && (
+              <div class="cap-art cap-art--3d js-3d-mesh-stage">
+                <svg class="mesh-bucket-svg" viewBox="0 0 420 290" fill="none" aria-hidden="true">
+                  {/* Bucket Wire Handle */}
+                  <path
+                    d="M52 252 C22 175 40 72 95 62 C136 55 186 92 208 136"
+                    stroke="#1c1c1c"
+                    stroke-width="1.3"
+                  />
+                  <path
+                    d="M60 248 C33 176 48 80 99 71 C134 65 179 98 199 138"
+                    stroke="#242424"
+                    stroke-width="1"
+                  />
+                  {/* Handle Cross-mesh ticks */}
+                  <path
+                    d="M46 168 L54 166 M44 132 L52 132 M58 96 L64 100 M84 72 L88 78 M124 68 L122 76 M160 88 L155 95"
+                    stroke="#333"
+                    stroke-width="0.9"
+                  />
+
+                  {/* Main Tilted Bucket Body Silhouette */}
+                  <path
+                    d="M28 286 L12 222 C16 178 60 112 118 82 C162 60 228 96 266 154 L230 286 Z"
+                    fill="#ECE9E2"
+                    stroke="#1a1a1a"
+                    stroke-width="1.35"
+                  />
+
+                  {/* Bucket Rim & Interior Ellipse Wireframe */}
+                  <ellipse
+                    cx="176"
+                    cy="176"
+                    rx="74"
+                    ry="112"
+                    transform="rotate(-32 176 176)"
+                    fill="#F0EDE6"
+                    stroke="#1a1a1a"
+                    stroke-width="1.35"
+                  />
+                  <ellipse
+                    cx="179"
+                    cy="178"
+                    rx="62"
+                    ry="96"
+                    transform="rotate(-32 179 178)"
+                    stroke="#333"
+                    stroke-width="1"
+                  />
+
+                  {/* Bucket Outer Cylinder Wireframe Latitudes */}
+                  <path d="M52 162 C98 124 148 164 176 232" stroke="#3a3a3a" stroke-width="0.85" />
+                  <path d="M76 130 C124 96 174 136 202 208" stroke="#3a3a3a" stroke-width="0.85" />
+                  <path d="M104 104 C150 78 202 114 232 184" stroke="#3a3a3a" stroke-width="0.85" />
+                  <path d="M32 204 C76 168 122 204 146 276" stroke="#3a3a3a" stroke-width="0.85" />
+                  <path d="M18 242 C58 214 96 244 114 286" stroke="#3a3a3a" stroke-width="0.85" />
+
+                  {/* Bucket Outer Cylinder Longitudes */}
+                  <path d="M36 278 L112 126" stroke="#444" stroke-width="0.75" />
+                  <path d="M68 282 L144 138" stroke="#444" stroke-width="0.75" />
+                  <path d="M104 284 L178 156" stroke="#444" stroke-width="0.75" />
+                  <path d="M22 232 L92 104" stroke="#444" stroke-width="0.75" />
+
+                  {/* Sculptural Oozing 3D Liquid Mesh Pouring Out */}
+                  <path
+                    class="mesh-liquid-shell"
+                    d="M158 170 C196 156 238 164 268 196 C296 226 346 218 378 246 C394 260 398 276 394 288 L196 288 C176 266 154 220 158 170 Z"
+                    fill="#F3F0EA"
+                    stroke="#141414"
+                    stroke-width="1.4"
+                  />
+                  {/* Liquid Mesh Grid Ribbons */}
+                  <path d="M168 184 C214 172 252 194 284 224 C312 250 356 248 386 274" stroke="#2c2c2c" stroke-width="0.85" />
+                  <path d="M166 206 C210 198 244 218 272 246 C298 270 338 272 368 288" stroke="#2c2c2c" stroke-width="0.85" />
+                  <path d="M174 232 C214 226 242 246 264 274 L274 288" stroke="#2c2c2c" stroke-width="0.85" />
+                  <path d="M186 258 C214 256 234 268 246 288" stroke="#2c2c2c" stroke-width="0.85" />
+
+                  {/* Liquid Cross-Contour Mesh Lines */}
+                  <path d="M204 164 C194 198 198 244 216 286" stroke="#363636" stroke-width="0.8" />
+                  <path d="M236 174 C224 212 228 252 248 286" stroke="#363636" stroke-width="0.8" />
+                  <path d="M266 196 C256 226 262 260 282 286" stroke="#363636" stroke-width="0.8" />
+                  <path d="M298 218 C290 242 296 266 314 286" stroke="#363636" stroke-width="0.8" />
+                  <path d="M334 226 C326 248 332 268 348 286" stroke="#363636" stroke-width="0.8" />
+                  <path d="M366 238 C360 256 364 272 374 286" stroke="#363636" stroke-width="0.8" />
+
+                  {/* Side Label Badge on Bucket */}
+                  <rect
+                    x="18"
+                    y="236"
+                    width="58"
+                    height="46"
+                    rx="10"
+                    transform="rotate(-12 18 236)"
+                    stroke="#222"
+                    stroke-width="1"
+                  />
+                </svg>
+              </div>
+            )}
+
+            {/* 5. MOTION DESIGN — Expressive Continuous Black Ink Looping Scribble */}
+            {item.id === 'motion-design' && (
+              <div class="cap-art cap-art--motion js-motion-art" title="Click to replay ink motion">
+                <svg class="motion-scribble-svg" viewBox="0 0 380 280" fill="none" aria-hidden="true">
+                  <path
+                    class="motion-scribble-path js-motion-path"
+                    d="M174 74 C122 66 104 128 134 176 C164 224 246 218 268 170 C292 118 214 78 156 106 C92 138 66 218 98 266 C130 314 238 292 276 234 C312 178 274 114 214 112 C148 110 108 176 128 232 C146 284 212 288 236 242 C258 198 202 152 146 178 C102 198 92 248 124 274 C162 304 252 274 268 208 C280 156 236 124 196 146"
+                    stroke="#0A0A0A"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+            )}
+
+            {/* 6. BRAND DESIGN — Interactive Vector Bezier Bounding Box + Control Arms */}
+            {item.id === 'brand-design' && (
+              <button
+                type="button"
+                class="cap-art cap-art--brand js-brand-art"
+                aria-label="Toggle brand vector curve geometry"
+                tabindex="-1"
+              >
+                <svg class="brand-bezier-svg" viewBox="0 0 360 280" fill="none" aria-hidden="true">
+                  {/* Dashed Vector Bounding Box */}
+                  <rect
+                    x="36"
+                    y="42"
+                    width="288"
+                    height="226"
+                    stroke="#1c1c1c"
+                    stroke-width="1.1"
+                    stroke-dasharray="4 4"
+                  />
+                  {/* Smooth Geometric Rounded Arch Path (morphs on click) */}
+                  <path
+                    class="brand-arch-path js-brand-arch"
+                    d="M36 268 V140 C36 82 82 42 146 42 H198 C258 42 292 84 292 146 V268"
+                    stroke="#1c1c1c"
+                    stroke-width="1.25"
+                  />
+                  {/* Bezier Tangent Control Handle Lines */}
+                  <line class="brand-tangent" x1="36" y1="140" x2="36" y2="66" stroke="#1c1c1c" stroke-width="0.9" stroke-opacity="0.55" />
+                  <line class="brand-tangent" x1="146" y1="42" x2="88" y2="42" stroke="#1c1c1c" stroke-width="0.9" stroke-opacity="0.55" />
+                  <circle cx="36" cy="66" r="2.6" fill="#e3ff7a" stroke="#141414" stroke-width="1.2" />
+                  <circle cx="88" cy="42" r="2.6" fill="#e3ff7a" stroke="#141414" stroke-width="1.2" />
+
+                  {/* Inner Precision Bezier Arch */}
+                  <path
+                    d="M292 142 C292 98 310 74 324 74"
+                    stroke="#6b6b6b"
+                    stroke-width="0.9"
+                    stroke-dasharray="3 3"
+                  />
+                  {/* Crisp Square Vector Anchor Handles */}
+                  <rect class="brand-anchor" x="32" y="38" width="8" height="8" fill="#0B0B0B" />
+                  <rect class="brand-anchor" x="320" y="38" width="8" height="8" fill="#0B0B0B" />
+                  <rect class="brand-anchor" x="32" y="264" width="8" height="8" fill="#0B0B0B" />
+                  <rect class="brand-anchor" x="320" y="264" width="8" height="8" fill="#0B0B0B" />
+                  <circle class="brand-handle-dot" cx="146" cy="42" r="3.2" fill="#ffffff" stroke="#0B0B0B" stroke-width="1.3" />
+                  <circle class="brand-handle-dot" cx="292" cy="146" r="3.2" fill="#ffffff" stroke="#0B0B0B" stroke-width="1.3" />
+                </svg>
+              </button>
+            )}
+
+            {/* Harmonized Brinta Editorial Footer Caption inside Revealed Cell */}
+            <div class="cap-stage-caption">
+              <span class="cap-stage-caption__idx">{item.indexCode}</span>
+              <span class="cap-stage-caption__sep" aria-hidden="true">·</span>
+              <span class="cap-stage-caption__label">{item.editorialTag}</span>
+            </div>
+          </div>
+
+          {/* DRAGGABLE GLOSSY CRINKLED DIE-CUT WHITE VINYL STICKER */}
+          <div
+            class:list={['cap-sticker', `cap-sticker--${item.id}`, 'js-cap-sticker']}
+            role="button"
+            tabindex="0"
+            data-cap-id={item.id}
+            data-init-rot={item.initialRotateDeg}
+            data-placed-rot={item.placedRotateDeg}
+            data-testid={`cap-sticker-${item.id}`}
+            aria-label={`Drag ${item.titleTop} ${item.titleBottom} sticker onto target, or press Enter to reveal`}
+          >
+            {/* Dynamic Pointer-Reactive Vinyl Foil Specular Sheen Layer */}
+            <div class="sticker-foil-glare" aria-hidden="true"></div>
+
+            {/* 1. PRODUCT THINKING STICKER */}
+            {item.id === 'product-thinking' && (
+              <svg class="sticker-svg" viewBox="0 0 240 205" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="crinkleSheen1" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98" />
+                    <stop offset="28%" stop-color="#ecece6" stop-opacity="0.94" />
+                    <stop offset="50%" stop-color="#ffffff" stop-opacity="1" />
+                    <stop offset="72%" stop-color="#e3e3dc" stop-opacity="0.95" />
+                    <stop offset="100%" stop-color="#fafaf6" stop-opacity="0.98" />
+                  </linearGradient>
+                  <radialGradient id="brainGrad" cx="42%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="#474d54" />
+                    <stop offset="65%" stop-color="#1e2226" />
+                    <stop offset="100%" stop-color="#0d0f11" />
+                  </radialGradient>
+                  <path id="prodArch" d="M40 112 A80 70 0 0 1 200 112" />
+                </defs>
+                <path
+                  d="M66 10 H174 V38 H206 V68 H228 V112 H206 V140 H192 V194 H48 V140 H34 V112 H12 V68 H34 V38 H66 Z"
+                  fill="url(#crinkleSheen1)"
+                  stroke="#d5d5ce"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+                {/* Realistic Crinkled Vinyl Highlights */}
+                <path d="M40 72 L198 44 M24 114 L216 96 M56 172 L188 154" stroke="#ffffff" stroke-width="5.5" stroke-opacity="0.52" />
+                <path d="M52 146 L190 128" stroke="#000000" stroke-width="2" stroke-opacity="0.045" />
+
+                {/* Curved PRODUCT Title */}
+                <text class="stk-display-txt stk-display-txt--arch">
+                  <textPath href="#prodArch" startOffset="50%" text-anchor="middle">PRODUCT</textPath>
+                </text>
+
+                {/* Cute Dark Glossy Brain with Mint Drip & Expressive Eyes */}
+                <g transform="translate(120 112)">
+                  <ellipse cx="-20" cy="24" rx="14" ry="7" fill="#1fd6c2" />
+                  <path d="M22 4 C29 6 33 16 29 24 C26 28 21 26 21 20 Z" fill="#46e5a8" />
+                  <path
+                    d="M-34 6 C-38 -12 -24 -26 -6 -24 C2 -30 22 -26 28 -12 C38 -8 38 14 26 20 C16 26 4 22 -2 24 C-18 28 -32 20 -34 6 Z"
+                    fill="url(#brainGrad)"
+                  />
+                  <ellipse cx="-14" cy="-14" rx="8" ry="3.5" transform="rotate(-18 -14 -14)" fill="#ffffff" fill-opacity="0.24" />
+                  <ellipse cx="-9" cy="-3" rx="6.5" ry="7.8" fill="#ffffff" />
+                  <ellipse cx="6" cy="-3" rx="6.5" ry="7.8" fill="#ffffff" />
+                  <circle cx="-7.5" cy="-2" r="3" fill="#111111" />
+                  <circle cx="7.5" cy="-2" r="3" fill="#111111" />
+                  <circle cx="-6.5" cy="-3.5" r="1.1" fill="#ffffff" />
+                  <circle cx="8.5" cy="-3.5" r="1.1" fill="#ffffff" />
+                </g>
+
+                <text x="120" y="178" text-anchor="middle" class="stk-display-txt stk-display-txt--mid">
+                  THINKING
+                </text>
+              </svg>
+            )}
+
+            {/* 2. INTERACTION & UX DESIGN STICKER */}
+            {item.id === 'interaction-ux' && (
+              <svg class="sticker-svg" viewBox="0 0 280 150" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="crinkleSheen2" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#fcfcfa" />
+                    <stop offset="35%" stop-color="#ebebea" />
+                    <stop offset="56%" stop-color="#ffffff" />
+                    <stop offset="82%" stop-color="#e6e6e0" />
+                    <stop offset="100%" stop-color="#f9f9f6" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M32 22 H248 V48 H266 V98 H244 V112 H188 V126 H94 V118 L34 134 V104 H16 V48 H32 Z"
+                  fill="url(#crinkleSheen2)"
+                  stroke="#d5d5ce"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+                <path d="M26 68 L254 44 M46 112 L238 92" stroke="#ffffff" stroke-width="5.5" stroke-opacity="0.52" />
+
+                <text x="140" y="60" text-anchor="middle" class="stk-display-txt stk-display-txt--ux">
+                  INTERACTION
+                </text>
+                <text x="58" y="105" text-anchor="middle" class="stk-amp-txt">&amp;</text>
+                <text x="166" y="95" text-anchor="middle" class="stk-display-txt stk-display-txt--ux-sm">
+                  UX DESIGN
+                </text>
+
+                <g transform="translate(92 106) rotate(-3)">
+                  <polygon points="0,7 16,1 16,13" fill="#f5e6b3" stroke="#1f1f1f" stroke-width="0.9" />
+                  <polygon points="0,7 6,4.7 6,9.3" fill="#0ea5e9" />
+                  <rect x="16" y="1" width="44" height="12" rx="1" fill="#232528" />
+                  <line x1="16" y1="4.5" x2="60" y2="4.5" stroke="#474c52" stroke-width="1.2" />
+                  <rect x="60" y="1" width="7" height="12" fill="#d1d5db" />
+                  <rect x="67" y="1" width="8" height="12" rx="2.5" fill="#67e8f9" />
+                </g>
+              </svg>
+            )}
+
+            {/* 3. AI - ASSISTED DESIGN STICKER */}
+            {item.id === 'ai-assisted' && (
+              <svg class="sticker-svg" viewBox="0 0 270 170" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="crinkleSheen3" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#fdfdfb" />
+                    <stop offset="32%" stop-color="#e8e8e2" />
+                    <stop offset="58%" stop-color="#ffffff" />
+                    <stop offset="100%" stop-color="#eeeeea" />
+                  </linearGradient>
+                  <linearGradient id="cyanPour" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#a5f3fc" />
+                    <stop offset="55%" stop-color="#22d3ee" />
+                    <stop offset="100%" stop-color="#0284c7" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M32 20 H242 V50 H256 V108 H240 V138 H198 V152 H136 V142 H22 V86 H34 V56 H24 V28 Z"
+                  fill="url(#crinkleSheen3)"
+                  stroke="#d5d5ce"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+                <path d="M36 62 L244 40 M28 118 L234 94" stroke="#ffffff" stroke-width="5.5" stroke-opacity="0.5" />
+
+                <text x="138" y="62" text-anchor="middle" class="stk-display-txt stk-display-txt--ai">
+                  AI - ASSISTED
+                </text>
+                <rect x="94" y="74" width="38" height="14" rx="4" fill="#efefe9" stroke="#c8c8c2" stroke-width="1.2" />
+                <text x="98" y="122" text-anchor="middle" class="stk-display-txt stk-display-txt--ai">
+                  DESIGN
+                </text>
+
+                <g transform="translate(184 96) rotate(24)">
+                  <path d="M-16 -12 C-16 -24 16 -24 16 -12" stroke="#52525b" stroke-width="2.5" fill="none" />
+                  <path d="M-20 -12 L-16 26 C-16 32 16 32 16 26 L20 -12 Z" fill="#18181b" />
+                  <ellipse cx="0" cy="-12" rx="20" ry="7.5" fill="#3f3f46" stroke="#18181b" stroke-width="1.2" />
+                  <path d="M12 -14 C24 -12 36 -2 34 8 C32 16 18 14 14 4 Z" fill="url(#cyanPour)" />
+                  <ellipse cx="-6" cy="8" rx="3" ry="12" fill="#ffffff" fill-opacity="0.16" />
+                </g>
+              </svg>
+            )}
+
+            {/* 4. PURPOSE DRIVEN 3D STICKER */}
+            {item.id === 'purpose-3d' && (
+              <svg class="sticker-svg" viewBox="0 0 275 150" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="crinkleSheen4" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#fbfbf9" />
+                    <stop offset="40%" stop-color="#eaeae4" />
+                    <stop offset="68%" stop-color="#ffffff" />
+                    <stop offset="100%" stop-color="#ecece6" />
+                  </linearGradient>
+                  <linearGradient id="cubeTop" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#67e8f9" />
+                    <stop offset="100%" stop-color="#38bdf8" />
+                  </linearGradient>
+                  <linearGradient id="cubeLeft" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#bef264" />
+                    <stop offset="100%" stop-color="#14b8a6" />
+                  </linearGradient>
+                  <linearGradient id="cubeRight" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0ea5e9" />
+                    <stop offset="100%" stop-color="#1e3a8a" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M22 26 H196 V38 H212 V20 H258 V116 H204 V104 H188 V124 H22 Z"
+                  fill="url(#crinkleSheen4)"
+                  stroke="#d5d5ce"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+                <path d="M32 68 L244 48 M28 106 L186 92" stroke="#ffffff" stroke-width="5.5" stroke-opacity="0.5" />
+
+                <text x="108" y="68" text-anchor="middle" class="stk-display-txt stk-display-txt--ai">
+                  PURPOSE
+                </text>
+                <text x="108" y="106" text-anchor="middle" class="stk-display-txt stk-display-txt--ai">
+                  DRIVEN 3D
+                </text>
+
+                <g transform="translate(225 66)">
+                  <polygon points="0,-24 23,-11 0,2 -23,-11" fill="url(#cubeTop)" />
+                  <polygon points="-23,-11 0,2 0,27 -23,14" fill="url(#cubeLeft)" />
+                  <polygon points="23,-11 0,2 0,27 23,14" fill="url(#cubeRight)" />
+                  <polygon points="0,-16 12,-9 0,-2 -12,-9" fill="#0f172a" fill-opacity="0.72" />
+                </g>
+              </svg>
+            )}
+
+            {/* 5. MOTION DESIGN STICKER */}
+            {item.id === 'motion-design' && (
+              <svg class="sticker-svg" viewBox="0 0 275 155" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="crinkleSheen5" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="38%" stop-color="#ecece6" />
+                    <stop offset="65%" stop-color="#ffffff" />
+                    <stop offset="100%" stop-color="#e7e7e0" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M24 22 H214 V44 H246 V78 H258 V136 H166 V122 H24 Z"
+                  fill="url(#crinkleSheen5)"
+                  stroke="#d5d5ce"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+                <path d="M36 60 L238 42 M32 104 L244 92" stroke="#ffffff" stroke-width="5.5" stroke-opacity="0.52" />
+
+                <text x="108" y="68" text-anchor="middle" class="stk-display-txt stk-display-txt--motion">
+                  MOTION
+                </text>
+                <text x="104" y="108" text-anchor="middle" class="stk-display-txt stk-display-txt--motion">
+                  DESIGN
+                </text>
+
+                <g transform="translate(206 88) rotate(-24)">
+                  <rect x="-26" y="-26" width="52" height="52" rx="10" fill="#18181b" stroke="#3f3f46" stroke-width="2" />
+                  <rect x="-20" y="-20" width="40" height="40" rx="6" fill="#27272a" />
+                  <path
+                    d="M-12 -12 L12 12 M12 -12 L-12 12"
+                    stroke="#e4e4e7"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                  />
+                  <polyline points="-12,-3 -12,-12 -3,-12" stroke="#e4e4e7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <polyline points="3,-12 12,-12 12,-3" stroke="#e4e4e7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <polyline points="-12,3 -12,12 -3,12" stroke="#e4e4e7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <polyline points="12,3 12,12 3,12" stroke="#e4e4e7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                </g>
+              </svg>
+            )}
+
+            {/* 6. BRAND DESIGN · EXTRA PACKAGE STICKER */}
+            {item.id === 'brand-design' && (
+              <svg class="sticker-svg" viewBox="0 0 245 190" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="crinkleSheen6" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="32%" stop-color="#eaeae4" />
+                    <stop offset="60%" stop-color="#ffffff" />
+                    <stop offset="100%" stop-color="#e5e5de" />
+                  </linearGradient>
+                  <linearGradient id="prismTop" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#d9f99d" />
+                    <stop offset="100%" stop-color="#67e8f9" />
+                  </linearGradient>
+                  <linearGradient id="prismLeft" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#fde047" />
+                    <stop offset="100%" stop-color="#2dd4bf" />
+                  </linearGradient>
+                  <linearGradient id="prismRight" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#38bdf8" />
+                    <stop offset="100%" stop-color="#22d3ee" />
+                  </linearGradient>
+                  <path id="brandArch" d="M40 162 A84 82 0 1 1 206 114" />
+                </defs>
+                <path
+                  d="M68 18 H178 V44 H212 V80 H232 V170 H148 V142 H126 V108 H108 V170 H26 V130 H14 V72 H38 V44 H68 Z"
+                  fill="url(#crinkleSheen6)"
+                  stroke="#d5d5ce"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+                <path d="M32 82 L214 54 M38 144 L224 126" stroke="#ffffff" stroke-width="5.5" stroke-opacity="0.5" />
+
+                <text class="stk-display-txt stk-display-txt--brand-arch">
+                  <textPath href="#brandArch" startOffset="48%" text-anchor="middle">BRAND DESIGN</textPath>
+                </text>
+
+                <g transform="translate(124 102)">
+                  <polygon points="0,-24 22,-11 0,2 -22,-11" fill="url(#prismTop)" stroke="#ffffff" stroke-width="1" />
+                  <polygon points="-22,-11 0,2 0,26 -22,13" fill="url(#prismLeft)" stroke="#ffffff" stroke-width="0.9" />
+                  <polygon points="22,-11 0,2 0,26 22,13" fill="url(#prismRight)" stroke="#ffffff" stroke-width="0.9" />
+                </g>
+
+                <text x="188" y="136" text-anchor="middle" class="stk-extra-txt">EXTRA</text>
+                <text x="188" y="153" text-anchor="middle" class="stk-extra-txt">PACKAGE</text>
+              </svg>
+            )}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  import { audioEngine } from '../utils/AudioEngine.js'
+  import {
+    computeStickerDragTilt,
+    computeStickerSheen,
+    evaluateStickerDrop,
+    nextAiChatStep,
+  } from '../utils/stickerBoard'
+
+  class CapabilitiesStickerBoard {
+    root: HTMLElement | null
+    cells: HTMLElement[] = []
+    pips: HTMLElement[] = []
+    counterEl: HTMLElement | null
+    toggleAllBtn: HTMLButtonElement | null
+    toggleLabelEl: HTMLElement | null
+    placedIds = new Set<string>()
+    aiChatIdx = 0
+
+    constructor() {
+      this.root = document.querySelector('.js-cap-board')
+      if (!this.root) return
+
+      this.cells = Array.from(this.root.querySelectorAll<HTMLElement>('.js-cap-cell'))
+      this.pips = Array.from(this.root.querySelectorAll<HTMLElement>('.js-cap-pip'))
+      this.counterEl = this.root.querySelector('.js-cap-counter')
+      this.toggleAllBtn = this.root.querySelector('.js-cap-toggle-all')
+      this.toggleLabelEl = this.root.querySelector('.js-cap-toggle-label')
+
+      this.bindCellSpotlight()
+      this.bindStickers()
+      this.bindMicroInteractions()
+      this.bindToggleAll()
+      this.updateProgressUI()
+    }
+
+    updateProgressUI() {
+      const count = this.placedIds.size
+      const total = this.cells.length
+      if (this.counterEl) {
+        this.counterEl.textContent = `${count} / ${total}`
+      }
+      if (this.toggleLabelEl) {
+        this.toggleLabelEl.textContent = count === total ? 'Reset board' : 'Reveal all'
+      } else if (this.toggleAllBtn) {
+        this.toggleAllBtn.textContent = count === total ? 'Reset board' : 'Reveal all'
+      }
+      this.pips.forEach((pip) => {
+        const pipId = pip.dataset.pipId || ''
+        pip.classList.toggle('is-active', this.placedIds.has(pipId))
+      })
+    }
+
+    bindCellSpotlight() {
+      this.cells.forEach((cell) => {
+        cell.addEventListener(
+          'pointermove',
+          (e: PointerEvent) => {
+            if (e.pointerType === 'touch') return
+            const rect = cell.getBoundingClientRect()
+            const x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 100
+            const y = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 100
+            cell.style.setProperty('--spot-x', `${x.toFixed(1)}%`)
+            cell.style.setProperty('--spot-y', `${y.toFixed(1)}%`)
+          },
+          { passive: true }
+        )
+      })
+    }
+
+    placeCell(cell: HTMLElement, playSound = true) {
+      const id = cell.dataset.capId
+      if (!id) return
+      const sticker = cell.querySelector<HTMLElement>('.js-cap-sticker')
+      const lightStage = cell.querySelector<HTMLElement>('.cap-light-stage')
+      const dropZone = cell.querySelector<HTMLElement>('.js-cap-drop-zone')
+      const snapRing = cell.querySelector<HTMLElement>('.js-cap-snap-ring')
+
+      this.placedIds.add(id)
+      cell.dataset.placed = 'true'
+      cell.classList.add('is-placed')
+      cell.classList.remove('is-drop-ready', 'is-dragging-active')
+      cell.style.setProperty('--drop-prox', '0')
+
+      if (sticker) {
+        sticker.style.transform = ''
+        sticker.classList.remove('is-dragging')
+        sticker.classList.add('is-placed', 'is-just-landed')
+        sticker.setAttribute('aria-pressed', 'true')
+        window.setTimeout(() => sticker.classList.remove('is-just-landed'), 520)
+      }
+
+      if (snapRing) {
+        snapRing.classList.remove('is-burst')
+        void snapRing.offsetWidth
+        snapRing.classList.add('is-burst')
+      }
+
+      if (lightStage) {
+        lightStage.setAttribute('aria-hidden', 'false')
+        lightStage.querySelectorAll<HTMLElement>('button').forEach((btn) => {
+          btn.removeAttribute('tabindex')
+        })
+      }
+
+      if (dropZone) {
+        dropZone.setAttribute('tabindex', '-1')
+        dropZone.setAttribute('aria-hidden', 'true')
+      }
+
+      // Replay stroke animation on Motion Design reveal
+      if (id === 'motion-design') {
+        const path = cell.querySelector<SVGPathElement>('.js-motion-path')
+        if (path) {
+          path.classList.remove('is-drawn')
+          void path.getBoundingClientRect()
+          path.classList.add('is-drawn')
+        }
+      }
+
+      if (playSound) {
+        try {
+          audioEngine?.playChime?.()
+        } catch {}
+      }
+
+      this.updateProgressUI()
+    }
+
+    resetCell(cell: HTMLElement) {
+      const id = cell.dataset.capId
+      if (!id) return
+      const sticker = cell.querySelector<HTMLElement>('.js-cap-sticker')
+      const lightStage = cell.querySelector<HTMLElement>('.cap-light-stage')
+      const dropZone = cell.querySelector<HTMLElement>('.js-cap-drop-zone')
+
+      this.placedIds.delete(id)
+      cell.dataset.placed = 'false'
+      cell.classList.remove('is-placed', 'is-drop-ready', 'is-dragging-active')
+      cell.style.setProperty('--drop-prox', '0')
+
+      if (sticker) {
+        sticker.style.transform = ''
+        sticker.classList.remove('is-dragging', 'is-placed', 'is-just-landed')
+        sticker.setAttribute('aria-pressed', 'false')
+      }
+
+      if (lightStage) {
+        lightStage.setAttribute('aria-hidden', 'true')
+        lightStage.querySelectorAll<HTMLElement>('button').forEach((btn) => {
+          btn.setAttribute('tabindex', '-1')
+        })
+      }
+
+      if (dropZone) {
+        dropZone.removeAttribute('tabindex')
+        dropZone.removeAttribute('aria-hidden')
+      }
+
+      this.updateProgressUI()
+    }
+
+    bindToggleAll() {
+      this.toggleAllBtn?.addEventListener('click', () => {
+        const allPlaced = this.placedIds.size === this.cells.length
+        if (allPlaced) {
+          this.cells.forEach((cell) => this.resetCell(cell))
+          try {
+            audioEngine?.playClick?.()
+          } catch {}
+        } else {
+          this.cells.forEach((cell, idx) => {
+            window.setTimeout(() => this.placeCell(cell, idx === 0), idx * 65)
+          })
+        }
+      })
+    }
+
+    bindStickers() {
+      this.cells.forEach((cell) => {
+        const sticker = cell.querySelector<HTMLElement>('.js-cap-sticker')
+        const dropZone = cell.querySelector<HTMLElement>('.js-cap-drop-zone')
+        if (!sticker || !dropZone) return
+
+        // Clicking the target DROP IT HERE silhouette snaps the sticker smoothly
+        dropZone.addEventListener('click', () => {
+          if (cell.dataset.placed === 'true') return
+          this.placeCell(cell, true)
+        })
+
+        // Keyboard accessibility (Enter / Space toggles placed state)
+        sticker.addEventListener('keydown', (e: KeyboardEvent) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault()
+            if (cell.dataset.placed === 'true') {
+              this.resetCell(cell)
+            } else {
+              this.placeCell(cell, true)
+            }
+          }
+        })
+
+        // Dynamic Vinyl Foil Specular Sheen on hover
+        sticker.addEventListener(
+          'pointermove',
+          (e: PointerEvent) => {
+            if (e.pointerType === 'touch') return
+            const rect = sticker.getBoundingClientRect()
+            const nx = (e.clientX - rect.left) / Math.max(1, rect.width)
+            const ny = (e.clientY - rect.top) / Math.max(1, rect.height)
+            const sheen = computeStickerSheen(nx, ny)
+            sticker.style.setProperty('--sheen-x', `${sheen.sheenX}%`)
+            sticker.style.setProperty('--sheen-y', `${sheen.sheenY}%`)
+          },
+          { passive: true }
+        )
+
+        // Silky RAF-Interpolated Pointer Drag-and-Drop with Magnetic Snap + Tap Shortcut
+        let dragging = false
+        let pointerId = -1
+        let startX = 0
+        let startY = 0
+        let lastX = 0
+        let targetDx = 0
+        let targetDy = 0
+        let curDx = 0
+        let curDy = 0
+        let targetRot = Number(sticker.dataset.initRot || '0')
+        let curRot = targetRot
+        let dragRaf: number | null = null
+        let movedDist = 0
+        const baseRot = Number(sticker.dataset.initRot || '0')
+
+        const stopDragRaf = () => {
+          if (dragRaf !== null) {
+            cancelAnimationFrame(dragRaf)
+            dragRaf = null
+          }
+        }
+
+        const runDragFrame = () => {
+          if (!dragging) {
+            dragRaf = null
+            return
+          }
+          curDx += (targetDx - curDx) * 0.42
+          curDy += (targetDy - curDy) * 0.42
+          curRot += (targetRot - curRot) * 0.28
+          // Decay tilt smoothly back toward base angle when holding steady
+          targetRot += (baseRot - targetRot) * 0.14
+
+          sticker.style.transform = `translate3d(calc(-50% + ${curDx.toFixed(1)}px), ${curDy.toFixed(1)}px, 0) rotate(${curRot.toFixed(2)}deg) scale(1.07)`
+
+          const sRect = sticker.getBoundingClientRect()
+          const tRect = dropZone.getBoundingClientRect()
+          const result = evaluateStickerDrop(
+            { x: sRect.left + sRect.width / 2, y: sRect.top + sRect.height / 2 },
+            { x: tRect.left + tRect.width / 2, y: tRect.top + tRect.height / 2 },
+            Math.max(135, tRect.width * 0.68)
+          )
+          cell.classList.toggle('is-drop-ready', result.snapped)
+          cell.style.setProperty('--drop-prox', String(result.proximity))
+
+          dragRaf = requestAnimationFrame(runDragFrame)
+        }
+
+        sticker.addEventListener('pointerdown', (e: PointerEvent) => {
+          if (e.button !== 0 && e.pointerType === 'mouse') return
+          // If already placed, tapping sticker peels it back off cleanly
+          if (cell.dataset.placed === 'true') {
+            this.resetCell(cell)
+            try {
+              audioEngine?.playClick?.()
+            } catch {}
+            return
+          }
+
+          dragging = true
+          pointerId = e.pointerId
+          startX = e.clientX
+          startY = e.clientY
+          lastX = e.clientX
+          targetDx = 0
+          targetDy = 0
+          curDx = 0
+          curDy = 0
+          targetRot = baseRot
+          curRot = baseRot
+          movedDist = 0
+
+          cell.classList.add('is-dragging-active')
+          sticker.classList.add('is-dragging')
+          try {
+            sticker.setPointerCapture(pointerId)
+          } catch {}
+          try {
+            audioEngine?.playTab?.()
+          } catch {}
+
+          stopDragRaf()
+          dragRaf = requestAnimationFrame(runDragFrame)
+        })
+
+        sticker.addEventListener('pointermove', (e: PointerEvent) => {
+          if (!dragging || e.pointerId !== pointerId) return
+
+          targetDx = e.clientX - startX
+          targetDy = e.clientY - startY
+          const vx = e.clientX - lastX
+          lastX = e.clientX
+          movedDist = Math.max(movedDist, Math.hypot(targetDx, targetDy))
+          targetRot = computeStickerDragTilt(baseRot, vx)
+        })
+
+        const finishDrag = (e: PointerEvent) => {
+          if (!dragging || e.pointerId !== pointerId) return
+          dragging = false
+          stopDragRaf()
+          cell.classList.remove('is-dragging-active')
+          cell.style.setProperty('--drop-prox', '0')
+
+          try {
+            sticker.releasePointerCapture(pointerId)
+          } catch {}
+
+          // Short click/tap (< 8px travel) snaps straight into place for effortless mobile & desktop UX
+          if (movedDist < 8) {
+            this.placeCell(cell, true)
+            return
+          }
+
+          const sRect = sticker.getBoundingClientRect()
+          const tRect = dropZone.getBoundingClientRect()
+          const result = evaluateStickerDrop(
+            { x: sRect.left + sRect.width / 2, y: sRect.top + sRect.height / 2 },
+            { x: tRect.left + tRect.width / 2, y: tRect.top + tRect.height / 2 },
+            Math.max(150, tRect.width * 0.74)
+          )
+
+          if (result.snapped) {
+            this.placeCell(cell, true)
+          } else {
+            // Elastic snap-back to resting spot
+            cell.classList.remove('is-drop-ready')
+            sticker.classList.remove('is-dragging')
+            sticker.style.transform = ''
+            try {
+              audioEngine?.playClick?.()
+            } catch {}
+          }
+        }
+
+        sticker.addEventListener('pointerup', finishDrag)
+        sticker.addEventListener('pointercancel', finishDrag)
+      })
+    }
+
+    bindMicroInteractions() {
+      if (!this.root) return
+
+      // 1. PRODUCT THINKING: Interactive Create -> / Confirm -> buttons
+      this.root.querySelectorAll<HTMLButtonElement>('.js-pt-action').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation()
+          const done = btn.classList.toggle('is-done')
+          btn.textContent = done
+            ? btn.dataset.doneLabel || 'Done ✓'
+            : btn.dataset.defaultLabel || 'Create →'
+          try {
+            audioEngine?.playClick?.()
+          } catch {}
+        })
+      })
+
+      // 2. INTERACTION & UX DESIGN: Tactile Bento Wireframe layout shuffle on click
+      const uxBtn = this.root.querySelector<HTMLButtonElement>('.js-ux-bento-cycle')
+      const uxLabel = this.root.querySelector<HTMLElement>('.js-ux-layout-label')
+      const uxNames = ['GRID A', 'GRID B', 'GRID C']
+      let uxState = 0
+      uxBtn?.addEventListener('click', (e) => {
+        e.stopPropagation()
+        uxState = (uxState + 1) % 3
+        uxBtn.dataset.layout = String(uxState)
+        if (uxLabel) uxLabel.textContent = uxNames[uxState]
+        try {
+          audioEngine?.playTab?.()
+        } catch {}
+      })
+
+      // 3. AI - ASSISTED DESIGN: Interactive Send -> button cycling witty studio responses
+      const aiSendBtn = this.root.querySelector<HTMLButtonElement>('.js-ai-send')
+      const aiStatusEl = this.root.querySelector<HTMLElement>('.js-ai-status')
+      const aiPromptEl = this.root.querySelector<HTMLElement>('.js-ai-prompt')
+      aiSendBtn?.addEventListener('click', (e) => {
+        e.stopPropagation()
+        const step = nextAiChatStep(this.aiChatIdx)
+        this.aiChatIdx = step.index
+        if (aiStatusEl) {
+          aiStatusEl.textContent = step.status
+          aiStatusEl.classList.remove('is-pop')
+          void aiStatusEl.offsetWidth
+          aiStatusEl.classList.add('is-pop')
+        }
+        if (aiPromptEl) {
+          aiPromptEl.textContent = step.placeholder
+        }
+        try {
+          audioEngine?.playTab?.()
+        } catch {}
+      })
+
+      // 4. PURPOSE DRIVEN 3D: Smooth pointer parallax on the 3D wireframe bucket
+      const meshStage = this.root.querySelector<HTMLElement>('.js-3d-mesh-stage')
+      const meshSvg = meshStage?.querySelector<SVGElement>('.mesh-bucket-svg')
+      meshStage?.addEventListener(
+        'pointermove',
+        (e: PointerEvent) => {
+          if (!meshSvg || e.pointerType === 'touch') return
+          const rect = meshStage.getBoundingClientRect()
+          const nx = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5
+          const ny = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5
+          meshSvg.style.transform = `translate3d(${(nx * 16).toFixed(1)}px, ${(ny * 12).toFixed(1)}px, 0) rotate(${(nx * 4).toFixed(2)}deg)`
+        },
+        { passive: true }
+      )
+      meshStage?.addEventListener('pointerleave', () => {
+        if (meshSvg) meshSvg.style.transform = ''
+      })
+
+      // 5. MOTION DESIGN: Replay expressive scribble trace on click
+      const motionArt = this.root.querySelector<HTMLElement>('.js-motion-art')
+      motionArt?.addEventListener('click', () => {
+        const path = motionArt.querySelector<SVGPathElement>('.js-motion-path')
+        if (!path) return
+        path.classList.remove('is-drawn')
+        void path.getBoundingClientRect()
+        path.classList.add('is-drawn')
+        try {
+          audioEngine?.playTab?.()
+        } catch {}
+      })
+
+      // 6. BRAND DESIGN: Interactive Bezier Arch tension toggle on click
+      const brandArt = this.root.querySelector<HTMLButtonElement>('.js-brand-art')
+      const brandArch = this.root.querySelector<SVGPathElement>('.js-brand-arch')
+      const archPaths = [
+        'M36 268 V140 C36 82 82 42 146 42 H198 C258 42 292 84 292 146 V268',
+        'M36 268 V164 C36 68 112 42 174 42 H190 C264 42 292 78 292 172 V268',
+      ]
+      let brandToggle = 0
+      brandArt?.addEventListener('click', (e) => {
+        e.stopPropagation()
+        brandToggle = (brandToggle + 1) % archPaths.length
+        brandArch?.setAttribute('d', archPaths[brandToggle])
+        brandArt.classList.toggle('is-alt-curve', brandToggle === 1)
+        try {
+          audioEngine?.playTab?.()
+        } catch {}
+      })
+    }
+  }
+
+  new CapabilitiesStickerBoard()
+</script>
+
+<style lang="scss">
+  .s-cap-board {
+    position: relative;
+    width: 100%;
+    background: #080807;
+    color: #f6f5f0;
+    overflow: hidden;
+    scroll-margin-top: 76px;
+    border-top: 1px solid rgba(18, 18, 18, 0.14);
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.16);
+    z-index: 2;
+  }
+
+  /* =========================================================
+     INTEGRATED SWISS-EDITORIAL STUDIO HEADER BAND
+     Harmonizes seamlessly with Brinta's 01. About & 03. Process
+     ========================================================= */
+  .cap-studio-bar {
+    position: relative;
+    width: 100%;
+    padding: 3.35rem 2.25rem 1.85rem;
+    background: linear-gradient(180deg, #0d0d0b 0%, #080807 100%);
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.16);
+
+    @include mq(tablet) {
+      padding: 2.9rem 1.5rem 1.55rem;
+    }
+
+    @include mq(phone) {
+      padding: 2.4rem 1.15rem 1.3rem;
+    }
+  }
+
+  .cap-studio-bar__inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .cap-studio-left {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .cap-studio-heading {
+    margin: 0;
+    font-family: font-family(bigger);
+    font-size: clamp(1.85rem, 3.2vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.015em;
+    color: #faf9f6;
+
+    &--italic {
+      font-family: font-family(editorial);
+      font-style: italic;
+      font-weight: 400;
+      color: #e3ff7a;
+      letter-spacing: -0.01em;
+    }
+  }
+
+  .cap-studio-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    flex-shrink: 0;
+
+    @include mq(phone) {
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
+
+  .cap-progress-cluster {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.42rem 0.78rem;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .cap-progress-pips {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .cap-pip {
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.18);
+    transition: background-color 0.28s ease, transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
+
+    &.is-active {
+      background: #e3ff7a;
+      transform: scale(1.22);
+      box-shadow: 0 0 8px rgba(227, 255, 122, 0.55);
+    }
+  }
+
+  .cap-board-counter {
+    font-family: font-family(fraktion);
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.86);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+  }
+
+  .cap-util-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    min-height: 40px;
+    padding: 0.48rem 1.02rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 8px;
+    background: #faf9f6;
+    color: #0b0b0b;
+    font-family: font-family(fraktion);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+
+    &__arrow {
+      display: inline-block;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    &:hover {
+      background: #e3ff7a;
+      border-color: #e3ff7a;
+      color: #0b0b0b;
+      transform: translateY(-2px);
+
+      .cap-util-btn__arrow {
+        transform: translate(2px, -2px);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid #e3ff7a;
+      outline-offset: 2px;
+    }
+  }
+
+  /* =========================================================
+     3x2 ARCHITECTURAL DASHED GRID
+     ========================================================= */
+  .cap-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+
+    @include mq(tablet) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include mq(phone) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .cap-cell {
+    --spot-x: 50%;
+    --spot-y: 50%;
+    --drop-prox: 0;
+
+    position: relative;
+    min-height: clamp(405px, 47vh, 485px);
+    background: #080807;
+    border-right: 1px dashed rgba(255, 255, 255, 0.16);
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.16);
+    overflow: hidden;
+    user-select: none;
+    transition: border-color 0.45s ease;
+
+    &:nth-child(3n) {
+      border-right: none;
+    }
+
+    &:nth-child(n + 4) {
+      border-bottom: none;
+    }
+
+    @include mq(tablet) {
+      min-height: 395px;
+      border-right: 1px dashed rgba(255, 255, 255, 0.16);
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.16);
+
+      &:nth-child(3n) {
+        border-right: 1px dashed rgba(255, 255, 255, 0.16);
+      }
+
+      &:nth-child(2n) {
+        border-right: none;
+      }
+
+      &:nth-child(n + 5) {
+        border-bottom: none;
+      }
+    }
+
+    @include mq(phone) {
+      min-height: 375px;
+      border-right: none !important;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.16);
+
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+
+    &:hover .cap-cell-spotlight {
+      opacity: 1;
+    }
+
+    &.is-dragging-active .cap-drop-zone path {
+      stroke: rgba(227, 255, 122, 0.55);
+      stroke-dasharray: 6 4;
+    }
+
+    &.is-drop-ready .cap-drop-zone {
+      transform: scale(1.06);
+      filter: drop-shadow(0 0 18px rgba(227, 255, 122, 0.25));
+
+      path {
+        stroke: #e3ff7a;
+        stroke-width: 2.2;
+        stroke-dasharray: none;
+      }
+
+      .drop-svg-txt {
+        fill: rgba(227, 255, 122, 0.78);
+      }
+    }
+
+    &.is-placed {
+      border-color: rgba(18, 18, 18, 0.14);
+
+      .cap-cell-spotlight {
+        opacity: 0 !important;
+      }
+
+      .cap-cell-code {
+        opacity: 0;
+      }
+
+      .cap-drop-zone {
+        opacity: 0;
+        pointer-events: none;
+        transform: scale(0.92);
+      }
+
+      .cap-drag-cue {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.92);
+        pointer-events: none;
+      }
+
+      .cap-light-stage {
+        opacity: 1;
+        clip-path: circle(155% at 82% 18%);
+        pointer-events: auto;
+      }
+    }
+  }
+
+  /* Subtle Architectural Pointer Spotlight in Dark Cells */
+  .cap-cell-spotlight {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      340px circle at var(--spot-x) var(--spot-y),
+      rgba(227, 255, 122, 0.055),
+      rgba(255, 255, 255, 0.02) 40%,
+      transparent 72%
+    );
+    transition: opacity 0.35s ease;
+  }
+
+  .cap-cell-code {
+    position: absolute;
+    top: 16px;
+    left: 18px;
+    z-index: 3;
+    font-family: font-family(fraktion);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: rgba(255, 255, 255, 0.3);
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  /* Acid-Lime Snap Burst Ring on Landing */
+  .cap-snap-ring {
+    position: absolute;
+    top: 74px;
+    right: 94px;
+    z-index: 16;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid #e3ff7a;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(50%, -50%) scale(0.3);
+
+    &.is-burst {
+      animation: snapRingBurst 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  }
+
+  /* Floating Tilted White "DRAG AND DROP" Tag + Curved Guide Arrow */
+  .cap-drag-cue {
+    position: absolute;
+    left: 10%;
+    top: 38%;
+    z-index: 6;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.25rem;
+    pointer-events: none;
+    transition: opacity 0.32s ease, transform 0.32s ease;
+
+    @include mq(phone) {
+      left: 6%;
+      top: 41%;
+    }
+  }
+
+  .cap-drag-badge {
+    padding: 0.48rem 0.9rem;
+    background: #faf9f6;
+    color: #0b0b0b;
+    font-family: font-family(bigger);
+    font-size: 0.9rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    line-height: 1;
+    border-radius: 2px;
+    transform: rotate(-8deg);
+    box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.85);
+    animation: badgeFloat 3.4s ease-in-out infinite;
+
+    @include mq(phone) {
+      font-size: 0.8rem;
+      padding: 0.4rem 0.74rem;
+    }
+  }
+
+  .cap-drag-arrow {
+    width: 52px;
+    height: 36px;
+    margin-top: -16px;
+    margin-left: -4px;
+    overflow: visible;
+
+    @include mq(phone) {
+      width: 40px;
+      height: 28px;
+    }
+  }
+
+  /* Shaped Dark Dotted-Grid DROP IT HERE Silhouettes */
+  .cap-drop-zone {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 4;
+    width: clamp(195px, 21vw, 254px);
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    touch-action: manipulation;
+    transform: scale(calc(1 + var(--drop-prox, 0) * 0.04));
+    transition: opacity 0.32s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+
+    @include mq(phone) {
+      width: 202px;
+      top: 16px;
+      right: 14px;
+    }
+
+    &--product-thinking,
+    &--brand-design {
+      width: clamp(185px, 19.2vw, 232px);
+
+      @include mq(phone) {
+        width: 190px;
+      }
+    }
+
+    &:hover {
+      transform: scale(1.03);
+
+      path {
+        stroke: rgba(227, 255, 122, 0.52);
+      }
+
+      .drop-svg-txt {
+        fill: rgba(255, 255, 255, 0.36);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid #e3ff7a;
+      outline-offset: 4px;
+      border-radius: 8px;
+    }
+  }
+
+  .cap-drop-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+
+    path {
+      transition: stroke 0.22s ease, stroke-width 0.22s ease;
+    }
+  }
+
+  .drop-svg-txt {
+    font-family: font-family(bigger);
+    font-weight: 800;
+    font-size: 38px;
+    letter-spacing: 0.02em;
+    fill: rgba(255, 255, 255, 0.22);
+    transition: fill 0.22s ease;
+
+    &--sm {
+      font-size: 34px;
+    }
+
+    &--xs {
+      font-size: 29px;
+    }
+  }
+
+  /* =========================================================
+     DRAGGABLE GLOSSY CRINKLED DIE-CUT VINYL STICKERS
+     ========================================================= */
+  .cap-sticker {
+    --sheen-x: 35%;
+    --sheen-y: 30%;
+
+    position: absolute;
+    z-index: 12;
+    width: clamp(195px, 20.4vw, 250px);
+    left: 52%;
+    bottom: 24px;
+    transform: translate3d(-50%, 0, 0) rotate(var(--stk-rot, -2deg));
+    cursor: grab;
+    touch-action: none;
+    will-change: transform;
+    filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.62));
+    transition:
+      top 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+      right 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+      bottom 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+      left 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.42s cubic-bezier(0.34, 1.4, 0.64, 1),
+      filter 0.26s ease;
+
+    @include mq(phone) {
+      width: 202px;
+      bottom: 24px;
+    }
+
+    &--product-thinking {
+      --stk-rot: -2deg;
+      --stk-placed-rot: 1.5deg;
+      width: clamp(185px, 19vw, 228px);
+      left: 60%;
+
+      @include mq(phone) {
+        width: 190px;
+        left: 56%;
+      }
+    }
+
+    &--interaction-ux {
+      --stk-rot: -4deg;
+      --stk-placed-rot: -3.5deg;
+      left: 52%;
+    }
+
+    &--ai-assisted {
+      --stk-rot: 6deg;
+      --stk-placed-rot: 5deg;
+      left: 48%;
+    }
+
+    &--purpose-3d {
+      --stk-rot: -6.5deg;
+      --stk-placed-rot: -6deg;
+      left: 50%;
+    }
+
+    &--motion-design {
+      --stk-rot: 3.5deg;
+      --stk-placed-rot: 2.5deg;
+      left: 52%;
+    }
+
+    &--brand-design {
+      --stk-rot: 2deg;
+      --stk-placed-rot: 1.5deg;
+      width: clamp(185px, 19vw, 228px);
+      left: 54%;
+
+      @include mq(phone) {
+        width: 190px;
+      }
+    }
+
+    &:hover:not(.is-dragging):not(.is-placed) {
+      transform: translate3d(-50%, -8px, 0) rotate(calc(var(--stk-rot, -2deg) * 0.7)) scale(1.045);
+      filter: drop-shadow(0 26px 36px rgba(0, 0, 0, 0.72));
+
+      .sticker-foil-glare {
+        opacity: 1;
+      }
+    }
+
+    &.is-dragging {
+      z-index: 40;
+      cursor: grabbing;
+      transition: none;
+      filter: drop-shadow(0 32px 44px rgba(0, 0, 0, 0.8));
+
+      .sticker-foil-glare {
+        opacity: 0.95;
+      }
+    }
+
+    /* Snapped clean position inside the upper-right target slot */
+    &.is-placed {
+      left: auto;
+      bottom: auto;
+      top: 12px;
+      right: 12px;
+      transform: translate3d(0, 0, 0) rotate(var(--stk-placed-rot, 0deg)) scale(0.95);
+      cursor: pointer;
+      filter: drop-shadow(0 12px 20px rgba(18, 18, 18, 0.16));
+
+      @include mq(phone) {
+        top: 12px;
+        right: 10px;
+        transform: translate3d(0, 0, 0) rotate(var(--stk-placed-rot, 0deg)) scale(0.84);
+        transform-origin: top right;
+      }
+
+      &:hover {
+        transform: translate3d(0, -4px, 0) rotate(calc(var(--stk-placed-rot, 0deg) - 2deg)) scale(0.985);
+        filter: drop-shadow(0 18px 26px rgba(18, 18, 18, 0.22));
+
+        .sticker-foil-glare {
+          opacity: 0.85;
+        }
+      }
+    }
+
+    &.is-just-landed {
+      animation: stickerSnapSettle 0.46s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #e3ff7a;
+      outline-offset: 4px;
+      border-radius: 8px;
+    }
+  }
+
+  /* Dynamic Specular Foil Reflection over Vinyl Sticker */
+  .sticker-foil-glare {
+    position: absolute;
+    inset: 6%;
+    z-index: 2;
+    pointer-events: none;
+    border-radius: 18px;
+    opacity: 0;
+    background: radial-gradient(
+      140px circle at var(--sheen-x) var(--sheen-y),
+      rgba(255, 255, 255, 0.58) 0%,
+      rgba(227, 255, 122, 0.14) 35%,
+      transparent 70%
+    );
+    mix-blend-mode: overlay;
+    transition: opacity 0.25s ease;
+  }
+
+  .sticker-svg {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .stk-display-txt {
+    font-family: font-family(bigger);
+    font-weight: 800;
+    fill: #141414;
+    letter-spacing: 0.01em;
+
+    &--arch {
+      font-size: 29px;
+    }
+
+    &--mid {
+      font-size: 26px;
+    }
+
+    &--ux {
+      font-size: 26px;
+    }
+
+    &--ux-sm {
+      font-size: 25px;
+    }
+
+    &--ai {
+      font-size: 26px;
+    }
+
+    &--motion {
+      font-size: 31px;
+    }
+
+    &--brand-arch {
+      font-size: 23px;
+    }
+  }
+
+  .stk-amp-txt {
+    font-family: font-family(editorial);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 52px;
+    fill: #141414;
+  }
+
+  .stk-extra-txt {
+    font-family: font-family(bigger);
+    font-weight: 800;
+    font-size: 13.5px;
+    fill: #141414;
+    letter-spacing: 0.02em;
+  }
+
+  /* =========================================================
+     REVEALED STUDIO PAPER LIGHT STAGE
+     Circular wipe expands smoothly from sticker landing corner
+     ========================================================= */
+  .cap-light-stage {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    opacity: 0;
+    clip-path: circle(0% at 82% 18%);
+    pointer-events: none;
+    transition:
+      clip-path 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.36s ease;
+  }
+
+  .cap-cell--product-thinking .cap-light-stage,
+  .cap-cell--ai-assisted .cap-light-stage,
+  .cap-cell--motion-design .cap-light-stage {
+    background: #faf9f6;
+  }
+
+  .cap-cell--interaction-ux .cap-light-stage {
+    background: #eae7e0;
+  }
+
+  .cap-cell--purpose-3d .cap-light-stage {
+    background: #efece6;
+  }
+
+  .cap-cell--brand-design .cap-light-stage {
+    background: #ece9e2;
+  }
+
+  /* Fine Studio Paper Dust Speckle Overlay */
+  .cap-speckle-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(rgba(18, 18, 18, 0.34) 0.85px, transparent 0.85px),
+      radial-gradient(rgba(18, 18, 18, 0.2) 0.7px, transparent 0.7px);
+    background-size: 54px 54px, 37px 37px;
+    background-position: 0 0, 19px 14px;
+    opacity: 0.5;
+  }
+
+  /* Quiet Editorial Capability Caption in Bottom-Left of Revealed Cell */
+  .cap-stage-caption {
+    position: absolute;
+    left: 16px;
+    bottom: 14px;
+    z-index: 8;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    padding: 0.24rem 0.56rem;
+    border-radius: 4px;
+    background: rgba(250, 249, 246, 0.84);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(18, 18, 18, 0.1);
+    font-family: font-family(fraktion);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(18, 18, 18, 0.72);
+    pointer-events: none;
+
+    &__idx {
+      color: #121212;
+    }
+
+    &__sep {
+      opacity: 0.4;
+    }
+  }
+
+  .cap-art {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+  }
+
+  /* 1. PRODUCT THINKING ARTWORK */
+  .cap-art--product {
+    overflow: hidden;
+  }
+
+  .pt-wireframe-canvas {
+    position: absolute;
+    inset: -12%;
+    transform: rotate(-14deg);
+  }
+
+  .pt-phone {
+    position: absolute;
+    border-radius: 34px;
+    border: 1.5px solid #dfddd6;
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow: inset 0 0 0 4px #faf9f6, inset 0 0 0 5.5px #e8e6df;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 18px;
+
+    &--top-left {
+      width: 170px;
+      height: 220px;
+      left: -34px;
+      top: -64px;
+    }
+
+    &--mid-left {
+      width: 170px;
+      height: 280px;
+      left: -14px;
+      top: 184px;
+      align-items: flex-start;
+      padding-top: 26px;
+      justify-content: flex-end;
+      padding-right: 16px;
+    }
+
+    &--center {
+      width: 205px;
+      height: 365px;
+      left: 148px;
+      top: -40px;
+    }
+
+    &--bottom-right {
+      width: 205px;
+      height: 255px;
+      left: 152px;
+      top: 345px;
+      align-items: flex-start;
+      padding-top: 24px;
+    }
+  }
+
+  .pt-sketch-seam {
+    position: absolute;
+    right: -12px;
+    top: 48%;
+    width: 3px;
+    height: 110px;
+    background: repeating-linear-gradient(
+      180deg,
+      rgba(20, 20, 20, 0.42) 0px,
+      rgba(20, 20, 20, 0.14) 3px,
+      transparent 5px
+    );
+    border-radius: 2px;
+    opacity: 0.7;
+  }
+
+  .pt-pill-btn {
+    min-height: 36px;
+    padding: 0.45rem 1.05rem;
+    border: none;
+    border-radius: 999px;
+    background: #121212;
+    color: #faf9f6;
+    font-family: font-family(detail);
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.42);
+    transition: background-color 0.22s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.22s ease;
+
+    &:hover {
+      background: #272727;
+      transform: translateY(-1px) scale(1.04);
+    }
+
+    &.is-done {
+      background: #e3ff7a;
+      color: #121212;
+      transform: scale(1.03);
+    }
+  }
+
+  /* 2. INTERACTION & UX DESIGN ARTWORK */
+  .cap-art--ux {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+  }
+
+  .ux-wire-flank {
+    width: 110px;
+    height: 265px;
+    border-radius: 28px;
+    border: 1.5px solid #bfbcb4;
+    box-shadow: inset 0 0 0 4px #eae7e0, inset 0 0 0 5.5px #d0cdc4;
+    flex-shrink: 0;
+
+    &--left {
+      margin-left: -68px;
+    }
+
+    &--right {
+      margin-right: -68px;
+    }
+  }
+
+  .ux-phone-shell {
+    width: 192px;
+    height: 318px;
+    padding: 11px;
+    border-radius: 30px;
+    border: 1.5px solid #aba89f;
+    background: #eae7e0;
+    box-shadow: inset 0 0 0 4px #eae7e0, inset 0 0 0 5.5px #c5c2b9, 0 14px 28px -18px rgba(0, 0, 0, 0.28);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: inset 0 0 0 4px #eae7e0, inset 0 0 0 5.5px #b2afa6, 0 20px 32px -16px rgba(0, 0, 0, 0.32);
+    }
+
+    &[data-layout='1'] .ux-bento-bottom {
+      flex-direction: row-reverse;
+    }
+
+    &[data-layout='2'] .ux-phone-inner {
+      flex-direction: column-reverse;
+    }
+  }
+
+  .ux-phone-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ux-bento-card {
+    position: relative;
+    border-radius: 13px;
+    border: 1px solid #aba89f;
+    background-image: radial-gradient(rgba(36, 36, 36, 0.24) 0.75px, transparent 0.75px);
+    background-size: 4.5px 4.5px;
+    transition: background-color 0.24s ease, border-color 0.24s ease, transform 0.24s ease;
+
+    &--hero {
+      flex: 0.92;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      padding: 8px;
+    }
+
+    &--tall {
+      flex: 1.15;
+    }
+
+    &--sq {
+      flex: 1;
+    }
+  }
+
+  .ux-bento-micro {
+    font-family: font-family(fraktion);
+    font-size: 0.56rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: rgba(18, 18, 18, 0.55);
+    background: rgba(250, 249, 246, 0.85);
+    padding: 0.15rem 0.42rem;
+    border-radius: 4px;
+  }
+
+  .ux-phone-shell:hover .ux-bento-card {
+    border-color: #6b6963;
+  }
+
+  .ux-bento-bottom {
+    flex: 1.15;
+    display: flex;
+    gap: 8px;
+  }
+
+  .ux-bento-stack {
+    flex: 0.85;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* 3. AI - ASSISTED DESIGN ARTWORK */
+  .cap-art--ai {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.2rem 1.75rem 2.4rem;
+  }
+
+  .ai-chat-card {
+    width: 100%;
+    max-width: 390px;
+    height: 100%;
+    max-height: 340px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.9rem;
+  }
+
+  .ai-chat-window {
+    flex: 1;
+    min-height: 195px;
+    padding: 1.35rem 1.25rem;
+    border-radius: 26px;
+    border: 1.5px solid #e2dfd7;
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow: inset 0 0 0 4px #faf9f6, inset 0 0 0 5.5px #edeae2;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .ai-chat-status {
+    margin: 0;
+    font-family: font-family(detail);
+    font-size: 0.96rem;
+    font-weight: 500;
+    color: #1c1c1c;
+    line-height: 1.35;
+
+    &.is-pop {
+      animation: aiPopIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+
+  .ai-chat-composer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.5rem 0.55rem 0.5rem 1.15rem;
+    border-radius: 999px;
+    border: 1.5px solid #e2dfd7;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: inset 0 0 0 3px #faf9f6, inset 0 0 0 4.5px #eeebe4;
+  }
+
+  .ai-chat-prompt {
+    font-family: font-family(detail);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #161616;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ai-send-btn {
+    min-height: 36px;
+    padding: 0.4rem 0.96rem;
+    border: none;
+    border-radius: 999px;
+    background: #121212;
+    color: #faf9f6;
+    font-family: font-family(detail);
+    font-size: 0.76rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+    touch-action: manipulation;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    &:hover {
+      background: #e3ff7a;
+      color: #121212;
+      transform: translateY(-1px) scale(1.03);
+    }
+  }
+
+  /* 4. PURPOSE DRIVEN 3D ARTWORK */
+  .cap-art--3d {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    overflow: hidden;
+  }
+
+  .mesh-bucket-svg {
+    width: 112%;
+    max-width: 480px;
+    height: auto;
+    display: block;
+    margin-left: -14px;
+    margin-bottom: -10px;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .cap-art--3d:hover .mesh-liquid-shell {
+    stroke: #0b0b0b;
+    stroke-width: 1.65;
+  }
+
+  /* 5. MOTION DESIGN ARTWORK */
+  .cap-art--motion {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  .motion-scribble-svg {
+    width: 98%;
+    max-width: 420px;
+    height: auto;
+    margin-bottom: -18px;
+  }
+
+  .motion-scribble-path {
+    stroke-dasharray: 2400;
+    stroke-dashoffset: 2400;
+
+    &.is-drawn {
+      animation: drawScribble 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  }
+
+  /* 6. BRAND DESIGN ARTWORK */
+  .cap-art--brand {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 1.5rem 1.25rem 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .brand-bezier-svg {
+    width: 100%;
+    max-width: 375px;
+    height: auto;
+    display: block;
+  }
+
+  .brand-arch-path {
+    transition: d 0.36s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.25s ease;
+  }
+
+  .brand-anchor {
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), fill 0.2s ease;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .cap-art--brand:hover .brand-anchor,
+  .cap-art--brand.is-alt-curve .brand-anchor {
+    transform: scale(1.36);
+  }
+
+  .cap-art--brand.is-alt-curve .brand-anchor {
+    fill: #121212;
+  }
+
+  /* Keyframes */
+  @keyframes badgeFloat {
+    0%, 100% {
+      transform: rotate(-8deg) translateY(0px);
+    }
+    50% {
+      transform: rotate(-7.2deg) translateY(-4px);
+    }
+  }
+
+  @keyframes snapRingBurst {
+    0% {
+      opacity: 0.95;
+      transform: translate(50%, -50%) scale(0.3);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(50%, -50%) scale(6.5);
+    }
+  }
+
+  @keyframes stickerSnapSettle {
+    0% {
+      transform: translate3d(0, 0, 0) rotate(var(--stk-placed-rot, 0deg)) scale(1.1);
+    }
+    55% {
+      transform: translate3d(0, 0, 0) rotate(var(--stk-placed-rot, 0deg)) scale(0.92);
+    }
+    100% {
+      transform: translate3d(0, 0, 0) rotate(var(--stk-placed-rot, 0deg)) scale(0.95);
+    }
+  }
+
+  @keyframes aiPopIn {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes drawScribble {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cap-sticker,
+    .cap-light-stage,
+    .mesh-bucket-svg,
+    .cap-drag-badge {
+      transition: none !important;
+      animation: none !important;
+    }
+
+    .cap-cell.is-placed .cap-light-stage {
+      clip-path: none !important;
+    }
+
+    .motion-scribble-path {
+      animation: none !important;
+      stroke-dashoffset: 0 !important;
+    }
+  }
+</style>

@@ -101,7 +101,7 @@ import { PROCESS_STEPS as steps } from '../data/portfolio'
 
   const stepsSection = document.getElementById('process')
   const stepsCanvas = stepsSection?.querySelector('.js-steps-canvas') as HTMLCanvasElement | null
-  initGlass3DTilt('#process .js-glass-3d', 5)
+  initGlass3DTilt('#process .js-glass-3d', 1.2)
 
   if (stepsSection && stepsCanvas) {
     new SmileyBurst(stepsSection, stepsCanvas, '.js-step-cell', {

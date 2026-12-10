@@ -1,5 +1,6 @@
 ---
 import { buildMobileNavLinks } from '../utils/mobileNav'
+import { RAINBOW_SPECTRUM } from '../utils/interactiveDesign'
 
 const { activePage = 'home' } = Astro.props
 
@@ -11,42 +12,84 @@ const navLinks = [
   { id: 'contact', label: 'Contact', href: activePage === 'home' ? '#contact' : '/#contact' },
 ]
 
+const brandChars = 'Brinta Deb'.split('').map((ch, idx) => ({
+  ch,
+  isSpace: ch === ' ',
+  idx,
+  accent: RAINBOW_SPECTRUM[idx % RAINBOW_SPECTRUM.length].hex,
+}))
+
 const mobileNavLinks = buildMobileNavLinks(activePage)
 ---
 
-<header class="site-head js-head" role="banner">
+<header class="site-head js-head" role="banner" data-active-page={activePage}>
+  <!-- Pointer-tracked liquid water-glass specular sheen -->
+  <div class="bar-water-sheen" aria-hidden="true"></div>
+
   <div class="bar-wrap">
-    <!-- Zone 1: Editorial BD Monogram + Clean Wordmark -->
-    <a href="/" class="brand-link js-home-link" aria-label="Brinta Deb — Home">
-      <span class="me-ring" aria-hidden="true">BD</span>
-      <span class="brand-name">Brinta Deb</span>
+    <!-- Zone 1: Magnetic Orbital BD Monogram + Kinetic Editorial Wordmark -->
+    <a href="/" class="brand-link js-home-link js-brand-link" aria-label="Brinta Deb — Home">
+      <span class="me-ring js-magnetic" data-mag-strength="5" aria-hidden="true">
+        <span class="me-ring__orbit"></span>
+        <span class="me-ring__face me-ring__face--front">BD</span>
+        <span class="me-ring__face me-ring__face--back">BD</span>
+      </span>
+      <span class="brand-name" aria-hidden="true">
+        {
+          brandChars.map(({ ch, isSpace, idx, accent }) =>
+            isSpace ? (
+              <span class="brand-space">&nbsp;</span>
+            ) : (
+              <span
+                class="brand-char js-brand-char"
+                style={`--char-accent: ${accent}; --char-delay: ${idx * 22}ms;`}
+              >
+                {ch}
+              </span>
+            )
+          )
+        }
+      </span>
     </a>
 
-    <!-- Zone 2: Clean Single-Line Typographic Navigation Links (Desktop) -->
-    <nav class="bar-links" aria-label="Primary navigation">
+    <!-- Zone 2: Clean Single-Line Typographic Nav Links with Fluid Sliding Glider & Rolling Editorial Serif -->
+    <nav class="bar-links js-bar-links" aria-label="Primary navigation">
+      <span class="bar-nav-glider js-nav-glider" data-testid="header-nav-glider" aria-hidden="true">
+        <span class="bar-nav-glider__wash"></span>
+        <span class="bar-nav-glider__rail"></span>
+      </span>
+
       {
         navLinks.map((item) => (
           <a
             href={item.href}
+            data-nav-id={item.id}
             aria-current={activePage === item.id ? 'page' : undefined}
             class:list={[
               'bar-link',
               'js-nav-link',
+              'js-bar-nav-item',
+              'js-magnetic',
               { 'js-menu-link': item.href.includes('#') },
               { 'is-current': activePage === item.id },
             ]}
+            data-mag-strength="3.5"
           >
-            <span>{item.label}</span>
+            <span class="bar-link__slot">
+              <span class="bar-link__primary">{item.label}</span>
+              <span class="bar-link__editorial" aria-hidden="true">{item.label}</span>
+            </span>
           </a>
         ))
       }
     </nav>
 
-    <!-- Zone 3: Streamlined Controls & Primary Action -->
+    <!-- Zone 3: Tactile Magnetic Controls & Liquid-Fill Primary Action -->
     <div class="bar-actions">
       <button
         type="button"
-        class="bar-icon-btn js-sound"
+        class="bar-icon-btn js-sound js-magnetic"
+        data-mag-strength="4"
         title="Toggle sound"
         aria-label="Toggle sound"
         aria-pressed="true"
@@ -58,7 +101,8 @@ const mobileNavLinks = buildMobileNavLinks(activePage)
 
       <button
         type="button"
-        class="bar-icon-btn js-contrast"
+        class="bar-icon-btn bar-icon-btn--theme js-contrast js-magnetic"
+        data-mag-strength="4"
         title="Switch visual theme"
         aria-label="Switch visual theme"
       >
@@ -67,12 +111,19 @@ const mobileNavLinks = buildMobileNavLinks(activePage)
 
       <button
         type="button"
-        class="bar-cta js-open-resume"
+        class="bar-cta js-open-resume js-magnetic"
+        data-mag-strength="5"
         title="Open Curriculum Vitae"
         aria-label="Open Curriculum Vitae"
       >
-        <span>View CV</span>
-        <span aria-hidden="true">↗</span>
+        <span class="bar-cta__fill" aria-hidden="true"></span>
+        <span class="bar-cta__content">
+          <span class="bar-cta__slot">
+            <span class="bar-cta__text">View CV</span>
+            <span class="bar-cta__text bar-cta__text--hover" aria-hidden="true">View CV</span>
+          </span>
+          <span class="bar-cta__arrow" aria-hidden="true">↗</span>
+        </span>
       </button>
 
       <button
@@ -89,6 +140,11 @@ const mobileNavLinks = buildMobileNavLinks(activePage)
         <span class="menu-label js-menu-label">Menu</span>
       </button>
     </div>
+  </div>
+
+  <!-- Living Spectrum Scroll-Progress Hairline -->
+  <div class="bar-scroll-track" aria-hidden="true">
+    <span class="bar-scroll-line js-header-scroll-line" data-testid="header-scroll-line"></span>
   </div>
 
   <!-- Minimal Theme Feedback Toast -->
@@ -210,10 +266,23 @@ const mobileNavLinks = buildMobileNavLinks(activePage)
   import { audioEngine } from '../utils/AudioEngine.js'
   import { themeManager } from '../utils/ThemeManager.js'
   import { resolveNavAction, shouldCloseDrawerOnViewport } from '../utils/mobileNav'
+  import {
+    computeMagneticOffset,
+    computeNavGliderMetrics,
+    computeScrollProgressRatio,
+    resolveActiveSectionId,
+  } from '../utils/headerInteraction'
 
   class EditorialHeader {
     el: HTMLElement | null
+    navContainer: HTMLElement | null
+    navGlider: HTMLElement | null
+    desktopNavLinks: NodeListOf<HTMLAnchorElement>
     navLinks: NodeListOf<HTMLAnchorElement>
+    brandLink: HTMLElement | null
+    brandChars: NodeListOf<HTMLElement>
+    magneticEls: NodeListOf<HTMLElement>
+    scrollLineEl: HTMLElement | null
     contrastToggles: NodeListOf<HTMLElement>
     soundToggles: NodeListOf<HTMLElement>
     hamburger: HTMLButtonElement | null
@@ -228,12 +297,24 @@ const mobileNavLinks = buildMobileNavLinks(activePage)
     drawerSoundEl: HTMLElement | null
     toastTimeout: ReturnType<typeof setTimeout> | null = null
     isOpen: boolean = false
+    isHoveringNav: boolean = false
+    activeNavId: string = 'home'
+    isCoarsePointer: boolean = false
+    reducedMotion: boolean = false
 
     constructor() {
       this.el = document.querySelector('.js-head')
       if (!this.el) return
 
+      this.activeNavId = this.el.dataset.activePage || 'home'
+      this.navContainer = this.el.querySelector('.js-bar-links')
+      this.navGlider = this.el.querySelector('.js-nav-glider')
+      this.desktopNavLinks = this.el.querySelectorAll('.js-bar-nav-item')
       this.navLinks = document.querySelectorAll('.js-nav-link, .js-menu-link')
+      this.brandLink = this.el.querySelector('.js-brand-link')
+      this.brandChars = this.el.querySelectorAll('.js-brand-char')
+      this.magneticEls = this.el.querySelectorAll('.js-magnetic')
+      this.scrollLineEl = this.el.querySelector('.js-header-scroll-line')
       this.contrastToggles = document.querySelectorAll('.js-contrast')
       this.soundToggles = document.querySelectorAll('.js-sound')
       this.hamburger = this.el.querySelector('.js-hamburger')
@@ -246,9 +327,13 @@ const mobileNavLinks = buildMobileNavLinks(activePage)
       this.themeBadgeEl = this.el.querySelector('.js-theme-badge')
       this.drawerThemeEl = document.querySelector('.js-drawer-theme')
       this.drawerSoundEl = document.querySelector('.js-drawer-sound')
+      this.isCoarsePointer = window.matchMedia('(hover: none), (pointer: coarse)').matches
+      this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
       this.syncPreferenceLabels()
       this.bindEvents()
+      this.bindCreativeHover()
+      requestAnimationFrame(() => this.moveGliderToActive(true))
     }
 
     syncPreferenceLabels() {
@@ -268,6 +353,151 @@ const mobileNavLinks = buildMobileNavLinks(activePage)
       }
       this.soundToggles.forEach((btn) => {
         btn.setAttribute('aria-pressed', String(!isMuted))
+      })
+    }
+
+    moveGliderToLink(link: HTMLElement | null, instant = false) {
+      if (!this.navGlider || !this.navContainer || !link) return
+      const navRect = this.navContainer.getBoundingClientRect()
+      const linkRect = link.getBoundingClientRect()
+      if (navRect.width === 0 || linkRect.width === 0) return
+
+      const { x, width } = computeNavGliderMetrics(linkRect, navRect)
+      if (instant) {
+        this.navGlider.style.transition = 'none'
+      }
+      this.navGlider.style.setProperty('--gx', `${x}px`)
+      this.navGlider.style.setProperty('--gw', `${width}px`)
+      this.navGlider.classList.add('is-ready')
+      this.navGlider.setAttribute('data-glider-active', 'true')
+      if (instant) {
+        void this.navGlider.offsetWidth
+        this.navGlider.style.transition = ''
+      }
+    }
+
+    moveGliderToActive(instant = false) {
+      const activeLink =
+        this.el?.querySelector<HTMLAnchorElement>(`.js-bar-nav-item[data-nav-id="${this.activeNavId}"]`) ||
+        this.desktopNavLinks[0] ||
+        null
+      this.moveGliderToLink(activeLink, instant)
+    }
+
+    setActiveSection(nextId: string) {
+      if (nextId === this.activeNavId) return
+      this.activeNavId = nextId
+      this.desktopNavLinks.forEach((link) => {
+        const isCur = link.dataset.navId === nextId
+        link.classList.toggle('is-current', isCur)
+        if (isCur) {
+          link.setAttribute('aria-current', 'page')
+        } else {
+          link.removeAttribute('aria-current')
+        }
+      })
+      if (!this.isHoveringNav) {
+        this.moveGliderToActive(false)
+      }
+    }
+
+    bindCreativeHover() {
+      if (!this.el || this.isCoarsePointer || this.reducedMotion) return
+
+      // Pointer-tracked luminous water sheen across the header bar
+      this.el.addEventListener(
+        'mousemove',
+        (e: MouseEvent) => {
+          const rect = this.el!.getBoundingClientRect()
+          const px = ((e.clientX - rect.left) / Math.max(rect.width, 1)) * 100
+          const py = ((e.clientY - rect.top) / Math.max(rect.height, 1)) * 100
+          this.el!.style.setProperty('--hx', `${px.toFixed(1)}%`)
+          this.el!.style.setProperty('--hy', `${py.toFixed(1)}%`)
+        },
+        { passive: true }
+      )
+
+      this.el.addEventListener('mouseenter', () => {
+        this.el?.classList.add('is-head-hovered')
+      })
+
+      this.el.addEventListener('mouseleave', () => {
+        this.el?.classList.remove('is-head-hovered')
+      })
+
+      // Fluid sliding glider + gentle audio tick on desktop nav links
+      this.desktopNavLinks.forEach((link) => {
+        link.addEventListener('mouseenter', () => {
+          this.isHoveringNav = true
+          this.navGlider?.classList.add('is-hovering')
+          this.moveGliderToLink(link, false)
+          try {
+            audioEngine?.playHoverBlip?.()
+          } catch {}
+        })
+
+        link.addEventListener('focus', () => {
+          this.isHoveringNav = true
+          this.moveGliderToLink(link, false)
+        })
+      })
+
+      this.navContainer?.addEventListener('mouseleave', () => {
+        this.isHoveringNav = false
+        this.navGlider?.classList.remove('is-hovering')
+        this.moveGliderToActive(false)
+      })
+
+      this.navContainer?.addEventListener('focusout', () => {
+        this.isHoveringNav = false
+        this.navGlider?.classList.remove('is-hovering')
+        this.moveGliderToActive(false)
+      })
+
+      // Kinetic character wave on Brand hover
+      this.brandChars.forEach((charEl, idx) => {
+        charEl.addEventListener('mouseenter', () => {
+          this.brandChars.forEach((c, i) => {
+            const dist = Math.abs(i - idx)
+            if (dist === 0) {
+              c.style.transform = 'translate3d(0, -4px, 0) scale(1.08)'
+              c.classList.add('is-lit')
+            } else if (dist === 1) {
+              c.style.transform = 'translate3d(0, -2px, 0)'
+              c.classList.remove('is-lit')
+            } else {
+              c.style.transform = ''
+              c.classList.remove('is-lit')
+            }
+          })
+        })
+      })
+
+      this.brandLink?.addEventListener('mouseleave', () => {
+        this.brandChars.forEach((c) => {
+          c.style.transform = ''
+          c.classList.remove('is-lit')
+        })
+      })
+
+      // Bounded magnetic pull on interactive header controls
+      this.magneticEls.forEach((item) => {
+        const strength = parseFloat(item.dataset.magStrength || '4')
+        item.addEventListener(
+          'mousemove',
+          (e: MouseEvent) => {
+            const rect = item.getBoundingClientRect()
+            const { tx, ty } = computeMagneticOffset(e.clientX, e.clientY, rect, strength)
+            item.style.setProperty('--mag-x', `${tx}px`)
+            item.style.setProperty('--mag-y', `${ty}px`)
+          },
+          { passive: true }
+        )
+
+        item.addEventListener('mouseleave', () => {
+          item.style.setProperty('--mag-x', '0px')
+          item.style.setProperty('--mag-y', '0px')
+        })
       })
     }
 
@@ -294,8 +524,44 @@ const mobileNavLinks = buildMobileNavLinks(activePage)
     bindEvents() {
       document.addEventListener('intro', this.onIntro.bind(this), { once: true })
 
+      const homeSectionSelectors: Array<{ id: string; selector: string }> = [
+        { id: 'home', selector: '#hero' },
+        { id: 'about', selector: '#about' },
+        { id: 'work', selector: '#work' },
+        { id: 'services', selector: '#services' },
+        { id: 'contact', selector: '#contact' },
+      ]
+
       const syncScrolled = () => {
-        this.el?.classList.toggle('is-scrolled', (window.scrollY || 0) > 16)
+        const sy = window.scrollY || 0
+        this.el?.classList.toggle('is-scrolled', sy > 16)
+
+        if (this.scrollLineEl) {
+          const ratio = computeScrollProgressRatio(
+            sy,
+            document.documentElement.scrollHeight,
+            window.innerHeight
+          )
+          this.scrollLineEl.style.transform = `scaleX(${ratio})`
+        }
+
+        // Real-time section scroll spy on the Home page
+        if (this.el?.dataset.activePage === 'home') {
+          const measured = homeSectionSelectors
+            .map(({ id, selector }) => {
+              const node = document.querySelector<HTMLElement>(selector)
+              if (!node) return null
+              const rect = node.getBoundingClientRect()
+              return { id, top: rect.top + sy, bottom: rect.bottom + sy }
+            })
+            .filter((s): s is { id: string; top: number; bottom: number } => Boolean(s))
+
+          if (measured.length > 0) {
+            const focalY = sy + window.innerHeight * 0.34
+            const activeId = resolveActiveSectionId(measured, focalY, 'home')
+            this.setActiveSection(activeId)
+          }
+        }
       }
       window.addEventListener('scroll', syncScrolled, { passive: true })
       syncScrolled()
@@ -357,6 +623,7 @@ const mobileNavLinks = buildMobileNavLinks(activePage)
           if (this.isOpen && shouldCloseDrawerOnViewport(window.innerWidth)) {
             this.toggleMobileNav(false)
           }
+          requestAnimationFrame(() => this.moveGliderToActive(true))
         },
         { passive: true }
       )
@@ -397,7 +664,14 @@ const mobileNavLinks = buildMobileNavLinks(activePage)
       gsap.fromTo(
         this.el,
         { y: -14, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.72, ease: 'power3.out', delay: 0.12 }
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.72,
+          ease: 'power3.out',
+          delay: 0.12,
+          onComplete: () => this.moveGliderToActive(true),
+        }
       )
     }
 
@@ -444,26 +718,38 @@ const mobileNavLinks = buildMobileNavLinks(activePage)
     left: 0;
     width: 100%;
     z-index: 60;
-    padding: calc(0.85rem + env(safe-area-inset-top, 0px)) max(2rem, env(safe-area-inset-right, 1rem)) 0.85rem max(2rem, env(safe-area-inset-left, 1rem));
-    transition: background-color 0.28s ease, border-color 0.28s ease, backdrop-filter 0.28s ease, box-shadow 0.28s ease;
+    padding: calc(0.8rem + env(safe-area-inset-top, 0px)) max(2rem, env(safe-area-inset-right, 1rem)) 0.8rem max(2rem, env(safe-area-inset-left, 1rem));
+    transition:
+      background-color 0.32s ease,
+      border-color 0.32s ease,
+      backdrop-filter 0.32s ease,
+      box-shadow 0.32s ease;
     border-bottom: 1px solid transparent;
+    overflow: visible;
 
     &.is-scrolled {
-      background: var(--glass-bg, rgba(246, 244, 239, 0.86));
-      backdrop-filter: blur(22px) saturate(140%);
-      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      background: var(--glass-bg, rgba(255, 255, 255, 0.86));
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
       border-bottom-color: var(--glass-hairline, rgba(18, 17, 15, 0.09));
+      box-shadow:
+        inset 0 1px 0 var(--glass-inset, rgba(255, 255, 255, 0.96)),
+        0 14px 36px -26px rgba(15, 32, 48, 0.22);
+    }
+
+    &.is-head-hovered .bar-water-sheen {
+      opacity: 1;
     }
 
     @include mq(tablet) {
-      padding: calc(0.7rem + env(safe-area-inset-top, 0px)) 1.25rem 0.7rem;
+      padding: calc(0.68rem + env(safe-area-inset-top, 0px)) 1.25rem 0.68rem;
     }
 
     @include mq(tablet-sm) {
       padding: calc(0.5rem + env(safe-area-inset-top, 0px)) max(0.85rem, env(safe-area-inset-right, 0.85rem)) 0.5rem max(0.85rem, env(safe-area-inset-left, 0.85rem));
-      background: var(--glass-bg, rgba(246, 244, 239, 0.84));
-      backdrop-filter: blur(18px) saturate(135%);
-      -webkit-backdrop-filter: blur(18px) saturate(135%);
+      background: var(--glass-bg, rgba(246, 244, 239, 0.86));
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
       border-bottom-color: var(--glass-hairline, rgba(18, 17, 15, 0.08));
 
       &.is-scrolled {
@@ -477,7 +763,61 @@ const mobileNavLinks = buildMobileNavLinks(activePage)
     }
   }
 
+  /* Pointer-tracked liquid water-glass light sheen gliding behind the header */
+  .bar-water-sheen {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    background: radial-gradient(
+      340px circle at var(--hx, 50%) var(--hy, 50%),
+      rgba(255, 255, 255, 0.72),
+      rgba(56, 189, 248, 0.09) 42%,
+      rgba(224, 62, 45, 0.045) 65%,
+      transparent 78%
+    );
+
+    @media (hover: none), (pointer: coarse) {
+      display: none;
+    }
+  }
+
+  /* Living Rainbow Spectrum Scroll-Progress Hairline */
+  .bar-scroll-track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 3;
+  }
+
+  .bar-scroll-line {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: scaleX(0);
+    transform-origin: left center;
+    background: linear-gradient(
+      90deg,
+      #e03e2d 0%,
+      #f97316 20%,
+      #eab308 38%,
+      #10b981 56%,
+      #0284c7 76%,
+      #7c3aed 100%
+    );
+    transition: transform 0.1s linear;
+    will-change: transform;
+  }
+
   .bar-wrap {
+    position: relative;
+    z-index: 2;
     max-width: 1380px;
     margin: 0 auto;
     display: flex;
@@ -499,30 +839,49 @@ const mobileNavLinks = buildMobileNavLinks(activePage)
     }
   }
 
-  /* Zone 1: Brand Avatar + Editorial Wordmark */
+  /* Zone 1: Magnetic Orbital Monogram + Kinetic Editorial Wordmark */
   .brand-link {
     display: inline-flex;
     align-items: center;
-    gap: 0.65rem;
+    gap: 0.7rem;
     min-height: 44px;
     text-decoration: none;
     color: var(--ui-ink, #12110f);
     white-space: nowrap;
     flex-shrink: 0;
-    transition: opacity 0.2s ease;
 
     @include mq(phone-sm) {
       gap: 0.48rem;
     }
 
-    &:hover .me-ring {
-      background: var(--ui-accent, #e03e2d);
-      border-color: var(--ui-accent, #e03e2d);
-      color: #ffffff;
+    @media (hover: hover) {
+      &:hover {
+        .me-ring {
+          background: var(--ui-accent, #e03e2d);
+          border-color: transparent;
+          box-shadow: 0 10px 22px -10px rgba(224, 62, 45, 0.58);
+        }
+
+        .me-ring__orbit {
+          opacity: 1;
+          transform: scale(1.16) rotate(180deg);
+        }
+
+        .me-ring__face--front {
+          transform: translateY(-115%);
+          opacity: 0;
+        }
+
+        .me-ring__face--back {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
     }
   }
 
   .me-ring {
+    position: relative;
     width: 38px;
     height: 38px;
     border-radius: 50%;
@@ -537,7 +896,63 @@ const mobileNavLinks = buildMobileNavLinks(activePage)
     font-weight: 800;
     letter-spacing: -0.03em;
     flex-shrink: 0;
-    transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+    overflow: visible;
+    transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+    transition:
+      transform 0.28s var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1)),
+      background-color 0.26s ease,
+      border-color 0.26s ease,
+      box-shadow 0.26s ease;
+
+    &__orbit {
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        #e03e2d,
+        #f97316,
+        #eab308,
+        #10b981,
+        #0284c7,
+        #9333ea,
+        #e03e2d
+      );
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+      opacity: 0;
+      transform: scale(0.92) rotate(0deg);
+      pointer-events: none;
+      transition:
+        opacity 0.28s ease,
+        transform 0.52s var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1));
+    }
+
+    &__face {
+      position: absolute;
+      inset: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition:
+        transform 0.32s var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1)),
+        opacity 0.22s ease;
+
+      &--front {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      &--back {
+        transform: translateY(115%);
+        opacity: 0;
+        color: #ffffff;
+        font-family: 'PP Editorial New', Georgia, serif;
+        font-style: italic;
+        font-size: 0.9rem;
+        font-weight: 400;
+      }
+    }
 
     &--sm {
       width: 34px;
@@ -559,6 +974,8 @@ const mobileNavLinks = buildMobileNavLinks(activePage)
   }
 
   .brand-name {
+    display: inline-flex;
+    align-items: baseline;
     font-family: font-family(detail);
     font-size: 0.98rem;
     font-weight: 700;
@@ -574,61 +991,175 @@ const mobileNavLinks = buildMobileNavLinks(activePage)
     }
   }
 
-  /* Zone 2: Clean Typographic Nav Links */
+  .brand-space {
+    width: 0.26em;
+    display: inline-block;
+  }
+
+  .brand-char {
+    display: inline-block;
+    transition:
+      transform 0.26s var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1)),
+      color 0.2s ease;
+    will-change: transform;
+
+    &.is-lit {
+      color: var(--char-accent, #e03e2d);
+    }
+  }
+
+  /* Zone 2: Clean Typographic Nav Links with Fluid Sliding Glider & Dual-Layer Rolling Editorial Hover */
   .bar-links {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 2rem;
+    gap: 1.55rem;
 
     @include mq(tablet) {
-      gap: 1.25rem;
+      gap: 0.95rem;
     }
 
     @include mq(tablet-sm) {
       display: none;
     }
+
+    @media (hover: hover) {
+      &:has(.bar-link:hover) .bar-link:not(:hover) {
+        opacity: 0.5;
+      }
+    }
+  }
+
+  .bar-nav-glider {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: var(--gw, 0px);
+    transform: translate3d(var(--gx, 0px), 0, 0);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    transition:
+      transform 0.38s var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1)),
+      width 0.34s var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1)),
+      opacity 0.24s ease;
+
+    &.is-ready {
+      opacity: 1;
+    }
+
+    &__wash {
+      position: absolute;
+      inset: 2px -8px;
+      border-radius: 10px;
+      background: var(--glass-bg, rgba(255, 255, 255, 0.82));
+      border: 1px solid var(--glass-hairline, rgba(56, 148, 208, 0.16));
+      box-shadow:
+        inset 0 1px 0 var(--glass-inset, rgba(255, 255, 255, 0.92)),
+        0 8px 18px -14px rgba(15, 32, 48, 0.22);
+      opacity: 0;
+      transform: scale(0.94);
+      transition:
+        opacity 0.24s ease,
+        transform 0.3s var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1));
+    }
+
+    &__rail {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #e03e2d 0%, #f97316 55%, #0284c7 100%);
+    }
+
+    &.is-hovering .bar-nav-glider__wash {
+      opacity: 1;
+      transform: scale(1);
+    }
   }
 
   .bar-link {
     position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
     text-decoration: none;
-    color: var(--ui-ink-dim, rgba(18, 17, 15, 0.72));
+    color: var(--ui-ink-dim, rgba(18, 17, 15, 0.76));
     font-family: font-family(detail);
     font-size: 0.9rem;
     font-weight: 500;
     white-space: nowrap;
     flex-shrink: 0;
-    padding: 0.25rem 0;
-    transition: color 0.2s ease;
+    padding: 0.42rem 0.25rem;
+    transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+    transition:
+      color 0.22s ease,
+      opacity 0.22s ease,
+      transform 0.26s var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1));
 
-    &::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -2px;
-      height: 1.5px;
-      background: var(--ui-accent, #e03e2d);
-      transform: scaleX(0);
-      transform-origin: left center;
-      transition: transform 0.28s var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1));
+    &__slot {
+      position: relative;
+      display: inline-grid;
+      overflow: hidden;
+      line-height: 1.25;
+      padding: 0.05em 0;
     }
 
-    &:hover,
-    &.is-current {
-      color: var(--ui-ink, #12110f);
+    &__primary,
+    &__editorial {
+      grid-area: 1 / 1;
+      display: inline-block;
+      transition:
+        transform 0.34s var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1)),
+        opacity 0.24s ease;
+    }
 
-      &::after {
-        transform: scaleX(1);
+    &__primary {
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+    }
+
+    &__editorial {
+      font-family: 'PP Editorial New', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.03rem;
+      letter-spacing: 0.005em;
+      color: var(--ui-accent, #e03e2d);
+      transform: translate3d(0, 118%, 0);
+      opacity: 0;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--ui-ink, #12110f);
+
+        .bar-link__primary {
+          transform: translate3d(0, -118%, 0);
+          opacity: 0;
+        }
+
+        .bar-link__editorial {
+          transform: translate3d(0, 0, 0);
+          opacity: 1;
+        }
       }
     }
 
+    &:focus-visible {
+      color: var(--ui-ink, #12110f);
+    }
+
     &.is-current {
-      font-weight: 600;
+      color: var(--ui-ink, #12110f);
+      font-weight: 700;
     }
   }
 
-  /* Zone 3: Actions */
+  /* Zone 3: Magnetic Actions & Liquid-Fill Primary CTA */
   .bar-actions {
     display: flex;
     align-items: center;
@@ -650,13 +1181,21 @@ const mobileNavLinks = buildMobileNavLinks(activePage)
     border-radius: 50%;
     border: 1px solid var(--hairline-strong, rgba(18, 17, 15, 0.16));
     background: var(--glass-bg-strong, rgba(255, 255, 255, 0.88));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: inset 0 1px 0 var(--glass-inset, rgba(255, 255, 255, 0.92));
     color: var(--ui-ink, #12110f);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     flex-shrink: 0;
-    transition: border-color 0.2s ease, transform 0.18s ease, background-color 0.2s ease;
+    transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+    transition:
+      border-color 0.24s ease,
+      transform 0.26s var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1)),
+      box-shadow 0.24s ease,
+      background-color 0.24s ease;
 
     @include mq(tablet-sm) {
       width: 44px;
@@ -673,9 +1212,23 @@ const mobileNavLinks = buildMobileNavLinks(activePage)
       height: 38px;
     }
 
-    &:hover {
-      border-color: var(--ui-ink, #12110f);
-      transform: translateY(-1px);
+    @media (hover: hover) {
+      &:hover {
+        border-color: rgba(224, 62, 45, 0.48);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.98),
+          0 8px 18px -10px rgba(15, 32, 48, 0.25);
+
+        .glass-dot {
+          transform: rotate(180deg) scale(1.18);
+          box-shadow: 0 0 0 3px rgba(224, 62, 45, 0.16);
+        }
+
+        .bar-eq i {
+          background: var(--ui-accent, #e03e2d);
+          animation-duration: 0.45s;
+        }
+      }
     }
 
     &:active {
@@ -684,13 +1237,15 @@ const mobileNavLinks = buildMobileNavLinks(activePage)
   }
 
   .bar-cta {
+    position: relative;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
+    justify-content: center;
     min-height: 40px;
-    padding: 0.55rem 1.15rem;
+    padding: 0.55rem 1.22rem;
     border-radius: 999px;
-    border: none;
+    border: 1px solid var(--ui-ink, #12110f);
     background: var(--ui-ink, #12110f);
     color: var(--ui-bg, #f6f4ef);
     font-family: font-family(detail);
@@ -699,16 +1254,79 @@ const mobileNavLinks = buildMobileNavLinks(activePage)
     white-space: nowrap;
     flex-shrink: 0;
     cursor: pointer;
-    transition: background-color 0.22s ease, transform 0.22s var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1));
+    transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+    box-shadow: 0 10px 22px -14px rgba(18, 17, 15, 0.42);
+    transition:
+      border-color 0.26s ease,
+      box-shadow 0.28s ease,
+      transform 0.26s var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1));
 
     @include mq(tablet-sm) {
       display: none;
     }
 
-    &:hover {
-      background: var(--ui-accent, #e03e2d);
-      color: #ffffff;
-      transform: translateY(-1px);
+    &__fill {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(125deg, #e03e2d 0%, #f05a37 100%);
+      transform: translate3d(0, 102%, 0);
+      transition: transform 0.38s var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1));
+      pointer-events: none;
+    }
+
+    &__content {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    &__slot {
+      position: relative;
+      display: inline-grid;
+      overflow: hidden;
+      line-height: 1.2;
+    }
+
+    &__text {
+      grid-area: 1 / 1;
+      transition: transform 0.34s var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1));
+
+      &--hover {
+        transform: translate3d(0, 120%, 0);
+        color: #ffffff;
+      }
+    }
+
+    &__arrow {
+      display: inline-block;
+      transition: transform 0.32s var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1));
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        border-color: #e03e2d;
+        box-shadow: 0 14px 26px -12px rgba(224, 62, 45, 0.55);
+
+        .bar-cta__fill {
+          transform: translate3d(0, 0, 0);
+        }
+
+        .bar-cta__text:not(.bar-cta__text--hover) {
+          transform: translate3d(0, -120%, 0);
+        }
+
+        .bar-cta__text--hover {
+          transform: translate3d(0, 0, 0);
+        }
+
+        .bar-cta__arrow {
+          transform: translate3d(3px, -3px, 0);
+          color: #ffffff;
+        }
+      }
     }
   }
 
@@ -792,12 +1410,15 @@ const mobileNavLinks = buildMobileNavLinks(activePage)
   }
 
   .glass-dot {
-    width: 11px;
-    height: 11px;
+    width: 12px;
+    height: 12px;
     border-radius: 50%;
     background: linear-gradient(135deg, var(--ui-ink, #12110f) 50%, var(--ui-accent, #e03e2d) 50%);
     display: block;
     flex-shrink: 0;
+    transition:
+      transform 0.38s var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1)),
+      box-shadow 0.24s ease;
   }
 
   .bar-eq {
@@ -812,6 +1433,7 @@ const mobileNavLinks = buildMobileNavLinks(activePage)
       width: 2px;
       background: currentColor;
       animation: eqDance 0.95s ease-in-out infinite alternate;
+      transition: background-color 0.2s ease;
       &:nth-child(1) { height: 5px; animation-delay: 0s; }
       &:nth-child(2) { height: 11px; animation-delay: 0.2s; }
       &:nth-child(3) { height: 6px; animation-delay: 0.35s; }
@@ -829,6 +1451,26 @@ const mobileNavLinks = buildMobileNavLinks(activePage)
   @keyframes eqDance {
     from { transform: scaleY(0.35); }
     to { transform: scaleY(1); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .me-ring,
+    .me-ring__orbit,
+    .me-ring__face,
+    .brand-char,
+    .bar-nav-glider,
+    .bar-link,
+    .bar-link__primary,
+    .bar-link__editorial,
+    .bar-icon-btn,
+    .bar-cta,
+    .bar-cta__fill,
+    .bar-cta__text,
+    .bar-cta__arrow,
+    .glass-dot {
+      transition: none !important;
+      transform: none !important;
+    }
   }
 
   .bar-toast {

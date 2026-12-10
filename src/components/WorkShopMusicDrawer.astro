@@ -129,9 +129,33 @@ const initialConfigJson = JSON.stringify({
           </div>
         </div>
 
-        <!-- Live Seekable Progress Scrubber -->
-        <div class="yt-progress-row">
-          <span class="yt-time js-yt-time-cur">0:00</span>
+        <!-- Acoustic Spectrum Visualizer Stage -->
+        <div class="yt-viz-stage js-yt-viz-stage" data-viz-style="bars">
+          <canvas
+            class="yt-viz-canvas js-yt-visualizer"
+            data-testid="yt-visualizer-canvas"
+            aria-hidden="true"
+          ></canvas>
+          <button
+            type="button"
+            class="yt-viz-mode-btn js-yt-viz-mode"
+            data-testid="yt-viz-mode"
+            aria-label="Switch audio visualizer effect"
+            title="Switch visualizer effect"
+          >
+            <span class="js-yt-viz-label">Spectrum</span>
+          </button>
+        </div>
+
+        <!-- Enhanced Live Seekable Track Progress Tracker -->
+        <div class="yt-progress-block">
+          <div class="yt-progress-meta">
+            <span class="yt-time js-yt-time-cur" data-testid="yt-time-cur">0:00</span>
+            <span class="yt-progress-pct js-yt-progress-pct" data-testid="yt-progress-pct">0%</span>
+            <span class="yt-time yt-time--right js-yt-time-total" data-testid="yt-time-total">
+              {initialTrack?.duration || '0:00'}
+            </span>
+          </div>
           <input
             type="range"
             min="0"
@@ -139,9 +163,10 @@ const initialConfigJson = JSON.stringify({
             value="0"
             step="1"
             class="yt-scrubber js-yt-scrubber"
+            data-testid="yt-scrubber"
+            style="--progress-pct: 0%;"
             aria-label="Seek track position"
           />
-          <span class="yt-time js-yt-time-total">{initialTrack?.duration || '0:00'}</span>
         </div>
 
         <!-- Ergonomic 5-Control Transport Bar (44px+ Tap Targets, Zero Clipping) -->
@@ -198,13 +223,59 @@ const initialConfigJson = JSON.stringify({
 
           <button
             type="button"
-            class="yt-ctrl-btn yt-ctrl-btn--icon js-yt-mute"
-            aria-label="Mute or unmute player"
+            class="yt-ctrl-btn yt-ctrl-btn--icon js-yt-repeat"
+            aria-label="Toggle repeat current song"
+            aria-pressed="false"
+            title="Repeat current song"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="17 1 21 5 17 9"></polyline>
+              <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+              <polyline points="7 23 3 19 7 15"></polyline>
+              <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Dedicated Interactive Volume Control -->
+        <div class="yt-volume-row">
+          <button
+            type="button"
+            class="yt-vol-btn js-yt-mute"
+            data-testid="yt-mute-btn"
+            aria-label="Mute or unmute audio"
             aria-pressed="false"
             title="Mute or unmute"
           >
-            <span class="js-yt-mute-text">On</span>
+            <svg class="yt-vol-svg js-yt-vol-high" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg class="yt-vol-svg js-yt-vol-low" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+            <svg class="yt-vol-svg js-yt-vol-muted" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
           </button>
+
+          <input
+            type="range"
+            min="0"
+            max="100"
+            value="80"
+            step="1"
+            class="yt-volume-slider js-yt-volume"
+            data-testid="yt-volume-slider"
+            style="--vol-pct: 80%;"
+            aria-label="Volume level"
+          />
+
+          <span class="yt-vol-value js-yt-volume-value" data-testid="yt-volume-value">80%</span>
         </div>
 
         <!-- Inline Playback Feedback Banner -->
@@ -308,17 +379,28 @@ const initialConfigJson = JSON.stringify({
   import { audioEngine } from '../utils/AudioEngine.js'
   import {
     MAX_WORK_TRACKS,
+    VISUALIZER_STYLE_LABELS,
     WORK_PLAYLIST_STORAGE_KEY,
+    WORK_VISUALIZER_STYLE_STORAGE_KEY,
+    WORK_VOLUME_STORAGE_KEY,
+    clampVolume,
+    computeTrackProgress,
+    computeVisualizerLevels,
+    cycleVisualizerStyle,
     filterTracksByQuery,
     formatDurationSeconds,
     formatTrackPosition,
     getYouTubeCoverUrl,
     getYouTubeWatchUrl,
+    isVisualizerStyle,
     normalizeTracks,
+    parseDurationLabel,
     parseImportedPlaylistPayload,
     parseStoredPlaylist,
     pickNextTrackIndex,
+    resolveMuteToggle,
     type StoredWorkPlaylist,
+    type VisualizerStyle,
     type WorkMusicTrack,
   } from '../utils/workMusicPlayer'
   import {
@@ -342,8 +424,14 @@ const initialConfigJson = JSON.stringify({
     nowTitleEl: HTMLElement | null
     nowArtistEl: HTMLElement | null
     trackLinkEl: HTMLAnchorElement | null
+    vizStageEl: HTMLElement | null
+    vizCanvas: HTMLCanvasElement | null
+    vizCtx: CanvasRenderingContext2D | null = null
+    vizModeBtn: HTMLButtonElement | null
+    vizLabelEl: HTMLElement | null
     timeCurEl: HTMLElement | null
     timeTotalEl: HTMLElement | null
+    progressPctEl: HTMLElement | null
     scrubberEl: HTMLInputElement | null
     shuffleBtn: HTMLButtonElement | null
     prevBtn: HTMLButtonElement | null
@@ -351,8 +439,13 @@ const initialConfigJson = JSON.stringify({
     playIconEl: HTMLElement | null
     playTextEl: HTMLElement | null
     nextBtn: HTMLButtonElement | null
+    repeatBtn: HTMLButtonElement | null
     muteBtn: HTMLButtonElement | null
-    muteTextEl: HTMLElement | null
+    volHighIcon: SVGElement | null
+    volLowIcon: SVGElement | null
+    volMutedIcon: SVGElement | null
+    volumeSlider: HTMLInputElement | null
+    volumeValueEl: HTMLElement | null
     videoToggleBtn: HTMLButtonElement | null
     videoLabelEl: HTMLElement | null
     playerNoticeEl: HTMLElement | null
@@ -386,10 +479,28 @@ const initialConfigJson = JSON.stringify({
     isAmbientFallback = false
     isMuted = false
     isShuffle = false
+    isRepeatOne = false
     isVideoExpanded = false
     isDrawerOpen = false
     isSyncing = false
     isScrubbing = false
+
+    // Progress & Volume state
+    currentTimeSec = 0
+    durationSec = 0
+    progressPercent = 0
+    volume = 80
+    lastNonZeroVolume = 80
+
+    // Visualizer state
+    vizStyle: VisualizerStyle = 'bars'
+    vizRafId: number | null = null
+    vizWidth = 300
+    vizHeight = 56
+    vizDpr = 1
+    vizSmoothed: number[] = new Array(28).fill(0.1)
+    vizPeaks: number[] = new Array(28).fill(0.12)
+    vizReducedMotion = false
 
     ytPlayer: any = null
     ytReady = false
@@ -421,8 +532,13 @@ const initialConfigJson = JSON.stringify({
       this.nowTitleEl = this.root.querySelector('.js-yt-now-title')
       this.nowArtistEl = this.root.querySelector('.js-yt-now-artist')
       this.trackLinkEl = this.root.querySelector('.js-yt-track-link')
+      this.vizStageEl = this.root.querySelector('.js-yt-viz-stage')
+      this.vizCanvas = this.root.querySelector('.js-yt-visualizer')
+      this.vizModeBtn = this.root.querySelector('.js-yt-viz-mode')
+      this.vizLabelEl = this.root.querySelector('.js-yt-viz-label')
       this.timeCurEl = this.root.querySelector('.js-yt-time-cur')
       this.timeTotalEl = this.root.querySelector('.js-yt-time-total')
+      this.progressPctEl = this.root.querySelector('.js-yt-progress-pct')
       this.scrubberEl = this.root.querySelector('.js-yt-scrubber')
       this.shuffleBtn = this.root.querySelector('.js-yt-shuffle')
       this.prevBtn = this.root.querySelector('.js-yt-prev')
@@ -430,8 +546,13 @@ const initialConfigJson = JSON.stringify({
       this.playIconEl = this.root.querySelector('.js-yt-play-icon')
       this.playTextEl = this.root.querySelector('.js-yt-play-text')
       this.nextBtn = this.root.querySelector('.js-yt-next')
+      this.repeatBtn = this.root.querySelector('.js-yt-repeat')
       this.muteBtn = this.root.querySelector('.js-yt-mute')
-      this.muteTextEl = this.root.querySelector('.js-yt-mute-text')
+      this.volHighIcon = this.root.querySelector('.js-yt-vol-high')
+      this.volLowIcon = this.root.querySelector('.js-yt-vol-low')
+      this.volMutedIcon = this.root.querySelector('.js-yt-vol-muted')
+      this.volumeSlider = this.root.querySelector('.js-yt-volume')
+      this.volumeValueEl = this.root.querySelector('.js-yt-volume-value')
       this.videoToggleBtn = this.root.querySelector('.js-yt-video-toggle')
       this.videoLabelEl = this.root.querySelector('.js-yt-video-label')
       this.playerNoticeEl = this.root.querySelector('.js-yt-player-notice')
@@ -449,13 +570,48 @@ const initialConfigJson = JSON.stringify({
       this.fileInput = this.root.querySelector('.js-yt-file-input')
       this.feedbackEl = this.root.querySelector('.js-yt-sync-feedback')
 
+      this.vizReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      if (this.vizCanvas) {
+        this.vizCtx = this.vizCanvas.getContext('2d')
+      }
+
       // Default expanded video on desktop, compact toggleable on mobile
       this.isVideoExpanded = window.innerWidth > 860
 
+      this.hydratePreferences()
       this.hydrateInitialTracks()
+      this.resetProgressForCurrentTrack()
       this.bindEvents()
       this.bindSwipeToDismiss()
       this.render()
+    }
+
+    hydratePreferences() {
+      try {
+        const savedVol = window.localStorage.getItem(WORK_VOLUME_STORAGE_KEY)
+        if (savedVol !== null) {
+          const parsed = clampVolume(Number(savedVol), 80)
+          this.volume = parsed
+          this.isMuted = parsed === 0
+          if (parsed > 0) this.lastNonZeroVolume = parsed
+        }
+        const savedViz = window.localStorage.getItem(WORK_VISUALIZER_STYLE_STORAGE_KEY)
+        if (isVisualizerStyle(savedViz)) {
+          this.vizStyle = savedViz
+        }
+      } catch {}
+    }
+
+    persistVolume() {
+      try {
+        window.localStorage.setItem(WORK_VOLUME_STORAGE_KEY, String(this.volume))
+      } catch {}
+    }
+
+    persistVisualizerStyle() {
+      try {
+        window.localStorage.setItem(WORK_VISUALIZER_STYLE_STORAGE_KEY, this.vizStyle)
+      } catch {}
     }
 
     hydrateInitialTracks() {
@@ -545,9 +701,28 @@ const initialConfigJson = JSON.stringify({
         this.isShuffle = !this.isShuffle
         this.renderControls()
       })
+      this.repeatBtn?.addEventListener('click', () => {
+        this.isRepeatOne = !this.isRepeatOne
+        this.renderControls()
+      })
+      this.vizModeBtn?.addEventListener('click', () => {
+        this.vizStyle = cycleVisualizerStyle(this.vizStyle)
+        this.persistVisualizerStyle()
+        this.renderVisualizerMeta()
+        this.drawVisualizerFrame(performance.now() * 0.001)
+      })
       this.videoToggleBtn?.addEventListener('click', () => {
         this.isVideoExpanded = !this.isVideoExpanded
         this.syncVideoStage()
+      })
+
+      this.volumeSlider?.addEventListener('input', () => {
+        const nextVol = clampVolume(Number(this.volumeSlider?.value ?? 80), 80)
+        this.setVolume(nextVol, false)
+      })
+      this.volumeSlider?.addEventListener('change', () => {
+        const nextVol = clampVolume(Number(this.volumeSlider?.value ?? 80), 80)
+        this.setVolume(nextVol, true)
       })
 
       this.restoreBtn?.addEventListener('click', () => this.restoreDefaultPlaylist())
@@ -560,12 +735,15 @@ const initialConfigJson = JSON.stringify({
       this.scrubberEl?.addEventListener('input', () => {
         this.isScrubbing = true
         const val = Number(this.scrubberEl?.value || 0)
-        if (this.timeCurEl) this.timeCurEl.textContent = formatDurationSeconds(val)
+        const dur = this.durationSec > 0 ? this.durationSec : Number(this.scrubberEl?.max || 100)
+        this.updateProgressUI(val, dur)
       })
 
       this.scrubberEl?.addEventListener('change', () => {
         const targetSec = Number(this.scrubberEl?.value || 0)
         this.isScrubbing = false
+        const dur = this.durationSec > 0 ? this.durationSec : Number(this.scrubberEl?.max || 100)
+        this.updateProgressUI(targetSec, dur)
         if (this.ytPlayer && this.ytReady && typeof this.ytPlayer.seekTo === 'function') {
           try {
             this.ytPlayer.seekTo(targetSec, true)
@@ -628,9 +806,20 @@ const initialConfigJson = JSON.stringify({
         }
       })
 
+      window.addEventListener(
+        'resize',
+        () => {
+          if (this.isDrawerOpen) {
+            this.resizeVisualizerCanvas()
+          }
+        },
+        { passive: true }
+      )
+
       window.addEventListener('beforeunload', () => {
         this.stopProgressPolling()
         this.stopAmbientFallback()
+        this.stopVisualizerLoop()
       })
     }
 
@@ -683,10 +872,13 @@ const initialConfigJson = JSON.stringify({
       if (open) {
         ;(window as any).lenis?.stop?.()
         requestAnimationFrame(() => {
+          this.resizeVisualizerCanvas()
+          this.startVisualizerLoop()
           this.scrollActiveTrackIntoView()
         })
       } else {
         ;(window as any).lenis?.start?.()
+        this.stopVisualizerLoop()
       }
 
       this.syncVideoStage()
@@ -721,27 +913,281 @@ const initialConfigJson = JSON.stringify({
       this.feedbackEl.textContent = message
     }
 
+    resetProgressForCurrentTrack() {
+      const track = this.tracks[this.currentIndex]
+      const parsedDur = parseDurationLabel(track?.duration)
+      this.currentTimeSec = 0
+      this.durationSec = parsedDur
+      this.updateProgressUI(0, parsedDur)
+    }
+
+    updateProgressUI(currentSec: number, durationSec: number) {
+      const effectiveDur =
+        durationSec > 0
+          ? durationSec
+          : parseDurationLabel(this.tracks[this.currentIndex]?.duration)
+      const snap = computeTrackProgress(currentSec, effectiveDur)
+      this.currentTimeSec = snap.clampedCurrent
+      this.durationSec = snap.safeDuration
+      this.progressPercent = snap.percent
+
+      if (this.scrubberEl) {
+        const sliderMax = snap.safeDuration > 0 ? Math.floor(snap.safeDuration) : 100
+        this.scrubberEl.max = String(sliderMax)
+        if (!this.isScrubbing) {
+          this.scrubberEl.value = String(Math.min(Math.floor(snap.clampedCurrent), sliderMax))
+        }
+        this.scrubberEl.style.setProperty('--progress-pct', `${snap.percent}%`)
+      }
+
+      if (this.timeCurEl) {
+        this.timeCurEl.textContent = formatDurationSeconds(snap.clampedCurrent)
+      }
+      if (this.progressPctEl) {
+        this.progressPctEl.textContent = `${Math.round(snap.percent)}%`
+      }
+      if (this.timeTotalEl) {
+        if (snap.safeDuration > 0) {
+          this.timeTotalEl.textContent =
+            snap.clampedCurrent > 0
+              ? `-${formatDurationSeconds(snap.remainingSec)} · ${formatDurationSeconds(snap.safeDuration)}`
+              : formatDurationSeconds(snap.safeDuration)
+        } else {
+          this.timeTotalEl.textContent = this.tracks[this.currentIndex]?.duration || '0:00'
+        }
+      }
+
+      const activeTrackBtn = this.trackListEl?.querySelector<HTMLElement>('.yt-track-btn.is-current')
+      if (activeTrackBtn) {
+        activeTrackBtn.style.setProperty('--track-progress-pct', `${snap.percent}%`)
+      }
+    }
+
     startProgressPolling() {
       this.stopProgressPolling()
       this.progressTimer = window.setInterval(() => {
-        if (!this.ytPlayer || !this.ytReady || this.isScrubbing) return
-        try {
-          const cur = Number(this.ytPlayer.getCurrentTime?.() || 0)
-          const dur = Number(this.ytPlayer.getDuration?.() || 0)
-          if (dur > 0 && this.scrubberEl) {
-            this.scrubberEl.max = String(Math.floor(dur))
-            this.scrubberEl.value = String(Math.min(Math.floor(cur), Math.floor(dur)))
-            if (this.timeCurEl) this.timeCurEl.textContent = formatDurationSeconds(cur)
-            if (this.timeTotalEl) this.timeTotalEl.textContent = formatDurationSeconds(dur)
-          }
-        } catch {}
-      }, 500)
+        if (this.isScrubbing) return
+        if (this.ytPlayer && this.ytReady) {
+          try {
+            const cur = Number(this.ytPlayer.getCurrentTime?.() || 0)
+            const dur = Number(this.ytPlayer.getDuration?.() || 0)
+            if (dur > 0) {
+              this.updateProgressUI(cur, dur)
+              return
+            }
+          } catch {}
+        }
+        if (this.isPlaying && this.durationSec > 0) {
+          const nextSec = Math.min(this.durationSec, this.currentTimeSec + 0.25)
+          this.updateProgressUI(nextSec, this.durationSec)
+        }
+      }, 250)
     }
 
     stopProgressPolling() {
       if (this.progressTimer !== null) {
         window.clearInterval(this.progressTimer)
         this.progressTimer = null
+      }
+    }
+
+    /* ── Real-Time Audio Visualizer ────────────────────────────────────── */
+    renderVisualizerMeta() {
+      if (this.vizStageEl) {
+        this.vizStageEl.dataset.vizStyle = this.vizStyle
+      }
+      if (this.vizLabelEl) {
+        this.vizLabelEl.textContent = VISUALIZER_STYLE_LABELS[this.vizStyle]
+      }
+    }
+
+    resizeVisualizerCanvas() {
+      if (!this.vizCanvas || !this.vizStageEl || !this.vizCtx) return
+      const rect = this.vizStageEl.getBoundingClientRect()
+      if (rect.width < 10 || rect.height < 10) return
+      this.vizDpr = Math.min(window.devicePixelRatio || 1, 2)
+      this.vizWidth = rect.width
+      this.vizHeight = rect.height
+      this.vizCanvas.width = Math.round(rect.width * this.vizDpr)
+      this.vizCanvas.height = Math.round(rect.height * this.vizDpr)
+      this.vizCtx.setTransform(this.vizDpr, 0, 0, this.vizDpr, 0, 0)
+      this.drawVisualizerFrame(performance.now() * 0.001)
+    }
+
+    startVisualizerLoop() {
+      this.stopVisualizerLoop()
+      if (!this.vizCanvas || !this.vizCtx) return
+      if (this.vizReducedMotion) {
+        this.drawVisualizerFrame(0.6)
+        return
+      }
+
+      const tick = (nowMs: number) => {
+        if (!this.isDrawerOpen) {
+          this.vizRafId = null
+          return
+        }
+        this.drawVisualizerFrame(nowMs * 0.001)
+        this.vizRafId = window.requestAnimationFrame(tick)
+      }
+      this.vizRafId = window.requestAnimationFrame(tick)
+    }
+
+    stopVisualizerLoop() {
+      if (this.vizRafId !== null) {
+        window.cancelAnimationFrame(this.vizRafId)
+        this.vizRafId = null
+      }
+    }
+
+    drawVisualizerFrame(timeSec: number) {
+      const ctx = this.vizCtx
+      if (!ctx) return
+      const w = this.vizWidth
+      const h = this.vizHeight
+      if (w < 10 || h < 10) return
+
+      ctx.clearRect(0, 0, w, h)
+
+      // Subtle architectural baseline grid
+      ctx.strokeStyle = 'rgba(255, 252, 245, 0.07)'
+      ctx.lineWidth = 1
+      ctx.beginPath()
+      ctx.moveTo(0, Math.round(h * 0.5) + 0.5)
+      ctx.lineTo(w, Math.round(h * 0.5) + 0.5)
+      ctx.stroke()
+
+      const volRatio = this.isMuted ? 0 : this.volume / 100
+      const energy = this.isPlaying
+        ? Math.max(0.14, volRatio * (this.isBuffering ? 0.45 : 1))
+        : 0
+
+      const barCount = this.vizSmoothed.length
+      const procedural = computeVisualizerLevels(barCount, timeSec, energy, this.currentIndex + 1)
+
+      // Blend real Web Audio analyser spectrum if active (ambient fallback)
+      let audioBins: Uint8Array | null = null
+      try {
+        if (this.isAmbientFallback && !this.isMuted && audioEngine?.getFrequencyData) {
+          audioBins = audioEngine.getFrequencyData()
+        }
+      } catch {}
+
+      for (let i = 0; i < barCount; i++) {
+        let target = procedural[i]
+        if (audioBins && audioBins.length > 0) {
+          const binIdx = Math.min(
+            audioBins.length - 1,
+            Math.floor((i / barCount) * audioBins.length * 0.65)
+          )
+          const liveLevel = (audioBins[binIdx] / 255) * volRatio
+          target = Math.max(target * 0.7, liveLevel)
+        }
+        const lerpRate = target > this.vizSmoothed[i] ? 0.34 : 0.14
+        this.vizSmoothed[i] += (target - this.vizSmoothed[i]) * lerpRate
+        if (this.vizSmoothed[i] > this.vizPeaks[i]) {
+          this.vizPeaks[i] = this.vizSmoothed[i]
+        } else {
+          this.vizPeaks[i] = Math.max(this.vizSmoothed[i], this.vizPeaks[i] - 0.008)
+        }
+      }
+
+      const padX = 10
+      const innerW = Math.max(20, w - padX * 2)
+
+      // Editorial warm cinnabar-to-gold-to-prism spectral gradient
+      const grad = ctx.createLinearGradient(padX, 0, w - padX, 0)
+      grad.addColorStop(0, '#e03e2d')
+      grad.addColorStop(0.36, '#f48c06')
+      grad.addColorStop(0.68, '#2ec4b6')
+      grad.addColorStop(1, '#7b61ff')
+
+      if (this.vizStyle === 'bars') {
+        const gap = 3
+        const barW = Math.max(2.5, (innerW - gap * (barCount - 1)) / barCount)
+        const maxBarH = h - 12
+
+        for (let i = 0; i < barCount; i++) {
+          const level = this.vizSmoothed[i]
+          const bh = Math.max(3, level * maxBarH)
+          const x = padX + i * (barW + gap)
+          const y = h - 6 - bh
+
+          ctx.fillStyle = grad
+          ctx.globalAlpha = this.isPlaying ? 0.92 : 0.45
+          ctx.beginPath()
+          ctx.roundRect(x, y, barW, bh, 2)
+          ctx.fill()
+
+          // Crisp peak-hold cap
+          const peakY = h - 6 - Math.max(4, this.vizPeaks[i] * maxBarH) - 2
+          ctx.fillStyle = '#fffcf5'
+          ctx.globalAlpha = this.isPlaying ? 0.72 : 0.25
+          ctx.fillRect(x, Math.max(3, peakY), barW, 1.5)
+        }
+        ctx.globalAlpha = 1
+      } else if (this.vizStyle === 'wave') {
+        const midY = h * 0.54
+        const amp = h * 0.36
+
+        // Soft fill ribbon under primary wave
+        ctx.beginPath()
+        for (let i = 0; i < barCount; i++) {
+          const x = padX + (i / (barCount - 1)) * innerW
+          const signed = Math.sin(timeSec * 4.5 + i * 0.55) * this.vizSmoothed[i]
+          const y = midY - signed * amp
+          if (i === 0) ctx.moveTo(x, y)
+          else {
+            const prevX = padX + ((i - 1) / (barCount - 1)) * innerW
+            const midX = (prevX + x) * 0.5
+            ctx.quadraticCurveTo(prevX, midY - Math.sin(timeSec * 4.5 + (i - 1) * 0.55) * this.vizSmoothed[i - 1] * amp, midX, y)
+          }
+        }
+        ctx.strokeStyle = grad
+        ctx.lineWidth = 2.4
+        ctx.globalAlpha = this.isPlaying ? 0.96 : 0.52
+        ctx.stroke()
+
+        // Secondary harmonic echo line
+        ctx.beginPath()
+        for (let i = 0; i < barCount; i++) {
+          const x = padX + (i / (barCount - 1)) * innerW
+          const signed = Math.cos(timeSec * 3.2 - i * 0.48) * this.vizSmoothed[i] * 0.68
+          const y = midY + signed * amp
+          if (i === 0) ctx.moveTo(x, y)
+          else ctx.lineTo(x, y)
+        }
+        ctx.strokeStyle = 'rgba(255, 252, 245, 0.42)'
+        ctx.lineWidth = 1.3
+        ctx.stroke()
+        ctx.globalAlpha = 1
+      } else {
+        // 'pulse' — Mirrored center-out prism equalizer
+        const midY = h * 0.5
+        const gap = 3
+        const barW = Math.max(2.5, (innerW - gap * (barCount - 1)) / barCount)
+        const maxHalfH = h * 0.42
+
+        for (let i = 0; i < barCount; i++) {
+          const centerDist = Math.abs((i / (barCount - 1)) * 2 - 1)
+          const mirrorIdx = Math.min(barCount - 1, Math.floor(centerDist * (barCount - 1)))
+          const level = this.vizSmoothed[mirrorIdx]
+          const halfH = Math.max(2, level * maxHalfH)
+          const x = padX + i * (barW + gap)
+
+          ctx.fillStyle = grad
+          ctx.globalAlpha = this.isPlaying ? 0.92 : 0.42
+          ctx.beginPath()
+          ctx.roundRect(x, midY - halfH, barW, halfH * 2, 2)
+          ctx.fill()
+        }
+        ctx.globalAlpha = 1
+      }
+
+      // Live playback progress hairline along bottom edge of visualizer
+      if (this.progressPercent > 0) {
+        ctx.fillStyle = '#e03e2d'
+        ctx.fillRect(0, h - 2, (w * this.progressPercent) / 100, 2)
       }
     }
 
@@ -794,10 +1240,7 @@ const initialConfigJson = JSON.stringify({
                 onReady: (event: any) => {
                   this.ytReady = true
                   const player = event?.target || this.ytPlayer
-                  try {
-                    if (this.isMuted) player.mute()
-                    else player.unMute()
-                  } catch {}
+                  this.applyVolumeToPlayer(player)
 
                   const vidToPlay = this.pendingPlayVideoId
                   this.pendingPlayVideoId = null
@@ -825,6 +1268,7 @@ const initialConfigJson = JSON.stringify({
                     this.isAmbientFallback = false
                     this.consecutiveErrors = 0
                     this.setPlayerNotice('')
+                    this.applyVolumeToPlayer(this.ytPlayer)
                     this.syncTitleFromPlayerData()
                     this.startProgressPolling()
                     this.render()
@@ -836,7 +1280,11 @@ const initialConfigJson = JSON.stringify({
                   } else if (state === YT.PlayerState.ENDED) {
                     this.isBuffering = false
                     this.stopProgressPolling()
-                    this.stepTrack(1, true)
+                    if (this.isRepeatOne) {
+                      this.playTrackAt(this.currentIndex)
+                    } else {
+                      this.stepTrack(1, true)
+                    }
                   }
                 },
                 onError: (e: any) => {
@@ -962,8 +1410,7 @@ const initialConfigJson = JSON.stringify({
           if (loadedId === current.videoId) {
             this.isPlaying = true
             this.ytPlayer.playVideo()
-            if (this.isMuted) this.ytPlayer.mute()
-            else this.ytPlayer.unMute()
+            this.applyVolumeToPlayer(this.ytPlayer)
             this.startProgressPolling()
             this.render()
             return
@@ -982,16 +1429,13 @@ const initialConfigJson = JSON.stringify({
       this.isPlaying = true
       this.isBuffering = true
       this.setPlayerNotice('')
-      if (this.scrubberEl) this.scrubberEl.value = '0'
-      if (this.timeCurEl) this.timeCurEl.textContent = '0:00'
-      if (this.timeTotalEl) this.timeTotalEl.textContent = track.duration || '0:00'
+      this.resetProgressForCurrentTrack()
       this.render()
 
       if (this.ytPlayer && this.ytReady) {
         try {
           this.ytPlayer.loadVideoById(track.videoId)
-          if (this.isMuted) this.ytPlayer.mute()
-          else this.ytPlayer.unMute()
+          this.applyVolumeToPlayer(this.ytPlayer)
           this.startProgressPolling()
           return
         } catch {}
@@ -1013,19 +1457,49 @@ const initialConfigJson = JSON.stringify({
       if (this.isPlaying || forcePlay) {
         this.playTrackAt(nextIdx)
       } else {
-        if (this.scrubberEl) this.scrubberEl.value = '0'
-        if (this.timeCurEl) this.timeCurEl.textContent = '0:00'
+        this.resetProgressForCurrentTrack()
         this.render()
       }
     }
 
-    toggleMute() {
-      this.isMuted = !this.isMuted
+    applyVolumeToPlayer(player = this.ytPlayer) {
+      if (!player) return
+      try {
+        if (typeof player.setVolume === 'function') {
+          player.setVolume(this.isMuted ? 0 : this.volume)
+        }
+        if (this.isMuted || this.volume === 0) {
+          player.mute?.()
+        } else {
+          player.unMute?.()
+        }
+      } catch {}
+    }
+
+    setVolume(nextVol: number, persist = true) {
+      const clamped = clampVolume(nextVol, 80)
+      this.volume = clamped
+      if (clamped > 0) {
+        this.lastNonZeroVolume = clamped
+        this.isMuted = false
+      } else {
+        this.isMuted = true
+      }
+      if (persist) this.persistVolume()
       if (this.ytPlayer && this.ytReady) {
-        try {
-          if (this.isMuted) this.ytPlayer.mute()
-          else this.ytPlayer.unMute()
-        } catch {}
+        this.applyVolumeToPlayer(this.ytPlayer)
+      }
+      this.renderControls()
+    }
+
+    toggleMute() {
+      const next = resolveMuteToggle(this.isMuted, this.volume, this.lastNonZeroVolume)
+      this.isMuted = next.isMuted
+      this.volume = next.volume
+      this.lastNonZeroVolume = next.lastNonZeroVolume
+      this.persistVolume()
+      if (this.ytPlayer && this.ytReady) {
+        this.applyVolumeToPlayer(this.ytPlayer)
       }
       this.renderControls()
     }
@@ -1153,13 +1627,29 @@ const initialConfigJson = JSON.stringify({
         this.shuffleBtn.setAttribute('aria-pressed', String(this.isShuffle))
         this.shuffleBtn.classList.toggle('is-active', this.isShuffle)
       }
+      if (this.repeatBtn) {
+        this.repeatBtn.setAttribute('aria-pressed', String(this.isRepeatOne))
+        this.repeatBtn.classList.toggle('is-active', this.isRepeatOne)
+      }
+
+      const effectiveVol = this.isMuted ? 0 : this.volume
       if (this.muteBtn) {
-        this.muteBtn.setAttribute('aria-pressed', String(this.isMuted))
-        this.muteBtn.classList.toggle('is-muted', this.isMuted)
+        this.muteBtn.setAttribute('aria-pressed', String(this.isMuted || effectiveVol === 0))
+        this.muteBtn.classList.toggle('is-muted', this.isMuted || effectiveVol === 0)
       }
-      if (this.muteTextEl) {
-        this.muteTextEl.textContent = this.isMuted ? 'Muted' : 'On'
+      if (this.volMutedIcon) this.volMutedIcon.hidden = !(this.isMuted || effectiveVol === 0)
+      if (this.volLowIcon) this.volLowIcon.hidden = this.isMuted || effectiveVol === 0 || effectiveVol > 50
+      if (this.volHighIcon) this.volHighIcon.hidden = this.isMuted || effectiveVol <= 50
+
+      if (this.volumeSlider) {
+        this.volumeSlider.value = String(effectiveVol)
+        this.volumeSlider.style.setProperty('--vol-pct', `${effectiveVol}%`)
       }
+      if (this.volumeValueEl) {
+        this.volumeValueEl.textContent = this.isMuted || effectiveVol === 0 ? 'Muted' : `${effectiveVol}%`
+      }
+
+      this.renderVisualizerMeta()
     }
 
     renderNowHeader() {
@@ -1236,6 +1726,9 @@ const initialConfigJson = JSON.stringify({
         btn.type = 'button'
         const isCurrent = origIndex === this.currentIndex
         btn.className = `yt-track-btn${isCurrent ? ' is-current' : ''}${isCurrent && this.isPlaying ? ' is-playing' : ''}`
+        if (isCurrent) {
+          btn.style.setProperty('--track-progress-pct', `${this.progressPercent}%`)
+        }
         btn.dataset.trackIndex = String(origIndex)
         btn.setAttribute('aria-current', isCurrent ? 'true' : 'false')
         btn.setAttribute('aria-label', `Play ${track.title} by ${track.artist}`)
@@ -1529,8 +2022,9 @@ const initialConfigJson = JSON.stringify({
   .yt-drawer-body {
     flex: 1 1 auto;
     min-height: 0;
+    width: 100%;
     display: grid;
-    grid-template-columns: minmax(350px, 395px) 1fr;
+    grid-template-columns: minmax(340px, 390px) minmax(0, 1fr);
     overflow: hidden;
 
     @media (max-width: 860px) {
@@ -1541,20 +2035,21 @@ const initialConfigJson = JSON.stringify({
 
   /* Now Playing Column */
   .yt-now-pane {
-    padding: 1.05rem 1.25rem;
+    min-width: 0;
+    padding: 0.95rem 1.2rem;
     border-right: 1.5px solid rgba(22, 0, 0, 0.12);
     background: #f5efe3;
     display: flex;
     flex-direction: column;
-    gap: 0.78rem;
+    gap: 0.68rem;
     overflow-y: auto;
     position: relative;
 
     @media (max-width: 860px) {
       border-right: none;
       border-bottom: 1.5px solid rgba(22, 0, 0, 0.12);
-      padding: 0.78rem 1rem 0.82rem;
-      gap: 0.58rem;
+      padding: 0.6rem 0.95rem 0.66rem;
+      gap: 0.45rem;
       flex-shrink: 0;
       overflow: visible;
     }
@@ -1567,14 +2062,14 @@ const initialConfigJson = JSON.stringify({
     min-width: 0;
 
     @media (max-width: 860px) {
-      gap: 0.7rem;
+      gap: 0.62rem;
     }
   }
 
   .yt-now-cover {
     position: relative;
-    width: 68px;
-    height: 68px;
+    width: 66px;
+    height: 66px;
     border-radius: 12px;
     overflow: hidden;
     border: 1.5px solid #160000;
@@ -1585,9 +2080,9 @@ const initialConfigJson = JSON.stringify({
     justify-content: center;
 
     @media (max-width: 860px) {
-      width: 52px;
-      height: 52px;
-      border-radius: 10px;
+      width: 46px;
+      height: 46px;
+      border-radius: 9px;
     }
   }
 
@@ -1717,35 +2212,207 @@ const initialConfigJson = JSON.stringify({
     text-overflow: ellipsis;
   }
 
-  /* Seekable Progress Bar */
-  .yt-progress-row {
+  /* Acoustic Spectrum Visualizer Stage */
+  .yt-viz-stage {
+    position: relative;
+    width: 100%;
+    height: 58px;
+    border-radius: 11px;
+    border: 1.5px solid #160000;
+    background: linear-gradient(180deg, #171513 0%, #100e0d 100%);
+    overflow: hidden;
+    flex-shrink: 0;
+
+    @media (max-width: 860px) {
+      height: 44px;
+      border-radius: 10px;
+    }
+  }
+
+  .yt-viz-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .yt-viz-mode-btn {
+    position: absolute;
+    top: 6px;
+    right: 7px;
+    min-height: 24px;
+    padding: 0.14rem 0.5rem;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 252, 245, 0.24);
+    background: rgba(20, 18, 16, 0.78);
+    color: #fffcf5;
+    font-family: font-family(fraktion);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+
+    &:hover {
+      background: #e03e2d;
+      border-color: #e03e2d;
+      color: #ffffff;
+    }
+
+    @media (max-width: 860px) {
+      top: 5px;
+      right: 6px;
+      min-height: 26px;
+      padding: 0.16rem 0.52rem;
+    }
+  }
+
+  /* Enhanced Seekable Progress Tracker */
+  .yt-progress-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .yt-progress-meta {
     display: flex;
     align-items: center;
-    gap: 0.55rem;
+    justify-content: space-between;
+    gap: 0.4rem;
   }
 
   .yt-time {
     font-family: font-family(fraktion);
-    font-size: 0.7rem;
+    font-size: 0.69rem;
     font-weight: 700;
-    color: rgba(22, 0, 0, 0.7);
+    color: rgba(22, 0, 0, 0.72);
     font-variant-numeric: tabular-nums;
-    min-width: 34px;
+    white-space: nowrap;
 
-    &:last-child {
+    &--right {
       text-align: right;
     }
   }
 
+  .yt-progress-pct {
+    font-family: font-family(fraktion);
+    font-size: 0.66rem;
+    font-weight: 700;
+    color: #e03e2d;
+    font-variant-numeric: tabular-nums;
+  }
+
   .yt-scrubber {
-    flex: 1;
+    width: 100%;
+    appearance: none;
+    -webkit-appearance: none;
+    height: 7px;
+    border-radius: 99px;
+    background: linear-gradient(
+      to right,
+      #e03e2d 0%,
+      #e03e2d var(--progress-pct, 0%),
+      rgba(22, 0, 0, 0.17) var(--progress-pct, 0%),
+      rgba(22, 0, 0, 0.17) 100%
+    );
+    cursor: pointer;
+    touch-action: manipulation;
+
+    &::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #160000;
+      border: 2px solid #fffcf5;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+      transition: transform 0.14s ease;
+    }
+
+    &:hover::-webkit-slider-thumb,
+    &:active::-webkit-slider-thumb {
+      transform: scale(1.14);
+      background: #e03e2d;
+    }
+
+    &::-moz-range-thumb {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #160000;
+      border: 2px solid #fffcf5;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  /* Dedicated Interactive Volume Control Row */
+  .yt-volume-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.2rem 0.55rem 0.2rem 0.25rem;
+    border-radius: 11px;
+    border: 1px solid rgba(22, 0, 0, 0.14);
+    background: rgba(255, 252, 245, 0.85);
+
+    @media (max-width: 860px) {
+      padding: 0.14rem 0.5rem 0.14rem 0.2rem;
+    }
+  }
+
+  .yt-vol-btn {
+    width: 40px;
+    height: 36px;
+    min-width: 40px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    color: #160000;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color 0.16s ease, color 0.16s ease;
+
+    @media (max-width: 860px) {
+      width: 44px;
+      height: 38px;
+      min-width: 44px;
+    }
+
+    &:hover {
+      background: rgba(22, 0, 0, 0.08);
+    }
+
+    &.is-muted {
+      color: #c83324;
+      background: #fdeceb;
+    }
+  }
+
+  .yt-vol-svg {
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .yt-volume-slider {
+    flex: 1 1 auto;
+    min-width: 0;
     appearance: none;
     -webkit-appearance: none;
     height: 6px;
     border-radius: 99px;
-    background: rgba(22, 0, 0, 0.18);
-    accent-color: #e03e2d;
+    background: linear-gradient(
+      to right,
+      #160000 0%,
+      #160000 var(--vol-pct, 80%),
+      rgba(22, 0, 0, 0.16) var(--vol-pct, 80%),
+      rgba(22, 0, 0, 0.16) 100%
+    );
     cursor: pointer;
+    touch-action: manipulation;
 
     &::-webkit-slider-thumb {
       -webkit-appearance: none;
@@ -1756,6 +2423,24 @@ const initialConfigJson = JSON.stringify({
       border: 2px solid #fffcf5;
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
     }
+
+    &::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #160000;
+      border: 2px solid #fffcf5;
+    }
+  }
+
+  .yt-vol-value {
+    font-family: font-family(fraktion);
+    font-size: 0.69rem;
+    font-weight: 700;
+    color: rgba(22, 0, 0, 0.72);
+    font-variant-numeric: tabular-nums;
+    min-width: 40px;
+    text-align: right;
   }
 
   /* 5-Column Ergonomic Transport Bar */
@@ -1888,9 +2573,11 @@ const initialConfigJson = JSON.stringify({
   .yt-queue-pane {
     display: flex;
     flex-direction: column;
+    min-width: 0;
     min-height: 0;
     flex: 1 1 auto;
     background: #fffcf5;
+    overflow: hidden;
   }
 
   .yt-queue-toolbar {
@@ -2037,9 +2724,23 @@ const initialConfigJson = JSON.stringify({
     }
 
     &.is-current {
+      position: relative;
+      overflow: hidden;
       background: #160000;
       color: #fffcf5;
       border-color: #160000;
+
+      &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 2.5px;
+        width: var(--track-progress-pct, 0%);
+        background: #e03e2d;
+        transition: width 0.24s linear;
+        pointer-events: none;
+      }
 
       :global(.yt-track-num),
       :global(.yt-track-state) {
