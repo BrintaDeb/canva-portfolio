@@ -371,6 +371,7 @@
 
       this.modal.classList.add('is-open')
       this.modal.setAttribute('aria-hidden', 'false')
+      document.documentElement.classList.add('is-modal-open')
       document.body.classList.add('lightbox-active')
       ;(window as any).lenis?.stop?.()
     }
@@ -379,6 +380,7 @@
       if (!this.modal) return
       this.modal.classList.remove('is-open')
       this.modal.setAttribute('aria-hidden', 'true')
+      document.documentElement.classList.remove('is-modal-open')
       document.body.classList.remove('lightbox-active')
       ;(window as any).lenis?.start?.()
 

@@ -773,12 +773,23 @@ const initialConfigJson = JSON.stringify({
         }
       })
 
-      // Listen for commands from SWork.astro HUD buttons & /work turntable
+      // Listen for commands from SWork.astro HUD buttons, viewport auto-play & /work turntable
       window.addEventListener('workshop-music-command', (event: Event) => {
         const detail = (event as CustomEvent)?.detail || {}
         switch (detail.action) {
           case 'toggle':
             this.togglePlay()
+            break
+          case 'play':
+            if (!this.isPlaying) {
+              this.togglePlay()
+            }
+            break
+          case 'play-first':
+            this.playFirstTrack(Boolean(detail.forceRestart))
+            break
+          case 'pause':
+            this.pausePlayback()
             break
           case 'prev':
             this.stepTrack(-1)
@@ -816,11 +827,13 @@ const initialConfigJson = JSON.stringify({
         { passive: true }
       )
 
-      window.addEventListener('beforeunload', () => {
-        this.stopProgressPolling()
-        this.stopAmbientFallback()
+      const cleanupOnLeave = () => {
+        this.clearAutoplayUnlock()
+        this.stopAllPlayback()
         this.stopVisualizerLoop()
-      })
+      }
+      window.addEventListener('pagehide', cleanupOnLeave)
+      window.addEventListener('beforeunload', cleanupOnLeave)
     }
 
     bindSwipeToDismiss() {
@@ -966,7 +979,7 @@ const initialConfigJson = JSON.stringify({
     startProgressPolling() {
       this.stopProgressPolling()
       this.progressTimer = window.setInterval(() => {
-        if (this.isScrubbing) return
+        if (this.isScrubbing || document.hidden) return
         if (this.ytPlayer && this.ytReady) {
           try {
             const cur = Number(this.ytPlayer.getCurrentTime?.() || 0)
@@ -1027,7 +1040,9 @@ const initialConfigJson = JSON.stringify({
           this.vizRafId = null
           return
         }
-        this.drawVisualizerFrame(nowMs * 0.001)
+        if (!document.hidden) {
+          this.drawVisualizerFrame(nowMs * 0.001)
+        }
         this.vizRafId = window.requestAnimationFrame(tick)
       }
       this.vizRafId = window.requestAnimationFrame(tick)
@@ -1244,7 +1259,11 @@ const initialConfigJson = JSON.stringify({
 
                   const vidToPlay = this.pendingPlayVideoId
                   this.pendingPlayVideoId = null
-                  if (vidToPlay) {
+                  if (!this.isPlaying) {
+                    try {
+                      player.pauseVideo?.()
+                    } catch {}
+                  } else if (vidToPlay) {
                     try {
                       if (vidToPlay !== initialVideoId) {
                         player.loadVideoById(vidToPlay)
@@ -1263,6 +1282,7 @@ const initialConfigJson = JSON.stringify({
                     this.renderNowHeader()
                     this.emitState()
                   } else if (state === YT.PlayerState.PLAYING) {
+                    this.clearAutoplayUnlock()
                     this.isBuffering = false
                     this.isPlaying = true
                     this.isAmbientFallback = false
@@ -1373,7 +1393,40 @@ const initialConfigJson = JSON.stringify({
       this.isAmbientFallback = false
     }
 
+    autoplayUnlockCleanup: (() => void) | null = null
+
+    clearAutoplayUnlock() {
+      if (this.autoplayUnlockCleanup) {
+        this.autoplayUnlockCleanup()
+        this.autoplayUnlockCleanup = null
+      }
+    }
+
+    armAutoplayUnlock() {
+      this.clearAutoplayUnlock()
+      const unlock = () => {
+        this.clearAutoplayUnlock()
+        if (!this.isPlaying) return
+        if (this.ytPlayer && this.ytReady) {
+          try {
+            const st = this.ytPlayer.getPlayerState?.()
+            if (st !== 1) {
+              this.applyVolumeToPlayer(this.ytPlayer)
+              this.ytPlayer.playVideo?.()
+            }
+          } catch {}
+        }
+      }
+      const events = ['pointerdown', 'touchstart', 'keydown', 'click'] as const
+      events.forEach((ev) => window.addEventListener(ev, unlock, { passive: true, capture: true }))
+      this.autoplayUnlockCleanup = () => {
+        events.forEach((ev) => window.removeEventListener(ev, unlock, { capture: true }))
+      }
+    }
+
     stopAllPlayback() {
+      this.clearAutoplayUnlock()
+      this.pendingPlayVideoId = null
       this.stopAmbientFallback()
       this.stopProgressPolling()
       this.isPlaying = false
@@ -1383,6 +1436,26 @@ const initialConfigJson = JSON.stringify({
           this.ytPlayer.pauseVideo()
         } catch {}
       }
+    }
+
+    pausePlayback() {
+      if (!this.isPlaying && !this.isBuffering && !this.pendingPlayVideoId) return
+      this.stopAllPlayback()
+      this.render()
+    }
+
+    async playFirstTrack(forceRestart = false) {
+      if (this.tracks.length === 0) {
+        if (!this.isPlaying) {
+          this.startAmbientFallback()
+        }
+        return
+      }
+      if (this.isPlaying && this.currentIndex === 0 && !forceRestart) {
+        this.emitState()
+        return
+      }
+      await this.playTrackAt(0)
     }
 
     async togglePlay() {
@@ -1412,6 +1485,7 @@ const initialConfigJson = JSON.stringify({
             this.ytPlayer.playVideo()
             this.applyVolumeToPlayer(this.ytPlayer)
             this.startProgressPolling()
+            this.armAutoplayUnlock()
             this.render()
             return
           }
@@ -1430,6 +1504,7 @@ const initialConfigJson = JSON.stringify({
       this.isBuffering = true
       this.setPlayerNotice('')
       this.resetProgressForCurrentTrack()
+      this.armAutoplayUnlock()
       this.render()
 
       if (this.ytPlayer && this.ytReady) {
@@ -1443,8 +1518,8 @@ const initialConfigJson = JSON.stringify({
 
       this.pendingPlayVideoId = track.videoId
       const ok = await this.ensureYouTubePlayer(track.videoId)
-      if (!ok) {
-        this.isPlaying = false
+      if (!ok && this.isPlaying) {
+        // Keep honest state if YouTube API is unavailable in offline/restricted environments
         this.isBuffering = false
         this.render()
       }

@@ -113,7 +113,7 @@ export function initSectionChoreography(): () => void {
   // 0. Smooth Fade & Slide Section Transitions across all major portfolio bands
   const sectionTargets = Array.from(
     document.querySelectorAll<HTMLElement>(
-      'main > section:not(#hero), main > .a-separator, footer.site-foot'
+      'main > section:not(#hero), main > .a-separator, main > .editorial-ribbon, footer.site-foot'
     )
   )
 
@@ -136,7 +136,8 @@ export function initSectionChoreography(): () => void {
     }
 
     sectionTargets.forEach((el) => {
-      const isSeparator = el.classList.contains('a-separator')
+      const isSeparator =
+        el.classList.contains('a-separator') || el.classList.contains('editorial-ribbon')
       if (!el.hasAttribute('data-section-transition')) {
         el.setAttribute('data-section-transition', isSeparator ? 'fade-glide' : 'fade-slide')
       }

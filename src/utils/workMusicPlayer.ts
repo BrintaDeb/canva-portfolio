@@ -484,3 +484,88 @@ export function computeVisualizerLevels(
   return levels
 }
 
+export const WORK_AUTOPLAY_SESSION_KEY = 'brinta_work_shop_autoplay_v1'
+
+export type ShopPlaybackEvent =
+  | 'enter-shop'
+  | 'exit-shop'
+  | 'open-full-shop'
+  | 'manual-toggle'
+
+export interface ShopPlaybackState {
+  inShop: boolean
+  isPlaying: boolean
+  manuallyPausedInShop: boolean
+  hasTriggeredFirstTrack: boolean
+}
+
+export interface ShopPlaybackDecision {
+  command: 'play-first' | 'pause' | 'toggle' | 'none'
+  nextState: ShopPlaybackState
+}
+
+/**
+ * Pure state machine governing Work Shop auto-play (Track #1) on enter / Full Shop open
+ * and auto-pause when leaving the shop section or navigating away.
+ */
+export function resolveShopPlaybackTransition(
+  state: ShopPlaybackState,
+  event: ShopPlaybackEvent
+): ShopPlaybackDecision {
+  if (event === 'open-full-shop') {
+    return {
+      command: 'play-first',
+      nextState: {
+        inShop: true,
+        isPlaying: true,
+        manuallyPausedInShop: false,
+        hasTriggeredFirstTrack: true,
+      },
+    }
+  }
+
+  if (event === 'enter-shop') {
+    if (!state.isPlaying && !state.manuallyPausedInShop) {
+      return {
+        command: 'play-first',
+        nextState: {
+          inShop: true,
+          isPlaying: true,
+          manuallyPausedInShop: false,
+          hasTriggeredFirstTrack: true,
+        },
+      }
+    }
+    return {
+      command: 'none',
+      nextState: {
+        ...state,
+        inShop: true,
+      },
+    }
+  }
+
+  if (event === 'exit-shop') {
+    const shouldPause = state.isPlaying
+    return {
+      command: shouldPause ? 'pause' : 'none',
+      nextState: {
+        ...state,
+        inShop: false,
+        isPlaying: false,
+        manuallyPausedInShop: false,
+      },
+    }
+  }
+
+  // manual-toggle
+  const nextPlaying = !state.isPlaying
+  return {
+    command: 'toggle',
+    nextState: {
+      ...state,
+      isPlaying: nextPlaying,
+      manuallyPausedInShop: state.inShop ? !nextPlaying : false,
+    },
+  }
+}

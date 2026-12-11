@@ -1,108 +1,201 @@
 ---
 /**
  * SiteFoot.astro
- * Full-bleed acid-lime editorial footer directly modeled on https://quang.studio/
- * Features the bold two-line condensed headline ("YOU REACHED THE FOOTER. WHEN WILL YOU REACH ME?"),
- * split monospace dot-separated navigation & direct social/email strip, and giant edge-to-edge
- * geometric BRINTA wordmark with the signature tiny white scribble accent inside the A.
+ * Unified "Let's Create" + Contact + Kinetic Color-Shifting Footer.
+ * Features:
+ * - Living Quang-inspired studio color shifts across curated hues + realistic pointer-reactive pigment smear canvas
+ * - Zero duplicated information: merges Let's Create + Contact + Footer into one cohesive architectural finale
+ * - Dedicated Contact section card with strictly lowercase email (brintadeb15@gmail.com), one-click copy, project scope CTA, WhatsApp, and social links shown once
+ * - Edge-to-edge geometric BRINTA wordmark with clean A and harmonic wave hover
  */
 ---
 
 <footer
+  id="contact"
   class="site-foot js-site-foot"
-  aria-label="Site footer"
+  aria-label="Contact and Site Footer"
   data-testid="site-footer"
+  data-theme-id="acid-lime"
+  style="--foot-bg: #E3FF7A; --foot-ink: #121212;"
 >
+  <!-- Realistic Pointer-Reactive Pigment Smear & Color Wash Canvas -->
+  <canvas
+    class="foot-smear-canvas js-foot-smear"
+    aria-hidden="true"
+  ></canvas>
+
+  <!-- Subtle Tactile Paper Grain Overlay -->
+  <div class="foot-grain" aria-hidden="true"></div>
+
   <div class="foot-inner">
-    <!-- Giant Two-Line Condensed Display Headline (Exact Reference Copy & Rhythm) -->
-    <div class="foot-headline-block">
-      <h2 class="foot-headline">
-        <span class="foot-headline-line">YOU REACHED THE FOOTER.</span>
-        <button
-          type="button"
-          class="foot-headline-cta js-foot-reach-cta js-open-quote"
-          data-testid="footer-reach-cta"
-          aria-label="Reach out to Brinta Deb — open project scope modal"
-        >
-          WHEN WILL YOU REACH ME?
-        </button>
-      </h2>
+    <!-- Top Editorial Studio Meta Strip -->
+    <div class="foot-topbar">
+      <div class="foot-meta-cluster">
+        <span class="foot-meta-item foot-meta-item--index">05 · LET&rsquo;S CREATE</span>
+        <span class="foot-dot" aria-hidden="true">&middot;</span>
+        <span class="foot-meta-item foot-meta-item--loc">
+          <span class="foot-pulse-dot" aria-hidden="true"></span>
+          <span>KOLKATA, IN</span>
+        </span>
+        <span class="foot-dot" aria-hidden="true">&middot;</span>
+        <span class="foot-meta-item js-foot-clock" data-testid="footer-clock">IST</span>
+        <span class="foot-dot foot-dot--desktop" aria-hidden="true">&middot;</span>
+        <span class="foot-meta-item foot-meta-item--avail">OPEN FOR SELECT SPRINTS</span>
+      </div>
+
+      <button
+        type="button"
+        class="foot-top-btn js-foot-back-top"
+        data-testid="footer-back-top"
+        aria-label="Scroll back to top"
+      >
+        <span class="foot-top-btn__text">Back to Top</span>
+        <span class="foot-top-btn__arrow" aria-hidden="true">↑</span>
+      </button>
     </div>
 
-    <!-- Split Monospace Dot-Separated Navigation & Social Strip -->
-    <div class="foot-strip">
-      <nav class="foot-nav-group" aria-label="Footer navigation">
-        <a href="/" class="foot-mono-link">Home</a>
-        <span class="foot-dot" aria-hidden="true">&middot;</span>
-        <a href="/about" class="foot-mono-link">About</a>
-        <span class="foot-dot" aria-hidden="true">&middot;</span>
-        <a href="/work" class="foot-mono-link">Work</a>
-        <span class="foot-dot" aria-hidden="true">&middot;</span>
-        <button
-          type="button"
-          class="foot-mono-link foot-mono-link--btn js-open-quote"
-        >
-          Contact
-        </button>
-        <span class="foot-dot" aria-hidden="true">&middot;</span>
-        <button
-          type="button"
-          class="foot-mono-link foot-mono-link--btn site-foot__resume-btn js-open-resume"
-          aria-label="Open Curriculum Vitae modal"
-        >
-          CV
-        </button>
-      </nav>
+    <!-- Unified 2-Column Editorial Core: Left Statement & Nav + Right Particular Contact Section -->
+    <div class="foot-core">
+      <!-- Left Column: Merged Let's Create Headline, Brief & Single Navigation Strip -->
+      <div class="foot-lead">
+        <h2 class="foot-headline">
+          <span class="foot-headline-line">YOU REACHED THE FOOTER.</span>
+          <a
+            href="https://wa.me/917005581453?text=Hi%20Brinta%2C%20I%20would%20like%20to%20request%20a%20quotation%20for%20a%20project."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="foot-headline-cta js-foot-reach-cta"
+            data-testid="footer-reach-cta"
+            aria-label="Reach out to Brinta Deb on WhatsApp to request a quotation"
+          >
+            <span class="foot-headline-cta__label">WHEN WILL YOU REACH ME?</span>
+            <span class="foot-headline-cta__badge" aria-hidden="true">
+              <span class="badge-arrow badge-arrow--main">↗</span>
+              <span class="badge-arrow badge-arrow--clone">↗</span>
+            </span>
+          </a>
+        </h2>
 
-      <div class="foot-social-group" aria-label="Direct contact and social handles">
-        <a
-          href="mailto:brintadeb15@gmail.com"
-          class="foot-mono-link foot-mono-link--email"
-          data-testid="footer-email-link"
-        >
-          BRINTADEB15@GMAIL.COM
-        </a>
-        <span class="foot-dot" aria-hidden="true">&middot;</span>
-        <a
-          href="https://www.instagram.com/_.brinta._?igsh=aXllcmJocWh2cGRq"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="foot-mono-link"
-        >
-          Instagram
-        </a>
-        <span class="foot-dot" aria-hidden="true">&middot;</span>
-        <a
-          href="https://www.linkedin.com/in/brinta-deb-413656220"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="foot-mono-link"
-        >
-          LinkedIn
-        </a>
-        <span class="foot-dot" aria-hidden="true">&middot;</span>
-        <a
-          href="https://www.youtube.com/playlist?list=PLAZBcMMkgx1s"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="foot-mono-link"
-        >
-          YouTube
-        </a>
-        <span class="foot-dot" aria-hidden="true">&middot;</span>
-        <a
-          href="https://wa.me/917005581453?text=Hi%20Brinta,%20I%20reached%20your%20footer%20and%20would%20love%20to%20connect!"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="foot-mono-link"
-        >
-          WhatsApp
-        </a>
+        <p class="foot-lead-desc">
+          Have a flagship website, interface, SEO roadmap, or paid ad sprint in mind? Write directly and let&rsquo;s build something memorable.
+        </p>
+
+        <nav class="foot-nav-group" aria-label="Footer navigation">
+          <a href="/" class="foot-mono-link">
+            <span class="foot-link-text">Home</span>
+          </a>
+          <span class="foot-dot" aria-hidden="true">&middot;</span>
+          <a href="/about" class="foot-mono-link">
+            <span class="foot-link-text">About</span>
+          </a>
+          <span class="foot-dot" aria-hidden="true">&middot;</span>
+          <a href="/work" class="foot-mono-link">
+            <span class="foot-link-text">Work</span>
+          </a>
+          <span class="foot-dot" aria-hidden="true">&middot;</span>
+          <a href="/#services" class="foot-mono-link">
+            <span class="foot-link-text">Services</span>
+          </a>
+          <span class="foot-dot" aria-hidden="true">&middot;</span>
+          <button
+            type="button"
+            class="foot-mono-link foot-mono-link--btn site-foot__resume-btn js-open-resume"
+            aria-label="Open Curriculum Vitae modal"
+          >
+            <span class="foot-link-text">CV</span>
+          </button>
+        </nav>
       </div>
+
+      <!-- Right Column: Dedicated Particular Contact Section (All Contact & Social Info Shown Once) -->
+      <section
+        class="foot-contact-card"
+        aria-label="Contact Brinta Deb"
+        data-testid="footer-contact-panel"
+      >
+        <div class="foot-contact-card__head">
+          <span class="foot-contact-card__eyebrow">CONTACT</span>
+          <span class="foot-contact-card__reply">Replies within 24h</span>
+        </div>
+
+        <div class="foot-contact-card__email-block">
+          <span class="foot-contact-card__label">Direct email</span>
+          <div class="foot-email-row">
+            <a
+              href="mailto:brintadeb15@gmail.com"
+              class="foot-email-link"
+              data-testid="footer-email-link"
+            >
+              brintadeb15@gmail.com
+            </a>
+            <button
+              type="button"
+              class="foot-copy-btn js-foot-copy-email"
+              data-testid="footer-copy-email"
+              aria-label="Copy email address brintadeb15@gmail.com"
+              title="Copy email"
+            >
+              <span class="js-foot-copy-label">Copy</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="foot-contact-card__actions">
+          <button
+            type="button"
+            class="foot-action-btn foot-action-btn--primary js-open-quote"
+            data-testid="footer-scope-btn"
+          >
+            <span>Start a Project Scope</span>
+            <span class="foot-action-arrow" aria-hidden="true">↗</span>
+          </button>
+          <a
+            href="https://wa.me/917005581453?text=Hi%20Brinta,%20I%20would%20love%20to%20discuss%20a%20project!"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="foot-action-btn foot-action-btn--ghost"
+          >
+            <span>WhatsApp</span>
+            <span class="foot-action-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="foot-contact-card__socials" aria-label="Social channels">
+          <a
+            href="https://www.instagram.com/_.brinta._?igsh=aXllcmJocWh2cGRq"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="foot-mono-link foot-mono-link--ext"
+          >
+            <span class="foot-link-text">Instagram</span>
+            <span class="foot-ext-arrow" aria-hidden="true">↗</span>
+          </a>
+          <span class="foot-dot" aria-hidden="true">&middot;</span>
+          <a
+            href="https://www.linkedin.com/in/brinta-deb-413656220"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="foot-mono-link foot-mono-link--ext"
+          >
+            <span class="foot-link-text">LinkedIn</span>
+            <span class="foot-ext-arrow" aria-hidden="true">↗</span>
+          </a>
+          <span class="foot-dot" aria-hidden="true">&middot;</span>
+          <a
+            href="https://www.youtube.com/playlist?list=PLAZBcMMkgx1s"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="foot-mono-link foot-mono-link--ext"
+          >
+            <span class="foot-link-text">YouTube</span>
+            <span class="foot-ext-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
     </div>
 
     <!-- Edge-to-Edge Giant Architectural Geometric Wordmark -->
-    <div class="foot-wordmark-wrap" data-testid="footer-wordmark" aria-label="BRINTA">
+    <div class="foot-wordmark-wrap js-foot-wordmark" data-testid="footer-wordmark" aria-label="BRINTA">
       <svg
         class="foot-wordmark-svg"
         viewBox="0 0 1320 300"
@@ -112,51 +205,51 @@
         aria-label="BRINTA"
       >
         <!-- B -->
-        <g class="foot-wm-glyph js-foot-glyph" data-glyph="B">
+        <g class="foot-wm-glyph js-foot-glyph" data-glyph="B" data-glyph-idx="0">
           <path
             fill-rule="evenodd"
             clip-rule="evenodd"
             d="M12 18 H134 C182 18 212 46 212 88 C212 117 195 137 168 147 C201 157 220 182 220 216 C220 264 186 290 132 290 H12 V18 Z M72 68 V124 H126 C144 124 154 114 154 96 C154 78 144 68 126 68 H72 Z M72 172 V240 H130 C150 240 162 228 162 206 C162 184 150 172 130 172 H72 Z"
-            fill="#121212"
+            fill="var(--foot-ink, #121212)"
           />
         </g>
 
         <!-- R -->
-        <g class="foot-wm-glyph js-foot-glyph" data-glyph="R">
+        <g class="foot-wm-glyph js-foot-glyph" data-glyph="R" data-glyph-idx="1">
           <path
             fill-rule="evenodd"
             clip-rule="evenodd"
             d="M254 18 H378 C430 18 462 50 462 102 C462 142 440 168 406 180 L468 290 H398 L344 188 H314 V290 H254 V18 Z M314 70 V138 H372 C392 138 402 126 402 104 C402 82 392 70 372 70 H314 Z"
-            fill="#121212"
+            fill="var(--foot-ink, #121212)"
           />
         </g>
 
         <!-- I -->
-        <g class="foot-wm-glyph js-foot-glyph" data-glyph="I">
-          <rect x="504" y="18" width="64" height="272" fill="#121212" />
+        <g class="foot-wm-glyph js-foot-glyph" data-glyph="I" data-glyph-idx="2">
+          <rect x="504" y="18" width="64" height="272" fill="var(--foot-ink, #121212)" />
         </g>
 
-        <!-- N (signature crisp geometric split diagonal inspired by reference N) -->
-        <g class="foot-wm-glyph js-foot-glyph" data-glyph="N">
+        <!-- N (signature crisp geometric split diagonal synchronized with live color) -->
+        <g class="foot-wm-glyph js-foot-glyph" data-glyph="N" data-glyph-idx="3">
           <path
             d="M614 18 H686 L776 206 V18 H836 V290 H766 L674 96 V290 H614 V18 Z"
-            fill="#121212"
+            fill="var(--foot-ink, #121212)"
           />
-          <path d="M674 96 L766 290" stroke="#E3FF7A" stroke-width="5" />
+          <path d="M674 96 L766 290" stroke="var(--foot-bg, #E3FF7A)" stroke-width="5" class="js-foot-cutout" />
         </g>
 
         <!-- T -->
-        <g class="foot-wm-glyph js-foot-glyph" data-glyph="T">
-          <path d="M870 18 H1072 V74 H1002 V290 H940 V74 H870 V18 Z" fill="#121212" />
+        <g class="foot-wm-glyph js-foot-glyph" data-glyph="T" data-glyph-idx="4">
+          <path d="M870 18 H1072 V74 H1002 V290 H940 V74 H870 V18 Z" fill="var(--foot-ink, #121212)" />
         </g>
 
-        <!-- A -->
-        <g class="foot-wm-glyph js-foot-glyph" data-glyph="A">
+        <!-- A (clean solid geometric A — zero cursor marks) -->
+        <g class="foot-wm-glyph js-foot-glyph" data-glyph="A" data-glyph-idx="5">
           <path
             fill-rule="evenodd"
             clip-rule="evenodd"
             d="M1142 18 H1228 L1308 290 H1244 L1228 228 H1142 L1126 290 H1062 L1142 18 Z M1156 174 H1214 L1185 68 L1156 174 Z"
-            fill="#121212"
+            fill="var(--foot-ink, #121212)"
           />
         </g>
       </svg>
@@ -166,40 +259,479 @@
 
 <script>
   import { audioEngine } from '../utils/AudioEngine.js'
+  import {
+    FOOTER_COLOR_THEMES,
+    computeGlyphWave,
+    formatKolkataStudioTime,
+    hexToRgb,
+    interpolateHexColor,
+    stepFooterThemeIndex,
+  } from '../utils/footerPalette'
 
-  class QuangInspiredFooter {
+  interface PigmentSmear {
+    x: number
+    y: number
+    vx: number
+    vy: number
+    radius: number
+    maxRadius: number
+    color: string
+    alpha: number
+    decay: number
+    stretch: number
+    angle: number
+  }
+
+  class KineticColorFooter {
     root: HTMLElement | null
+    canvas: HTMLCanvasElement | null = null
+    ctx: CanvasRenderingContext2D | null = null
+    glyphs: SVGGElement[] = []
+    clockEl: HTMLElement | null = null
+    copyBtn: HTMLButtonElement | null = null
+    copyLabel: HTMLElement | null = null
+    backTopBtn: HTMLButtonElement | null = null
+    reachCta: HTMLAnchorElement | null = null
+    scopeBtn: HTMLButtonElement | null = null
+
+    width = 0
+    height = 0
+    dpr = 1
+    isVisible = false
+    isHovered = false
+    reducedMotion = false
+
+    themeIndex = 0
+    fromHex = FOOTER_COLOR_THEMES[0].bg
+    targetHex = FOOTER_COLOR_THEMES[0].bg
+    currentHex = FOOTER_COLOR_THEMES[0].bg
+    colorBlend = 1
+    autoShiftTimer: number | null = null
+    clockTimer: number | null = null
+    rafId: number | null = null
+
+    smears: PigmentSmear[] = []
+    lastPointer: { x: number; y: number } | null = null
+    smearColorCursor = 0
+    pointerTravelAccum = 0
 
     constructor() {
       this.root = document.querySelector('.js-site-foot')
       if (!this.root) return
 
+      this.reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
+      this.canvas = this.root.querySelector('.js-foot-smear')
+      this.ctx = this.canvas?.getContext('2d') || null
+      this.glyphs = Array.from(this.root.querySelectorAll<SVGGElement>('.js-foot-glyph'))
+      this.clockEl = this.root.querySelector('.js-foot-clock')
+      this.copyBtn = this.root.querySelector('.js-foot-copy-email')
+      this.copyLabel = this.root.querySelector('.js-foot-copy-label')
+      this.backTopBtn = this.root.querySelector('.js-foot-back-top')
+      this.reachCta = this.root.querySelector('.js-foot-reach-cta')
+      this.scopeBtn = this.root.querySelector('[data-testid="footer-scope-btn"]')
+
+      this.updateClock()
+      this.clockTimer = window.setInterval(() => {
+        if (!document.hidden) this.updateClock()
+      }, 30000)
+
+      this.resizeCanvas()
       this.bindInteractions()
+      this.observeVisibility()
+    }
+
+    updateClock() {
+      if (!this.clockEl) return
+      this.clockEl.textContent = `${formatKolkataStudioTime()} IST`
+    }
+
+    resizeCanvas() {
+      if (!this.root || !this.canvas || !this.ctx) return
+      const rect = this.root.getBoundingClientRect()
+      this.width = Math.max(1, rect.width)
+      this.height = Math.max(1, rect.height)
+      this.dpr = Math.min(window.devicePixelRatio || 1, 2)
+      this.canvas.width = Math.round(this.width * this.dpr)
+      this.canvas.height = Math.round(this.height * this.dpr)
+      this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0)
+    }
+
+    shiftToNextColor(burstX?: number, burstY?: number) {
+      this.themeIndex = stepFooterThemeIndex(this.themeIndex, 1)
+      const nextTheme = FOOTER_COLOR_THEMES[this.themeIndex]
+      this.fromHex = this.currentHex
+      this.targetHex = nextTheme.bg
+      this.colorBlend = 0
+      this.root?.setAttribute('data-theme-id', nextTheme.id)
+
+      if (this.reducedMotion) {
+        this.colorBlend = 1
+        this.applyBackgroundHex(this.targetHex)
+        return
+      }
+
+      const cx = typeof burstX === 'number' ? burstX : this.width * (0.28 + Math.random() * 0.44)
+      const cy = typeof burstY === 'number' ? burstY : this.height * (0.25 + Math.random() * 0.45)
+      this.spawnPigmentBloom(cx, cy, nextTheme.smearColors)
+      this.ensureLoop()
+    }
+
+    applyBackgroundHex(hex: string) {
+      this.currentHex = hex
+      if (this.root) {
+        this.root.style.setProperty('--foot-bg', hex)
+      }
+    }
+
+    spawnSmearDot(x: number, y: number, vx: number, vy: number) {
+      if (this.reducedMotion) return
+      const theme = FOOTER_COLOR_THEMES[this.themeIndex]
+      const speed = Math.hypot(vx, vy)
+      const angle = Math.atan2(vy, vx)
+      const color = theme.smearColors[this.smearColorCursor % theme.smearColors.length]
+      this.smearColorCursor += 1
+
+      const baseR = Math.min(130, 48 + speed * 1.45)
+      this.smears.push({
+        x,
+        y,
+        vx: vx * 0.14,
+        vy: vy * 0.14,
+        radius: baseR * 0.42,
+        maxRadius: baseR,
+        color,
+        alpha: Math.min(0.42, 0.22 + speed * 0.005),
+        decay: 0.0062,
+        stretch: Math.min(2.15, 1.08 + speed * 0.022),
+        angle,
+      })
+
+      if (this.smears.length > 46) {
+        this.smears.splice(0, this.smears.length - 46)
+      }
+      this.ensureLoop()
+    }
+
+    spawnPigmentBloom(x: number, y: number, palette: readonly string[]) {
+      for (let i = 0; i < 6; i++) {
+        const theta = (Math.PI * 2 * i) / 6 + Math.random() * 0.45
+        const speed = 1.6 + Math.random() * 3.2
+        this.smears.push({
+          x: x + Math.cos(theta) * 16,
+          y: y + Math.sin(theta) * 12,
+          vx: Math.cos(theta) * speed,
+          vy: Math.sin(theta) * speed,
+          radius: 42 + Math.random() * 26,
+          maxRadius: 155 + Math.random() * 85,
+          color: palette[i % palette.length],
+          alpha: 0.34,
+          decay: 0.005,
+          stretch: 1.35 + Math.random() * 0.4,
+          angle: theta,
+        })
+      }
+      if (this.smears.length > 52) {
+        this.smears.splice(0, this.smears.length - 52)
+      }
+    }
+
+    ensureLoop() {
+      if (this.rafId !== null || this.reducedMotion) return
+      const step = () => {
+        this.rafId = null
+        let keepRunning = false
+
+        if (this.colorBlend < 1) {
+          this.colorBlend = Math.min(1, this.colorBlend + 0.028)
+          const eased = 1 - Math.pow(1 - this.colorBlend, 3)
+          this.applyBackgroundHex(interpolateHexColor(this.fromHex, this.targetHex, eased))
+          keepRunning = true
+        }
+
+        if (this.ctx && this.width > 0 && this.height > 0) {
+          this.ctx.clearRect(0, 0, this.width, this.height)
+
+          for (let i = this.smears.length - 1; i >= 0; i--) {
+            const s = this.smears[i]
+            s.x += s.vx
+            s.y += s.vy
+            s.vx *= 0.94
+            s.vy *= 0.94
+            s.radius += (s.maxRadius - s.radius) * 0.075
+            s.alpha -= s.decay
+
+            if (s.alpha <= 0.008) {
+              this.smears.splice(i, 1)
+              continue
+            }
+
+            const { r, g, b } = hexToRgb(s.color)
+            this.ctx.save()
+            this.ctx.translate(s.x, s.y)
+            this.ctx.rotate(s.angle)
+            this.ctx.scale(s.stretch, 1 / Math.sqrt(s.stretch))
+
+            const grad = this.ctx.createRadialGradient(0, 0, s.radius * 0.08, 0, 0, s.radius)
+            grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${(s.alpha * 0.95).toFixed(3)})`)
+            grad.addColorStop(0.55, `rgba(${r}, ${g}, ${b}, ${(s.alpha * 0.45).toFixed(3)})`)
+            grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`)
+
+            this.ctx.fillStyle = grad
+            this.ctx.beginPath()
+            this.ctx.arc(0, 0, s.radius, 0, Math.PI * 2)
+            this.ctx.fill()
+            this.ctx.restore()
+          }
+
+          if (this.smears.length > 0) {
+            keepRunning = true
+          }
+        }
+
+        if (keepRunning && this.isVisible && !document.hidden) {
+          this.rafId = window.requestAnimationFrame(step)
+        }
+      }
+      this.rafId = window.requestAnimationFrame(step)
+    }
+
+    startAutoShift() {
+      this.stopAutoShift()
+      if (this.reducedMotion) return
+      this.autoShiftTimer = window.setInterval(() => {
+        if (this.isVisible && !document.hidden) {
+          this.shiftToNextColor()
+        }
+      }, 6400)
+    }
+
+    stopAutoShift() {
+      if (this.autoShiftTimer !== null) {
+        window.clearInterval(this.autoShiftTimer)
+        this.autoShiftTimer = null
+      }
+    }
+
+    observeVisibility() {
+      if (!this.root || !('IntersectionObserver' in window)) {
+        this.isVisible = true
+        this.startAutoShift()
+        return
+      }
+      const obs = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0]
+          if (!entry) return
+          const nowVisible = entry.isIntersecting
+          if (nowVisible && !this.isVisible) {
+            this.isVisible = true
+            this.resizeCanvas()
+            this.startAutoShift()
+            this.ensureLoop()
+          } else if (!nowVisible && this.isVisible) {
+            this.isVisible = false
+            this.stopAutoShift()
+          }
+        },
+        { threshold: 0.05 }
+      )
+      obs.observe(this.root)
+    }
+
+    applyGlyphWave(activeIdx: number | null) {
+      this.glyphs.forEach((glyph, idx) => {
+        const wave = computeGlyphWave(idx, activeIdx)
+        if (activeIdx === null) {
+          glyph.style.transform = ''
+        } else {
+          glyph.style.transform = `translateY(${wave.translateY}px) rotate(${wave.rotateDeg}deg) scaleY(${wave.scaleY})`
+        }
+      })
     }
 
     bindInteractions() {
       if (!this.root) return
 
-      // Subtle tactile audio & bounce on giant wordmark glyph hover
-      this.root.querySelectorAll<SVGGElement>('.js-foot-glyph').forEach((glyph) => {
+      window.addEventListener('resize', () => this.resizeCanvas(), { passive: true })
+
+      this.root.addEventListener(
+        'pointermove',
+        (e: PointerEvent) => {
+          if (!this.root || e.pointerType === 'touch') return
+          const rect = this.root.getBoundingClientRect()
+          const x = e.clientX - rect.left
+          const y = e.clientY - rect.top
+
+          if (this.lastPointer) {
+            const dx = x - this.lastPointer.x
+            const dy = y - this.lastPointer.y
+            const dist = Math.hypot(dx, dy)
+            if (dist > 7) {
+              this.spawnSmearDot(x, y, dx, dy)
+              this.pointerTravelAccum += dist
+              if (this.pointerTravelAccum > 620) {
+                this.pointerTravelAccum = 0
+                this.shiftToNextColor(x, y)
+              }
+              this.lastPointer = { x, y }
+            }
+          } else {
+            this.lastPointer = { x, y }
+            this.spawnSmearDot(x, y, 2, -2)
+          }
+        },
+        { passive: true }
+      )
+
+      this.root.addEventListener('pointerenter', () => {
+        this.isHovered = true
+      })
+
+      this.root.addEventListener('pointerleave', () => {
+        this.isHovered = false
+        this.lastPointer = null
+        this.applyGlyphWave(null)
+      })
+
+      this.root.addEventListener('click', (e: MouseEvent) => {
+        const target = e.target as HTMLElement | null
+        if (target?.closest('a, button')) return
+        if (!this.root) return
+        const rect = this.root.getBoundingClientRect()
+        this.shiftToNextColor(e.clientX - rect.left, e.clientY - rect.top)
+        try {
+          audioEngine?.playHoverBlip?.()
+        } catch {}
+      })
+
+      this.glyphs.forEach((glyph, idx) => {
         glyph.addEventListener('pointerenter', () => {
+          this.applyGlyphWave(idx)
           try {
             audioEngine?.playTab?.()
           } catch {}
         })
       })
 
-      // Tactile click chime on main headline CTA
-      const reachCta = this.root.querySelector('.js-foot-reach-cta')
-      reachCta?.addEventListener('click', () => {
+      const wordmarkWrap = this.root.querySelector('.js-foot-wordmark')
+      wordmarkWrap?.addEventListener('pointerleave', () => {
+        this.applyGlyphWave(null)
+      })
+
+      this.reachCta?.addEventListener('pointerenter', (e: PointerEvent) => {
+        if (!this.root) return
+        const rect = this.root.getBoundingClientRect()
+        this.spawnPigmentBloom(
+          e.clientX - rect.left,
+          e.clientY - rect.top,
+          FOOTER_COLOR_THEMES[this.themeIndex].smearColors
+        )
+        this.ensureLoop()
+      })
+
+      this.reachCta?.addEventListener('click', () => {
         try {
           audioEngine?.playClick?.()
         } catch {}
       })
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          this.stopAutoShift()
+          if (this.rafId !== null) {
+            window.cancelAnimationFrame(this.rafId)
+            this.rafId = null
+          }
+        } else if (this.isVisible) {
+          this.updateClock()
+          this.startAutoShift()
+          if (this.colorBlend < 1 || this.smears.length > 0) {
+            this.ensureLoop()
+          }
+        }
+      })
+
+      this.scopeBtn?.addEventListener('click', (e: MouseEvent) => {
+        e.preventDefault()
+        window.dispatchEvent(
+          new CustomEvent('open-scope-proposal', {
+            detail: {
+              clientName: 'Studio Project Inquiry',
+              category: 'Flagship Web, UI/UX & Growth Sprint',
+              deliverables: [
+                {
+                  name: 'Custom Interactive Web Application',
+                  specs: 'Responsive Astro / Next.js architecture, bespoke typography, fluid motion & mobile polish',
+                  days: 4,
+                  cost: 22000,
+                },
+                {
+                  name: 'UI/UX Design System & Technical SEO',
+                  specs: 'Figma component tokens, Core Web Vitals tuning, schema markup & launch analytics',
+                  days: 3,
+                  cost: 13000,
+                },
+              ],
+              totalDays: 7,
+              totalCost: 35000,
+            },
+          })
+        )
+      })
+
+      this.copyBtn?.addEventListener('click', async () => {
+        const email = 'brintadeb15@gmail.com'
+        let copied = false
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(email)
+            copied = true
+          }
+        } catch {}
+
+        if (!copied) {
+          try {
+            const ta = document.createElement('textarea')
+            ta.value = email
+            ta.setAttribute('readonly', '')
+            ta.style.position = 'fixed'
+            ta.style.opacity = '0'
+            document.body.appendChild(ta)
+            ta.select()
+            document.execCommand('copy')
+            document.body.removeChild(ta)
+            copied = true
+          } catch {}
+        }
+
+        if (this.copyLabel) {
+          this.copyLabel.textContent = copied ? 'Copied ✓' : 'Copy'
+        }
+        this.copyBtn?.classList.toggle('is-copied', copied)
+        try {
+          audioEngine?.playClick?.()
+        } catch {}
+        window.setTimeout(() => {
+          if (this.copyLabel) this.copyLabel.textContent = 'Copy'
+          this.copyBtn?.classList.remove('is-copied')
+        }, 1800)
+      })
+
+      this.backTopBtn?.addEventListener('click', () => {
+        try {
+          audioEngine?.playClick?.()
+        } catch {}
+        const lenis = (window as any).lenis
+        if (lenis && typeof lenis.scrollTo === 'function') {
+          lenis.scrollTo(0, { duration: 1.05 })
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' })
+        }
+      })
     }
   }
 
-  new QuangInspiredFooter()
+  new KineticColorFooter()
 </script>
 
 <style lang="scss">
@@ -207,38 +739,199 @@
     position: relative;
     z-index: 3;
     width: 100%;
-    background: #e3ff7a;
-    color: #121212;
-    padding: clamp(2.1rem, 3.8vw, 3.25rem) clamp(1.15rem, 3.6vw, 3.25rem)
-      calc(5.15rem + env(safe-area-inset-bottom, 0px));
+    scroll-margin-top: 72px;
+    background-color: var(--foot-bg, #e3ff7a);
+    color: var(--foot-ink, #121212);
+    padding: clamp(1.75rem, 3vw, 2.5rem) clamp(1.15rem, 3.6vw, 3.25rem)
+      calc(2rem + env(safe-area-inset-bottom, 0px));
     overflow: hidden;
+    border-top: 1.5px solid rgba(18, 18, 18, 0.16);
+    isolation: isolate;
 
     @include mq(tablet-sm) {
-      padding: 2.25rem 1.25rem calc(6rem + env(safe-area-inset-bottom, 0px));
+      padding: 1.65rem 1.25rem calc(2.75rem + env(safe-area-inset-bottom, 0px));
     }
 
     @include mq(phone) {
-      padding: 2rem 1rem calc(5.75rem + env(safe-area-inset-bottom, 0px));
+      padding: 1.5rem 1rem calc(2.75rem + env(safe-area-inset-bottom, 0px));
     }
   }
 
+  .foot-smear-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    mix-blend-mode: multiply;
+    opacity: 0.92;
+  }
+
+  .foot-grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.045;
+    background-image: radial-gradient(rgba(18, 18, 18, 0.85) 0.65px, transparent 0.65px);
+    background-size: 6px 6px;
+  }
+
   .foot-inner {
+    position: relative;
+    z-index: 2;
     width: 100%;
     max-width: 1480px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: clamp(1.75rem, 3.4vw, 2.85rem);
+    gap: clamp(1.45rem, 2.6vw, 2.25rem);
 
     @include mq(phone) {
+      gap: 1.25rem;
+    }
+  }
+
+  /* Top Editorial Studio Meta Strip */
+  .foot-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(18, 18, 18, 0.18);
+
+    @include mq(phone) {
+      padding-bottom: 0.85rem;
+    }
+  }
+
+  .foot-meta-cluster {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.6rem;
+    font-family: font-family(fraktion);
+    font-size: clamp(0.7rem, 0.92vw, 0.8rem);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: rgba(18, 18, 18, 0.86);
+  }
+
+  .foot-meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    white-space: nowrap;
+
+    &--index {
+      color: #121212;
+    }
+
+    &--avail {
+      @include mq(phone) {
+        display: none;
+      }
+    }
+  }
+
+  .foot-dot--desktop {
+    @include mq(phone) {
+      display: none;
+    }
+  }
+
+  .foot-pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #121212;
+    box-shadow: 0 0 0 3px rgba(18, 18, 18, 0.14);
+    animation: footPulse 2.4s ease-in-out infinite;
+  }
+
+  @keyframes footPulse {
+    0%, 100% {
+      transform: scale(1);
+      box-shadow: 0 0 0 2px rgba(18, 18, 18, 0.16);
+    }
+    50% {
+      transform: scale(1.18);
+      box-shadow: 0 0 0 5px rgba(18, 18, 18, 0.06);
+    }
+  }
+
+  .foot-top-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 36px;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    border: 1.5px solid rgba(18, 18, 18, 0.78);
+    background: rgba(255, 255, 255, 0.24);
+    color: #121212;
+    font-family: font-family(fraktion);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition:
+      background-color 0.22s ease,
+      color 0.22s ease,
+      transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+
+    @include mq(tablet-sm) {
+      min-height: 44px;
+    }
+
+    &__arrow {
+      display: inline-block;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    &:hover {
+      background: #121212;
+      color: var(--foot-bg, #e3ff7a);
+      transform: translateY(-2px);
+
+      .foot-top-btn__arrow {
+        transform: translateY(-2px);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid #121212;
+      outline-offset: 3px;
+    }
+  }
+
+  /* Unified 2-Column Editorial Core */
+  .foot-core {
+    display: grid;
+    grid-template-columns: minmax(0, 1.32fr) minmax(300px, 0.88fr);
+    align-items: end;
+    gap: clamp(1.5rem, 3.4vw, 3.25rem);
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid rgba(18, 18, 18, 0.16);
+
+    @include mq(tablet) {
+      grid-template-columns: 1fr;
+      align-items: start;
       gap: 1.65rem;
     }
   }
 
-  /* Giant Two-Line Condensed Display Headline (Exact 2-line Quang Studio Lockup) */
-  .foot-headline-block {
-    width: 100%;
-    padding-bottom: 0.35rem;
+  .foot-lead {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(1.1rem, 2vw, 1.55rem);
+    min-width: 0;
   }
 
   .foot-headline {
@@ -249,27 +942,21 @@
     gap: 0.1em;
     font-family: font-family(bigger);
     font-weight: 800;
-    font-size: clamp(2.05rem, 5.15vw, 5.05rem);
+    font-size: clamp(1.85rem, 3.2vw, 3.35rem);
     line-height: 0.96;
     letter-spacing: -0.025em;
     color: #121212;
     text-transform: uppercase;
-    transform: scaleY(1.16);
+    transform: scaleY(1.12);
     transform-origin: left top;
 
     @include mq(tablet) {
-      font-size: clamp(2rem, 5.6vw, 3.8rem);
-      transform: scaleY(1.1);
-    }
-
-    @include mq(tablet-sm) {
-      font-size: clamp(2.1rem, 9.6vw, 3.5rem);
-      line-height: 0.96;
-      transform: none;
+      font-size: clamp(2rem, 5.4vw, 3.25rem);
+      transform: scaleY(1.06);
     }
 
     @include mq(phone) {
-      font-size: clamp(1.95rem, 10.6vw, 2.95rem);
+      font-size: clamp(1.85rem, 9.6vw, 2.75rem);
       line-height: 0.98;
       transform: none;
     }
@@ -286,7 +973,9 @@
 
   .foot-headline-cta {
     position: relative;
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.22em;
     margin: 0.02em 0 0;
     padding: 0;
     border: none;
@@ -297,12 +986,14 @@
     letter-spacing: inherit;
     line-height: inherit;
     text-align: left;
+    text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
     touch-action: manipulation;
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 
     @include mq(tablet-sm) {
+      display: inline;
       white-space: normal;
     }
 
@@ -311,12 +1002,46 @@
       position: absolute;
       left: 0;
       right: 0;
-      bottom: -0.04em;
-      height: clamp(3px, 0.55vw, 7px);
+      bottom: -0.05em;
+      height: clamp(3px, 0.45vw, 6px);
       background: #121212;
       transform: scaleX(0);
       transform-origin: left center;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    &__badge {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 0.72em;
+      height: 0.72em;
+      border-radius: 50%;
+      border: 2.5px solid #121212;
+      font-size: 0.72em;
+      line-height: 1;
+      overflow: hidden;
+      flex-shrink: 0;
+      vertical-align: middle;
+      transition:
+        background-color 0.28s ease,
+        color 0.28s ease,
+        transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+
+      @include mq(phone) {
+        margin-left: 0.22em;
+        border-width: 2px;
+      }
+    }
+
+    .badge-arrow {
+      position: absolute;
       transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+
+      &--clone {
+        transform: translate(-120%, 120%);
+      }
     }
 
     &:hover {
@@ -324,6 +1049,20 @@
 
       &::after {
         transform: scaleX(1);
+      }
+
+      .foot-headline-cta__badge {
+        background: #121212;
+        color: var(--foot-bg, #e3ff7a);
+        transform: rotate(10deg) scale(1.06);
+      }
+
+      .badge-arrow--main {
+        transform: translate(120%, -120%);
+      }
+
+      .badge-arrow--clone {
+        transform: translate(0, 0);
       }
     }
 
@@ -334,42 +1073,219 @@
     }
   }
 
-  /* Split Monospace Dot-Separated Link Strip */
-  .foot-strip {
+  .foot-lead-desc {
+    margin: 0.35rem 0 0;
+    max-width: 52ch;
+    font-family: font-family(detail);
+    font-size: clamp(0.95rem, 1.25vw, 1.08rem);
+    font-weight: 500;
+    line-height: 1.5;
+    color: rgba(18, 18, 18, 0.8);
+  }
+
+  .foot-nav-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.2rem 0.55rem;
+    font-family: font-family(fraktion);
+    font-size: clamp(0.78rem, 0.98vw, 0.88rem);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #121212;
+  }
+
+  /* Dedicated Particular Contact Section Card */
+  .foot-contact-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.05rem;
+    padding: clamp(1.15rem, 2.2vw, 1.6rem);
+    border-radius: 18px;
+    border: 1.5px solid rgba(18, 18, 18, 0.24);
+    background: rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 18px 38px -24px rgba(18, 18, 18, 0.32);
+
+    &__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid rgba(18, 18, 18, 0.14);
+    }
+
+    &__eyebrow {
+      font-family: font-family(fraktion);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #121212;
+    }
+
+    &__reply {
+      font-family: font-family(fraktion);
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: rgba(18, 18, 18, 0.72);
+    }
+
+    &__email-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+    }
+
+    &__label {
+      font-family: font-family(fraktion);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(18, 18, 18, 0.62);
+    }
+
+    &__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    &__socials {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.2rem 0.5rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid rgba(18, 18, 18, 0.14);
+      font-family: font-family(fraktion);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #121212;
+    }
+  }
+
+  .foot-email-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem 2rem;
-    padding: 0.25rem 0;
+    gap: 0.5rem;
+  }
 
-    @include mq(tablet) {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.75rem;
+  /* Strictly lowercase email styling */
+  .foot-email-link {
+    font-family: font-family(detail);
+    font-size: clamp(1rem, 1.38vw, 1.2rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-transform: none !important;
+    color: #121212;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    word-break: break-all;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.72;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #121212;
+      outline-offset: 3px;
+      border-radius: 4px;
     }
   }
 
-  .foot-nav-group,
-  .foot-social-group {
-    display: flex;
-    flex-wrap: wrap;
+  .foot-copy-btn {
+    display: inline-flex;
     align-items: center;
-    gap: 0.3rem 0.65rem;
-    font-family: font-family(fraktion);
-    font-size: clamp(0.76rem, 1.05vw, 0.92rem);
-    font-weight: 700;
-    letter-spacing: 0.01em;
+    justify-content: center;
+    min-height: 28px;
+    padding: 0.2rem 0.62rem;
+    border-radius: 999px;
+    border: 1px solid rgba(18, 18, 18, 0.5);
+    background: rgba(255, 255, 255, 0.36);
     color: #121212;
+    font-family: font-family(fraktion);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    touch-action: manipulation;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, color 0.2s ease;
 
-    @include mq(phone) {
-      gap: 0.25rem 0.5rem;
-      font-size: 0.78rem;
+    @include mq(tablet-sm) {
+      min-height: 36px;
+      padding: 0.25rem 0.72rem;
+    }
+
+    &:hover,
+    &.is-copied {
+      background: #121212;
+      color: var(--foot-bg, #e3ff7a);
+      border-color: #121212;
+    }
+  }
+
+  .foot-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.42rem;
+    min-height: 40px;
+    padding: 0.5rem 0.95rem;
+    border-radius: 999px;
+    font-family: font-family(fraktion);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease;
+
+    &--primary {
+      flex: 1 1 180px;
+      border: 1.5px solid #121212;
+      background: #121212;
+      color: var(--foot-bg, #e3ff7a);
+
+      &:hover {
+        transform: translateY(-2px);
+        background: #222222;
+      }
+    }
+
+    &--ghost {
+      flex: 0 1 auto;
+      border: 1.5px solid rgba(18, 18, 18, 0.65);
+      background: rgba(255, 255, 255, 0.22);
+      color: #121212;
+
+      &:hover {
+        transform: translateY(-2px);
+        background: #121212;
+        color: var(--foot-bg, #e3ff7a);
+        border-color: #121212;
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid #121212;
+      outline-offset: 2px;
     }
   }
 
   .foot-dot {
-    color: rgba(18, 18, 18, 0.45);
+    color: rgba(18, 18, 18, 0.42);
     user-select: none;
   }
 
@@ -377,14 +1293,19 @@
     position: relative;
     display: inline-flex;
     align-items: center;
+    gap: 0.22rem;
     min-height: 36px;
-    padding: 0.15rem 0;
+    padding: 0.15rem 0.35rem;
+    border-radius: 6px;
     color: #121212;
     text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
     touch-action: manipulation;
-    transition: opacity 0.18s ease, transform 0.18s ease;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 
     @include mq(tablet-sm) {
       min-height: 44px;
@@ -397,44 +1318,53 @@
       letter-spacing: inherit;
     }
 
-    &--email {
-      letter-spacing: 0.02em;
+    .foot-ext-arrow {
+      font-size: 0.76em;
+      opacity: 0.62;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
     }
 
     &::after {
       content: '';
       position: absolute;
-      left: 0;
-      right: 0;
+      left: 0.35rem;
+      right: 0.35rem;
       bottom: 6px;
       height: 1.5px;
-      background: #121212;
+      background: currentColor;
       transform: scaleX(0);
       transform-origin: left center;
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     &:hover {
-      transform: translateY(-1px);
+      background: rgba(18, 18, 18, 0.08);
+      transform: translateY(-2px);
 
       &::after {
         transform: scaleX(1);
+      }
+
+      .foot-ext-arrow {
+        opacity: 1;
+        transform: translate(2px, -2px);
       }
     }
 
     &:focus-visible {
       outline: 2px solid #121212;
       outline-offset: 3px;
-      border-radius: 3px;
+      border-radius: 4px;
     }
   }
 
   /* Edge-to-Edge Giant Geometric Wordmark */
   .foot-wordmark-wrap {
     width: 100%;
-    padding-top: clamp(0.25rem, 1.2vw, 0.9rem);
+    padding-top: clamp(0.15rem, 1vw, 0.55rem);
     line-height: 0;
     user-select: none;
+    cursor: pointer;
   }
 
   .foot-wordmark-svg {
@@ -447,18 +1377,23 @@
   .foot-wm-glyph {
     transform-box: fill-box;
     transform-origin: center bottom;
-    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
-
-    &:hover {
-      transform: translateY(-7px) scaleY(1.03);
-    }
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .foot-pulse-dot {
+      animation: none !important;
+    }
+
+    .foot-top-btn,
     .foot-headline-cta,
     .foot-headline-cta::after,
+    .foot-headline-cta__badge,
+    .badge-arrow,
     .foot-mono-link,
     .foot-mono-link::after,
+    .foot-ext-arrow,
+    .foot-action-btn,
     .foot-wm-glyph {
       transition: none !important;
     }

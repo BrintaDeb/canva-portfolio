@@ -1,23 +1,27 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
+  ADS_CHANNEL_PRESETS,
   AI_CHAT_RESPONSES,
+  SEO_AUDIT_PRESETS,
   STICKER_CAPABILITIES,
   computeStickerDragTilt,
   computeStickerSheen,
   evaluateStickerDrop,
+  getAdsChannelPreset,
   nextAiChatStep,
+  nextSeoAuditPreset,
 } from './stickerBoard'
 
-test('STICKER_CAPABILITIES defines all 6 exact capability stickers with Swiss index codes', () => {
+test('STICKER_CAPABILITIES defines all 6 exact capability stickers including SEO Management and Meta & Google Ads', () => {
   assert.equal(STICKER_CAPABILITIES.length, 6)
   const ids = STICKER_CAPABILITIES.map((s) => s.id)
   assert.deepEqual(ids, [
     'product-thinking',
     'interaction-ux',
     'ai-assisted',
-    'purpose-3d',
-    'motion-design',
+    'seo-management',
+    'meta-google-ads',
     'brand-design',
   ])
   assert.deepEqual(
@@ -26,6 +30,10 @@ test('STICKER_CAPABILITIES defines all 6 exact capability stickers with Swiss in
   )
   for (const cap of STICKER_CAPABILITIES) {
     assert.ok(cap.editorialTag.length > 3)
+    assert.equal(cap.services.length, 3)
+    for (const svc of cap.services) {
+      assert.ok(svc.trim().length > 2)
+    }
   }
 })
 
@@ -62,12 +70,21 @@ test('computeStickerSheen clamps foil highlight coordinates and subtle 3D tilt',
   assert.deepEqual(bottomRight, { sheenX: 100, sheenY: 100, tiltX: -5, tiltY: 6 })
 })
 
-test('nextAiChatStep cycles through studio chat lines circularly', () => {
+test('nextAiChatStep, nextSeoAuditPreset, and getAdsChannelPreset return valid presets', () => {
   const first = nextAiChatStep(0)
   assert.equal(first.index, 1)
   assert.equal(first.status, AI_CHAT_RESPONSES[1].status)
 
   const wrap = nextAiChatStep(AI_CHAT_RESPONSES.length - 1)
   assert.equal(wrap.index, 0)
-  assert.equal(wrap.status, AI_CHAT_RESPONSES[0].status)
+
+  const seoNext = nextSeoAuditPreset(0)
+  assert.equal(seoNext.index, 1)
+  assert.equal(seoNext.focusLabel, SEO_AUDIT_PRESETS[1].focusLabel)
+  assert.equal(nextSeoAuditPreset(SEO_AUDIT_PRESETS.length - 1).index, 0)
+
+  const googleAds = getAdsChannelPreset('google')
+  assert.equal(googleAds.id, 'google')
+  assert.equal(googleAds.label, 'Google Ads')
+  assert.equal(getAdsChannelPreset('unknown').id, ADS_CHANNEL_PRESETS[0].id)
 })

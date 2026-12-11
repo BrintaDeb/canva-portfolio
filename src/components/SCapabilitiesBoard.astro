@@ -7,7 +7,14 @@
  * numbering, editorial typography, silky RAF drag physics, dynamic vinyl foil sheen,
  * radial circular-wipe light reveal, and interactive micro-artworks in every cell).
  */
-import { STICKER_CAPABILITIES } from '../utils/stickerBoard'
+import {
+  ADS_CHANNEL_PRESETS,
+  SEO_AUDIT_PRESETS,
+  STICKER_CAPABILITIES,
+} from '../utils/stickerBoard'
+
+const initialSeo = SEO_AUDIT_PRESETS[0]
+const initialAds = ADS_CHANNEL_PRESETS[0]
 ---
 
 <section
@@ -172,7 +179,7 @@ import { STICKER_CAPABILITIES } from '../utils/stickerBoard'
               </svg>
             )}
 
-            {item.id === 'purpose-3d' && (
+            {item.id === 'seo-management' && (
               <svg class="cap-drop-svg" viewBox="0 0 275 150" fill="none" aria-hidden="true">
                 <defs>
                   <pattern id="dotGrid4" width="7" height="7" patternUnits="userSpaceOnUse">
@@ -196,7 +203,7 @@ import { STICKER_CAPABILITIES } from '../utils/stickerBoard'
               </svg>
             )}
 
-            {item.id === 'motion-design' && (
+            {item.id === 'meta-google-ads' && (
               <svg class="cap-drop-svg" viewBox="0 0 275 155" fill="none" aria-hidden="true">
                 <defs>
                   <pattern id="dotGrid5" width="7" height="7" patternUnits="userSpaceOnUse">
@@ -347,120 +354,121 @@ import { STICKER_CAPABILITIES } from '../utils/stickerBoard'
               </div>
             )}
 
-            {/* 4. PURPOSE DRIVEN 3D — Sculptural 3D Wireframe Pouring Paint Bucket Mesh */}
-            {item.id === 'purpose-3d' && (
-              <div class="cap-art cap-art--3d js-3d-mesh-stage">
-                <svg class="mesh-bucket-svg" viewBox="0 0 420 290" fill="none" aria-hidden="true">
-                  {/* Bucket Wire Handle */}
-                  <path
-                    d="M52 252 C22 175 40 72 95 62 C136 55 186 92 208 136"
-                    stroke="#1c1c1c"
-                    stroke-width="1.3"
-                  />
-                  <path
-                    d="M60 248 C33 176 48 80 99 71 C134 65 179 98 199 138"
-                    stroke="#242424"
-                    stroke-width="1"
-                  />
-                  {/* Handle Cross-mesh ticks */}
-                  <path
-                    d="M46 168 L54 166 M44 132 L52 132 M58 96 L64 100 M84 72 L88 78 M124 68 L122 76 M160 88 L155 95"
-                    stroke="#333"
-                    stroke-width="0.9"
-                  />
+            {/* 4. SEO MANAGEMENT — Interactive Search Console & Core Web Vitals Growth Stage */}
+            {item.id === 'seo-management' && (
+              <div class="cap-art cap-art--seo">
+                <button
+                  type="button"
+                  class="seo-console-card js-seo-cycle"
+                  data-testid="seo-cycle-btn"
+                  aria-label="Inspect next SEO audit preset"
+                  tabindex="-1"
+                >
+                  <div class="seo-search-pill">
+                    <svg class="seo-search-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                      <circle cx="7.8" cy="7.8" r="5.2" stroke="currentColor" stroke-width="1.6" />
+                      <path d="M11.8 11.8L15.6 15.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                    </svg>
+                    <span class="seo-search-query js-seo-query">{initialSeo.query}</span>
+                    <span class="seo-rank-badge js-seo-rank">{initialSeo.rankBadge}</span>
+                  </div>
 
-                  {/* Main Tilted Bucket Body Silhouette */}
-                  <path
-                    d="M28 286 L12 222 C16 178 60 112 118 82 C162 60 228 96 266 154 L230 286 Z"
-                    fill="#ECE9E2"
-                    stroke="#1a1a1a"
-                    stroke-width="1.35"
-                  />
+                  <div class="seo-metrics-row">
+                    <div class="seo-metric-box">
+                      <span class="seo-metric-k">Focus</span>
+                      <strong class="seo-metric-v js-seo-focus">{initialSeo.focusLabel}</strong>
+                    </div>
+                    <div class="seo-metric-box">
+                      <span class="seo-metric-k">Vitals</span>
+                      <strong class="seo-metric-v js-seo-score">{initialSeo.score}</strong>
+                    </div>
+                    <div class="seo-metric-box seo-metric-box--lift">
+                      <span class="seo-metric-k">Organic</span>
+                      <strong class="seo-metric-v js-seo-growth">{initialSeo.growth}</strong>
+                    </div>
+                  </div>
 
-                  {/* Bucket Rim & Interior Ellipse Wireframe */}
-                  <ellipse
-                    cx="176"
-                    cy="176"
-                    rx="74"
-                    ry="112"
-                    transform="rotate(-32 176 176)"
-                    fill="#F0EDE6"
-                    stroke="#1a1a1a"
-                    stroke-width="1.35"
-                  />
-                  <ellipse
-                    cx="179"
-                    cy="178"
-                    rx="62"
-                    ry="96"
-                    transform="rotate(-32 179 178)"
-                    stroke="#333"
-                    stroke-width="1"
-                  />
-
-                  {/* Bucket Outer Cylinder Wireframe Latitudes */}
-                  <path d="M52 162 C98 124 148 164 176 232" stroke="#3a3a3a" stroke-width="0.85" />
-                  <path d="M76 130 C124 96 174 136 202 208" stroke="#3a3a3a" stroke-width="0.85" />
-                  <path d="M104 104 C150 78 202 114 232 184" stroke="#3a3a3a" stroke-width="0.85" />
-                  <path d="M32 204 C76 168 122 204 146 276" stroke="#3a3a3a" stroke-width="0.85" />
-                  <path d="M18 242 C58 214 96 244 114 286" stroke="#3a3a3a" stroke-width="0.85" />
-
-                  {/* Bucket Outer Cylinder Longitudes */}
-                  <path d="M36 278 L112 126" stroke="#444" stroke-width="0.75" />
-                  <path d="M68 282 L144 138" stroke="#444" stroke-width="0.75" />
-                  <path d="M104 284 L178 156" stroke="#444" stroke-width="0.75" />
-                  <path d="M22 232 L92 104" stroke="#444" stroke-width="0.75" />
-
-                  {/* Sculptural Oozing 3D Liquid Mesh Pouring Out */}
-                  <path
-                    class="mesh-liquid-shell"
-                    d="M158 170 C196 156 238 164 268 196 C296 226 346 218 378 246 C394 260 398 276 394 288 L196 288 C176 266 154 220 158 170 Z"
-                    fill="#F3F0EA"
-                    stroke="#141414"
-                    stroke-width="1.4"
-                  />
-                  {/* Liquid Mesh Grid Ribbons */}
-                  <path d="M168 184 C214 172 252 194 284 224 C312 250 356 248 386 274" stroke="#2c2c2c" stroke-width="0.85" />
-                  <path d="M166 206 C210 198 244 218 272 246 C298 270 338 272 368 288" stroke="#2c2c2c" stroke-width="0.85" />
-                  <path d="M174 232 C214 226 242 246 264 274 L274 288" stroke="#2c2c2c" stroke-width="0.85" />
-                  <path d="M186 258 C214 256 234 268 246 288" stroke="#2c2c2c" stroke-width="0.85" />
-
-                  {/* Liquid Cross-Contour Mesh Lines */}
-                  <path d="M204 164 C194 198 198 244 216 286" stroke="#363636" stroke-width="0.8" />
-                  <path d="M236 174 C224 212 228 252 248 286" stroke="#363636" stroke-width="0.8" />
-                  <path d="M266 196 C256 226 262 260 282 286" stroke="#363636" stroke-width="0.8" />
-                  <path d="M298 218 C290 242 296 266 314 286" stroke="#363636" stroke-width="0.8" />
-                  <path d="M334 226 C326 248 332 268 348 286" stroke="#363636" stroke-width="0.8" />
-                  <path d="M366 238 C360 256 364 272 374 286" stroke="#363636" stroke-width="0.8" />
-
-                  {/* Side Label Badge on Bucket */}
-                  <rect
-                    x="18"
-                    y="236"
-                    width="58"
-                    height="46"
-                    rx="10"
-                    transform="rotate(-12 18 236)"
-                    stroke="#222"
-                    stroke-width="1"
-                  />
-                </svg>
+                  <div class="seo-chart-panel">
+                    <div class="seo-bars" aria-hidden="true">
+                      {initialSeo.bars.map((val, bIdx) => (
+                        <span
+                          class:list={['seo-bar', 'js-seo-bar', bIdx === 4 && 'is-peak']}
+                          style={`height: ${val}%;`}
+                        ></span>
+                      ))}
+                    </div>
+                    <div class="seo-chart-meta">
+                      <span class="seo-chart-detail js-seo-detail">{initialSeo.detail}</span>
+                      <span class="seo-chart-hint">Tap to cycle ↻</span>
+                    </div>
+                  </div>
+                </button>
               </div>
             )}
 
-            {/* 5. MOTION DESIGN — Expressive Continuous Black Ink Looping Scribble */}
-            {item.id === 'motion-design' && (
-              <div class="cap-art cap-art--motion js-motion-art" title="Click to replay ink motion">
-                <svg class="motion-scribble-svg" viewBox="0 0 380 280" fill="none" aria-hidden="true">
-                  <path
-                    class="motion-scribble-path js-motion-path"
-                    d="M174 74 C122 66 104 128 134 176 C164 224 246 218 268 170 C292 118 214 78 156 106 C92 138 66 218 98 266 C130 314 238 292 276 234 C312 178 274 114 214 112 C148 110 108 176 128 232 C146 284 212 288 236 242 C258 198 202 152 146 178 C102 198 92 248 124 274 C162 304 252 274 268 208 C280 156 236 124 196 146"
-                    stroke="#0A0A0A"
-                    stroke-width="2.4"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
+            {/* 5. META & GOOGLE ADS — Interactive Paid Acquisition & ROAS Channel Switcher */}
+            {item.id === 'meta-google-ads' && (
+              <div class="cap-art cap-art--ads">
+                <div class="ads-deck-card">
+                  <div class="ads-tabs" role="tablist" aria-label="Paid acquisition channels">
+                    {ADS_CHANNEL_PRESETS.map((preset, pIdx) => (
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={pIdx === 0 ? 'true' : 'false'}
+                        class:list={['ads-tab-btn', 'js-ads-tab', pIdx === 0 && 'is-active']}
+                        data-channel={preset.id}
+                        data-testid={`ads-tab-${preset.id}`}
+                        tabindex="-1"
+                      >
+                        {preset.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div class="ads-kpi-row">
+                    <div class="ads-kpi-box ads-kpi-box--accent">
+                      <span class="ads-kpi-k">ROAS</span>
+                      <strong class="ads-kpi-v js-ads-roas" data-testid="ads-roas-val">{initialAds.roas}</strong>
+                    </div>
+                    <div class="ads-kpi-box">
+                      <span class="ads-kpi-k">CTR</span>
+                      <strong class="ads-kpi-v js-ads-ctr">{initialAds.ctr}</strong>
+                    </div>
+                    <div class="ads-kpi-box">
+                      <span class="ads-kpi-k">CPA</span>
+                      <strong class="ads-kpi-v js-ads-cpa">{initialAds.cpaDelta}</strong>
+                    </div>
+                  </div>
+
+                  <div class="ads-funnel-box">
+                    <div class="ads-funnel-head">
+                      <span class="ads-campaign-label js-ads-campaign">{initialAds.campaign}</span>
+                      <span class="ads-live-tag">ACTIVE</span>
+                    </div>
+                    <div class="ads-funnel-bars" aria-hidden="true">
+                      <div class="ads-fbar-row">
+                        <span>Reach</span>
+                        <div class="ads-fbar-track">
+                          <span class="ads-fbar-fill js-ads-split" style={`width: ${initialAds.split[0]}%;`}></span>
+                        </div>
+                      </div>
+                      <div class="ads-fbar-row">
+                        <span>Clicks</span>
+                        <div class="ads-fbar-track">
+                          <span class="ads-fbar-fill js-ads-split" style={`width: ${initialAds.split[1]}%;`}></span>
+                        </div>
+                      </div>
+                      <div class="ads-fbar-row">
+                        <span>Conv.</span>
+                        <div class="ads-fbar-track">
+                          <span class="ads-fbar-fill ads-fbar-fill--peak js-ads-split" style={`width: ${initialAds.split[2]}%;`}></span>
+                        </div>
+                      </div>
+                    </div>
+                    <p class="ads-summary-line js-ads-summary">{initialAds.summary}</p>
+                  </div>
+                </div>
               </div>
             )}
 
@@ -514,11 +522,18 @@ import { STICKER_CAPABILITIES } from '../utils/stickerBoard'
               </button>
             )}
 
-            {/* Harmonized Brinta Editorial Footer Caption inside Revealed Cell */}
-            <div class="cap-stage-caption">
-              <span class="cap-stage-caption__idx">{item.indexCode}</span>
-              <span class="cap-stage-caption__sep" aria-hidden="true">·</span>
-              <span class="cap-stage-caption__label">{item.editorialTag}</span>
+            {/* Exact Service Deliverables Strip revealed when sticker is placed */}
+            <div class="cap-services-dock" data-testid={`cap-services-${item.id}`}>
+              <div class="cap-stage-caption">
+                <span class="cap-stage-caption__idx">{item.indexCode}</span>
+                <span class="cap-stage-caption__sep" aria-hidden="true">·</span>
+                <span class="cap-stage-caption__label">{item.editorialTag}</span>
+              </div>
+              <ul class="cap-service-list" aria-label={`${item.editorialTag} services`}>
+                {item.services.map((svc) => (
+                  <li class="cap-service-tag">{svc}</li>
+                ))}
+              </ul>
             </div>
           </div>
 
@@ -676,8 +691,8 @@ import { STICKER_CAPABILITIES } from '../utils/stickerBoard'
               </svg>
             )}
 
-            {/* 4. PURPOSE DRIVEN 3D STICKER */}
-            {item.id === 'purpose-3d' && (
+            {/* 4. SEO MANAGEMENT STICKER */}
+            {item.id === 'seo-management' && (
               <svg class="sticker-svg" viewBox="0 0 275 150" fill="none" aria-hidden="true">
                 <defs>
                   <linearGradient id="crinkleSheen4" x1="0" y1="0" x2="1" y2="1">
@@ -686,17 +701,10 @@ import { STICKER_CAPABILITIES } from '../utils/stickerBoard'
                     <stop offset="68%" stop-color="#ffffff" />
                     <stop offset="100%" stop-color="#ecece6" />
                   </linearGradient>
-                  <linearGradient id="cubeTop" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#67e8f9" />
-                    <stop offset="100%" stop-color="#38bdf8" />
-                  </linearGradient>
-                  <linearGradient id="cubeLeft" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#bef264" />
-                    <stop offset="100%" stop-color="#14b8a6" />
-                  </linearGradient>
-                  <linearGradient id="cubeRight" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#0ea5e9" />
-                    <stop offset="100%" stop-color="#1e3a8a" />
+                  <linearGradient id="seoLensGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#e3ff7a" />
+                    <stop offset="55%" stop-color="#34d399" />
+                    <stop offset="100%" stop-color="#059669" />
                   </linearGradient>
                 </defs>
                 <path
@@ -708,24 +716,31 @@ import { STICKER_CAPABILITIES } from '../utils/stickerBoard'
                 />
                 <path d="M32 68 L244 48 M28 106 L186 92" stroke="#ffffff" stroke-width="5.5" stroke-opacity="0.5" />
 
-                <text x="108" y="68" text-anchor="middle" class="stk-display-txt stk-display-txt--ai">
-                  PURPOSE
+                <text x="104" y="66" text-anchor="middle" class="stk-display-txt stk-display-txt--seo-top">
+                  SEO
                 </text>
-                <text x="108" y="106" text-anchor="middle" class="stk-display-txt stk-display-txt--ai">
-                  DRIVEN 3D
+                <text x="104" y="102" text-anchor="middle" class="stk-display-txt stk-display-txt--seo-bot">
+                  MANAGEMENT
                 </text>
 
-                <g transform="translate(225 66)">
-                  <polygon points="0,-24 23,-11 0,2 -23,-11" fill="url(#cubeTop)" />
-                  <polygon points="-23,-11 0,2 0,27 -23,14" fill="url(#cubeLeft)" />
-                  <polygon points="23,-11 0,2 0,27 23,14" fill="url(#cubeRight)" />
-                  <polygon points="0,-16 12,-9 0,-2 -12,-9" fill="#0f172a" fill-opacity="0.72" />
+                {/* Glossy Search Magnifier + #1 Upward Growth Emblem */}
+                <g transform="translate(226 66)">
+                  <rect x="-24" y="-26" width="48" height="52" rx="12" fill="#141414" />
+                  <circle cx="-2" cy="-4" r="13" fill="url(#seoLensGrad)" stroke="#ffffff" stroke-width="2.2" />
+                  <path d="M7 6 L15 15" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+                  <path
+                    d="M-8 0 L-3 -5 L0 -2 L5 -8 M1 -8 H5 V-4"
+                    stroke="#0b1f14"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
                 </g>
               </svg>
             )}
 
-            {/* 5. MOTION DESIGN STICKER */}
-            {item.id === 'motion-design' && (
+            {/* 5. META & GOOGLE ADS STICKER */}
+            {item.id === 'meta-google-ads' && (
               <svg class="sticker-svg" viewBox="0 0 275 155" fill="none" aria-hidden="true">
                 <defs>
                   <linearGradient id="crinkleSheen5" x1="0" y1="0" x2="1" y2="1">
@@ -733,6 +748,10 @@ import { STICKER_CAPABILITIES } from '../utils/stickerBoard'
                     <stop offset="38%" stop-color="#ecece6" />
                     <stop offset="65%" stop-color="#ffffff" />
                     <stop offset="100%" stop-color="#e7e7e0" />
+                  </linearGradient>
+                  <linearGradient id="metaLoopGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#38bdf8" />
+                    <stop offset="100%" stop-color="#2563eb" />
                   </linearGradient>
                 </defs>
                 <path
@@ -744,26 +763,29 @@ import { STICKER_CAPABILITIES } from '../utils/stickerBoard'
                 />
                 <path d="M36 60 L238 42 M32 104 L244 92" stroke="#ffffff" stroke-width="5.5" stroke-opacity="0.52" />
 
-                <text x="108" y="68" text-anchor="middle" class="stk-display-txt stk-display-txt--motion">
-                  MOTION
+                <text x="102" y="66" text-anchor="middle" class="stk-display-txt stk-display-txt--ads-top">
+                  META &amp;
                 </text>
-                <text x="104" y="108" text-anchor="middle" class="stk-display-txt stk-display-txt--motion">
-                  DESIGN
+                <text x="102" y="102" text-anchor="middle" class="stk-display-txt stk-display-txt--ads-bot">
+                  GOOGLE ADS
                 </text>
 
-                <g transform="translate(206 88) rotate(-24)">
-                  <rect x="-26" y="-26" width="52" height="52" rx="10" fill="#18181b" stroke="#3f3f46" stroke-width="2" />
-                  <rect x="-20" y="-20" width="40" height="40" rx="6" fill="#27272a" />
+                {/* Glossy Dual-Channel Meta Infinity + Google Ads Tricolor Emblem */}
+                <g transform="translate(208 86) rotate(-14)">
+                  <rect x="-26" y="-26" width="52" height="52" rx="12" fill="#141414" stroke="#3f3f46" stroke-width="1.8" />
+                  {/* Meta Infinity Loop */}
                   <path
-                    d="M-12 -12 L12 12 M12 -12 L-12 12"
-                    stroke="#e4e4e7"
-                    stroke-width="4"
+                    d="M-15 -7 C-15 -14 -7 -14 -3 -7 C1 0 7 0 11 -7 C15 -14 15 -2 11 1 C7 4 1 -2 -3 -7 C-7 -12 -15 -2 -15 -7 Z"
+                    stroke="url(#metaLoopGrad)"
+                    stroke-width="3.2"
                     stroke-linecap="round"
+                    stroke-linejoin="round"
+                    fill="none"
                   />
-                  <polyline points="-12,-3 -12,-12 -3,-12" stroke="#e4e4e7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
-                  <polyline points="3,-12 12,-12 12,-3" stroke="#e4e4e7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
-                  <polyline points="-12,3 -12,12 -3,12" stroke="#e4e4e7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
-                  <polyline points="12,3 12,12 3,12" stroke="#e4e4e7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                  {/* Google Ads Tricolor Delta */}
+                  <path d="M-12 16 L-3 2" stroke="#fbbc05" stroke-width="4.2" stroke-linecap="round" />
+                  <path d="M10 16 L1 2" stroke="#4285f4" stroke-width="4.2" stroke-linecap="round" />
+                  <circle cx="-12" cy="16" r="3" fill="#34a853" />
                 </g>
               </svg>
             )}
@@ -828,7 +850,9 @@ import { STICKER_CAPABILITIES } from '../utils/stickerBoard'
     computeStickerDragTilt,
     computeStickerSheen,
     evaluateStickerDrop,
+    getAdsChannelPreset,
     nextAiChatStep,
+    nextSeoAuditPreset,
   } from '../utils/stickerBoard'
 
   class CapabilitiesStickerBoard {
@@ -840,6 +864,7 @@ import { STICKER_CAPABILITIES } from '../utils/stickerBoard'
     toggleLabelEl: HTMLElement | null
     placedIds = new Set<string>()
     aiChatIdx = 0
+    seoIdx = 0
 
     constructor() {
       this.root = document.querySelector('.js-cap-board')
@@ -930,16 +955,6 @@ import { STICKER_CAPABILITIES } from '../utils/stickerBoard'
       if (dropZone) {
         dropZone.setAttribute('tabindex', '-1')
         dropZone.setAttribute('aria-hidden', 'true')
-      }
-
-      // Replay stroke animation on Motion Design reveal
-      if (id === 'motion-design') {
-        const path = cell.querySelector<SVGPathElement>('.js-motion-path')
-        if (path) {
-          path.classList.remove('is-drawn')
-          void path.getBoundingClientRect()
-          path.classList.add('is-drawn')
-        }
       }
 
       if (playSound) {
@@ -1233,35 +1248,64 @@ import { STICKER_CAPABILITIES } from '../utils/stickerBoard'
         } catch {}
       })
 
-      // 4. PURPOSE DRIVEN 3D: Smooth pointer parallax on the 3D wireframe bucket
-      const meshStage = this.root.querySelector<HTMLElement>('.js-3d-mesh-stage')
-      const meshSvg = meshStage?.querySelector<SVGElement>('.mesh-bucket-svg')
-      meshStage?.addEventListener(
-        'pointermove',
-        (e: PointerEvent) => {
-          if (!meshSvg || e.pointerType === 'touch') return
-          const rect = meshStage.getBoundingClientRect()
-          const nx = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5
-          const ny = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5
-          meshSvg.style.transform = `translate3d(${(nx * 16).toFixed(1)}px, ${(ny * 12).toFixed(1)}px, 0) rotate(${(nx * 4).toFixed(2)}deg)`
-        },
-        { passive: true }
-      )
-      meshStage?.addEventListener('pointerleave', () => {
-        if (meshSvg) meshSvg.style.transform = ''
-      })
+      // 4. SEO MANAGEMENT: Cycle live Search & Organic Growth audit presets
+      const seoBtn = this.root.querySelector<HTMLButtonElement>('.js-seo-cycle')
+      const seoQuery = this.root.querySelector<HTMLElement>('.js-seo-query')
+      const seoRank = this.root.querySelector<HTMLElement>('.js-seo-rank')
+      const seoFocus = this.root.querySelector<HTMLElement>('.js-seo-focus')
+      const seoScore = this.root.querySelector<HTMLElement>('.js-seo-score')
+      const seoGrowth = this.root.querySelector<HTMLElement>('.js-seo-growth')
+      const seoDetail = this.root.querySelector<HTMLElement>('.js-seo-detail')
+      const seoBars = Array.from(this.root.querySelectorAll<HTMLElement>('.js-seo-bar'))
 
-      // 5. MOTION DESIGN: Replay expressive scribble trace on click
-      const motionArt = this.root.querySelector<HTMLElement>('.js-motion-art')
-      motionArt?.addEventListener('click', () => {
-        const path = motionArt.querySelector<SVGPathElement>('.js-motion-path')
-        if (!path) return
-        path.classList.remove('is-drawn')
-        void path.getBoundingClientRect()
-        path.classList.add('is-drawn')
+      seoBtn?.addEventListener('click', (e) => {
+        e.stopPropagation()
+        const next = nextSeoAuditPreset(this.seoIdx)
+        this.seoIdx = next.index
+        if (seoQuery) seoQuery.textContent = next.query
+        if (seoRank) seoRank.textContent = next.rankBadge
+        if (seoFocus) seoFocus.textContent = next.focusLabel
+        if (seoScore) seoScore.textContent = next.score
+        if (seoGrowth) seoGrowth.textContent = next.growth
+        if (seoDetail) seoDetail.textContent = next.detail
+        seoBars.forEach((bar, i) => {
+          bar.style.height = `${next.bars[i] ?? 50}%`
+        })
         try {
           audioEngine?.playTab?.()
         } catch {}
+      })
+
+      // 5. META & GOOGLE ADS: Switch between Meta Ads, Google Ads, and Full Funnel presets
+      const adsTabs = Array.from(this.root.querySelectorAll<HTMLButtonElement>('.js-ads-tab'))
+      const adsRoas = this.root.querySelector<HTMLElement>('.js-ads-roas')
+      const adsCtr = this.root.querySelector<HTMLElement>('.js-ads-ctr')
+      const adsCpa = this.root.querySelector<HTMLElement>('.js-ads-cpa')
+      const adsCampaign = this.root.querySelector<HTMLElement>('.js-ads-campaign')
+      const adsSummary = this.root.querySelector<HTMLElement>('.js-ads-summary')
+      const adsSplits = Array.from(this.root.querySelectorAll<HTMLElement>('.js-ads-split'))
+
+      adsTabs.forEach((tab) => {
+        tab.addEventListener('click', (e) => {
+          e.stopPropagation()
+          const preset = getAdsChannelPreset(tab.dataset.channel || 'meta')
+          adsTabs.forEach((t) => {
+            const active = t === tab
+            t.classList.toggle('is-active', active)
+            t.setAttribute('aria-selected', String(active))
+          })
+          if (adsRoas) adsRoas.textContent = preset.roas
+          if (adsCtr) adsCtr.textContent = preset.ctr
+          if (adsCpa) adsCpa.textContent = preset.cpaDelta
+          if (adsCampaign) adsCampaign.textContent = preset.campaign
+          if (adsSummary) adsSummary.textContent = preset.summary
+          adsSplits.forEach((bar, i) => {
+            bar.style.width = `${preset.split[i] ?? 80}%`
+          })
+          try {
+            audioEngine?.playTab?.()
+          } catch {}
+        })
       })
 
       // 6. BRAND DESIGN: Interactive Bezier Arch tension toggle on click
@@ -1307,16 +1351,16 @@ import { STICKER_CAPABILITIES } from '../utils/stickerBoard'
   .cap-studio-bar {
     position: relative;
     width: 100%;
-    padding: 3.35rem 2.25rem 1.85rem;
+    padding: 2rem 2.25rem 1.4rem;
     background: linear-gradient(180deg, #0d0d0b 0%, #080807 100%);
     border-bottom: 1px dashed rgba(255, 255, 255, 0.16);
 
     @include mq(tablet) {
-      padding: 2.9rem 1.5rem 1.55rem;
+      padding: 1.85rem 1.5rem 1.3rem;
     }
 
     @include mq(phone) {
-      padding: 2.4rem 1.15rem 1.3rem;
+      padding: 1.6rem 1.15rem 1.15rem;
     }
   }
 
@@ -1469,7 +1513,7 @@ import { STICKER_CAPABILITIES } from '../utils/stickerBoard'
     --drop-prox: 0;
 
     position: relative;
-    min-height: clamp(405px, 47vh, 485px);
+    min-height: clamp(440px, 50vh, 508px);
     background: #080807;
     border-right: 1px dashed rgba(255, 255, 255, 0.16);
     border-bottom: 1px dashed rgba(255, 255, 255, 0.16);
@@ -1760,7 +1804,6 @@ import { STICKER_CAPABILITIES } from '../utils/stickerBoard'
     transform: translate3d(-50%, 0, 0) rotate(var(--stk-rot, -2deg));
     cursor: grab;
     touch-action: none;
-    will-change: transform;
     filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.62));
     transition:
       top 0.48s cubic-bezier(0.22, 1, 0.36, 1),
@@ -1799,13 +1842,13 @@ import { STICKER_CAPABILITIES } from '../utils/stickerBoard'
       left: 48%;
     }
 
-    &--purpose-3d {
+    &--seo-management {
       --stk-rot: -6.5deg;
-      --stk-placed-rot: -6deg;
+      --stk-placed-rot: -5.5deg;
       left: 50%;
     }
 
-    &--motion-design {
+    &--meta-google-ads {
       --stk-rot: 3.5deg;
       --stk-placed-rot: 2.5deg;
       left: 52%;
@@ -1834,6 +1877,7 @@ import { STICKER_CAPABILITIES } from '../utils/stickerBoard'
     &.is-dragging {
       z-index: 40;
       cursor: grabbing;
+      will-change: transform;
       transition: none;
       filter: drop-shadow(0 32px 44px rgba(0, 0, 0, 0.8));
 
@@ -1846,26 +1890,41 @@ import { STICKER_CAPABILITIES } from '../utils/stickerBoard'
     &.is-placed {
       left: auto;
       bottom: auto;
-      top: 12px;
-      right: 12px;
-      transform: translate3d(0, 0, 0) rotate(var(--stk-placed-rot, 0deg)) scale(0.95);
+      top: 10px;
+      right: 10px;
+      transform: translate3d(0, 0, 0) rotate(var(--stk-placed-rot, 0deg)) scale(0.86);
+      transform-origin: top right;
       cursor: pointer;
       filter: drop-shadow(0 12px 20px rgba(18, 18, 18, 0.16));
 
       @include mq(phone) {
-        top: 12px;
+        top: 10px;
         right: 10px;
-        transform: translate3d(0, 0, 0) rotate(var(--stk-placed-rot, 0deg)) scale(0.84);
+        transform: translate3d(0, 0, 0) rotate(var(--stk-placed-rot, 0deg)) scale(0.76);
         transform-origin: top right;
       }
 
       &:hover {
-        transform: translate3d(0, -4px, 0) rotate(calc(var(--stk-placed-rot, 0deg) - 2deg)) scale(0.985);
+        transform: translate3d(0, -3px, 0) rotate(calc(var(--stk-placed-rot, 0deg) - 2deg)) scale(0.9);
         filter: drop-shadow(0 18px 26px rgba(18, 18, 18, 0.22));
 
         .sticker-foil-glare {
           opacity: 0.85;
         }
+      }
+    }
+
+    &--seo-management.is-placed,
+    &--meta-google-ads.is-placed {
+      transform: translate3d(0, 0, 0) rotate(var(--stk-placed-rot, 0deg)) scale(0.76);
+      transform-origin: top right;
+
+      @include mq(phone) {
+        transform: translate3d(0, 0, 0) rotate(var(--stk-placed-rot, 0deg)) scale(0.7);
+      }
+
+      &:hover {
+        transform: translate3d(0, -3px, 0) rotate(calc(var(--stk-placed-rot, 0deg) - 2deg)) scale(0.8);
       }
     }
 
@@ -1933,8 +1992,24 @@ import { STICKER_CAPABILITIES } from '../utils/stickerBoard'
       font-size: 26px;
     }
 
-    &--motion {
-      font-size: 31px;
+    &--seo-top {
+      font-size: 32px;
+      letter-spacing: 0.04em;
+    }
+
+    &--seo-bot {
+      font-size: 21px;
+      letter-spacing: 0.015em;
+    }
+
+    &--ads-top {
+      font-size: 29px;
+      letter-spacing: 0.02em;
+    }
+
+    &--ads-bot {
+      font-size: 21.5px;
+      letter-spacing: 0.01em;
     }
 
     &--brand-arch {
@@ -1976,7 +2051,7 @@ import { STICKER_CAPABILITIES } from '../utils/stickerBoard'
 
   .cap-cell--product-thinking .cap-light-stage,
   .cap-cell--ai-assisted .cap-light-stage,
-  .cap-cell--motion-design .cap-light-stage {
+  .cap-cell--meta-google-ads .cap-light-stage {
     background: #faf9f6;
   }
 
@@ -1984,7 +2059,7 @@ import { STICKER_CAPABILITIES } from '../utils/stickerBoard'
     background: #eae7e0;
   }
 
-  .cap-cell--purpose-3d .cap-light-stage {
+  .cap-cell--seo-management .cap-light-stage {
     background: #efece6;
   }
 
@@ -2005,28 +2080,36 @@ import { STICKER_CAPABILITIES } from '../utils/stickerBoard'
     opacity: 0.5;
   }
 
-  /* Quiet Editorial Capability Caption in Bottom-Left of Revealed Cell */
-  .cap-stage-caption {
+  /* Exact Service Deliverables Dock at Bottom of Revealed Cell */
+  .cap-services-dock {
     position: absolute;
-    left: 16px;
-    bottom: 14px;
-    z-index: 8;
+    left: 14px;
+    right: 14px;
+    bottom: 12px;
+    z-index: 9;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.36rem;
+    pointer-events: none;
+  }
+
+  .cap-stage-caption {
     display: inline-flex;
     align-items: center;
-    gap: 0.38rem;
-    padding: 0.24rem 0.56rem;
+    gap: 0.36rem;
+    padding: 0.2rem 0.5rem;
     border-radius: 4px;
-    background: rgba(250, 249, 246, 0.84);
+    background: rgba(250, 249, 246, 0.9);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
-    border: 1px solid rgba(18, 18, 18, 0.1);
+    border: 1px solid rgba(18, 18, 18, 0.12);
     font-family: font-family(fraktion);
-    font-size: 0.64rem;
+    font-size: 0.62rem;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: rgba(18, 18, 18, 0.72);
-    pointer-events: none;
+    color: rgba(18, 18, 18, 0.76);
 
     &__idx {
       color: #121212;
@@ -2035,6 +2118,30 @@ import { STICKER_CAPABILITIES } from '../utils/stickerBoard'
     &__sep {
       opacity: 0.4;
     }
+  }
+
+  .cap-service-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.32rem;
+  }
+
+  .cap-service-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.22rem 0.48rem;
+    border-radius: 4px;
+    background: rgba(18, 18, 18, 0.88);
+    color: #faf9f6;
+    font-family: font-family(fraktion);
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    white-space: nowrap;
   }
 
   .cap-art {
@@ -2262,25 +2369,25 @@ import { STICKER_CAPABILITIES } from '../utils/stickerBoard'
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 2.2rem 1.75rem 2.4rem;
+    padding: 3.1rem 1.4rem 4.6rem;
   }
 
   .ai-chat-card {
     width: 100%;
     max-width: 390px;
     height: 100%;
-    max-height: 340px;
+    max-height: 290px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 0.9rem;
+    gap: 0.75rem;
   }
 
   .ai-chat-window {
     flex: 1;
-    min-height: 195px;
-    padding: 1.35rem 1.25rem;
-    border-radius: 26px;
+    min-height: 155px;
+    padding: 1.15rem 1.15rem;
+    border-radius: 22px;
     border: 1.5px solid #e2dfd7;
     background: rgba(255, 255, 255, 0.78);
     box-shadow: inset 0 0 0 4px #faf9f6, inset 0 0 0 5.5px #edeae2;
@@ -2291,7 +2398,7 @@ import { STICKER_CAPABILITIES } from '../utils/stickerBoard'
   .ai-chat-status {
     margin: 0;
     font-family: font-family(detail);
-    font-size: 0.96rem;
+    font-size: 0.94rem;
     font-weight: 500;
     color: #1c1c1c;
     line-height: 1.35;
@@ -2306,7 +2413,7 @@ import { STICKER_CAPABILITIES } from '../utils/stickerBoard'
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    padding: 0.5rem 0.55rem 0.5rem 1.15rem;
+    padding: 0.45rem 0.5rem 0.45rem 1.05rem;
     border-radius: 999px;
     border: 1.5px solid #e2dfd7;
     background: rgba(255, 255, 255, 0.92);
@@ -2315,7 +2422,7 @@ import { STICKER_CAPABILITIES } from '../utils/stickerBoard'
 
   .ai-chat-prompt {
     font-family: font-family(detail);
-    font-size: 0.88rem;
+    font-size: 0.84rem;
     font-weight: 600;
     color: #161616;
     white-space: nowrap;
@@ -2324,14 +2431,14 @@ import { STICKER_CAPABILITIES } from '../utils/stickerBoard'
   }
 
   .ai-send-btn {
-    min-height: 36px;
-    padding: 0.4rem 0.96rem;
+    min-height: 34px;
+    padding: 0.36rem 0.92rem;
     border: none;
     border-radius: 999px;
     background: #121212;
     color: #faf9f6;
     font-family: font-family(detail);
-    font-size: 0.76rem;
+    font-size: 0.74rem;
     font-weight: 600;
     white-space: nowrap;
     cursor: pointer;
@@ -2346,52 +2453,359 @@ import { STICKER_CAPABILITIES } from '../utils/stickerBoard'
     }
   }
 
-  /* 4. PURPOSE DRIVEN 3D ARTWORK */
-  .cap-art--3d {
+  /* 4. SEO MANAGEMENT — Interactive Search & Organic Growth Console */
+  .cap-art--seo {
     display: flex;
-    align-items: flex-end;
-    justify-content: flex-start;
-    overflow: hidden;
-  }
-
-  .mesh-bucket-svg {
-    width: 112%;
-    max-width: 480px;
-    height: auto;
-    display: block;
-    margin-left: -14px;
-    margin-bottom: -10px;
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .cap-art--3d:hover .mesh-liquid-shell {
-    stroke: #0b0b0b;
-    stroke-width: 1.65;
-  }
-
-  /* 5. MOTION DESIGN ARTWORK */
-  .cap-art--motion {
-    display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: center;
+    padding: 7.4rem 1.1rem 5.15rem;
+  }
+
+  .seo-console-card {
+    width: 100%;
+    max-width: 380px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 0.78rem;
+    border-radius: 18px;
+    border: 1.5px solid #d7d3c8;
+    background: rgba(255, 255, 255, 0.86);
+    box-shadow:
+      inset 0 0 0 3px #f6f4ef,
+      0 14px 26px -18px rgba(18, 18, 18, 0.25);
+    color: #121212;
+    text-align: left;
     cursor: pointer;
+    touch-action: manipulation;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+
+    &:hover {
+      transform: translateY(-3px);
+      border-color: #121212;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #121212;
+      outline-offset: 2px;
+    }
+  }
+
+  .seo-search-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.48rem;
+    padding: 0.42rem 0.55rem 0.42rem 0.72rem;
+    border-radius: 999px;
+    border: 1px solid rgba(18, 18, 18, 0.14);
+    background: #faf9f6;
+  }
+
+  .seo-search-icon {
+    width: 14px;
+    height: 14px;
+    color: rgba(18, 18, 18, 0.55);
+    flex-shrink: 0;
+  }
+
+  .seo-search-query {
+    flex: 1;
+    min-width: 0;
+    font-family: font-family(detail);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #161616;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .seo-rank-badge {
+    padding: 0.18rem 0.48rem;
+    border-radius: 999px;
+    background: #10b981;
+    color: #ffffff;
+    font-family: font-family(fraktion);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+  }
+
+  .seo-metrics-row {
+    display: grid;
+    grid-template-columns: 1.38fr 0.82fr 0.8fr;
+    gap: 0.42rem;
+  }
+
+  .seo-metric-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.14rem;
+    padding: 0.45rem 0.5rem;
+    border-radius: 10px;
+    border: 1px solid rgba(18, 18, 18, 0.1);
+    background: #faf9f6;
+
+    &--lift {
+      background: #e3ff7a;
+      border-color: rgba(18, 18, 18, 0.22);
+    }
+  }
+
+  .seo-metric-k {
+    font-family: font-family(fraktion);
+    font-size: 0.55rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(18, 18, 18, 0.58);
+  }
+
+  .seo-metric-v {
+    font-family: font-family(detail);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #121212;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .seo-chart-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+    padding: 0.55rem 0.65rem;
+    border-radius: 10px;
+    background: #f3f1eb;
+    border: 1px solid rgba(18, 18, 18, 0.08);
+  }
+
+  .seo-bars {
+    height: 46px;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: end;
+    gap: 0.35rem;
+  }
+
+  .seo-bar {
+    display: block;
+    width: 100%;
+    border-radius: 4px 4px 2px 2px;
+    background: rgba(18, 18, 18, 0.22);
+    transition: height 0.42s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+
+    &.is-peak {
+      background: #121212;
+    }
+  }
+
+  .seo-chart-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-family: font-family(fraktion);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: rgba(18, 18, 18, 0.66);
+  }
+
+  .seo-chart-hint {
+    color: #121212;
+    opacity: 0.72;
+    white-space: nowrap;
+  }
+
+  /* 5. META & GOOGLE ADS — Paid Acquisition & ROAS Deck */
+  .cap-art--ads {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7.4rem 1.1rem 5.15rem;
+  }
+
+  .ads-deck-card {
+    width: 100%;
+    max-width: 380px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.52rem;
+    padding: 0.76rem;
+    border-radius: 18px;
+    border: 1.5px solid #dfdcd3;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow:
+      inset 0 0 0 3px #faf9f6,
+      0 14px 26px -18px rgba(18, 18, 18, 0.22);
+    color: #121212;
+  }
+
+  .ads-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.28rem;
+    padding: 0.2rem;
+    border-radius: 10px;
+    background: #efece5;
+  }
+
+  .ads-tab-btn {
+    min-height: 28px;
+    padding: 0.28rem 0.4rem;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: rgba(18, 18, 18, 0.68);
+    font-family: font-family(fraktion);
+    font-size: 0.61rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    white-space: nowrap;
+    touch-action: manipulation;
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      color: #121212;
+    }
+
+    &.is-active,
+    &[aria-selected='true'] {
+      background: #121212 !important;
+      color: #e3ff7a !important;
+    }
+  }
+
+  .ads-kpi-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+
+  .ads-kpi-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    padding: 0.42rem 0.5rem;
+    border-radius: 10px;
+    border: 1px solid rgba(18, 18, 18, 0.1);
+    background: #faf9f6;
+
+    &--accent {
+      background: #121212;
+      border-color: #121212;
+
+      .ads-kpi-k {
+        color: rgba(250, 249, 246, 0.62);
+      }
+
+      .ads-kpi-v {
+        color: #e3ff7a;
+      }
+    }
+  }
+
+  .ads-kpi-k {
+    font-family: font-family(fraktion);
+    font-size: 0.55rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: rgba(18, 18, 18, 0.58);
+  }
+
+  .ads-kpi-v {
+    font-family: font-family(bigger);
+    font-size: 1.05rem;
+    font-weight: 800;
+    line-height: 1.05;
+    color: #121212;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ads-funnel-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.38rem;
+    padding: 0.52rem 0.62rem;
+    border-radius: 10px;
+    background: #f5f3ed;
+    border: 1px solid rgba(18, 18, 18, 0.08);
+  }
+
+  .ads-funnel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+  }
+
+  .ads-campaign-label {
+    font-family: font-family(detail);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #121212;
+  }
+
+  .ads-live-tag {
+    padding: 0.12rem 0.36rem;
+    border-radius: 4px;
+    background: rgba(16, 185, 129, 0.16);
+    color: #047857;
+    font-family: font-family(fraktion);
+    font-size: 0.54rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+  }
+
+  .ads-funnel-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 0.24rem;
+  }
+
+  .ads-fbar-row {
+    display: grid;
+    grid-template-columns: 38px 1fr;
+    align-items: center;
+    gap: 0.42rem;
+    font-family: font-family(fraktion);
+    font-size: 0.56rem;
+    font-weight: 700;
+    color: rgba(18, 18, 18, 0.62);
+  }
+
+  .ads-fbar-track {
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(18, 18, 18, 0.1);
     overflow: hidden;
   }
 
-  .motion-scribble-svg {
-    width: 98%;
-    max-width: 420px;
-    height: auto;
-    margin-bottom: -18px;
+  .ads-fbar-fill {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: #2563eb;
+    transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+
+    &--peak {
+      background: #121212;
+    }
   }
 
-  .motion-scribble-path {
-    stroke-dasharray: 2400;
-    stroke-dashoffset: 2400;
-
-    &.is-drawn {
-      animation: drawScribble 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+  .ads-summary-line {
+    margin: 0.1rem 0 0;
+    font-family: font-family(fraktion);
+    font-size: 0.57rem;
+    font-weight: 600;
+    color: rgba(18, 18, 18, 0.64);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   /* 6. BRAND DESIGN ARTWORK */
@@ -2399,7 +2813,7 @@ import { STICKER_CAPABILITIES } from '../utils/stickerBoard'
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    padding: 1.5rem 1.25rem 0;
+    padding: 1.5rem 1.25rem 3.4rem;
     border: none;
     background: transparent;
     cursor: pointer;
@@ -2476,28 +2890,18 @@ import { STICKER_CAPABILITIES } from '../utils/stickerBoard'
     }
   }
 
-  @keyframes drawScribble {
-    to {
-      stroke-dashoffset: 0;
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .cap-sticker,
     .cap-light-stage,
-    .mesh-bucket-svg,
-    .cap-drag-badge {
+    .cap-drag-badge,
+    .seo-bar,
+    .ads-fbar-fill {
       transition: none !important;
       animation: none !important;
     }
 
     .cap-cell.is-placed .cap-light-stage {
       clip-path: none !important;
-    }
-
-    .motion-scribble-path {
-      animation: none !important;
-      stroke-dashoffset: 0 !important;
     }
   }
 </style>

@@ -36,6 +36,7 @@ const playlistJson = JSON.stringify(
 <section
   id="work"
   class:list={['s-work-shop', { 'is-dedicated-work': isDedicatedPage }]}
+  data-dedicated-work={isDedicatedPage ? 'true' : 'false'}
   data-playlist={playlistJson}
   data-intersect
 >
@@ -154,7 +155,12 @@ const playlistJson = JSON.stringify(
           </button>
 
           {!isDedicatedPage && (
-            <a href="/work" class="shop-expand-btn" title="Open dedicated full-screen Work Shop">
+            <a
+              href="/work?autoplay=1"
+              class="shop-expand-btn js-full-shop-link"
+              data-testid="full-shop-link"
+              title="Open dedicated full-screen Work Shop"
+            >
               <span>Full Shop</span>
               <span class="expand-arrow" aria-hidden="true">↗</span>
             </a>
@@ -294,6 +300,12 @@ const playlistJson = JSON.stringify(
 <script>
   import { audioEngine } from '../utils/AudioEngine.js'
   import { initGlass3DTilt } from '../utils/Glass3DTilt.js'
+  import {
+    WORK_AUTOPLAY_SESSION_KEY,
+    resolveShopPlaybackTransition,
+    type ShopPlaybackEvent,
+    type ShopPlaybackState,
+  } from '../utils/workMusicPlayer'
 
   const CATEGORY_LABELS: Record<string, string> = {
     web: 'Website',
@@ -338,6 +350,13 @@ const playlistJson = JSON.stringify(
     isHoveringBook = false
     defaultKicker = ''
     defaultTrack = 'Sync YouTube Playlist (0/35)'
+    isDedicatedWork = false
+    shopPlaybackState: ShopPlaybackState = {
+      inShop: false,
+      isPlaying: false,
+      manuallyPausedInShop: false,
+      hasTriggeredFirstTrack: false,
+    }
     musicState: {
       isPlaying: boolean
       isAmbientFallback: boolean
@@ -560,22 +579,52 @@ const playlistJson = JSON.stringify(
     }
 
     bindPlayShop() {
-      const dispatchMusic = (action: string) => {
-        window.dispatchEvent(new CustomEvent('workshop-music-command', { detail: { action } }))
+      this.isDedicatedWork = this.el?.dataset.dedicatedWork === 'true'
+
+      const dispatchMusic = (action: string, extra: Record<string, unknown> = {}) => {
+        window.dispatchEvent(
+          new CustomEvent('workshop-music-command', { detail: { action, ...extra } })
+        )
       }
 
-      this.playBtn?.addEventListener('click', () => dispatchMusic('toggle'))
+      const applyShopTransition = (event: ShopPlaybackEvent, forceRestart = false) => {
+        const decision = resolveShopPlaybackTransition(this.shopPlaybackState, event)
+        this.shopPlaybackState = decision.nextState
+        if (decision.command === 'play-first') {
+          dispatchMusic('play-first', { forceRestart })
+        } else if (decision.command === 'pause') {
+          dispatchMusic('pause')
+        } else if (decision.command === 'toggle') {
+          dispatchMusic('toggle')
+        }
+      }
+
+      this.playBtn?.addEventListener('click', () => applyShopTransition('manual-toggle'))
       this.deckPrevBtn?.addEventListener('click', () => dispatchMusic('prev'))
       this.deckNextBtn?.addEventListener('click', () => dispatchMusic('next'))
       this.openDrawerBtns.forEach((btn) => {
         btn.addEventListener('click', () => dispatchMusic('open-drawer'))
       })
 
+      // Clicking "Full Shop" flags autoplay and kicks off track #1 right away
+      const fullShopLink = this.el?.querySelector<HTMLAnchorElement>('.js-full-shop-link')
+      fullShopLink?.addEventListener('click', () => {
+        try {
+          window.sessionStorage.setItem(WORK_AUTOPLAY_SESSION_KEY, '1')
+        } catch {}
+        applyShopTransition('open-full-shop', true)
+      })
+
       window.addEventListener('workshop-music-state', (e: Event) => {
         const detail = (e as CustomEvent)?.detail
         if (!detail) return
+        const nextPlaying = Boolean(detail.isPlaying)
+        this.shopPlaybackState = {
+          ...this.shopPlaybackState,
+          isPlaying: nextPlaying,
+        }
         this.musicState = {
-          isPlaying: Boolean(detail.isPlaying),
+          isPlaying: nextPlaying,
           isAmbientFallback: Boolean(detail.isAmbientFallback),
           total: Number(detail.total || 0),
           maxTracks: Number(detail.maxTracks || 35),
@@ -587,6 +636,60 @@ const playlistJson = JSON.stringify(
 
       dispatchMusic('sync-state')
       queueMicrotask(() => dispatchMusic('sync-state'))
+
+      // Auto-play Track #1 when opening the dedicated Full Shop (/work)
+      if (this.isDedicatedWork) {
+        try {
+          window.sessionStorage.removeItem(WORK_AUTOPLAY_SESSION_KEY)
+        } catch {}
+
+        const triggerFullShopStart = () => {
+          applyShopTransition('open-full-shop', true)
+        }
+        requestAnimationFrame(() => {
+          setTimeout(triggerFullShopStart, 90)
+        })
+
+        // Pause when scrolling completely past the shop + vinyl console into the footer
+        const shopFooter = document.querySelector<HTMLElement>('.js-site-foot')
+        if (shopFooter && 'IntersectionObserver' in window) {
+          const footerObs = new IntersectionObserver(
+            (entries) => {
+              const entry = entries[0]
+              if (!entry) return
+              if (entry.isIntersecting && entry.intersectionRatio >= 0.55) {
+                applyShopTransition('exit-shop')
+              } else if (!entry.isIntersecting && !this.shopPlaybackState.inShop) {
+                applyShopTransition('enter-shop')
+              }
+            },
+            { threshold: [0, 0.55] }
+          )
+          footerObs.observe(shopFooter)
+        }
+      } else if (this.el && 'IntersectionObserver' in window) {
+        // On the homepage: auto-play Track #1 when scrolling into/through #work, pause on exit
+        const shopObs = new IntersectionObserver(
+          (entries) => {
+            const entry = entries[0]
+            if (!entry) return
+            if (entry.isIntersecting && entry.intersectionRatio >= 0.16) {
+              applyShopTransition('enter-shop')
+            } else if (!entry.isIntersecting || entry.intersectionRatio < 0.05) {
+              if (this.shopPlaybackState.inShop || this.shopPlaybackState.isPlaying) {
+                applyShopTransition('exit-shop')
+              }
+            }
+          },
+          { threshold: [0, 0.05, 0.16, 0.35] }
+        )
+        shopObs.observe(this.el)
+      }
+
+      // Stop/pause playback immediately when navigating away from the shop page
+      window.addEventListener('pagehide', () => {
+        applyShopTransition('exit-shop')
+      })
     }
 
     bindFilters() {
@@ -769,18 +872,26 @@ const playlistJson = JSON.stringify(
     &.is-dedicated-work {
       min-height: 92svh;
 
+      @include mq(tablet-sm) {
+        min-height: 0;
+      }
+
       .shop-stage {
         height: min(92svh, 860px);
         min-height: 660px;
 
         @include mq(tablet-sm) {
           height: auto;
-          min-height: min(92svh, 760px);
+          min-height: 675px;
         }
 
         @include mq(phone) {
           height: auto;
-          min-height: 660px;
+          min-height: 655px;
+        }
+
+        @include mq(phone-sm) {
+          min-height: 625px;
         }
       }
     }
@@ -798,12 +909,16 @@ const playlistJson = JSON.stringify(
 
     @include mq(tablet-sm) {
       height: auto;
-      min-height: 680px;
+      min-height: 670px;
     }
 
     @include mq(phone) {
       height: auto;
       min-height: 650px;
+    }
+
+    @include mq(phone-sm) {
+      min-height: 620px;
     }
 
     @include mq(sm-height) {
@@ -962,19 +1077,19 @@ const playlistJson = JSON.stringify(
 
     @include mq(tablet-sm) {
       left: 50%;
-      bottom: 23%;
-      width: clamp(178px, 34vw, 224px);
+      bottom: 27%;
+      width: clamp(190px, 46vw, 228px);
     }
 
     @include mq(phone) {
       left: 50%;
-      bottom: 24%;
-      width: clamp(166px, 44vw, 198px);
+      bottom: 26%;
+      width: clamp(182px, 50vw, 208px);
     }
 
     @include mq(phone-sm) {
-      bottom: 23%;
-      width: 162px;
+      bottom: 25%;
+      width: 174px;
     }
 
     @include mq(sm-height) {
@@ -1049,6 +1164,13 @@ const playlistJson = JSON.stringify(
       0 0 32px rgba(255, 196, 112, 0.26);
     animation: hostHaloSpin 20s linear infinite;
     transition: opacity 0.35s ease;
+
+    @include mq(tablet-sm) {
+      top: 10%;
+      width: 84%;
+      margin-left: -42%;
+      opacity: 0.58;
+    }
 
     &__ring {
       position: absolute;
@@ -1174,6 +1296,14 @@ const playlistJson = JSON.stringify(
       &--2 { right: 12%; top: 28%; animation-delay: 0.6s; }
       &--3 { left: 49%; top: 32%; animation-delay: 1.2s; }
       &--4 { left: 53%; top: 25%; animation-delay: 1.8s; }
+
+      @include mq(tablet-sm) {
+        font-size: 1.25rem;
+        &--1 { right: 8%; top: 34%; }
+        &--2 { right: 14%; top: 25%; }
+        &--3 { left: 8%; top: 34%; }
+        &--4 { left: 14%; top: 25%; }
+      }
     }
   }
 
@@ -1204,15 +1334,15 @@ const playlistJson = JSON.stringify(
     }
 
     @include mq(tablet-sm) {
-      padding: calc(4.85rem + env(safe-area-inset-top, 0px)) 1rem 0;
+      padding: calc(4.6rem + env(safe-area-inset-top, 0px)) 0.85rem 0;
       flex-direction: column;
       align-items: stretch;
-      gap: 0.55rem;
+      gap: 0.45rem;
     }
 
     @include mq(phone-sm) {
-      padding: calc(4.65rem + env(safe-area-inset-top, 0px)) 0.75rem 0;
-      gap: 0.45rem;
+      padding: calc(4.45rem + env(safe-area-inset-top, 0px)) 0.7rem 0;
+      gap: 0.4rem;
     }
 
     > * {
@@ -1229,7 +1359,7 @@ const playlistJson = JSON.stringify(
 
     @include mq(tablet-sm) {
       width: 100%;
-      gap: 0.45rem;
+      gap: 0;
     }
   }
 
@@ -1250,10 +1380,7 @@ const playlistJson = JSON.stringify(
     max-width: min(410px, 100%);
 
     @include mq(tablet-sm) {
-      width: 100%;
-      max-width: 100%;
-      padding: 0.32rem 0.36rem 0.32rem 0.72rem;
-      gap: 0.4rem;
+      display: none;
     }
 
     @include mq(sm-height) {
@@ -1347,9 +1474,10 @@ const playlistJson = JSON.stringify(
     gap: 0.65rem;
 
     @include mq(tablet-sm) {
-      align-items: flex-start;
+      align-items: stretch;
       width: 100%;
-      gap: 0.45rem;
+      gap: 0;
+      pointer-events: none;
     }
   }
 
@@ -1361,7 +1489,14 @@ const playlistJson = JSON.stringify(
 
     @include mq(tablet-sm) {
       width: 100%;
+      flex-wrap: nowrap;
+      justify-content: space-between;
       gap: 0.5rem;
+      pointer-events: none;
+
+      > * {
+        pointer-events: auto;
+      }
     }
   }
 
@@ -1390,11 +1525,15 @@ const playlistJson = JSON.stringify(
     @include mq(tablet-sm) {
       width: 100%;
       justify-content: space-between;
+      padding: 0.2rem;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.96),
+        2px 3px 0 #160000;
     }
 
     @include mq(phone-sm) {
-      padding: 0.2rem;
-      gap: 0.14rem;
+      padding: 0.18rem;
+      gap: 0.12rem;
     }
   }
 
@@ -1417,16 +1556,16 @@ const playlistJson = JSON.stringify(
     transition: background-color 0.2s ease, color 0.2s ease;
 
     @include mq(tablet-sm) {
-      min-height: 44px;
-      padding: 0.42rem 0.78rem;
-      font-size: 0.78rem;
+      min-height: 40px;
+      padding: 0.36rem 0.68rem;
+      font-size: 0.76rem;
       flex: 1 0 auto;
     }
 
     @include mq(phone-sm) {
-      min-height: 44px;
-      padding: 0.38rem 0.64rem;
-      font-size: 0.75rem;
+      min-height: 40px;
+      padding: 0.34rem 0.56rem;
+      font-size: 0.73rem;
     }
 
     &:hover {
@@ -1444,7 +1583,7 @@ const playlistJson = JSON.stringify(
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
+    gap: 0.45rem;
     min-height: 44px;
     padding: 0.5rem 1.15rem;
     border-radius: 999px;
@@ -1464,11 +1603,14 @@ const playlistJson = JSON.stringify(
     white-space: nowrap;
     transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 
-    @include mq(phone) {
-      min-height: 44px;
-      padding: 0.44rem 0.95rem;
-      font-size: 0.8rem;
-      flex: 1 1 auto;
+    @include mq(tablet-sm) {
+      min-height: 40px;
+      padding: 0.36rem 0.88rem;
+      font-size: 0.76rem;
+      flex: 0 0 auto;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.96),
+        2px 3px 0 #160000;
     }
 
     &:hover {
@@ -1525,10 +1667,7 @@ const playlistJson = JSON.stringify(
     }
 
     @include mq(tablet-sm) {
-      width: 100%;
-      max-width: 100%;
-      padding: 0.36rem 0.58rem 0.36rem 0.44rem;
-      gap: 0.45rem;
+      display: none;
     }
 
     @include mq(sm-height) {

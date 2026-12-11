@@ -20,7 +20,6 @@ const heroMetrics = [
   data-intersect
   data-hover-section
   data-scroll-section
-  data-type-mode="editorial"
 >
   <canvas class="hero-mesh-canvas js-hero-mesh" aria-hidden="true"></canvas>
 
@@ -87,21 +86,6 @@ const heroMetrics = [
         </span>
       </h1>
 
-      <!-- Interactive Typography Controls (Clean Unboxed Editorial Strip) -->
-      <div class="hero-controls js-hero-fade">
-        <div class="control-group">
-          <button type="button" class="control-btn js-remix-mantra">
-            <span class="control-icon" aria-hidden="true">↻</span>
-            <span>Remix Statement</span>
-          </button>
-          <span class="control-divider" aria-hidden="true">/</span>
-          <button type="button" class="control-btn js-cycle-type-mode">
-            <span>Type Mode: <strong class="js-type-mode-label">Editorial Ink</strong></span>
-          </button>
-        </div>
-        <span class="control-hint">Click any headline word to morph · Hover to magnetize</span>
-      </div>
-
       <!-- Balanced 2-Column Editorial Sub-Row: Statement + Focal Actions -->
       <div class="hero-sub-row js-hero-fade">
         <p class="hero-tagline js-hero-tagline">
@@ -144,34 +128,19 @@ const heroMetrics = [
   import Emitter from '../utils/Emitter'
   import { audioEngine } from '../utils/AudioEngine.js'
   import {
-    HERO_MANTRAS,
     HERO_WORD_SLOTS,
     computeGlyphMagnet,
-    cycleVisualMode,
     cycleWordIndex,
-    type HeroVisualMode,
   } from '../utils/heroTypography'
-
-  const MODE_LABELS: Record<HeroVisualMode, string> = {
-    editorial: 'Editorial Ink',
-    'kinetic-outline': 'Kinetic Outline',
-    'serif-contrast': 'Serif Contrast',
-  }
 
   class EditorialKineticHero {
     el: HTMLElement | null
     wordButtons: NodeListOf<HTMLButtonElement>
     fades: NodeListOf<HTMLElement>
-    taglineEl: HTMLElement | null
-    remixBtn: HTMLButtonElement | null
-    modeBtn: HTMLButtonElement | null
-    modeLabelEl: HTMLElement | null
     canvas: HTMLCanvasElement | null
     ctx: CanvasRenderingContext2D | null = null
 
     slotMap = new Map(HERO_WORD_SLOTS.map((s) => [s.id, s]))
-    mantraIndex = 0
-    visualMode: HeroVisualMode = 'editorial'
     mouse = { x: -1000, y: -1000, tx: -1000, ty: -1000 }
     sparks: Array<{ x: number; y: number; r: number; maxR: number; alpha: number }> = []
     width = 0
@@ -184,10 +153,6 @@ const heroMetrics = [
 
       this.wordButtons = this.el.querySelectorAll('.js-hero-word')
       this.fades = this.el.querySelectorAll('.js-hero-fade')
-      this.taglineEl = this.el.querySelector('.js-hero-tagline')
-      this.remixBtn = this.el.querySelector('.js-remix-mantra')
-      this.modeBtn = this.el.querySelector('.js-cycle-type-mode')
-      this.modeLabelEl = this.el.querySelector('.js-type-mode-label')
       this.canvas = this.el.querySelector('.js-hero-mesh')
 
       if (this.canvas) {
@@ -242,6 +207,7 @@ const heroMetrics = [
             span.textContent = ch === ' ' ? '\u00A0' : ch
             container.appendChild(span)
           }
+          this.glyphs = Array.from(this.el?.querySelectorAll<HTMLElement>('.js-glyph') || [])
           gsap.fromTo(
             container,
             { y: 20, opacity: 0 },
@@ -300,51 +266,6 @@ const heroMetrics = [
           } catch {}
         })
       })
-
-      // Remix Statement preset wave
-      this.remixBtn?.addEventListener('click', (e: MouseEvent) => {
-        this.mantraIndex = (this.mantraIndex + 1) % HERO_MANTRAS.length
-        const preset = HERO_MANTRAS[this.mantraIndex]
-
-        this.wordButtons.forEach((btn, i) => {
-          const slotId = btn.dataset.slotId || ''
-          const slot = this.slotMap.get(slotId)
-          if (!slot) return
-          const targetIdx = preset.indices[slotId] ?? 0
-          setTimeout(() => {
-            this.renderWordText(btn, slot.options[targetIdx], targetIdx)
-          }, i * 55)
-        })
-
-        if (this.taglineEl) {
-          gsap.to(this.taglineEl, {
-            opacity: 0,
-            y: 6,
-            duration: 0.18,
-            onComplete: () => {
-              if (this.taglineEl) this.taglineEl.textContent = preset.tagline
-              gsap.to(this.taglineEl, { opacity: 1, y: 0, duration: 0.34, ease: 'power2.out' })
-            },
-          })
-        }
-
-        this.spawnRipple(e.clientX || this.width * 0.35, e.clientY || this.height * 0.5)
-        try {
-          audioEngine.playThemeSwitch()
-        } catch {}
-      })
-
-      // Typography visual mode cycler
-      this.modeBtn?.addEventListener('click', () => {
-        this.visualMode = cycleVisualMode(this.visualMode)
-        this.el?.setAttribute('data-type-mode', this.visualMode)
-        if (this.modeLabelEl) {
-          this.modeLabelEl.textContent = MODE_LABELS[this.visualMode]
-        }
-        try {
-          audioEngine.playHoverBlip()
-        } catch {}
-      })
     }
 
     onIntro() {
@@ -375,8 +296,10 @@ const heroMetrics = [
       }
     }
 
+    glyphs: HTMLElement[] = []
+
     tick() {
-      if (this.isPaused || !this.el) return
+      if (this.isPaused || !this.el || document.hidden) return
 
       const dx = this.mouse.tx - this.mouse.x
       const dy = this.mouse.ty - this.mouse.y
@@ -387,17 +310,27 @@ const heroMetrics = [
         this.mouse.y += dy * 0.16
 
         if (this.mouse.tx > -500) {
+          if (this.glyphs.length === 0) {
+            this.glyphs = Array.from(this.el.querySelectorAll<HTMLElement>('.js-glyph'))
+          }
+
+          // Phase 1: Batch ALL DOM geometry reads first (zero interleaved layout thrash)
           const heroRect = this.el.getBoundingClientRect()
           const pxAbs = heroRect.left + this.mouse.x
           const pyAbs = heroRect.top + this.mouse.y
-          const glyphs = this.el.querySelectorAll<HTMLElement>('.js-glyph')
-
-          glyphs.forEach((glyph) => {
+          const centers = this.glyphs.map((glyph) => {
             const rect = glyph.getBoundingClientRect()
-            const cx = rect.left + rect.width * 0.5
-            const cy = rect.top + rect.height * 0.5
-            const mag = computeGlyphMagnet(pxAbs, pyAbs, cx, cy, 155)
+            return {
+              glyph,
+              cx: rect.left + rect.width * 0.5,
+              cy: rect.top + rect.height * 0.5,
+            }
+          })
 
+          // Phase 2: Batch ALL style writes after reads complete
+          for (let i = 0; i < centers.length; i++) {
+            const { glyph, cx, cy } = centers[i]
+            const mag = computeGlyphMagnet(pxAbs, pyAbs, cx, cy, 155)
             if (mag.intensity > 0) {
               glyph.style.transform = `translate3d(${mag.tx}px, ${mag.ty}px, 0) scale(${mag.scale}) rotate(${mag.rotate}deg)`
               glyph.classList.toggle('is-magnetized', mag.intensity > 0.42)
@@ -405,7 +338,7 @@ const heroMetrics = [
               glyph.style.transform = ''
               glyph.classList.remove('is-magnetized')
             }
-          })
+          }
         }
       }
 
@@ -439,29 +372,29 @@ const heroMetrics = [
   .s-hero {
     position: relative;
     z-index: 2;
-    min-height: 100svh;
+    min-height: auto;
     width: 100%;
     display: flex;
     align-items: center;
-    padding: calc(5.75rem + env(safe-area-inset-top, 0px)) max(2rem, env(safe-area-inset-right, 1rem)) 6rem max(2rem, env(safe-area-inset-left, 1rem));
+    padding: calc(5.2rem + env(safe-area-inset-top, 0px)) max(2rem, env(safe-area-inset-right, 1rem)) 2rem max(2rem, env(safe-area-inset-left, 1rem));
     color: var(--ui-ink, #12110f);
     overflow: hidden;
 
     @include mq(tablet) {
       min-height: auto;
-      padding: calc(5.75rem + env(safe-area-inset-top, 0px)) 1.5rem 5rem;
+      padding: calc(5rem + env(safe-area-inset-top, 0px)) 1.5rem 1.85rem;
     }
 
     @include mq(tablet-sm) {
-      padding: calc(5.4rem + env(safe-area-inset-top, 0px)) 1.25rem 4.5rem;
+      padding: calc(4.8rem + env(safe-area-inset-top, 0px)) 1.25rem 1.65rem;
     }
 
     @include mq(phone) {
-      padding: calc(5.15rem + env(safe-area-inset-top, 0px)) 1rem 4rem;
+      padding: calc(4.65rem + env(safe-area-inset-top, 0px)) 1rem 1.5rem;
     }
 
     @include mq(phone-sm) {
-      padding: calc(4.85rem + env(safe-area-inset-top, 0px)) 0.85rem 3.5rem;
+      padding: calc(4.5rem + env(safe-area-inset-top, 0px)) 0.85rem 1.35rem;
     }
   }
 
@@ -482,14 +415,14 @@ const heroMetrics = [
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 2.5rem;
+    gap: 1.9rem;
 
     @include mq(tablet) {
-      gap: 2rem;
+      gap: 1.65rem;
     }
 
     @include mq(phone) {
-      gap: 1.5rem;
+      gap: 1.3rem;
     }
   }
 
@@ -705,131 +638,6 @@ const heroMetrics = [
     }
   }
 
-  /* Alternative Interactive Visual Typography Modes */
-  .s-hero[data-type-mode='kinetic-outline'] {
-    .hero-word--sans {
-      color: var(--ui-bg, #f6f4ef);
-      -webkit-text-stroke: 2.5px var(--ui-ink, #12110f);
-      paint-order: stroke fill;
-
-      @include mq(phone) {
-        -webkit-text-stroke: 1.4px var(--ui-ink, #12110f);
-      }
-
-      &:hover {
-        color: var(--ui-ink, #12110f);
-        -webkit-text-stroke: 0px transparent;
-      }
-    }
-
-    .hero-word--outline {
-      color: var(--ui-ink, #12110f);
-      -webkit-text-stroke: 0px transparent;
-    }
-  }
-
-  .s-hero[data-type-mode='serif-contrast'] {
-    .hero-word--sans,
-    .hero-word--accent,
-    .hero-word--outline {
-      font-family: 'PP Editorial New', Georgia, serif;
-      font-weight: 400;
-      letter-spacing: -0.025em;
-    }
-
-    .hero-word--outline {
-      color: var(--ui-ink, #12110f);
-      -webkit-text-stroke: 0;
-      font-style: italic;
-    }
-  }
-
-  /* Interactive Controls Strip */
-  .hero-controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem 1.25rem;
-    padding: 0.85rem 0;
-    border-top: 1px solid var(--glass-hairline, rgba(18, 17, 15, 0.1));
-    border-bottom: 1px solid var(--glass-hairline, rgba(18, 17, 15, 0.1));
-
-    @include mq(phone) {
-      padding: 0.7rem 0;
-      gap: 0.45rem 0.85rem;
-    }
-  }
-
-  .control-group {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-
-    @include mq(phone) {
-      gap: 0.5rem;
-    }
-  }
-
-  .control-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    min-height: 36px;
-    padding: 0.25rem 0;
-    border: none;
-    background: transparent;
-    color: var(--ui-ink, #12110f);
-    font-family: font-family(detail);
-    font-size: 0.88rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: color 0.2s ease;
-
-    @include mq(tablet-sm) {
-      min-height: 44px;
-    }
-
-    @include mq(phone) {
-      font-size: 0.82rem;
-    }
-
-    .control-icon {
-      display: inline-block;
-      color: var(--ui-accent, #e03e2d);
-      transition: transform 0.35s var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1));
-    }
-
-    &:hover {
-      color: var(--ui-accent, #e03e2d);
-
-      .control-icon {
-        transform: rotate(180deg);
-      }
-    }
-
-    strong {
-      color: var(--ui-accent, #e03e2d);
-      font-weight: 600;
-    }
-  }
-
-  .control-divider {
-    color: var(--ui-ink-faint);
-    font-size: 0.82rem;
-  }
-
-  .control-hint {
-    font-family: font-family(detail);
-    font-size: 0.82rem;
-    color: var(--ui-ink-faint, rgba(18, 17, 15, 0.52));
-
-    @include mq(phone) {
-      font-size: 0.75rem;
-    }
-  }
-
   /* Sub-row pairing statement + focal actions */
   .hero-sub-row {
     display: flex;
@@ -837,16 +645,19 @@ const heroMetrics = [
     align-items: center;
     justify-content: space-between;
     gap: 1.5rem 2.5rem;
-    padding-top: 0.2rem;
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--glass-hairline, rgba(18, 17, 15, 0.1));
 
     @include mq(tablet) {
       flex-direction: column;
       align-items: flex-start;
       gap: 1.25rem;
+      padding-top: 1.1rem;
     }
 
     @include mq(phone) {
       gap: 1rem;
+      padding-top: 0.95rem;
     }
   }
 

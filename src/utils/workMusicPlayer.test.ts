@@ -21,6 +21,7 @@ import {
   parseStoredPlaylist,
   pickNextTrackIndex,
   resolveMuteToggle,
+  resolveShopPlaybackTransition,
   stepTrackIndex,
 } from './workMusicPlayer'
 import { WORK_PLAYLIST_CONFIG, WORK_PLAYLIST_TRACKS } from '../data/workPlaylist'
@@ -243,3 +244,49 @@ test('caps Glass3DTilt angles strictly to subtle micro-tilt range even if larger
   assert.equal(center.ry, 0)
 })
 
+test('resolveShopPlaybackTransition auto-plays track #1 on enter/full-shop and auto-pauses on exit', () => {
+  const initial = {
+    inShop: false,
+    isPlaying: false,
+    manuallyPausedInShop: false,
+    hasTriggeredFirstTrack: false,
+  }
+
+  // Scrolling into shop starts track #1
+  const entered = resolveShopPlaybackTransition(initial, 'enter-shop')
+  assert.equal(entered.command, 'play-first')
+  assert.equal(entered.nextState.inShop, true)
+  assert.equal(entered.nextState.isPlaying, true)
+  assert.equal(entered.nextState.hasTriggeredFirstTrack, true)
+
+  // Manual pause while inside shop suppresses re-triggering until user exits
+  const manualPause = resolveShopPlaybackTransition(entered.nextState, 'manual-toggle')
+  assert.equal(manualPause.command, 'toggle')
+  assert.equal(manualPause.nextState.isPlaying, false)
+  assert.equal(manualPause.nextState.manuallyPausedInShop, true)
+
+  const stayInside = resolveShopPlaybackTransition(manualPause.nextState, 'enter-shop')
+  assert.equal(stayInside.command, 'none')
+
+  // Exiting shop clears manual pause lock
+  const exitedAfterManual = resolveShopPlaybackTransition(manualPause.nextState, 'exit-shop')
+  assert.equal(exitedAfterManual.command, 'none')
+  assert.equal(exitedAfterManual.nextState.manuallyPausedInShop, false)
+
+  // Exiting while playing automatically pauses playback
+  const exitedWhilePlaying = resolveShopPlaybackTransition(entered.nextState, 'exit-shop')
+  assert.equal(exitedWhilePlaying.command, 'pause')
+  assert.equal(exitedWhilePlaying.nextState.isPlaying, false)
+  assert.equal(exitedWhilePlaying.nextState.inShop, false)
+
+  // Re-entering shop plays track #1 again
+  const reentered = resolveShopPlaybackTransition(exitedWhilePlaying.nextState, 'enter-shop')
+  assert.equal(reentered.command, 'play-first')
+  assert.equal(reentered.nextState.isPlaying, true)
+
+  // Opening Full Shop always enforces playing track #1
+  const fullShop = resolveShopPlaybackTransition(manualPause.nextState, 'open-full-shop')
+  assert.equal(fullShop.command, 'play-first')
+  assert.equal(fullShop.nextState.isPlaying, true)
+  assert.equal(fullShop.nextState.manuallyPausedInShop, false)
+})

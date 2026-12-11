@@ -537,11 +537,13 @@ const experienceHighlights = [
         this.specks.length > 0 ||
         this.smudgeHasInk
 
-      if (stillActive) {
+      if (stillActive && !document.hidden) {
         this.rafId = requestAnimationFrame(() => this.tick())
       } else {
-        this.backCtx.clearRect(0, 0, this.width, this.height)
-        this.frontCtx.clearRect(0, 0, this.width, this.height)
+        if (!stillActive) {
+          this.backCtx.clearRect(0, 0, this.width, this.height)
+          this.frontCtx.clearRect(0, 0, this.width, this.height)
+        }
         this.rafId = null
       }
     }
@@ -656,28 +658,30 @@ const experienceHighlights = [
   .s-about {
     position: relative;
     z-index: 3;
-    padding: 6.5rem 2rem 6.5rem;
+    padding: 2.25rem 2rem 2.75rem;
     color: var(--ui-ink, #12110f);
     overflow: hidden;
 
     &.is-dedicated-about {
-      padding-top: calc(7.5rem + env(safe-area-inset-top, 0px));
-      min-height: 100dvh;
+      padding-top: calc(5.5rem + env(safe-area-inset-top, 0px));
+      padding-bottom: 3rem;
+      min-height: auto;
     }
 
     @include mq(tablet) {
-      padding: 5rem 1.5rem 5rem;
+      padding: 2rem 1.5rem 2.5rem;
     }
 
     @include mq(tablet-sm) {
-      padding: 4.25rem 1.25rem 4.25rem;
+      padding: 1.85rem 1.25rem 2.25rem;
     }
 
     @include mq(phone) {
-      padding: 3.5rem 1rem 4rem;
+      padding: 1.65rem 1rem 2rem;
 
       &.is-dedicated-about {
-        padding-top: calc(5.5rem + env(safe-area-inset-top, 0px));
+        padding-top: calc(4.85rem + env(safe-area-inset-top, 0px));
+        padding-bottom: 2.25rem;
       }
     }
   }
@@ -689,10 +693,10 @@ const experienceHighlights = [
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 1.75rem;
+    gap: 1.4rem;
 
     @include mq(phone) {
-      gap: 1.25rem;
+      gap: 1.1rem;
     }
   }
 

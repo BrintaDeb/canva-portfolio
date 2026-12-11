@@ -27,6 +27,8 @@
 </aside>
 
 <script>
+  import { shouldHideSpotlightDock } from '../utils/mobileNav'
+
   const dock = document.querySelector('.js-companion') as HTMLElement | null
   const btn = dock?.querySelector('.js-companion-btn') as HTMLElement | null
   const badge = dock?.querySelector('.js-companion-badge') as HTMLElement | null
@@ -41,79 +43,132 @@
       ring.style.strokeDashoffset = `${circumference}`
     }
 
-    const chapters = [
-      { id: '#hero', index: '01', label: 'Studio Desk' },
-      { id: '#about', index: '02', label: 'About Brinta' },
-      { id: '#work', index: '03', label: 'Work Shop' },
-      { id: '#process', index: '04', label: '7-Day Sprint' },
-      { id: '#services', index: '05', label: 'Services' },
-      { id: '#contact', index: '06', label: 'Contact' },
+    const chapterCandidates = [
+      { id: '#hero', label: 'Studio Desk' },
+      { id: '#about', label: 'About Brinta' },
+      { id: '#capabilities', label: 'Craft Studio' },
+      { id: '#work', label: 'Work Shop' },
+      { id: '#process', label: '7-Day Sprint' },
+      { id: '#services', label: 'Services' },
+      { id: '#contact', label: 'Contact' },
     ]
 
-    let activeIdx = 0
-    let rafPending = false
+    const chapters = chapterCandidates
+      .filter((ch) => Boolean(document.querySelector(ch.id)))
+      .map((ch, idx) => ({
+        ...ch,
+        index: String(idx + 1).padStart(2, '0'),
+      }))
 
-    const syncScroll = () => {
-      rafPending = false
-      const sy = window.scrollY || 0
-      const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1)
-      const pct = Math.min(1, Math.max(0, sy / maxScroll))
+    if (chapters.length < 2) {
+      dock.classList.add('is-modal-hidden')
+      dock.setAttribute('aria-hidden', 'true')
+    } else {
+      let activeIdx = 0
+      let rafPending = false
 
-      dock.classList.toggle('is-visible', sy > 380)
+      const syncOverlayVisibility = () => {
+        const mobileNavOpen = Boolean(document.querySelector('.js-mobile-nav')?.classList.contains('is-open'))
+        const musicDrawerOpen = Boolean(document.querySelector('.js-yt-drawer-root')?.classList.contains('is-open'))
+        const lightboxOpen = Boolean(document.getElementById('projectLightbox')?.classList.contains('is-open'))
+        const resumeEl = document.getElementById('resumeModal')
+        const resumeOpen = Boolean(resumeEl && !resumeEl.classList.contains('hidden'))
+        const proposalEl = document.getElementById('scopeProposalModal')
+        const proposalOpen = Boolean(proposalEl && !proposalEl.classList.contains('hidden'))
+        const quoteEl = document.getElementById('serviceQuoteModal')
+        const quoteOpen = Boolean(quoteEl && !quoteEl.classList.contains('hidden'))
 
-      if (ring) {
-        ring.style.strokeDashoffset = `${(circumference * (1 - pct)).toFixed(2)}`
+        const hide = shouldHideSpotlightDock({
+          mobileNavOpen,
+          lightboxOpen,
+          resumeOpen,
+          proposalOpen,
+          quoteOpen,
+          musicDrawerOpen,
+        })
+        dock.classList.toggle('is-modal-hidden', hide)
+        dock.setAttribute('aria-hidden', String(hide))
       }
 
-      let found = 0
-      chapters.forEach((ch, i) => {
-        const target = document.querySelector(ch.id)
-        if (target) {
-          const rect = target.getBoundingClientRect()
-          if (rect.top <= window.innerHeight * 0.5) {
-            found = i
+      const syncScroll = () => {
+        rafPending = false
+        const sy = window.scrollY || 0
+        const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1)
+        const pct = Math.min(1, Math.max(0, sy / maxScroll))
+
+        dock.classList.toggle('is-visible', sy > 380)
+
+        if (ring) {
+          ring.style.strokeDashoffset = `${(circumference * (1 - pct)).toFixed(2)}`
+        }
+
+        let found = 0
+        chapters.forEach((ch, i) => {
+          const target = document.querySelector(ch.id)
+          if (target) {
+            const rect = target.getBoundingClientRect()
+            if (rect.top <= window.innerHeight * 0.5) {
+              found = i
+            }
+          }
+        })
+
+        activeIdx = found
+        const current = chapters[activeIdx]
+        if (badge) badge.textContent = current.index
+        if (stateEl) stateEl.textContent = `${current.index} · ${Math.round(pct * 100)}%`
+        if (chapEl && chapEl.textContent !== current.label) {
+          chapEl.textContent = current.label
+        }
+      }
+
+      const onScroll = () => {
+        if (!rafPending) {
+          rafPending = true
+          requestAnimationFrame(syncScroll)
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true })
+      window.addEventListener('mobile-nav-change', syncOverlayVisibility)
+      window.addEventListener('workshop-music-state', syncOverlayVisibility)
+      window.addEventListener('open-project-lightbox', syncOverlayVisibility)
+
+      const overlayObserver = new MutationObserver(syncOverlayVisibility)
+      ;[
+        document.querySelector('.js-mobile-nav'),
+        document.querySelector('.js-yt-drawer-root'),
+        document.getElementById('projectLightbox'),
+        document.getElementById('resumeModal'),
+        document.getElementById('scopeProposalModal'),
+        document.getElementById('serviceQuoteModal'),
+      ].forEach((el) => {
+        if (el) overlayObserver.observe(el, { attributes: true, attributeFilter: ['class'] })
+      })
+
+      syncOverlayVisibility()
+      syncScroll()
+
+      btn?.addEventListener('click', () => {
+        const nextIdx = (activeIdx + 1) % chapters.length
+        const nextTarget = document.querySelector(chapters[nextIdx].id)
+        if (nextTarget) {
+          if ((window as any).lenis) {
+            ;(window as any).lenis.scrollTo(nextTarget, { offset: -72, duration: 1.1 })
+          } else {
+            nextTarget.scrollIntoView({ behavior: 'smooth' })
           }
         }
       })
-
-      activeIdx = found
-      const current = chapters[activeIdx]
-      if (badge) badge.textContent = current.index
-      if (stateEl) stateEl.textContent = `${current.index} · ${Math.round(pct * 100)}%`
-      if (chapEl && chapEl.textContent !== current.label) {
-        chapEl.textContent = current.label
-      }
     }
-
-    const onScroll = () => {
-      if (!rafPending) {
-        rafPending = true
-        requestAnimationFrame(syncScroll)
-      }
-    }
-
-    window.addEventListener('scroll', onScroll, { passive: true })
-    syncScroll()
-
-    btn?.addEventListener('click', () => {
-      const nextIdx = (activeIdx + 1) % chapters.length
-      const nextTarget = document.querySelector(chapters[nextIdx].id)
-      if (nextTarget) {
-        if ((window as any).lenis) {
-          ;(window as any).lenis.scrollTo(nextTarget, { offset: -72, duration: 1.1 })
-        } else {
-          nextTarget.scrollIntoView({ behavior: 'smooth' })
-        }
-      }
-    })
   }
 </script>
 
 <style lang="scss">
   .char-companion {
     position: fixed;
-    right: max(1.5rem, env(safe-area-inset-right, 1rem));
-    bottom: max(1.5rem, env(safe-area-inset-bottom, 1rem));
+    right: max(1.65rem, env(safe-area-inset-right, 1rem));
+    bottom: max(3.95rem, calc(3.35rem + env(safe-area-inset-bottom, 0px)));
     z-index: 35;
     opacity: 0;
     transform: translate3d(0, 18px, 0) scale(0.96);
@@ -124,6 +179,13 @@
       opacity: 1;
       transform: translate3d(0, 0, 0) scale(1);
       pointer-events: auto;
+    }
+
+    &.is-modal-hidden {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      transform: translate3d(0, 14px, 0) scale(0.95) !important;
     }
 
     @include mq(tablet) {

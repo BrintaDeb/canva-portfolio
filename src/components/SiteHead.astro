@@ -330,6 +330,9 @@ const mobileNavLinks = buildMobileNavLinks(activePage)
       this.isCoarsePointer = window.matchMedia('(hover: none), (pointer: coarse)').matches
       this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+      const initialMuted = !audioEngine.isEnabled()
+      this.el.classList.toggle('is-muted', initialMuted)
+      this.mobileNav?.classList.toggle('is-muted', initialMuted)
       this.syncPreferenceLabels()
       this.bindEvents()
       this.bindCreativeHover()
@@ -347,7 +350,9 @@ const mobileNavLinks = buildMobileNavLinks(activePage)
         this.drawerThemeEl.textContent = shortNames[activeTheme] || 'Paper'
       }
 
-      const isMuted = this.el?.classList.contains('is-muted') || false
+      const isMuted = !audioEngine.isEnabled()
+      this.el?.classList.toggle('is-muted', isMuted)
+      this.mobileNav?.classList.toggle('is-muted', isMuted)
       if (this.drawerSoundEl) {
         this.drawerSoundEl.textContent = isMuted ? 'Muted' : 'On'
       }
@@ -532,7 +537,9 @@ const mobileNavLinks = buildMobileNavLinks(activePage)
         { id: 'contact', selector: '#contact' },
       ]
 
+      let scrollRafPending = false
       const syncScrolled = () => {
+        scrollRafPending = false
         const sy = window.scrollY || 0
         this.el?.classList.toggle('is-scrolled', sy > 16)
 
@@ -563,7 +570,13 @@ const mobileNavLinks = buildMobileNavLinks(activePage)
           }
         }
       }
-      window.addEventListener('scroll', syncScrolled, { passive: true })
+      const onScrollThrottled = () => {
+        if (!scrollRafPending) {
+          scrollRafPending = true
+          requestAnimationFrame(syncScrolled)
+        }
+      }
+      window.addEventListener('scroll', onScrollThrottled, { passive: true })
       syncScrolled()
 
       this.navLinks.forEach((link) => {
@@ -651,7 +664,8 @@ const mobileNavLinks = buildMobileNavLinks(activePage)
       this.soundToggles.forEach((btn) => {
         btn.addEventListener('click', (e) => {
           e.preventDefault()
-          const muted = audioEngine.toggle()
+          const enabled = audioEngine.toggle()
+          const muted = !enabled
           this.el?.classList.toggle('is-muted', muted)
           this.mobileNav?.classList.toggle('is-muted', muted)
           this.syncPreferenceLabels()

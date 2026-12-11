@@ -184,6 +184,14 @@ const initialPrimaryD = interpolateScribblePath(0)
         this.stopLoop()
       })
 
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          this.stopLoop()
+        } else if (this.isVisible) {
+          this.startLoop()
+        }
+      })
+
       window.addEventListener('mousedown', (e: MouseEvent) => {
         this.isPressed = true
         this.cursorEl?.classList.add('is-pressed')
@@ -237,7 +245,9 @@ const initialPrimaryD = interpolateScribblePath(0)
         }
 
         // 3. Copy email triggers
-        const copyTrigger = target.closest('.js-copy-email, .js-cv-copy-email, [data-copy]') as HTMLElement | null
+        const copyTrigger = target.closest(
+          '.js-copy-email, .js-cv-copy-email, .js-foot-copy-email, [data-copy]'
+        ) as HTMLElement | null
         if (copyTrigger) {
           this.setLabel('COPY')
           this.setHoverState(true, true)
@@ -271,11 +281,15 @@ const initialPrimaryD = interpolateScribblePath(0)
 
     triggerClickRipple(x: number, y: number) {
       if (!this.clickRing || this.reducedMotion) return
-      this.clickRing.style.left = `${x}px`
-      this.clickRing.style.top = `${y}px`
-      this.clickRing.classList.remove('is-bursting')
-      void this.clickRing.offsetWidth
-      this.clickRing.classList.add('is-bursting')
+      const ring = this.clickRing
+      ring.style.left = `${x}px`
+      ring.style.top = `${y}px`
+      ring.classList.remove('is-bursting')
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          ring.classList.add('is-bursting')
+        })
+      })
     }
 
     setLabel(text: string) {

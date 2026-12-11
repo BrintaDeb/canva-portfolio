@@ -725,6 +725,7 @@ const currentYear = new Date().getFullYear()
       })
 
       // Native Print / Save as PDF
+      let isPrintingResume = false
       const printBtn = this.modal?.querySelector('.js-print-resume')
       printBtn?.addEventListener('click', () => {
         const previousLens = this.activeLens
@@ -735,11 +736,13 @@ const currentYear = new Date().getFullYear()
         this.activeSkillId = null
         this.applyFilters(false)
         this.skillsListEl?.classList.add('is-bars-ready')
+        isPrintingResume = true
         try {
           audioEngine?.playClick?.()
         } catch {}
         window.print()
         window.setTimeout(() => {
+          isPrintingResume = false
           this.activeLens = previousLens
           this.activeCategory = previousCat
           this.activeSkillId = previousSkill
@@ -796,7 +799,7 @@ const currentYear = new Date().getFullYear()
       })
 
       window.addEventListener('beforeprint', () => {
-        if (this.modal) {
+        if (isPrintingResume && this.modal) {
           this.modal.classList.remove('hidden')
           this.modal.setAttribute('aria-hidden', 'false')
           this.skillsListEl?.classList.add('is-bars-ready')
@@ -810,6 +813,7 @@ const currentYear = new Date().getFullYear()
       } catch {}
       this.modal?.classList.remove('hidden')
       this.modal?.setAttribute('aria-hidden', 'false')
+      document.documentElement.classList.add('is-modal-open')
       document.body.style.overflow = 'hidden'
       ;(window as any).lenis?.stop?.()
       this.animateSkillBars()
@@ -821,6 +825,7 @@ const currentYear = new Date().getFullYear()
       } catch {}
       this.modal?.classList.add('hidden')
       this.modal?.setAttribute('aria-hidden', 'true')
+      document.documentElement.classList.remove('is-modal-open')
       document.body.style.overflow = ''
       ;(window as any).lenis?.start?.()
     }

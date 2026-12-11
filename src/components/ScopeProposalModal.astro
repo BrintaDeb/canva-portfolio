@@ -433,13 +433,30 @@
 
         data.deliverables.forEach((item, index) => {
           const row = document.createElement('tr')
-          row.innerHTML = `
-            <td class="td-num">${String(index + 1).padStart(2, '0')}</td>
-            <td class="td-item"><strong>${item.name}</strong></td>
-            <td class="td-spec">${item.specs || 'Full responsive engineering, modern code quality, 60fps animations'}</td>
-            <td class="td-days">${item.days} Day${item.days === 1 ? '' : 's'}</td>
-            <td class="td-cost font-bold">₹${item.cost.toLocaleString('en-IN')}</td>
-          `
+
+          const tdNum = document.createElement('td')
+          tdNum.className = 'td-num'
+          tdNum.textContent = String(index + 1).padStart(2, '0')
+
+          const tdItem = document.createElement('td')
+          tdItem.className = 'td-item'
+          const strong = document.createElement('strong')
+          strong.textContent = item.name
+          tdItem.appendChild(strong)
+
+          const tdSpec = document.createElement('td')
+          tdSpec.className = 'td-spec'
+          tdSpec.textContent = item.specs || 'Full responsive engineering, modern code quality, 60fps animations'
+
+          const tdDays = document.createElement('td')
+          tdDays.className = 'td-days'
+          tdDays.textContent = `${item.days} Day${item.days === 1 ? '' : 's'}`
+
+          const tdCost = document.createElement('td')
+          tdCost.className = 'td-cost font-bold'
+          tdCost.textContent = `₹${item.cost.toLocaleString('en-IN')}`
+
+          row.append(tdNum, tdItem, tdSpec, tdDays, tdCost)
           this.tableBodyEl?.appendChild(row)
         })
       }
@@ -518,6 +535,7 @@
       audioEngine.playChime()
       this.modal?.classList.remove('hidden')
       this.modal?.setAttribute('aria-hidden', 'false')
+      document.documentElement.classList.add('is-modal-open')
       document.body.style.overflow = 'hidden'
       ;(window as any).lenis?.stop?.()
     }
@@ -526,6 +544,7 @@
       audioEngine.playClick()
       this.modal?.classList.add('hidden')
       this.modal?.setAttribute('aria-hidden', 'true')
+      document.documentElement.classList.remove('is-modal-open')
       document.body.style.overflow = ''
       ;(window as any).lenis?.start?.()
     }
@@ -544,7 +563,7 @@
     top: 0;
     left: 0;
     width: 100vw;
-    height: 100vh;
+    height: 100dvh;
     z-index: 99998;
     display: flex;
     align-items: center;

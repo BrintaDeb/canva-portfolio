@@ -33,15 +33,14 @@ export default class SmileyBurst {
 
   setSize() {
     if (!this.el || !this.canvas) return
-    const rect = this.el.getBoundingClientRect()
-    this.bounding = {
-      left: rect.left,
-      top: rect.top,
-      width: this.el.clientWidth,
-      height: this.el.clientHeight,
+    const nextW = this.el.clientWidth
+    const nextH = this.el.clientHeight
+    this.bounding.width = nextW
+    this.bounding.height = nextH
+    if (this.canvas.width !== nextW || this.canvas.height !== nextH) {
+      this.canvas.width = nextW
+      this.canvas.height = nextH
     }
-    this.canvas.width = this.bounding.width
-    this.canvas.height = this.bounding.height
   }
 
   bindEvents() {

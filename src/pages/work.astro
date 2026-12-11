@@ -194,7 +194,7 @@ const craftTicker = [
       const spectrum = document.querySelector('.js-console-spectrum')
       const launchChips = document.querySelectorAll<HTMLButtonElement>('.js-launch-chip')
 
-      let spinning = true
+      let spinning = false
       const applySpinUI = (isSpinning: boolean) => {
         spinning = isSpinning
         turntable?.classList.toggle('is-spinning', spinning)
@@ -204,6 +204,7 @@ const craftTicker = [
           rpmLabel.textContent = spinning ? '33⅓ RPM · SPINNING' : '00 RPM · PAUSED'
         }
       }
+      applySpinUI(false)
 
       const toggleSpin = () => {
         window.dispatchEvent(new CustomEvent('workshop-music-command', { detail: { action: 'toggle' } }))
@@ -214,9 +215,13 @@ const craftTicker = [
         if (!detail) return
         applySpinUI(Boolean(detail.isPlaying))
         if (deckNow && detail.track?.title) {
-          deckNow.textContent = `Now Playing: ${detail.track.title}`
+          deckNow.textContent = detail.isPlaying
+            ? `Now Playing: ${detail.track.title}`
+            : `Paused: ${detail.track.title}`
         }
       })
+
+      window.dispatchEvent(new CustomEvent('workshop-music-command', { detail: { action: 'sync-state' } }))
 
       turntable?.addEventListener('click', (e: MouseEvent) => {
         if ((e.target as HTMLElement)?.closest('.js-open-bottom-drawer')) return
@@ -272,25 +277,25 @@ const craftTicker = [
           radial-gradient(circle at 82% 80%, rgba(214, 147, 72, 0.12), transparent 50%),
           #141311;
         color: #f4f2ed;
-        padding: 3.5rem 2rem 0;
+        padding: 2.25rem 2rem 0;
         border-top: 1px solid rgba(255, 255, 255, 0.08);
         overflow: hidden;
 
         @include mq(tablet-sm) {
-          padding: 2.75rem 1.25rem 0;
+          padding: 2rem 1.25rem 0;
         }
 
         @include mq(phone) {
-          padding: 2.25rem 1rem 0;
+          padding: 1.75rem 1rem 0;
         }
       }
 
       .micro-studio-grid {
         max-width: 1380px;
-        margin: 0 auto 3rem;
+        margin: 0 auto 2rem;
         display: grid;
         grid-template-columns: minmax(290px, 370px) 1fr;
-        gap: 1.5rem;
+        gap: 1.35rem;
         align-items: stretch;
 
         @include mq(tablet) {
@@ -298,8 +303,8 @@ const craftTicker = [
         }
 
         @include mq(phone) {
-          margin-bottom: 2rem;
-          gap: 1.1rem;
+          margin-bottom: 1.5rem;
+          gap: 1rem;
         }
       }
 

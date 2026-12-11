@@ -1,4 +1,4 @@
-<div class="site-scrollbar">
+<div class="site-scrollbar" aria-hidden="true">
   <div class="site-scrollbar__track"></div>
   <div class="site-scrollbar__thumb js-thumb"></div>
 </div>
@@ -9,6 +9,7 @@
   class Scrollbar {
     el: HTMLElement
     thumb: HTMLElement
+    rafPending: boolean
 
     drag: {
       start: {
@@ -19,15 +20,11 @@
 
     isDragging: boolean
 
-    /**
-     * Contructor
-     */
     constructor() {
-      // elements
       this.el = document.querySelector('.site-scrollbar') as HTMLElement
       this.thumb = this.el?.querySelector('.js-thumb') as HTMLElement
+      this.rafPending = false
 
-      // Properties
       this.drag = {
         start: {
           y: 0,
@@ -37,15 +34,36 @@
 
       this.isDragging = false
 
-      // Init
       document.documentElement.classList.add('has-scrollbar')
 
       this.bindEvents()
+      this.setScrollbar()
     }
 
-    /**
-     * Bind events
-     */
+    getScrollMetrics() {
+      const safeHeight = window.safeHeight || window.innerHeight || 800
+      const scrollHeight = Math.max(
+        document.documentElement.scrollHeight || 0,
+        document.body.scrollHeight || 0,
+        safeHeight
+      )
+      const maxScroll = Math.max(scrollHeight - safeHeight, 0)
+      const scrollProgress =
+        maxScroll > 0
+          ? Math.max(0, Math.min(1, (window.scrollY || 0) / maxScroll))
+          : 0
+      return { safeHeight, scrollHeight, maxScroll, scrollProgress }
+    }
+
+    scheduleSync() {
+      if (this.rafPending) return
+      this.rafPending = true
+      requestAnimationFrame(() => {
+        this.rafPending = false
+        this.setScrollbar()
+      })
+    }
+
     bindEvents() {
       const { thumb } = this
       if (!thumb) return
@@ -55,7 +73,11 @@
       Emitter.on('siteLoaded', this.setScrollbar, this, true)
       Emitter.on('updateViewport', this.setScrollbar, this, true)
 
-      // Drag start event
+      // Native fallbacks so /about and /work (without index.astro Emitter) stay perfectly synced
+      window.addEventListener('scroll', () => this.scheduleSync(), { passive: true })
+      window.addEventListener('resize', () => this.scheduleSync(), { passive: true })
+      window.addEventListener('load', () => this.setScrollbar(), { once: true })
+
       thumb.addEventListener('mousedown', this.onDragStart.bind(this), {
         passive: false,
       })
@@ -63,7 +85,6 @@
         passive: false,
       })
 
-      // Drag move event
       document.addEventListener('mousemove', this.onDragMove.bind(this), {
         passive: false,
       })
@@ -71,7 +92,6 @@
         passive: false,
       })
 
-      // Drag end event
       document.addEventListener('mouseup', this.onDragEnd.bind(this), {
         passive: false,
       })
@@ -80,51 +100,45 @@
       })
     }
 
-    /**
-     * Set scrollbar
-     */
     setScrollbar() {
       if (!this.el) return
-      const safeHeight = window.safeHeight || window.innerHeight || 800
-      const scrollHeight = document.body.scrollHeight || document.documentElement.scrollHeight || safeHeight
-      const scrollProgress = typeof window.scrollProgress === 'number' ? window.scrollProgress : 0
+      const { safeHeight, scrollHeight, maxScroll, scrollProgress } = this.getScrollMetrics()
+      if (maxScroll <= 0) {
+        this.el.style.setProperty('--scrollbar-height', '0px')
+        this.el.style.setProperty('--scrollbar-top', '0px')
+        return
+      }
       const scrollbarHeight = Math.max(30, (safeHeight / scrollHeight) * safeHeight)
       const scrollbarTop = scrollProgress * (safeHeight - scrollbarHeight)
 
-      this.el.style.setProperty('--scrollbar-height', `${scrollbarHeight}px`)
-      this.el.style.setProperty('--scrollbar-top', `${scrollbarTop}px`)
+      this.el.style.setProperty('--scrollbar-height', `${scrollbarHeight.toFixed(1)}px`)
+      this.el.style.setProperty('--scrollbar-top', `${scrollbarTop.toFixed(1)}px`)
     }
 
-    /**
-     * Drag start
-     */
     onDragStart(e: MouseEvent | TouchEvent) {
-      let { el, drag } = this
+      const { el, drag } = this
 
       this.isDragging = true
 
-      drag.start.y = e instanceof MouseEvent ? e.clientY : (e.touches && e.touches[0] ? e.touches[0].clientY : 0)
-      drag.start.scroll = typeof window.scrollProgress === 'number' ? window.scrollProgress : 0
+      drag.start.y =
+        e instanceof MouseEvent ? e.clientY : e.touches && e.touches[0] ? e.touches[0].clientY : 0
+      drag.start.scroll = this.getScrollMetrics().scrollProgress
 
       el.classList.add('is-dragging')
 
       e.preventDefault()
     }
 
-    /**
-     * Drag move
-     */
     onDragMove(e: MouseEvent | TouchEvent) {
       if (!this.isDragging) return
 
       const { drag } = this
-      const safeHeight = window.safeHeight || window.innerHeight || 800
-      const maxScroll = window.maxScrollTop || (document.body.scrollHeight - safeHeight)
+      const { safeHeight, maxScroll } = this.getScrollMetrics()
 
       const dragY =
-        e instanceof MouseEvent ? e.clientY : (e.touches && e.touches[0] ? e.touches[0].clientY : 0)
+        e instanceof MouseEvent ? e.clientY : e.touches && e.touches[0] ? e.touches[0].clientY : 0
       const dragDelta = dragY - drag.start.y
-      const dragProgress = dragDelta / safeHeight
+      const dragProgress = dragDelta / Math.max(safeHeight, 1)
       const newScrollProgress = Math.max(0, Math.min(1, drag.start.scroll + dragProgress))
       const scrollMove = newScrollProgress * maxScroll
 
@@ -137,9 +151,6 @@
       e.preventDefault()
     }
 
-    /**
-     * Drag end
-     */
     onDragEnd(e: any) {
       if (!this.isDragging) return
 

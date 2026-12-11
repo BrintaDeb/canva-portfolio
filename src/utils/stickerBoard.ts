@@ -1,5 +1,5 @@
 /**
- * Pure drag-and-drop geometry, magnetic snap thresholds, and state helpers
+ * Pure drag-and-drop geometry, magnetic snap thresholds, and interactive service state helpers
  * for the 6-Sticker Interactive Capability Board.
  */
 
@@ -7,8 +7,8 @@ export type StickerCapabilityId =
   | 'product-thinking'
   | 'interaction-ux'
   | 'ai-assisted'
-  | 'purpose-3d'
-  | 'motion-design'
+  | 'seo-management'
+  | 'meta-google-ads'
   | 'brand-design'
 
 export interface StickerCapabilityDef {
@@ -17,6 +17,7 @@ export interface StickerCapabilityDef {
   editorialTag: string
   titleTop: string
   titleBottom: string
+  services: readonly [string, string, string]
   extraNote?: string
   initialRotateDeg: number
   placedRotateDeg: number
@@ -32,6 +33,7 @@ export const STICKER_CAPABILITIES: readonly StickerCapabilityDef[] = [
     editorialTag: 'Product Architecture',
     titleTop: 'PRODUCT',
     titleBottom: 'THINKING',
+    services: ['User Flows', 'MVP Scoping', 'Conversion UX'],
     initialRotateDeg: -2,
     placedRotateDeg: 1.5,
     initialOffsetX: 52,
@@ -44,6 +46,7 @@ export const STICKER_CAPABILITIES: readonly StickerCapabilityDef[] = [
     editorialTag: 'Interaction & Bento UX',
     titleTop: 'INTERACTION',
     titleBottom: '& UX DESIGN',
+    services: ['Design Systems', 'Micro-Interactions', 'Prototyping'],
     initialRotateDeg: -4.5,
     placedRotateDeg: -3.5,
     initialOffsetX: 48,
@@ -56,6 +59,7 @@ export const STICKER_CAPABILITIES: readonly StickerCapabilityDef[] = [
     editorialTag: 'Human-Led AI Craft',
     titleTop: 'AI - ASSISTED',
     titleBottom: 'DESIGN',
+    services: ['AI Workflows', 'Smart UI Flows', 'Rapid Prototyping'],
     initialRotateDeg: 6.5,
     placedRotateDeg: 5,
     initialOffsetX: 46,
@@ -63,23 +67,25 @@ export const STICKER_CAPABILITIES: readonly StickerCapabilityDef[] = [
     snapThresholdPx: 145,
   },
   {
-    id: 'purpose-3d',
+    id: 'seo-management',
     indexCode: '04',
-    editorialTag: 'Spatial 3D Systems',
-    titleTop: 'PURPOSE',
-    titleBottom: 'DRIVEN 3D',
-    initialRotateDeg: -7,
-    placedRotateDeg: -6,
+    editorialTag: 'Search & Organic Growth',
+    titleTop: 'SEO',
+    titleBottom: 'MANAGEMENT',
+    services: ['Technical Audits', 'Keyword Strategy', 'Core Web Vitals'],
+    initialRotateDeg: -6.5,
+    placedRotateDeg: -5.5,
     initialOffsetX: 50,
     initialOffsetY: 64,
     snapThresholdPx: 145,
   },
   {
-    id: 'motion-design',
+    id: 'meta-google-ads',
     indexCode: '05',
-    editorialTag: 'Expressive Motion',
-    titleTop: 'MOTION',
-    titleBottom: 'DESIGN',
+    editorialTag: 'Paid Acquisition & ROAS',
+    titleTop: 'META &',
+    titleBottom: 'GOOGLE ADS',
+    services: ['Meta Ad Funnels', 'Google Search & PMax', 'ROAS Tracking'],
     initialRotateDeg: 3.5,
     placedRotateDeg: 2.5,
     initialOffsetX: 50,
@@ -92,6 +98,7 @@ export const STICKER_CAPABILITIES: readonly StickerCapabilityDef[] = [
     editorialTag: 'Brand Systems · Extra',
     titleTop: 'BRAND DESIGN',
     titleBottom: 'EXTRA PACKAGE',
+    services: ['Visual Identity', 'Logo & Typography', 'Brand Guidelines'],
     extraNote: 'EXTRA PACKAGE',
     initialRotateDeg: 2,
     placedRotateDeg: 1.5,
@@ -180,4 +187,98 @@ export function nextAiChatStep(currentIndex: number): {
     index: next,
     ...AI_CHAT_RESPONSES[next],
   }
+}
+
+export interface SeoAuditPreset {
+  query: string
+  rankBadge: string
+  focusLabel: string
+  score: string
+  growth: string
+  detail: string
+  bars: readonly [number, number, number, number, number]
+}
+
+export const SEO_AUDIT_PRESETS: readonly SeoAuditPreset[] = [
+  {
+    query: 'creative web studio kolkata',
+    rankBadge: '#1 SERP',
+    focusLabel: 'Technical SEO',
+    score: '99/100',
+    growth: '+310%',
+    detail: 'Schema · Crawl · Speed',
+    bars: [28, 44, 58, 79, 96],
+  },
+  {
+    query: 'high converting ecommerce ui',
+    rankBadge: 'TOP 3',
+    focusLabel: 'Keyword Clusters',
+    score: '96/100',
+    growth: '+245%',
+    detail: 'Intent · On-Page · Links',
+    bars: [32, 50, 66, 82, 92],
+  },
+  {
+    query: 'local brand agency near me',
+    rankBadge: '#1 MAPS',
+    focusLabel: 'Local & Schema',
+    score: '98/100',
+    growth: '+188%',
+    detail: 'GBP · JSON-LD · Citations',
+    bars: [24, 48, 70, 86, 98],
+  },
+] as const
+
+export function nextSeoAuditPreset(currentIndex: number): { index: number } & SeoAuditPreset {
+  const safe = Number.isFinite(currentIndex) ? Math.floor(currentIndex) : 0
+  const next = ((safe + 1) % SEO_AUDIT_PRESETS.length + SEO_AUDIT_PRESETS.length) % SEO_AUDIT_PRESETS.length
+  return { index: next, ...SEO_AUDIT_PRESETS[next] }
+}
+
+export interface AdsChannelPreset {
+  id: 'meta' | 'google' | 'funnel'
+  label: string
+  campaign: string
+  roas: string
+  ctr: string
+  cpaDelta: string
+  summary: string
+  split: readonly [number, number, number]
+}
+
+export const ADS_CHANNEL_PRESETS: readonly AdsChannelPreset[] = [
+  {
+    id: 'meta',
+    label: 'Meta Ads',
+    campaign: 'IG Reels · Retargeting',
+    roas: '4.8x',
+    ctr: '3.9%',
+    cpaDelta: '-36%',
+    summary: 'Creative Hooks · Lookalikes · Pixel CAPI',
+    split: [84, 68, 92],
+  },
+  {
+    id: 'google',
+    label: 'Google Ads',
+    campaign: 'Search · PMax · Shopping',
+    roas: '5.4x',
+    ctr: '6.2%',
+    cpaDelta: '-41%',
+    summary: 'High-Intent Search · Quality Score · Negatives',
+    split: [92, 76, 88],
+  },
+  {
+    id: 'funnel',
+    label: 'Full Funnel',
+    campaign: 'Meta + Google Sync',
+    roas: '6.1x',
+    ctr: '4.7%',
+    cpaDelta: '-44%',
+    summary: 'Landing CRO · GA4 Attribution · Scaling',
+    split: [96, 88, 94],
+  },
+] as const
+
+export function getAdsChannelPreset(id: string): AdsChannelPreset {
+  return ADS_CHANNEL_PRESETS.find((item) => item.id === id) || ADS_CHANNEL_PRESETS[0]
 }

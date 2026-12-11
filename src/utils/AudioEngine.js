@@ -189,6 +189,88 @@ class AudioEngine {
   }
 
   /**
+   * Subtle Hover Blip (Nav & Footer Micro-Feedback)
+   */
+  playHoverBlip() {
+    if (!this.enabled) return
+    this.ensureContext()
+    if (!this.ctx) return
+
+    const now = this.ctx.currentTime
+    const osc = this.ctx.createOscillator()
+    const gain = this.ctx.createGain()
+
+    osc.type = 'sine'
+    osc.frequency.setValueAtTime(640, now)
+    osc.frequency.exponentialRampToValueAtTime(880, now + 0.025)
+
+    gain.gain.setValueAtTime(0.025, now)
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.025)
+
+    osc.connect(gain)
+    gain.connect(this.ctx.destination)
+
+    osc.start(now)
+    osc.stop(now + 0.025)
+  }
+
+  /**
+   * Dual-Tone Theme Switch Swell
+   */
+  playThemeSwitch() {
+    if (!this.enabled) return
+    this.ensureContext()
+    if (!this.ctx) return
+
+    const now = this.ctx.currentTime
+    ;[392, 587.33].forEach((freq, idx) => {
+      if (!this.ctx) return
+      const osc = this.ctx.createOscillator()
+      const gain = this.ctx.createGain()
+      osc.type = 'triangle'
+      osc.frequency.setValueAtTime(freq, now + idx * 0.03)
+      gain.gain.setValueAtTime(0.04, now + idx * 0.03)
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.03 + 0.12)
+      osc.connect(gain)
+      gain.connect(this.ctx.destination)
+      osc.start(now + idx * 0.03)
+      osc.stop(now + idx * 0.03 + 0.13)
+    })
+  }
+
+  /**
+   * Ascending Success Confirmation Arpeggio
+   */
+  playSuccess() {
+    this.playChime()
+  }
+
+  /**
+   * Lightweight Custom Tone (Hero Word Morph & Ambient Pulse)
+   */
+  playTone(freq = 440, duration = 0.08) {
+    if (!this.enabled) return
+    this.ensureContext()
+    if (!this.ctx) return
+
+    const now = this.ctx.currentTime
+    const safeDur = Math.max(0.02, Math.min(0.6, duration))
+    const osc = this.ctx.createOscillator()
+    const gain = this.ctx.createGain()
+
+    osc.type = 'sine'
+    osc.frequency.setValueAtTime(Math.max(80, Math.min(2400, freq)), now)
+    gain.gain.setValueAtTime(0.035, now)
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + safeDur)
+
+    osc.connect(gain)
+    gain.connect(this.ctx.destination)
+
+    osc.start(now)
+    osc.stop(now + safeDur + 0.01)
+  }
+
+  /**
    * Deep Resonant Sub-Bass Sweep (CTA "GO" Shockwave)
    */
   playShockwave() {

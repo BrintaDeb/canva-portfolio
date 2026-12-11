@@ -9,7 +9,6 @@ import SCapabilitiesBoard from '../components/SCapabilitiesBoard.astro'
 import SWork from '../components/SWork.astro'
 import SSteps from '../components/SSteps.astro'
 import SServices from '../components/SServices.astro'
-import SCTA from '../components/SCTA.astro'
 import ASeparator from '../components/ASeparator.astro'
 import ProjectLightbox from '../components/ProjectLightbox.astro'
 import ResumeModal from '../components/ResumeModal.astro'
@@ -57,19 +56,13 @@ import '../styles/global.scss'
         <ASeparator style="secondary" strings={['Services', 'Pricing', 'Scope']} />
 
         <SServices />
-
-        <SCTA />
       </main>
 
       <SiteFoot />
 
-      <ProjectLightbox />
-
       <SpotlightNav />
 
       <ResumeModal />
-
-      <ScopeProposalModal />
     </div><!-- .site-wrapper -->
 
     <div
@@ -112,6 +105,8 @@ import '../styles/global.scss'
 
     <SiteScrollbar />
     <CharacterCompanion />
+    <ProjectLightbox />
+    <ScopeProposalModal />
     <CustomCursor />
   </body>
 
